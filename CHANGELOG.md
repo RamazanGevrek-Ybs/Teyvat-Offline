@@ -8,6 +8,17 @@ This repository starts with v7.3.0-13, together with v7.2.0-31.3, the last relea
 7.2.0. The other releases and the history before are in
 [Grasscutter-old](https://github.com/propanisen/Grasscutter-old).
 
+## Unreleased
+
+### Added
+- The travelling salesman of the Serenitea Pot sells his goods. In the original he only comes at the
+  weekend; here he stays all week and brings new goods every Monday. (tested in the game)
+
+### Fixed
+- Opening the travelling salesman's shop hung the game, because the server did not answer.
+- The travelling salesman stood inside Tubby. He has his own place in each realm now. (tested
+  in one realm)
+
 ## v7.3.0-14 (2026-12-26)
 
 > [!IMPORTANT]

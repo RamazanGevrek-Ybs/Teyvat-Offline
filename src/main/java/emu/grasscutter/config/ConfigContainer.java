@@ -499,7 +499,7 @@ public class ConfigContainer {
     public static class GameOptions {
         public InventoryLimits inventoryLimits = new InventoryLimits();
         public AvatarLimits avatarLimits = new AvatarLimits();
-        public int sceneEntityLimit = 1000; // Unenforced. TODO: Implement.
+        public int sceneEntityLimit = 1000; // Entities per scene that /spawn may place.
         public IceCreatureOptions iceCreature = new IceCreatureOptions();
 
         /**

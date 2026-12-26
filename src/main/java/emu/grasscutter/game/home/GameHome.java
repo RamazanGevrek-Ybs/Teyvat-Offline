@@ -63,6 +63,7 @@ public class GameHome {
     int enterHomeOption;
     Map<Integer, Set<Integer>> finishedTalkIdMap;
     Set<Integer> finishedRewardEventIdSet;
+    List<emu.grasscutter.game.home.farm.HomeCrop> crops;
 
     public static GameHome getByUid(Integer uid) {
         var home = DatabaseHelper.getHomeByUid(uid);
@@ -346,6 +347,12 @@ public class GameHome {
         player.sendPacket(new PacketHomeAllUnlockedBgmIdListNotify(player));
         save();
         return true;
+    }
+
+    /** What grows on the fields of all realms. */
+    public synchronized List<emu.grasscutter.game.home.farm.HomeCrop> getCrops() {
+        if (this.crops == null) this.crops = new java.util.concurrent.CopyOnWriteArrayList<>();
+        return this.crops;
     }
 
     public Set<Integer> getUnlockedHomeBgmList() {

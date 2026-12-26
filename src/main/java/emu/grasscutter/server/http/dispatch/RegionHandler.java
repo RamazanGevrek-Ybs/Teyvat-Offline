@@ -342,7 +342,7 @@ public final class RegionHandler implements Router {
                                         .setRegionInfo(RegionInfo.newBuilder())
                                         .setStopServer(
                                                 StopServerInfo.newBuilder()
-                                                        .setUrl("https://discord.gg/T5vZU6UyeG")
+                                                        .setUrl("https://github.com/propanisen/Grasscutter")
                                                         .setStopBeginTime(
                                                                 (int)
                                                                         Instant.now()

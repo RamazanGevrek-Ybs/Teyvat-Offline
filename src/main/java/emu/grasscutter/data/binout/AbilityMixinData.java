@@ -16,6 +16,8 @@ public class AbilityMixinData implements Serializable {
     public enum Type {
         /** Snezhnaya's change-Frigid mixin, see SnezhnayaFrigid. */
         KOANNHKDPII,
+        /** Speeds Snezhnaya's cold up or slows it down by {@code ratio}, see SnezhnayaFrigid. */
+        DKNKIHOPIFC,
         AttachToGadgetStateMixin,
         AttachToStateIDMixin,
         SetGadgetStateV2,

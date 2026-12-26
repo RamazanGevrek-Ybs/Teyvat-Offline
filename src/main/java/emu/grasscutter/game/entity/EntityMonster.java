@@ -480,8 +480,7 @@ public class EntityMonster extends GameEntity {
         if (groupInstance != null && metaMonster != null)
             groupInstance.getDeadEntities().add(metaMonster.config_id);
 
-        scene.triggerDungeonEvent(
-                DungeonPassConditionType.DUNGEON_COND_KILL_GROUP_MONSTER, this.getGroupId());
+        emu.grasscutter.game.dungeons.DungeonGroupClear.onMonsterDeath(scene, this.getGroupId());
         scene.triggerDungeonEvent(
                 DungeonPassConditionType.DUNGEON_COND_KILL_TYPE_MONSTER,
                 this.getMonsterData().getType().getValue());

@@ -1,0 +1,10 @@
+// 7.3 CmdId 1607
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message CancelCityReputationRequestRsp {
+  uint32 request_id = 2;
+  uint32 city_id = 5;
+  int32 retcode = 8;
+}

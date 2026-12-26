@@ -98,6 +98,12 @@ public final class SnezhnayaFrigid {
     /** Per-player warmth and Frigid, for this server session. */
     private static final Map<Integer, State> STATES = new ConcurrentHashMap<>();
 
+    /**
+     * The modifiers of the Frigid ability on the player's characters: entity and modifier id to the
+     * modifier's local id.
+     */
+    private static final Map<Integer, Map<Long, Integer>> MODIFIERS = new ConcurrentHashMap<>();
+
     private static final Map<Integer, Integer> REPORTED_AREAS = new ConcurrentHashMap<>();
 
     private SnezhnayaFrigid() {}
@@ -200,6 +206,7 @@ public final class SnezhnayaFrigid {
      */
     public static void syncForSceneEntry(Player player) {
         REPORTED_AREAS.remove(player.getUid());
+        MODIFIERS.remove(player.getUid());
         if (player.getTeamManager() == null) return;
         boolean in = isIn(player);
         if (in == isGranted(player)) return;
@@ -255,6 +262,54 @@ public final class SnezhnayaFrigid {
         sendValues(player, state, false, true);
     }
 
+    /** The client put a modifier on one of its characters. */
+    public static void onModifierAdded(
+            Player player, int entityId, int modifierId, int localId, String abilityName) {
+        if (!TEAM_ABILITIES.get(0).equals(abilityName)) return;
+        MODIFIERS
+                .computeIfAbsent(player.getUid(), uid -> new ConcurrentHashMap<>())
+                .put(key(entityId, modifierId), localId);
+    }
+
+    public static void onModifierRemoved(Player player, int entityId, int modifierId) {
+        var modifiers = MODIFIERS.get(player.getUid());
+        if (modifiers != null) modifiers.remove(key(entityId, modifierId));
+    }
+
+    private static long key(int entityId, int modifierId) {
+        return ((long) entityId << 32) | (modifierId & 0xffffffffL);
+    }
+
+    /**
+     * How fast the cold works on the active character: 1.2 while wet or frozen, 0.8 while burning,
+     * 2.8 while swimming. The client reports the state as a modifier but leaves the sum to the
+     * server.
+     */
+    private static float coldRatio(Player player) {
+        var modifiers = MODIFIERS.get(player.getUid());
+        var avatar = player.getTeamManager().getCurrentAvatarEntity();
+        var data = GameData.getAbilityData(TEAM_ABILITIES.get(0));
+        if (modifiers == null || avatar == null || data == null) return 1f;
+        var active =
+                modifiers.entrySet().stream()
+                        .filter(e -> (int) (e.getKey() >> 32) == avatar.getId())
+                        .map(Map.Entry::getValue)
+                        .distinct()
+                        .toList();
+        return coldRatio(data, active, modifierShift);
+    }
+
+    static float coldRatio(AbilityData data, List<Integer> localIds, int shift) {
+        float ratio = 1f;
+        for (int localId : localIds) {
+            var modifier = data.modifierAt(localId - shift);
+            if (modifier == null || modifier.modifierMixins == null) continue;
+            for (var mixin : modifier.modifierMixins)
+                if (mixin.type == AbilityMixinData.Type.DKNKIHOPIFC) ratio += mixin.ratio.get();
+        }
+        return Math.max(0f, ratio);
+    }
+
     /** Handles an ABILITY_MIXIN_CHANGE_SNEZHNAYA_FRIGID_VAR invoke: one tick of the meter. */
     public static void onInvoke(Player player, AbilityInvokeEntry invoke) {
         var head = invoke.getHead();
@@ -269,13 +324,17 @@ public final class SnezhnayaFrigid {
             return;
         }
 
+        float speed = mixin.speed.get();
+        if (speed > 0 && !"Set".equals(mixin.costType) && !"Add".equals(mixin.costType))
+            speed *= coldRatio(player);
+
         var state = stateOf(player);
         float energy, frigid;
         synchronized (state) {
             energy = state.energy;
             frigid = state.frigid;
             state.apply(
-                    mixin.speed.get(),
+                    speed,
                     mixin.costType,
                     mixin.priority,
                     mixin.frigidOnly,

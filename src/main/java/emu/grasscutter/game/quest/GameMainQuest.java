@@ -287,6 +287,8 @@ public class GameMainQuest {
         if (TribalChronicles.concerns(this.parentQuestId)) {
             TribalChronicles.refresh(this.getOwner());
         }
+        new emu.grasscutter.game.city.CityReputationManager(this.getOwner())
+                .onQuestFinished(this.parentQuestId);
     }
 
     /**
@@ -994,7 +996,10 @@ public class GameMainQuest {
 
     private void clearTrialAvatars() {
         var team = this.getOwner().getTeamManager();
-        if (team != null) team.removeQuestTrialAvatars(this.parentQuestId);
+        if (team != null) {
+            team.removeQuestTrialAvatars(this.parentQuestId);
+            team.unlockAvatarTeamForQuest(this.parentQuestId);
+        }
     }
 
     public ParentQuest toProto(boolean withChildQuests) {

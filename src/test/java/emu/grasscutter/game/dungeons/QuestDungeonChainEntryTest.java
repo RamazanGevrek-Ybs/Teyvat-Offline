@@ -40,4 +40,26 @@ class QuestDungeonChainEntryTest {
                 DomainDungeonHelper.entersDungeon(
                         cond(QuestContent.QUEST_CONTENT_ENTER_DUNGEON, 1171), 16, 1171));
     }
+
+    @Test
+    void aStepCanNameTheSceneOfTheDungeon() {
+        // 7469602: Qiqi's story, dungeon 1019 in scene 47825.
+        var dungeons = emu.grasscutter.data.GameData.getDungeonDataMap();
+        var previous =
+                dungeons.put(
+                        1019,
+                        new com.google.gson.Gson()
+                                .fromJson(
+                                        "{\"id\":1019,\"sceneId\":47825}",
+                                        emu.grasscutter.data.excels.dungeon.DungeonData.class));
+        try {
+            var step = cond(QuestContent.QUEST_CONTENT_PRESENT_AT_SPECIFIC_SCENE, 47825, 0);
+            assertTrue(DomainDungeonHelper.entersDungeon(step, 2108, 1019));
+            var other = cond(QuestContent.QUEST_CONTENT_PRESENT_AT_SPECIFIC_SCENE, 47821, 0);
+            assertFalse(DomainDungeonHelper.entersDungeon(other, 2108, 1019), "other scene");
+        } finally {
+            if (previous == null) dungeons.remove(1019);
+            else dungeons.put(1019, previous);
+        }
+    }
 }

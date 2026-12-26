@@ -88,6 +88,40 @@ class RewardConfigurationTest {
     }
 
     @Test
+    void untouchedFilesOfAnOlderReleaseAreUpdated(
+            @org.junit.jupiter.api.io.TempDir java.nio.file.Path temp) throws Exception {
+        var directory = temp.resolve("rewards");
+        RewardConfiguration.initializeExternalDirectory(directory);
+        // As if an older release had written these two files; one was edited afterwards.
+        String old = "/* older release */";
+        var record = directory.resolve("written-defaults.properties");
+        var digest =
+                java.util.HexFormat.of()
+                        .formatHex(
+                                java.security.MessageDigest.getInstance("SHA-256")
+                                        .digest(old.getBytes()));
+        java.nio.file.Files.writeString(
+                record, "chests.lcss=" + digest + "\nblossoms.lcss=" + digest + "\n");
+        java.nio.file.Files.writeString(directory.resolve("chests.lcss"), old);
+        java.nio.file.Files.writeString(directory.resolve("blossoms.lcss"), old + "/* mine */");
+
+        RewardConfiguration.initializeExternalDirectory(directory);
+        assertEquals(
+                RewardConfiguration.readBundled("chests.lcss"),
+                java.nio.file.Files.readString(directory.resolve("chests.lcss")));
+        assertEquals(
+                old + "/* mine */",
+                java.nio.file.Files.readString(directory.resolve("blossoms.lcss")));
+    }
+
+    @Test
+    void anEditedRegistryGetsTheNewNames() {
+        assertEquals(
+                "a\t7\n\nb\t2",
+                RewardConfiguration.completeRegistry("a\t7\n", "# note\na\t1\nb\t2\n"));
+    }
+
+    @Test
     void externalRewardStylesheetChangesAreReadWithoutRepackingJar(
             @org.junit.jupiter.api.io.TempDir java.nio.file.Path temp) throws Exception {
         var directory = temp.resolve("rewards");

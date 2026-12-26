@@ -112,6 +112,8 @@ public class Player implements PlayerHook, FieldFetch {
     @Transient @Getter @Setter private int beyondPartyPreviousIndex;
     @Getter private int profileFrameId = 100011;
     @Getter private Map<Integer, Set<Integer>> sceneTags;
+    /** The scene tags a running quest only borrows; it takes them away again. */
+    @Getter private Map<Integer, Set<Integer>> temporarySceneTags = new HashMap<>();
     @Getter private int nameCardId = 210001;
     @Getter private Position position;
     @Getter @Setter private Position prevPos;
@@ -376,6 +378,13 @@ public class Player implements PlayerHook, FieldFetch {
     @Getter @Setter private ElementType mainCharacterElement = ElementType.None;
 
     @Getter @Setter private Map<Integer, CityInfoData> cityInfoData;
+
+    @Getter @Setter
+    private Map<Integer, emu.grasscutter.game.city.CityReputationData> cityReputation;
+
+    @Getter @Setter
+    private Map<Integer, emu.grasscutter.game.city.CityReputationData> tribalReputation;
+
     @Getter private float phlogistonValue = 100.0f; // 燃素值
 
     @Deprecated
@@ -2144,6 +2153,8 @@ public class Player implements PlayerHook, FieldFetch {
         getStaminaManager().onPlayerLogin();
         session.send(new PacketPlayerDataNotify(this));
         session.send(new PacketStoreWeightLimitNotify());
+        new emu.grasscutter.game.city.CityReputationManager(this).sendLevels();
+        new emu.grasscutter.game.city.TribalReputationManager(this).sendLevels();
         session.send(
                 FishingManager.packet(
                         PacketOpcodes.PlayerFishingDataNotify,
@@ -2239,9 +2250,13 @@ public class Player implements PlayerHook, FieldFetch {
         session.send(new PacketPlayerLevelRewardUpdateNotify(rewardedLevels));
 
         this.hasSentLoginPackets = true;
+        emu.grasscutter.game.dungeons.DungeonFirstPass.grantMissed(this);
         // The stats were computed before the team, and with it the Hydro resonance, was known.
         if (WaterResonanceHelper.hasWaterResonance(this)) {
             WaterResonanceHelper.refresh(this);
+        }
+        if (this.teamManager != null) {
+            this.teamManager.flushPendingQuestTeamLocksAfterLogin();
         }
 
         session.setState(SessionState.ACTIVE);

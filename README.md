@@ -186,11 +186,9 @@ remain with the distribution.
 
 ## Credits
 
-This server continues [**AstaPS**](https://github.com/MeChen618/AstaPS) by MeChen618 and its
-contributors, and uses the resource pack from
-[AstaPS-Resource](https://github.com/MeChen618/AstaPS-Resource). AstaPS is based on
-[**Grasscutter**](https://github.com/Grasscutters/Grasscutter); reference projects were
-**LunaGC** and **HunkyMeow**. Protocol definitions are sourced from **Shizuki♡**.
+This server continues **AstaPS** by MeChen618 and its contributors, which is based on the original
+**Grasscutter**; reference projects were **LunaGC** and **HunkyMeow**. Protocol definitions are
+sourced from **Shizuki♡**.
 
 The client patch, [hk4e-patch-universal](https://github.com/propanisen/hk4e-patch-universal),
 continues work by [capyb2222](https://github.com/capyb2222/animegamepatch),

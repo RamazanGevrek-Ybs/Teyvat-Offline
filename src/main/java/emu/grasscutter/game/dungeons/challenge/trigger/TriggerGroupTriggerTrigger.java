@@ -7,14 +7,21 @@ import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
 public class TriggerGroupTriggerTrigger extends ChallengeTrigger {
+    /** For a challenge whose text does not show the count. */
+    public static final int HIDDEN = 0;
+
     String triggerTag;
+    int paramIndex;
+    int alreadyDone;
+
+    public TriggerGroupTriggerTrigger(String triggerTag) {
+        this(triggerTag, 2, 0);
+    }
 
     @Override
     public void onBegin(WorldChallenge challenge) {
-        challenge
-                .getScene()
-                .broadcastPacket(
-                        new PacketChallengeDataNotify(challenge, 2, challenge.getScore().get()));
+        challenge.getScore().set(alreadyDone);
+        show(challenge, alreadyDone);
     }
 
     @Override
@@ -24,9 +31,16 @@ public class TriggerGroupTriggerTrigger extends ChallengeTrigger {
         }
 
         var newScore = challenge.increaseScore();
-        challenge.getScene().broadcastPacket(new PacketChallengeDataNotify(challenge, 2, newScore));
+        show(challenge, newScore);
         if (newScore >= challenge.getGoal()) {
             challenge.done();
         }
+    }
+
+    private void show(WorldChallenge challenge, int count) {
+        if (paramIndex == HIDDEN) return;
+        challenge
+                .getScene()
+                .broadcastPacket(new PacketChallengeDataNotify(challenge, paramIndex, count));
     }
 }

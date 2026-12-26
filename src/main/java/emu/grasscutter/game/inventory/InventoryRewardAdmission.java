@@ -26,7 +26,12 @@ final class InventoryRewardAdmission {
     }
 
     static boolean supportsVirtualItem(int itemId) {
-        return VIRTUAL_REWARDS.contains(itemId);
+        return VIRTUAL_REWARDS.contains(itemId) || isReputation(itemId);
+    }
+
+    /** The reputation points of the five cities and the six tribes. */
+    static boolean isReputation(int itemId) {
+        return itemId >= 314 && itemId <= 324;
     }
 
     /**

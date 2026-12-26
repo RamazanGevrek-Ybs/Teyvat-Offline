@@ -172,6 +172,15 @@ public final class GameData {
     private static final Int2ObjectMap<AvatarData> avatarDataMap = new Int2ObjectOpenHashMap<>();
 
     @Getter
+    private static final Int2ObjectMap<
+                    emu.grasscutter.data.excels.avatar.AvatarEnhanceOverallData>
+            avatarEnhanceOverallDataMap = new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<emu.grasscutter.data.excels.avatar.AvatarEnhanceTopicData>
+            avatarEnhanceTopicDataMap = new Int2ObjectOpenHashMap<>();
+
+    @Getter
     private static final Int2ObjectMap<AvatarFetterLevelData> avatarFetterLevelDataMap =
             new Int2ObjectOpenHashMap<>();
 
@@ -368,6 +377,18 @@ public final class GameData {
     @Deprecated // This is to prevent people from using this map. This is for the resource loader
     // only!
     private static final Int2ObjectMap<GuideTriggerData> guideTriggerDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<HomeWorldFarmFieldData> homeWorldFarmFieldDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<HomeWorldPlantData> homeWorldPlantDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<GatherBundleData> gatherBundleDataMap =
             new Int2ObjectOpenHashMap<>();
 
     @Getter
@@ -598,11 +619,47 @@ public final class GameData {
             new Int2ObjectOpenHashMap<>();
 
     @Getter
+    private static final Int2ObjectMap<ReputationCityData> reputationCityDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<ReputationLevelData> reputationLevelDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<ReputationQuestData> reputationQuestDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<ReputationRequestData> reputationRequestDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<TribalReputationData> tribalReputationDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<TribalReputationLevelData> tribalReputationLevelDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<TribalReputationQuestData> tribalReputationQuestDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
     private static final Int2ObjectMap<CityLevelupData> cityLevelupDataMap =
             new Int2ObjectOpenHashMap<>();
 
     @Getter
     private static final Int2ObjectMap<WeatherData> weatherDataMap = new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<emu.grasscutter.data.excels.world.LevelTagData>
+            levelTagDataMap = new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<emu.grasscutter.data.excels.world.LevelTagGroupData>
+            levelTagGroupDataMap = new Int2ObjectOpenHashMap<>();
 
     @Getter
     private static final Int2ObjectMap<WorldAreaData> worldAreaDataMap =

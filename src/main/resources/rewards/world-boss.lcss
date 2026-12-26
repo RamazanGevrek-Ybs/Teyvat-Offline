@@ -7,7 +7,7 @@
 
 /* World Boss rewards: 身份绑定材料及元素，通用等级规则决定数量。 */
 
-/* 身份绑定：48 种 Boss，按 tag 排序。 */
+/* 身份绑定：51 种 Boss，按 tag 排序。 */
 
 /* 兆载永劫龙兽 */
 boss[type="world"][tag="aeonblight_drake"] {
@@ -300,6 +300,24 @@ boss[type="world"][tag="undying_replicant"] {
     --element: pyro;
 }
 
+/* Chimeric Shellspinner, Guardian Blade of Drifting Snow and Wavebinder: material, gems and
+ * artifact sets come from their reward previews 15217, 15215 and 15216. No amounts are known, so
+ * they use those of the other bosses. */
+boss[type="world"][tag="chimeric_shellspinner"] {
+    --material: damaged_flint;
+    --element: [cryo, pyro];
+}
+
+boss[type="world"][tag="guardian_blade_of_drifting_snow"] {
+    --material: vagabonds_cracked_armor;
+    --element: cryo;
+}
+
+boss[type="world"][tag="wavebinder"] {
+    --material: shattered_stability_anchor;
+    --element: hydro;
+}
+
 /* 通用等级奖励：摩拉、经验、材料数量。突破材料权重保留参考表的小数精度。 */
 
 boss[type="world"] {
@@ -534,7 +552,8 @@ boss[type="world"][tag in (
     "lightbearing_lunar_moth", "lord_of_the_deep_dreadwing", "millennial_pearl_seahorse",
     "precision_clockwork", "primal_watcher", "radiant_beast",
     "secret_source_automaton_configuration_device", "secret_source_automaton_overseer",
-    "setekh_wenut", "solitary_suanni", "tenebrous_papilla", "undying_replicant"
+    "setekh_wenut", "solitary_suanni", "tenebrous_papilla", "undying_replicant",
+    "chimeric_shellspinner", "guardian_blade_of_drifting_snow", "wavebinder"
 )][level >= 100] {
     genshin.avatar_ascension.$material: "3:3, 4:1";
 }
@@ -754,7 +773,8 @@ boss[type="world"][tag in (
     "gluttonous_yumkasaur_mountain_king", "goldflame_qucusaure_tyrant", "holawaqa_ngoubou",
     "hydro_tulpa", "knuckle_duck", "millennial_pearl_seahorse", "primal_watcher",
     "radiant_beast", "secret_source_automaton_configuration_device",
-    "secret_source_automaton_overseer", "setekh_wenut", "undying_replicant"
+    "secret_source_automaton_overseer", "setekh_wenut", "undying_replicant",
+    "guardian_blade_of_drifting_snow", "wavebinder"
 )] {
     &[30 <= level <= 34] {
         genshin.avatar_ascension.$element.2: "18:81, 27:19";
@@ -816,7 +836,9 @@ boss[type="world"][tag in (
 
 /* 宝石组 4：2 种 Boss，双元素，每批 9 个，自 30 级起。 */
 
-boss[type="world"][tag in ("lightbearing_lunar_moth", "precision_clockwork")] {
+boss[type="world"][tag in (
+    "chimeric_shellspinner", "lightbearing_lunar_moth", "precision_clockwork"
+)] {
     &[30 <= level <= 34] {
         grasscutter.loot.world_gem_four<9,$element[0],$element[1]>: "2:81, 3:19";
     }
@@ -913,7 +935,8 @@ boss[type="world"][tag="tenebrous_papilla"] {
 /* 圣遗物组 1：6 种 Boss，按等级排列。 */
 boss[type="world"][tag in (
     "aeonblight_drake", "bathysmal_vishap_herd", "cryo_hypostasis", "cryo_regisvine",
-    "perpetual_mechanical_array", "primo_geovishap_cryo"
+    "perpetual_mechanical_array", "primo_geovishap_cryo", "chimeric_shellspinner",
+    "guardian_blade_of_drifting_snow"
 )] {
     &[1 <= level <= 4] {
         grasscutter.loot.world_artifact_1star<lucky_dog>: "3:11, 4:39";
@@ -1375,7 +1398,7 @@ boss[type="world"][tag in ("geo_hypostasis", "golden_wolflord", "ruin_serpent")]
 
 /* 圣遗物组 8：3 种 Boss，按等级排列。 */
 boss[type="world"][tag in (
-    "hydro_hypostasis", "oceanid", "primo_geovishap_hydro"
+    "hydro_hypostasis", "oceanid", "primo_geovishap_hydro", "wavebinder"
 )] {
     &[1 <= level <= 4] {
         grasscutter.loot.world_artifact_1star<adventurer>: "3:11, 4:39";

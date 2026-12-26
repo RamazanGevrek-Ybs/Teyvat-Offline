@@ -371,6 +371,14 @@ public final class DomainDungeonHelper {
     }
 
     static boolean entersDungeon(QuestData.QuestContentCondition cond, int pointId, int dungeonId) {
+        // Some steps only name the scene of the dungeon they lead into.
+        if (cond != null
+                && cond.getType() == QuestContent.QUEST_CONTENT_PRESENT_AT_SPECIFIC_SCENE
+                && cond.getParam() != null
+                && cond.getParam().length > 0) {
+            var dungeon = GameData.getDungeonDataMap().get(dungeonId);
+            return dungeon != null && dungeon.getSceneId() == cond.getParam()[0];
+        }
         if (cond == null
                 || cond.getType() != QuestContent.QUEST_CONTENT_ENTER_DUNGEON
                 || cond.getParam() == null
@@ -442,7 +450,8 @@ public final class DomainDungeonHelper {
         }
         PointData pointData = scenePointEntry.getPointData();
         if (!DomainDungeonHelper.containsDungeonId(pointData, n2)
-                && !player.getQuestManager().questsForDungeon(scenePointEntry).contains(n2)) {
+                && !player.getQuestManager().questsForDungeon(scenePointEntry).contains(n2)
+                && !questEntersDungeon(player, n, n2)) {
             Grasscutter.getLogger()
                     .warn(
                             "Blocked dungeon enter uid={} point {} does not offer dungeon {}",
@@ -477,7 +486,10 @@ public final class DomainDungeonHelper {
                             });
             return false;
         }
-        return !player.isScenePointForceLocked(scene.getId(), n);
+        // A closed entry does not hold up the quest that leads into the dungeon: Diona's quest closes
+        // point 2108 again, and the talks of six other characters go in through it.
+        return !player.isScenePointForceLocked(scene.getId(), n)
+                || questEntersDungeon(player, n, n2);
     }
 
     public static void handleQuickOpen(Player player, int n) {

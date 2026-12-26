@@ -1,0 +1,9 @@
+// 7.3 CmdId 29677
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message AcceptCityReputationRequestReq {
+  uint32 request_id = 8;
+  uint32 city_id = 14;
+}

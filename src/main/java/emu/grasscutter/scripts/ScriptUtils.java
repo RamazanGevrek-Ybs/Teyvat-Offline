@@ -53,9 +53,9 @@ public interface ScriptUtils {
     static Position luaToPos(LuaValue position) {
         var result = new Position();
         if (position != null && !position.isnil()) {
-            result.setX(position.get("x").optint(0));
-            result.setY(position.get("y").optint(0));
-            result.setZ(position.get("z").optint(0));
+            result.setX((float) position.get("x").optdouble(0));
+            result.setY((float) position.get("y").optdouble(0));
+            result.setZ((float) position.get("z").optdouble(0));
         }
 
         return result;

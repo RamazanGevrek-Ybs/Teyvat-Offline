@@ -63,10 +63,11 @@ public class HandlerSelectWorktopOptionReq extends PacketHandler {
                 scene.getScriptManager()
                         .callEvent(
                                 new ScriptArgs(
-                                        entity.getGroupId(),
-                                        EventType.EVENT_SELECT_OPTION,
-                                        entity.getConfigId(),
-                                        req.getOptionId()));
+                                                entity.getGroupId(),
+                                                EventType.EVENT_SELECT_OPTION,
+                                                entity.getConfigId(),
+                                                req.getOptionId())
+                                        .setPlayer(session.getPlayer()));
             }
             session.getPlayer()
                     .getQuestManager()

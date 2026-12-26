@@ -128,6 +128,7 @@ public class AbilityModifier implements Serializable {
             CallLuaTask,
             ChangeEnviroWeather,
             ChangeFollowDampTime,
+            ChangeGadgetState,
             ChangeGadgetUIInteractHint,
             ChangePlayMode,
             ChangeTag,
@@ -514,6 +515,12 @@ public class AbilityModifier implements Serializable {
 
         public String funcName;
         public LuaCallType luaCallType;
+
+        /** ServerLuaTriggerEvent: the name the group script waits for. */
+        public String sourceName;
+
+        /** ServerLuaTriggerEvent: speaks for the reported object instead of the ability's owner. */
+        public boolean isTarget;
 
         @SerializedName("CallParamList")
         public int[] callParamList;

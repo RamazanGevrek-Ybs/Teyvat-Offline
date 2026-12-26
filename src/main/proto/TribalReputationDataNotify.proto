@@ -1,0 +1,10 @@
+// 7.3 CmdId 21609
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "TribalReputationInfo.proto";
+
+message TribalReputationDataNotify {
+  repeated TribalReputationSimpleInfo brief_info_list = 3;
+}

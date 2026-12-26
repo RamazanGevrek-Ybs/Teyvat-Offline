@@ -145,6 +145,7 @@ final class HomeCoinClaimTest {
                     null,
                     0,
                     null,
+                    null,
                     null);
         }
 

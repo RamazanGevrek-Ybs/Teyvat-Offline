@@ -1,0 +1,11 @@
+// 7.3 CmdId 8117
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message TribalReputationExpNotify {
+  uint32 exp = 1;
+  uint32 tribe_id = 11;
+  uint32 old_level = 3;
+  uint32 level = 15;
+}

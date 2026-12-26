@@ -49,7 +49,7 @@
       "router_error": "[Dispatch] Wystąpił błąd podczas tworzenia routera."
     },
     "status": {
-      "free_software": "Grasscutter to DARMOWE oprogramowanie oparte na licencji AGPL-3.0. Jeżeli za nie zapłaciłeś, zostałeś oszukany. Strona projektu: https://github.com/Grasscutters/Grasscutter",
+      "free_software": "Grasscutter to DARMOWE oprogramowanie oparte na licencji AGPL-3.0. Jeżeli za nie zapłaciłeś, zostałeś oszukany. Strona projektu: https://github.com/propanisen/Grasscutter",
       "starting": "Uruchamianie Grasscutter...",
       "shutdown": "Zatrzymywanie Grasscutter...",
       "done": "Gotowe! Wpisz \"help\", aby uzyskać pomoc.",

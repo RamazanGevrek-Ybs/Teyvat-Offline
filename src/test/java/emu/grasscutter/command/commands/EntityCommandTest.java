@@ -44,4 +44,13 @@ public final class EntityCommandTest {
         assertEquals(
                 "server.entity", EntityCommand.class.getAnnotation(Command.class).permission());
     }
+
+    @Test
+    void indestructibleObjectsStaySoWithoutAnHpValue() {
+        float endless = Float.POSITIVE_INFINITY;
+        assertEquals(endless, EntityCommand.newHp(endless, 99999, null, null));
+        assertEquals(endless, EntityCommand.newHp(endless, 500, 500, null));
+        assertEquals(10, EntityCommand.newHp(endless, 99999, null, 10));
+        assertEquals(500, EntityCommand.newHp(800, 500, 500, null));
+    }
 }

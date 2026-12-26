@@ -43,7 +43,7 @@ tag string identify who originally authored the record.
 | Later-region generic chest pools and inherited weapon/ore defaults | Existing provisional defaults and placeholders | Require review or replacement before source-based acceptance |
 | Chest Adventure EXP and regional Primogem overrides | Existing independent configuration policies | Must be reviewed as our own policies; not justified by the inherited table comparison |
 | Blossom payouts | 7.1 BlossomRefresh root IDs and pinned resource DropTable nodes, compared with bundled blossoms.lcss | All nine tiers match for item IDs, quantities, Adventure and Companionship EXP; original executable/source provenance, selection timing and RNG remain unverified |
-| Transpoint payouts | Existing configuration values; no per-value original-source evidence recorded by this audit | Unverified; do not infer authenticity from plausible values or passing tests |
+| Transpoint payouts | `TransPointRewardConfigData` and `RewardExcelConfigData` of the 7.3 client | All 323 listed points match: 50 Adventure EXP and 5 Primogems, 10 EXP for the first waypoint, 20 sigils and 5 Primogems in scene 7 |
 | CSS chest `type` and `grade` | Server classification using imported metadata, Gadget IDs and prefab names | Derived selector metadata; not a native inheritance hierarchy |
 
 ## Next verification

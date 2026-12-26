@@ -516,17 +516,23 @@ public final class QuestManager extends BasePlayerManager {
         List<GameMainQuest> activeQuests = getActiveMainQuests();
         List<GameQuest> activeSubs = new ArrayList<>(activeQuests.size());
         for (GameMainQuest quest : activeQuests) {
-            List<Position> rewindPos = quest.resumeOnLogin(); // <pos, rotation>
-            var activeQuest = quest.getActiveQuests();
-            if (rewindPos != null) {
-                getPlayer().getPosition().set(rewindPos.get(0));
-                getPlayer().getRotation().set(rewindPos.get(1));
+            try {
+                List<Position> rewindPos = quest.resumeOnLogin(); // <pos, rotation>
+                var activeQuest = quest.getActiveQuests();
+                if (rewindPos != null) {
+                    getPlayer().getPosition().set(rewindPos.get(0));
+                    getPlayer().getRotation().set(rewindPos.get(1));
+                }
+                if (activeQuest != null && rewindPos != null) {
+                    // activeSubs.add(activeQuest);
+                    // player.sendPacket(new PacketQuestProgressUpdateNotify(activeQuest));
+                }
+                quest.checkProgress();
+            } catch (RuntimeException exception) {
+                // One broken quest must not keep the player's other quests from loading.
+                Grasscutter.getLogger()
+                        .error("Quest {} failed to resume", quest.getParentQuestId(), exception);
             }
-            if (activeQuest != null && rewindPos != null) {
-                // activeSubs.add(activeQuest);
-                // player.sendPacket(new PacketQuestProgressUpdateNotify(activeQuest));
-            }
-            quest.checkProgress();
         }
 
         if (isQuestingActive()) {
@@ -538,6 +544,8 @@ public final class QuestManager extends BasePlayerManager {
             eventExecutor.submit(() -> ArchonActStartSupport.resumeOnLogin(this));
             eventExecutor.submit(() -> FontaineDivingSupport.resumeOnLogin(this));
             eventExecutor.submit(() -> UnplayableQuests.resumeOnLogin(this));
+            eventExecutor.submit(() -> WorldQuestStarts.resumeOnLogin(this));
+            queueAvatarEnhanceQuests();
             // The next chapter after Liyue Act IV waits for onActivitiesReady.
         }
 
@@ -585,6 +593,9 @@ public final class QuestManager extends BasePlayerManager {
             int windriseTalk = WindriseTalkRecovery.completedTalk(getMainQuestById(311));
             if (windriseTalk > 0)
                 this.queueEvent(QuestContent.QUEST_CONTENT_COMPLETE_TALK, windriseTalk);
+            // A login never leads back into a dungeon, so its steps have to hear that they were left.
+            for (int left : QuestDungeonReturn.scenesLeftByLogin(getActiveMainQuests(), sceneId))
+                this.queueEvent(QuestContent.QUEST_CONTENT_LEAVE_SCENE, left);
         } else if (previous != sceneId) {
             this.queueEvent(QuestContent.QUEST_CONTENT_LEAVE_SCENE, previous);
         }
@@ -855,6 +866,16 @@ public final class QuestManager extends BasePlayerManager {
         return quest;
     }
 
+    /** Forgets a quest line, so that it can start from the beginning again. */
+    public void removeMainQuest(int mainQuestId) {
+        var mainQuest = this.getMainQuestById(mainQuestId);
+        if (mainQuest == null) return;
+        for (int step : mainQuest.getChildQuests().keySet())
+            this.getPlayer().sendPacket(new PacketDelQuestNotify(step));
+        mainQuest.delete();
+        this.getMainQuests().remove(mainQuestId);
+    }
+
     public void startMainQuest(int mainQuestId) {
         var mainQuestData = GameData.getMainQuestDataMap().get(mainQuestId);
 
@@ -884,11 +905,26 @@ public final class QuestManager extends BasePlayerManager {
     }
 
     public void queueEvent(QuestContent condType, String paramStr, int... params) {
-        eventExecutor.submit(() -> triggerEvent(condType, paramStr, params));
+        submitEvent(condType, () -> triggerEvent(condType, paramStr, params));
+    }
+
+    void queueAvatarEnhanceQuests() {
+        submitEvent("character quests", () -> AvatarEnhanceQuests.startOpen(this));
+    }
+
+    /** The executor keeps failures to itself, so they are reported here. */
+    private void submitEvent(Object type, Runnable event) {
+        eventExecutor.submit(() -> {
+            try {
+                event.run();
+            } catch (RuntimeException exception) {
+                Grasscutter.getLogger().error("Quest event {} failed", type, exception);
+            }
+        });
     }
 
     public void queueEvent(QuestCond condType, String paramStr, int... params) {
-        eventExecutor.submit(() -> triggerEvent(condType, paramStr, params));
+        submitEvent(condType, () -> triggerEvent(condType, paramStr, params));
     }
 
     /**
@@ -1020,6 +1056,7 @@ public final class QuestManager extends BasePlayerManager {
         Grasscutter.getLogger().trace("Trigger Event {}, {}, {}", condType, paramStr, params);
         MondstadtStoryQuestSupport.onConditionEvent(this, condType, params);
         LiyueActFourEntrySupport.onConditionEvent(this, condType, params);
+        AvatarEnhanceQuests.onConditionEvent(this, condType, params);
         if (isQuestingActive()) RequiredStoryChapterSupport.onConditionEvent(this, condType);
         if (isQuestingActive()) ArchonActStartSupport.onConditionEvent(this, condType);
         var potentialQuests =
@@ -1113,6 +1150,11 @@ public final class QuestManager extends BasePlayerManager {
                 // (101907) waits for event 2013001 to be over.
                 || type == QuestCond.QUEST_COND_ACTIVITY_END
                 || type == QuestCond.QUEST_COND_MAIN_COOP_ENTER_SAVE_POINT;
+    }
+
+    boolean hasStarted(int subQuestId) {
+        var quest = getQuestById(subQuestId);
+        return quest != null && quest.state != QuestState.QUEST_STATE_UNSTARTED;
     }
 
     public boolean wasSubQuestStarted(QuestData questData) {

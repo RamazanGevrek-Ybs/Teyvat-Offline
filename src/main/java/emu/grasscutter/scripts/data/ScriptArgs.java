@@ -1,5 +1,6 @@
 package emu.grasscutter.scripts.data;
 
+import emu.grasscutter.game.player.Player;
 import lombok.ToString;
 
 @ToString
@@ -11,6 +12,14 @@ public class ScriptArgs {
     public int target_eid;
     public int group_id;
     public String source; // source string, used for timers
+    /** The same text under the name most scripts ask for; never nil, they join it into messages. */
+    @ToString.Exclude
+    public String source_name = "";
+
+    /** The player behind the event, nil for scripts when none is known. */
+    @ToString.Exclude
+    public Integer uid;
+
     public int type; // lua event type, used by scripts and the ScriptManager
 
     public ScriptArgs(int groupId, int eventType) {
@@ -79,11 +88,16 @@ public class ScriptArgs {
 
     public ScriptArgs setEventSource(String source) {
         this.source = source;
+        this.source_name = source == null ? "" : source;
         return this;
     }
 
     public ScriptArgs setEventSource(int source) {
-        this.source = Integer.toString(source);
+        return this.setEventSource(Integer.toString(source));
+    }
+
+    public ScriptArgs setPlayer(Player player) {
+        this.uid = player == null ? null : player.getUid();
         return this;
     }
 

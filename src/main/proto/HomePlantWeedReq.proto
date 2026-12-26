@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message HomePlantWeedReq {
+  uint32 index = 2;
+  uint32 field_guid = 3;
+}

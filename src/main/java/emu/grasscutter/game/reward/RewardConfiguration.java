@@ -1,5 +1,6 @@
 package emu.grasscutter.game.reward;
 
+import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.ResourceRegistry;
 import emu.grasscutter.game.drop.ArtifactResolver;
 import emu.grasscutter.game.drop.YamlLootTables;
@@ -11,8 +12,14 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Enumeration;
+import java.util.HashSet;
+import java.util.HexFormat;
 import java.util.Map;
+import java.util.Properties;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.jar.JarFile;
 import java.util.random.RandomGenerator;
@@ -41,9 +48,11 @@ public final class RewardConfiguration {
             var artifacts = ArtifactResolver.fromGameResources();
             var registry =
                     ResourceRegistry.fromDefinitions(
-                            Files.readString(
-                                    REWARD_DIRECTORY.resolve("registry.tsv"),
-                                    StandardCharsets.UTF_8),
+                            completeRegistry(
+                                    Files.readString(
+                                            REWARD_DIRECTORY.resolve("registry.tsv"),
+                                            StandardCharsets.UTF_8),
+                                    readBundled("registry.tsv")),
                             artifacts);
             var loot =
                     YamlLootTables.parse(
@@ -67,26 +76,112 @@ public final class RewardConfiguration {
         }
     }
 
-    /** Copy packaged defaults once. Subsequent loads never overwrite operator edits. */
+    /** Records which defaults were written to the rewards folder, to spot untouched files later. */
+    private static final String WRITTEN = "written-defaults.properties";
+
+    /** Fingerprints of the defaults in all releases that did not keep that record yet. */
+    private static final Map<String, Set<String>> RELEASED =
+            Map.of(
+                    "blossoms.lcss",
+                    Set.of(
+                            "526e6032965268d0aaebeb9b5a9bc152f41039a200e07ba2332fd8a5af5fd737",
+                            "6aa6876ab16d0573d8b154d7f22d12c1e20ef49afa380a33457e85b77444f439",
+                            "af63186a077fda9b1a02cf70e8f4b7bd5b8f4713d633e0c3e9f6a0cd9a6646c1",
+                            "fb60f1868076a4990ecc86d53f9fa703a589c44d7250bf78886699daab99e492"),
+                    "chests.lcss",
+                    Set.of(
+                            "2af48b9505663998e229d061ea27732cbbad08aa416ce09b5c79071dd1e8c67e",
+                            "5116da1c4982439e4ea14e2c400fb5c6484a7859093c249fee7782374aaada29",
+                            "8f9c3f600878c9620370411e689fb74326e40ead5ff74999de58374cd2e0f85b"),
+                    "loot.yaml",
+                    Set.of(
+                            "8cec1164baa6af26f2cb74b92ac14dbba95195b70e002ad297e87038c48fcaf5",
+                            "d0d9a397b7d01891beff3cc074e057d328ceb26b7da5588c094483e2ae776fde"),
+                    "registry.tsv",
+                    Set.of("4ed4a0d28af7bee95909870687236c6c22260e4761cd9c9401afdf449c115a79"),
+                    "transpoints.lcss",
+                    Set.of(
+                            "31e7e81fef1275095976680509f19b244a22fa4083162a54c7327af630b3e164",
+                            "8004d235f744c04c39407962b73aa1ef1d0142c669ba59051d9ac530d35e86c6"),
+                    "world-boss.lcss",
+                    Set.of(
+                            "34e6500bb188b1479ecd5979e199322cc14cc1efddfefc14f06a40b7eba2de26",
+                            "7d9c0b20fa7994b1918c930dcd64eaef0e3e000e8b6860b1ac683d81f9a6526c",
+                            "913bd7b9dc2b18be0bd14b4c011ff80f1ff9db207d19c62dcd71a544ae77b973"));
+
+    /**
+     * Copy the packaged defaults. A file from an older release that was never changed is replaced by
+     * the new one; edits, deleted files and extra files of the operator stay as they are.
+     */
     static void initializeExternalDirectory(Path directory) throws IOException {
-        if (Files.exists(directory)) {
-            if (!Files.isDirectory(directory)) {
-                throw new IOException("Reward path is not a directory: " + directory);
-            }
-            return;
+        boolean first = !Files.exists(directory);
+        if (!first && !Files.isDirectory(directory)) {
+            throw new IOException("Reward path is not a directory: " + directory);
         }
         Files.createDirectories(directory);
-        Files.writeString(
-                directory.resolve("loot.yaml"), readBundled("loot.yaml"), StandardCharsets.UTF_8);
-        Files.writeString(
-                directory.resolve("registry.tsv"),
-                readBundled("registry.tsv"),
-                StandardCharsets.UTF_8);
+        var defaults = new TreeMap<String, String>();
         URL marker = RewardConfiguration.class.getResource("/rewards/loot.yaml");
         if (marker == null) throw new IOException("Missing packaged rewards/loot.yaml");
-        for (var entry : readLootCssFiles(marker).entrySet()) {
-            Files.writeString(
-                    directory.resolve(entry.getKey()), entry.getValue(), StandardCharsets.UTF_8);
+        defaults.putAll(readLootCssFiles(marker));
+        defaults.put("loot.yaml", readBundled("loot.yaml"));
+        defaults.put("registry.tsv", readBundled("registry.tsv"));
+
+        Path record = directory.resolve(WRITTEN);
+        var written = new Properties();
+        if (Files.isRegularFile(record)) {
+            try (var in = Files.newInputStream(record)) {
+                written.load(in);
+            }
+        }
+        boolean changed = false;
+        for (var entry : defaults.entrySet()) {
+            String name = entry.getKey();
+            Path file = directory.resolve(name);
+            String wanted = sha256(entry.getValue().getBytes(StandardCharsets.UTF_8));
+            if (!first) {
+                if (!Files.isRegularFile(file)) continue;
+                String present = sha256(Files.readAllBytes(file));
+                boolean untouched =
+                        present.equals(wanted)
+                                || present.equals(written.getProperty(name))
+                                || RELEASED.getOrDefault(name, Set.of()).contains(present);
+                if (!untouched) {
+                    Grasscutter.getLogger()
+                            .info("{} was changed on this server and stays as it is.", file);
+                    continue;
+                }
+            }
+            Files.writeString(file, entry.getValue(), StandardCharsets.UTF_8);
+            changed |= !wanted.equals(written.put(name, wanted));
+        }
+        if (changed) {
+            try (var out = Files.newOutputStream(record)) {
+                written.store(out, "Kept by the server to update unchanged files. Do not edit.");
+            }
+        }
+    }
+
+    /**
+     * The operator's registry plus the names it lacks, so an edited one does not break rules of a
+     * newer release.
+     */
+    static String completeRegistry(String external, String bundled) {
+        var known = new HashSet<String>();
+        external.lines().forEach(line -> known.add(line.split("\t", 2)[0]));
+        var result = new StringBuilder(external);
+        bundled.lines()
+                .filter(line -> !line.isEmpty() && !line.startsWith("#"))
+                .filter(line -> !known.contains(line.split("\t", 2)[0]))
+                .forEach(line -> result.append('\n').append(line));
+        return result.toString();
+    }
+
+    private static String sha256(byte[] content) {
+        try {
+            return HexFormat.of()
+                    .formatHex(MessageDigest.getInstance("SHA-256").digest(content));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
         }
     }
 

@@ -128,7 +128,8 @@ final class HomeArrangementSaveHandlerTest {
                     new HashSet<>(),
                     0,
                     new HashMap<>(),
-                    new HashSet<>());
+                    new HashSet<>(),
+                    null);
         }
 
         @Override

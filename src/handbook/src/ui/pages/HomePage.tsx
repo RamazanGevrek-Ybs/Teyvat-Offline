@@ -2,7 +2,6 @@ import React from "react";
 
 import HomeButton from "@widgets/HomeButton";
 
-import { ReactComponent as DiscordLogo } from "@icons/discord.svg";
 
 import Icon_Version_Highlights from "@assets/Icon_Version_Highlights.webp";
 import Icon_Character_Lumine from "@assets/Icon_Character_Lumine.webp";
@@ -48,9 +47,8 @@ class HomePage extends React.Component<any, any> {
                             trademarks and copyrights of HoYoverse.
                         </p>
 
-                        <div className={"HomePage_Discord"} onClick={() => openUrl("https://discord.gg/grasscutter")}>
-                            <DiscordLogo />
-                            <p>Join the Community!</p>
+                        <div className={"HomePage_Discord"} onClick={() => openUrl("https://github.com/propanisen/Grasscutter")}>
+                            <p>Project on GitHub</p>
                         </div>
                     </div>
 

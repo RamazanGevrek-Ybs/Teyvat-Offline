@@ -3,12 +3,16 @@ package emu.grasscutter.data;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.excels.quest.QuestData;
 import emu.grasscutter.data.excels.quest.QuestData.QuestAcceptCondition;
+import emu.grasscutter.game.quest.WorldQuestStarts;
 import emu.grasscutter.game.quest.enums.LogicType;
 import emu.grasscutter.game.quest.enums.QuestCond;
 import emu.grasscutter.utils.FileUtils;
 import emu.grasscutter.utils.JsonUtils;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -93,7 +97,37 @@ public final class RestoredAcceptConditions {
                 + PlaceholderOrderChain.apply()
                 + replace(read(STORY_QUESTS))
                 + replace(read(HANGOUTS))
-                + replace(read(FISHING_QUEST));
+                + replace(read(FISHING_QUEST))
+                + worldQuestStarts(FileUtils.getResourcePath(WorldQuestStarts.FILE));
+    }
+
+    /** World quests that never started; see {@link WorldQuestStarts}. */
+    static int worldQuestStarts(Path file) {
+        List<Entry> entries = List.of();
+        if (Files.isRegularFile(file)) {
+            try (var in = Files.newBufferedReader(file)) {
+                entries = JsonUtils.loadToList(in, Entry.class);
+            } catch (Exception e) {
+                Grasscutter.getLogger().error("Could not read the world quest starts in " + file, e);
+            }
+        } else {
+            Grasscutter.getLogger()
+                    .warn("{} is missing: update the resource pack for more world quests.", file);
+        }
+        var starts = new ArrayList<WorldQuestStarts.Start>();
+        for (var entry : entries) {
+            if (!names(entry) || !entry.start) continue;
+            starts.add(
+                    new WorldQuestStarts.Start(
+                            entry.subId,
+                            entry.acceptCond.stream()
+                                    .filter(c -> c.getType() == QuestCond.QUEST_COND_STATE_EQUAL)
+                                    .map(QuestAcceptCondition::getParam)
+                                    .filter(p -> p != null && p.length > 1)
+                                    .toList()));
+        }
+        WorldQuestStarts.set(starts);
+        return replace(entries);
     }
 
     /**
@@ -249,6 +283,9 @@ public final class RestoredAcceptConditions {
 
     static final class Entry {
         int subId;
+
+        /** World quests only: this step opens its quest. */
+        boolean start;
 
         /** Bypass table only: the unused step the 7.2 data makes this one wait for. */
         int after;

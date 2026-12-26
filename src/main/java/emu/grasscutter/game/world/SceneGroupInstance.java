@@ -27,6 +27,8 @@ public final class SceneGroupInstance {
     // the solved crane statues in 133103010. They come back when the group loads again.
     private Set<Integer> scriptCreatedGadgets = new HashSet<>();
     private boolean isCached;
+    /** SetGroupDead: the group is done for good and does not load again. */
+    @Getter @Setter private boolean dead;
 
     @Getter private Map<Integer, Integer> cachedGadgetStates;
     @Getter private Map<String, Integer> cachedVariables;
@@ -92,8 +94,12 @@ public final class SceneGroupInstance {
     }
 
     public int getCachedGadgetState(SceneGadget g) {
-        Integer state = cachedGadgetStates.getOrDefault(g.config_id, null);
-        return (state == null) ? g.state : state;
+        return getCachedGadgetState(g, g.state);
+    }
+
+    /** The saved state of a gadget, or {@code initial} when none is saved. */
+    public int getCachedGadgetState(SceneGadget g, int initial) {
+        return cachedGadgetStates.getOrDefault(g.config_id, initial);
     }
 
     public synchronized boolean isScriptGadgetDestroyed(int configId) {

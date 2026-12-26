@@ -696,6 +696,12 @@ public class Inventory extends BasePlayerManager implements Iterable<GameItem> {
                     this.player.setCrystals(this.player.getCrystals() + count);
             case 204 -> // Home Coin
                     this.player.setHomeCoin(this.player.getHomeCoin() + count);
+            case 314, 315, 316, 317, 318 -> // Reputation points of a city
+                    new emu.grasscutter.game.city.CityReputationManager(this.player)
+                            .addPoints(itemId, count);
+            case 319, 320, 321, 322, 323, 324 -> // Reputation points of a tribe
+                    new emu.grasscutter.game.city.TribalReputationManager(this.player)
+                            .addPoints(itemId, count);
         }
     }
 

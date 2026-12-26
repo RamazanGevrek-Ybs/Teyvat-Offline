@@ -9,6 +9,7 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.Objects;
 import java.util.Set;
+import java.util.TreeSet;
 import javax.annotation.Nullable;
 
 /**
@@ -37,6 +38,32 @@ public final class QuestDungeonReturn {
                     .debug("Quest {} goes back to entering its domain.", entering.getSubQuestId());
             main.rewindTo(entering, true);
         }
+    }
+
+    /** The scenes a running step must not leave, but where the player no longer is after a login. */
+    static Set<Integer> scenesLeftByLogin(Collection<GameMainQuest> quests, int sceneId) {
+        return scenesLeft(
+                quests.stream()
+                        .filter(main -> main.getChildQuests() != null)
+                        .flatMap(main -> main.getChildQuests().values().stream())
+                        .toList(),
+                sceneId);
+    }
+
+    static Set<Integer> scenesLeft(Collection<GameQuest> steps, int sceneId) {
+        var scenes = new TreeSet<Integer>();
+        for (var step : steps) {
+            if (step.getState() != QuestState.QUEST_STATE_UNFINISHED
+                    || step.getQuestData() == null
+                    || step.getQuestData().getFailCond() == null) continue;
+            for (var cond : step.getQuestData().getFailCond())
+                if (cond.getType() == QuestContent.QUEST_CONTENT_LEAVE_SCENE
+                        && cond.getParam() != null
+                        && cond.getParam().length > 0
+                        && cond.getParam()[0] > 0
+                        && cond.getParam()[0] != sceneId) scenes.add(cond.getParam()[0]);
+        }
+        return scenes;
     }
 
     @Nullable static GameQuest enteringStepToRepeat(Collection<GameQuest> steps) {

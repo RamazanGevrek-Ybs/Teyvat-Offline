@@ -42,6 +42,8 @@ public class HandlerHomeUpdateArrangementInfoReq extends PacketHandler {
 
         var roomSceneId = homeScene.getRoomSceneId();
         homeScene.update(req.getSceneArrangementInfo(), player);
+        if (player.getScene() instanceof emu.grasscutter.game.home.HomeScene realm)
+            realm.getFarm().onLayoutSaved();
         // Persist accepted furniture even if an optional companion/map refresh fails.
         home.save();
 

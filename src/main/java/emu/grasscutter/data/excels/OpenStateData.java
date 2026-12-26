@@ -33,6 +33,7 @@ public class OpenStateData extends GameResource {
         OPEN_STATE_COND_QUEST,
         OPEN_STATE_OFFERING_LEVEL,
         OPEN_STATE_CITY_REPUTATION_LEVEL,
+        OPEN_STATE_TRIBAL_REPUTATION_FINISH_NUM,
         OPEN_STATE_COND_PARENT_QUEST,
         OPEN_STATE_COND_PLAYER_BEYOND_LEVEL
     }
@@ -45,6 +46,11 @@ public class OpenStateData extends GameResource {
         private OpenStateCondType condType;
 
         @Getter private int param;
-        @Getter private int param2;
+        /** The level for offering and reputation conditions. */
+        @Getter
+        @SerializedName(
+                value = "param2",
+                alternate = {"DIEOFOGAIIN"})
+        private int param2;
     }
 }

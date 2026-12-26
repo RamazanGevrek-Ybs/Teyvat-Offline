@@ -49,7 +49,7 @@
       "router_error": "[Dispatch] No se ha podido vincular el router."
     },
     "status": {
-      "free_software": "Grasscutter es software GRATUITO. Si has pagado por esto, puede que hayas sido estafado. Página del proyecto: https://github.com/Grasscutters/Grasscutter",
+      "free_software": "Grasscutter es software GRATUITO. Si has pagado por esto, puede que hayas sido estafado. Página del proyecto: https://github.com/propanisen/Grasscutter",
       "starting": "Iniciando Grasscutter...",
       "shutdown": "Finalizando...",
       "done": "¡Hecho! Para ayuda, escribe \"help\"",

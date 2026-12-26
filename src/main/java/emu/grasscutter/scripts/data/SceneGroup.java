@@ -70,10 +70,31 @@ public final class SceneGroup {
     }
 
     public SceneSuite getSuiteByIndex(int index) {
-        if (index < 1 || index > suites.size()) {
+        if (suites == null || index < 1 || index > suites.size()) {
             return null;
         }
         return this.suites.get(index - 1);
+    }
+
+    /** A flow group keeps its progress as one suite of {@code suite_disk}; see FlowSuites. */
+    public boolean isFlowGroup() {
+        return this.init_config != null && this.init_config.io_type == 1;
+    }
+
+    /** Everything of this group that {@code keep} does not contain, as one suite. */
+    public SceneSuite everythingExcept(SceneSuite keep) {
+        var rest = new SceneSuite();
+        rest.sceneGadgets = without(this.gadgets, keep.sceneGadgets);
+        rest.sceneMonsters = without(this.monsters, keep.sceneMonsters);
+        rest.sceneRegions = without(this.regions, keep.sceneRegions);
+        rest.sceneTriggers = without(this.triggers, keep.sceneTriggers);
+        return rest;
+    }
+
+    private static <T> List<T> without(Map<?, T> all, List<T> keep) {
+        return all == null
+                ? List.of()
+                : all.values().stream().filter(item -> !keep.contains(item)).toList();
     }
 
     public Bindings getBindings() {
@@ -150,6 +171,8 @@ public final class SceneGroup {
             this.init_config =
                     ScriptLoader.getSerializer()
                             .toObject(SceneInitConfig.class, this.bindings.get("init_config"));
+            if (this.isFlowGroup())
+                this.suites = FlowSuites.read(this.bindings.get("suite_disk"));
 
             // Garbages // TODO: fix properly later
             Object garbagesValue = this.bindings.get("garbages");
@@ -169,6 +192,10 @@ public final class SceneGroup {
             this.variables =
                     ScriptLoader.getSerializer()
                             .toList(SceneVar.class, this.bindings.get("variables"));
+            if (this.isFlowGroup() && this.variables.isEmpty()) {
+                var first = this.getSuiteByIndex(this.init_config.suite);
+                if (first != null) this.variables = first.flowVariables;
+            }
 
             // Add monsters and gadgets to suite
             this.suites.forEach(i -> i.init(this));

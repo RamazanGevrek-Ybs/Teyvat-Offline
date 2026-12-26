@@ -6,6 +6,7 @@ import emu.grasscutter.ServerResourceFixture;
 import emu.grasscutter.data.excels.quest.QuestData;
 import emu.grasscutter.game.quest.enums.QuestExec;
 import emu.grasscutter.utils.JsonUtils;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;
@@ -76,6 +77,39 @@ class RestoredQuestExecsTest {
         var exec = opening.beginExec.get(0);
         assertEquals(QuestExec.QUEST_EXEC_UNLOCK_POINT, exec.getType());
         assertArrayEquals(new String[] {"3", "1814"}, exec.getParam());
+    }
+
+    @Test
+    void ventisFightLoadsItsGroupAndHandsOutTheTrialCharacterItTakesAway() {
+        var entries = RestoredQuestExecs.read(RestoredQuestExecs.MANUAL);
+        var fight = entries.stream().filter(e -> e.subId == 1000706).findFirst().orElseThrow();
+        assertEquals(2, fight.beginExec.size());
+        var group = fight.beginExec.get(0);
+        assertEquals(QuestExec.QUEST_EXEC_REGISTER_DYNAMIC_GROUP, group.getType());
+        assertArrayEquals(new String[] {"3", "133006011"}, group.getParam());
+        var trial = fight.beginExec.get(1);
+        assertEquals(QuestExec.QUEST_EXEC_GRANT_TRIAL_AVATAR, trial.getType());
+        assertArrayEquals(new String[] {"168", "0"}, trial.getParam());
+    }
+
+    /** The fights of "Witch's Homework" that take a trial character away also hand it out. */
+    @Test
+    void homeworkFightsHandOutTheirTrialCharacter() {
+        var grants = new HashMap<Integer, String>();
+        for (var entry : RestoredQuestExecs.read(RestoredQuestExecs.MANUAL)) {
+            if (entry.beginExec == null) continue;
+            for (var exec : entry.beginExec)
+                if (exec.getType() == QuestExec.QUEST_EXEC_GRANT_TRIAL_AVATAR)
+                    grants.put(entry.subId, exec.getParam()[0]);
+        }
+        assertEquals("165", grants.get(1000310));
+        assertEquals("167", grants.get(1000603));
+        assertEquals("169", grants.get(1000802));
+        assertEquals("170", grants.get(1000804));
+        assertEquals("171", grants.get(1000903));
+        assertEquals("171", grants.get(1000910));
+        assertEquals("172", grants.get(1001004));
+        assertEquals("172", grants.get(1001007));
     }
 
     @Test

@@ -141,6 +141,7 @@ public final class ItemIdRegistry {
                     "cloudseam_scale",
                     "cleansing_heart",
                     "crystalline_bloom",
+                    "damaged_flint",
                     "dew_of_repudiation",
                     "dragonheirs_false_fin",
                     "emperors_resolution",
@@ -173,6 +174,7 @@ public final class ItemIdRegistry {
                     "runic_fang",
                     "secret_source_airflow_accumulator",
                     "severed_tail_of_the_sky_roamer",
+                    "shattered_stability_anchor",
                     "smoldering_pearl",
                     "sparkless_statue_core",
                     "storm_beads",
@@ -180,6 +182,7 @@ public final class ItemIdRegistry {
                     "thunderclap_fruitcore",
                     "tourbillon_device",
                     "unscorched_blossom_branch",
+                    "vagabonds_cracked_armor",
                     "water_that_failed_to_transcend");
 
     private static final Set<String> TALENT_LEVEL_UP_ONLY =

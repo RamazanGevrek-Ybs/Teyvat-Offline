@@ -560,7 +560,7 @@ public final class Language {
     public String get(String key) {
         if (translations.containsKey(key)) return translations.get(key);
         String valueNotFoundPattern =
-                "This value does not exist. Please report this to the Discord: ";
+                "This value does not exist. Please open an issue on GitHub: ";
         String result = valueNotFoundPattern + key;
         if (!languageCode.equals("en-US")) {
             String englishValue = getLanguage("en-US").get(key);

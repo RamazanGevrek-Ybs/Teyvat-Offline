@@ -455,6 +455,16 @@ public final class AbilityManager extends BasePlayerManager {
                                 + "): "
                                 + this.player.getScene().getEntityById(invoke.getEntityId()));
         var entity = this.player.getScene().getEntityById(invoke.getEntityId());
+        if (invoke.getArgumentType()
+                        == AbilityInvokeArgument
+                                .AbilityInvokeArgument_ABILITY_META_TRIGGER_ELEMENT_REACTION
+                && entity instanceof EntityAvatar frozen
+                && frozen.getPlayer() == this.player
+                && this.player.getScene().getChallenge() != null
+                && emu.grasscutter.game.dungeons.challenge.trigger.FrozenLimitTrigger.isFrozen(
+                        invoke.getAbilityData())) {
+            this.player.getScene().getChallenge().onAvatarFrozen();
+        }
         if (entity instanceof EntityAvatar avatarEntity
                 && avatarEntity.getInstancedAbilities().isEmpty()) {
             initializeEntityAbilities(avatarEntity);
@@ -766,6 +776,20 @@ public final class AbilityManager extends BasePlayerManager {
                 emu.grasscutter.game.player.SnezhnayaFrigid.loseHpAction(
                         ability.getData(), head.getLocalId());
         if (action == null) action = ability.getData().localIdToAction.get(head.getLocalId());
+        if (action != null
+                && action.type
+                        == emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction.Type
+                                .ChangeGadgetState) {
+            emu.grasscutter.game.ability.actions.GadgetStateChange.apply(ability, action, target);
+            return;
+        }
+        if (action != null
+                && action.type
+                        == emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction.Type
+                                .ServerLuaTriggerEvent) {
+            emu.grasscutter.game.ability.actions.GroupScriptNotice.send(ability, action, target);
+            return;
+        }
         if (action != null) {
             this.executeAction(ability, action, invoke.getAbilityData(), target);
             return;
@@ -1126,6 +1150,10 @@ public final class AbilityManager extends BasePlayerManager {
             return;
         }
 
+        if (isRemove)
+            emu.grasscutter.game.player.SnezhnayaFrigid.onModifierRemoved(
+                    this.player, invoke.getEntityId(), head.getInstancedModifierId());
+
         var entity = this.player.getScene().getEntityById(invoke.getEntityId());
         if (entity == null) {
             if (DebugConstants.LOG_ABILITIES) {
@@ -1189,6 +1217,12 @@ public final class AbilityManager extends BasePlayerManager {
                 return;
             }
 
+            emu.grasscutter.game.player.SnezhnayaFrigid.onModifierAdded(
+                    player,
+                    invoke.getEntityId(),
+                    head.getInstancedModifierId(),
+                    modChange.getModifierLocalId(),
+                    instancedAbilityData.abilityName);
             if (instancedAbility == null || fromParentName) {
                 instancedAbility = new Ability(instancedAbilityData, entity, player);
             }

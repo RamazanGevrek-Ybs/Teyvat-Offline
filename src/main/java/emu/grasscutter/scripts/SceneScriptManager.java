@@ -401,7 +401,11 @@ public class SceneScriptManager {
 
         groupInstance.setTargetSuiteId(0);
 
-        if (prevSuiteData != null) {
+        if (group.isFlowGroup()) {
+            // SetFlowSuite moves the saved suite on without touching the scene, so the saved one
+            // does not say what stands here.
+            removeGroupSuite(group, group.everythingExcept(new SceneSuite()));
+        } else if (prevSuiteData != null) {
             removeGroupSuite(group, prevSuiteData);
         } // Remove old group suite
         dropExtraSuiteTriggers(group, suiteData);
@@ -412,14 +416,11 @@ public class SceneScriptManager {
         // refreshGroup may be called by a trigger.
         // If that trigger has been refreshed, ensure it does not get
         // deregistered anyway when the trigger completes its invocation.
-        for (var triggerSet : currentTriggers.values()) {
-            var toSave = new HashSet<SceneTrigger>(triggerSet);
-            toSave.retainAll(ongoingTriggers);
-            toSave.forEach(t -> t.setPreserved(true));
-        }
+        preserveOngoingTriggers();
+        groupInstance.setDead(false);
 
         // Refesh variables here
-        group.variables.forEach(variable -> {
+        (group.isFlowGroup() ? suiteData.flowVariables : group.variables).forEach(variable -> {
             if (!variable.no_refresh)
                 groupInstance.getCachedVariables().put(variable.name, variable.value);
         });
@@ -433,6 +434,79 @@ public class SceneScriptManager {
         callEvent(new ScriptArgs(groupInstance.getGroupId(), EventType.EVENT_GROUP_REFRESH));
 
         return suiteIndex;
+    }
+
+    private void preserveOngoingTriggers() {
+        for (var triggerSet : currentTriggers.values()) {
+            var toSave = new HashSet<SceneTrigger>(triggerSet);
+            toSave.retainAll(ongoingTriggers);
+            toSave.forEach(t -> t.setPreserved(true));
+        }
+    }
+
+    /**
+     * Moves a flow group to a suite: what the suite lacks goes, what is missing appears, and
+     * gadgets and variables take the values the suite names. A group that is not loaded only gets
+     * its saved progress changed.
+     */
+    public boolean goToFlowSuite(int groupId, int suiteIndex) {
+        if (getGroupInstanceById(groupId) == null) getGroupById(groupId); // creates the instance
+        var instance = getCachedGroupInstanceById(groupId);
+        var group = instance == null ? null : instance.getLuaGroup();
+        var suite = group == null || group.suites == null ? null : group.getSuiteByIndex(suiteIndex);
+        if (suite == null) return false;
+
+        instance.setActiveSuiteId(suiteIndex);
+        instance.setTargetSuiteId(0);
+        suite.sceneGadgets.forEach(g -> instance.cacheGadgetState(g, suite.stateOf(g)));
+        suite.flowVariables.forEach(v -> instance.getCachedVariables().put(v.name, v.value));
+        if (getGroupInstanceById(groupId) != null) {
+            this.extraSuites.remove(groupId);
+            removeGroupSuite(group, group.everythingExcept(suite));
+            applyFlowStates(group, suite);
+            addGroupSuite(instance, withoutPresentHooks(group, suite), null, false);
+            preserveOngoingTriggers();
+        }
+        instance.save();
+        return true;
+    }
+
+    /** Adds a flow suite on top; {@code complete} also corrects gadgets that already stand there. */
+    public boolean addExtraFlowSuite(int groupId, int suiteIndex, boolean complete) {
+        var instance = getGroupInstanceById(groupId);
+        var group = instance == null ? null : instance.getLuaGroup();
+        var suite = group == null || group.suites == null ? null : group.getSuiteByIndex(suiteIndex);
+        if (suite == null) return false;
+        if (complete) applyFlowStates(group, suite);
+        addExtraGroupSuite(instance, suite);
+        return true;
+    }
+
+    private void applyFlowStates(SceneGroup group, SceneSuite suite) {
+        for (var gadget : suite.sceneGadgets) {
+            if (scene.getEntityByConfigId(gadget.config_id, group.id) instanceof EntityGadget there)
+                there.updateState(suite.stateOf(gadget));
+        }
+    }
+
+    /**
+     * The suite without triggers and regions that already work: registering them again would reset
+     * their counts and let a player who stands in a region enter it a second time.
+     */
+    private SceneSuite withoutPresentHooks(SceneGroup group, SceneSuite suite) {
+        var added = new SceneSuite();
+        added.ban_refresh = suite.ban_refresh;
+        added.gadgetStates = suite.gadgetStates;
+        added.sceneGadgets = suite.sceneGadgets;
+        added.sceneMonsters = suite.sceneMonsters;
+        added.sceneTriggers =
+                suite.sceneTriggers.stream()
+                        .filter(t -> !hasTrigger(group.id, t.getEvent(), t.getName()))
+                        .toList();
+        var regions = getRegisteredRegionConfigs(group.id);
+        added.sceneRegions =
+                suite.sceneRegions.stream().filter(r -> !regions.contains(r.config_id)).toList();
+        return added;
     }
 
     public boolean refreshGroupSuite(int groupId, int suiteId) {
@@ -549,6 +623,16 @@ public class SceneScriptManager {
     public boolean hasRegion(int groupId, int configId) {
         return this.regions.values().stream()
                 .anyMatch(r -> r.getGroupId() == groupId && r.getConfigId() == configId);
+    }
+
+    /** Whether a place is inside region {@code configId} of group {@code groupId}. */
+    public boolean isInRegion(int groupId, int configId, Position position) {
+        return this.regions.values().stream()
+                .anyMatch(
+                        r ->
+                                r.getGroupId() == groupId
+                                        && r.getConfigId() == configId
+                                        && r.getMetaRegion().contains(position));
     }
 
     /**
@@ -838,9 +922,9 @@ public class SceneScriptManager {
         if (LiyueCloudDungeonSupport.isTimerGroup(getScene(), group.id))
             liyueDungeonTimers.cancelGroup(group.id);
         this.sceneGroups.remove(group.id);
-        this.sceneGroupsInstances.values().removeIf(i -> i.getLuaGroup().equals(group));
+        this.sceneGroupsInstances.values().removeIf(i -> group.equals(i.getLuaGroup()));
         this.cachedSceneGroupsInstances.values().stream()
-                .filter(i -> i.getLuaGroup().equals(group))
+                .filter(i -> group.equals(i.getLuaGroup()))
                 .forEach(s -> s.setCached(true));
     }
 
@@ -890,7 +974,10 @@ public class SceneScriptManager {
                 })
                 .map(g ->
                         createGadget(
-                                group.id, group.block_id, g, groupInstance.getCachedGadgetState(g)))
+                                group.id,
+                                group.block_id,
+                                g,
+                                groupInstance.getCachedGadgetState(g, suite.stateOf(g))))
                 .filter(Objects::nonNull)
                 .peek(g -> groupInstance.cacheGadgetState(g.getMetaGadget(), g.getState()))
                 .toList();
@@ -1795,6 +1882,13 @@ public class SceneScriptManager {
             timeAxes.remove(key, axis);
             axis.stop();
         }
+    }
+
+    synchronized boolean pauseTimeAxis(int groupId, String identifier, boolean paused) {
+        var axis = timeAxes.get(new TimeAxisKey(groupId, identifier));
+        if (axis == null) return false;
+        axis.setPaused(paused);
+        return true;
     }
 
     synchronized void stopTimeAxis(int groupId, String identifier) {

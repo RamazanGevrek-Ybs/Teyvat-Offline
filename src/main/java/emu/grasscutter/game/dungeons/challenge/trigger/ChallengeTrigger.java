@@ -17,5 +17,8 @@ public abstract class ChallengeTrigger {
 
     public void onGadgetDamage(WorldChallenge challenge, EntityGadget gadget) {}
 
+    /** An avatar in the scene was frozen. */
+    public void onAvatarFrozen(WorldChallenge challenge) {}
+
     public void onGroupTrigger(WorldChallenge challenge, SceneTrigger trigger) {}
 }

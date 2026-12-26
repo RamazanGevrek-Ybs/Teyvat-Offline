@@ -6,9 +6,12 @@ import emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction;
 import emu.grasscutter.game.ability.Ability;
 import emu.grasscutter.game.entity.EntityAvatar;
 import emu.grasscutter.game.entity.EntityBaseGadget;
+import emu.grasscutter.game.entity.EntityGadget;
 import emu.grasscutter.game.entity.GameEntity;
 import emu.grasscutter.net.proto.VisionTypeOuterClass.VisionType;
 import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
 @AbilityAction(AbilityModifierAction.Type.KillSelf)
 public final class ActionKillSelf extends AbilityActionHandler {
@@ -24,6 +27,13 @@ public final class ActionKillSelf extends AbilityActionHandler {
         }
 
         if (target instanceof EntityAvatar) {
+            return true;
+        }
+
+        // "Only in this state": the branches of a Withering Zone dissolve once they are destroyed.
+        // Without the check they were gone, uncounted, the moment they appeared.
+        if (target instanceof EntityGadget gadget
+                && !stateAllows(action.predicates, gadget.getState())) {
             return true;
         }
 
@@ -79,6 +89,18 @@ public final class ActionKillSelf extends AbilityActionHandler {
         }
 
         target.getScene().killEntity(target);
+        return true;
+    }
+
+    /** Checks the ByTargetGadgetState conditions; a missing state means 0. */
+    static boolean stateAllows(List<Object> predicates, int state) {
+        if (predicates == null) return true;
+        for (var predicate : predicates) {
+            if (!(predicate instanceof Map<?, ?> map)
+                    || !"ByTargetGadgetState".equals(map.get("$type"))) continue;
+            int wanted = map.get("gadgetState") instanceof Number number ? number.intValue() : 0;
+            if (state != wanted) return false;
+        }
         return true;
     }
 

@@ -48,6 +48,9 @@ public abstract class GameEntity {
     @Getter @Setter private int campId;
     @Getter @Setter private int campType;
 
+    /** Placed by hand with a command, not by the world itself. */
+    @Getter @Setter private boolean spawnedByCommand;
+
     @Getter @Setter private int blockId;
     @Getter @Setter private int configId;
     @Getter @Setter private int groupId;

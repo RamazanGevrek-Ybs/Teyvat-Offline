@@ -15,6 +15,7 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.regex.Pattern;
 import javax.script.*;
 import lombok.Getter;
 import org.luaj.vm2.*;
@@ -42,7 +43,11 @@ public class ScriptLoader {
     private static Map<Integer, SoftReference<SceneMeta>> sceneMetaCache =
             new ConcurrentHashMap<>();
 
-    private static final AtomicReference<Bindings> currentBindings = new AtomicReference<>(null);
+    /**
+     * The group a 'require' belongs to. Groups load on several threads at once, so each thread has
+     * its own.
+     */
+    private static final ThreadLocal<Bindings> currentBindings = new ThreadLocal<>();
     private static final AtomicReference<ScriptContext> currentContext =
             new AtomicReference<>(null);
 
@@ -113,6 +118,11 @@ public class ScriptLoader {
         addEnumByOrdinal(ctx, ChallengeEventMarkType.values(), "ChallengeEventMarkType");
         addEnumByOrdinal(ctx, VisionLevelType.values(), "VisionLevelType");
 
+        addConstants(ctx, "FlowSuiteOperatePolicy", "DEFAULT", "COMPLETE");
+        addConstants(ctx, "RouteType", "OneWay", "Reciprocate", "Loop");
+        addConstants(ctx, "KeepRotType", "KEEP_ROT_NONE", "KEEP_ROT_X", "KEEP_ROT_XY");
+        addConstants(ctx, "RouteRecordMode", "Reach", "Prereach");
+
         ctx.globals.set(
                 "EventType",
                 CoerceJavaToLua.coerce(
@@ -124,7 +134,25 @@ public class ScriptLoader {
 
         scriptLib = new ScriptLib();
         scriptLibLua = CoerceJavaToLua.coerce(scriptLib);
+        // Scripts read context.uid, owner_uid, source_entity_id and target_entity_id.
+        var contextFields = new LuaTable();
+        contextFields.set(
+                LuaValue.INDEX,
+                new TwoArgFunction() {
+                    @Override
+                    public LuaValue call(LuaValue context, LuaValue key) {
+                        return scriptLib.contextField(key.tojstring());
+                    }
+                });
+        scriptLibLua.setmetatable(contextFields);
         ctx.globals.set("ScriptLib", scriptLibLua);
+    }
+
+    /** A table of names numbered from 0. */
+    private static void addConstants(LuajContext ctx, String name, String... constants) {
+        var table = new LuaTable();
+        for (int i = 0; i < constants.length; i++) table.set(constants[i], i);
+        ctx.globals.set(name, table);
     }
 
     private static <T extends Enum<T>> void addEnumByOrdinal(
@@ -165,14 +193,34 @@ public class ScriptLoader {
      * @return The result of the evaluation.
      */
     public static Object eval(CompiledScript script, Bindings bindings) throws ScriptException {
-        // Set the current bindings.
+        // A required script is evaluated inside the one that requires it, which may require more.
+        var outer = currentBindings.get();
         currentBindings.set(bindings);
-        // Evaluate the script.
-        var result = script.eval(bindings);
-        // Clear the current bindings.
-        currentBindings.set(null);
+        try {
+            return script.eval(bindings);
+        } finally {
+            if (outer == null) currentBindings.remove();
+            else currentBindings.set(outer);
+        }
+    }
 
-        return result;
+    private static final Pattern TOP_LEVEL_LOCAL =
+            Pattern.compile("(?m)^local[ \\t]+(?=function[ \\t]|[A-Za-z_]\\w*[ \\t]*=)");
+
+    /**
+     * Opens the top-level locals of a script to the scripts it requires.
+     *
+     * <p>Group scripts are written as if a required script stood in their place: they put its
+     * settings in locals such as 'defs'. Evaluated on its own, the required script does not see
+     * them. As globals they stay within the group, because every group has its own.
+     */
+    static String shareLocals(String source) {
+        return TOP_LEVEL_LOCAL.matcher(source).replaceAll("");
+    }
+
+    /** The bindings of the script this thread is evaluating, or null. */
+    static Bindings evaluating() {
+        return currentBindings.get();
     }
 
     static final class RequireFunction extends OneArgFunction {
@@ -190,7 +238,7 @@ public class ScriptLoader {
 
             // Append the script to the context.
             try {
-                var bindings = currentBindings.get();
+                var bindings = evaluating();
 
                 if (bindings != null) {
                     ScriptLoader.eval(script, bindings);
@@ -330,6 +378,10 @@ public class ScriptLoader {
                     output.append(scriptSource).append("\n");
                 }
                 sources = output.toString();
+            }
+
+            if (Configuration.FAST_REQUIRE && sources.contains("require")) {
+                sources = shareLocals(sources);
             }
 
             // Compile a prototype rather than a closure. The closure is built per evaluation,

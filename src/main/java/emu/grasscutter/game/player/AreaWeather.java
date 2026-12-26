@@ -28,7 +28,8 @@ import java.util.function.IntPredicate;
  * in WeatherExcelConfigData.
  *
  * <p>Weather set by a quest, a group script or the command goes first until it is cleared. Regions
- * without outlines (everything after Sumeru) keep the client's own weather.
+ * without outlines (everything after Sumeru) keep the client's own weather, except for Snezhnaya,
+ * where it snows everywhere.
  */
 public final class AreaWeather {
     /** What clearing a script's weather and entering a domain leave behind. */
@@ -42,6 +43,12 @@ public final class AreaWeather {
             Set.of(
                     3008, 3009, 3010, 3014, 3015, 3016, 3017, 3136, // rain on Yashiori Island
                     3048, 3049, 3050, 3117); // fog and clouds over Inazuma City and Ritou
+
+    /**
+     * Snezhnaya's general weather. Its areas have no outlines in the resource pack, so the whole
+     * region gets this one, with snow as a stand-in: half of its areas have snow in the data.
+     */
+    private static final int SNEZHNAYA_GENERAL = 7001;
 
     private static final Map<Integer, List<Area>> AREAS = new ConcurrentHashMap<>();
 
@@ -73,9 +80,12 @@ public final class AreaWeather {
         if (!mayReplace(current, ours, data == null ? 0 : data.getSceneID(), scene.getId())) return;
 
         int wanted = areaAt(areas, player.getPosition(), id -> isOn(player, id));
+        boolean snow = wanted == 0 && SnezhnayaFrigid.contains(scene.getId(), player.getPosition());
+        if (snow) wanted = SNEZHNAYA_GENERAL;
         if (wanted == current) return;
         APPLIED.put(player.getUid(), wanted);
-        if (wanted == 0) player.setWeather(0, ClimateType.CLIMATE_SUNNY);
+        if (snow) player.setWeather(wanted, ClimateType.CLIMATE_SNOW);
+        else if (wanted == 0) player.setWeather(0, ClimateType.CLIMATE_SUNNY);
         else player.setWeather(wanted);
     }
 

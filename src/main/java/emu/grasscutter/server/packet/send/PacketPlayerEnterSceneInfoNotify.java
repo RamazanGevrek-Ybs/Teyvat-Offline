@@ -100,7 +100,10 @@ public class PacketPlayerEnterSceneInfoNotify extends BasePacket {
                             .setFloatValue(player.getPhlogistonValue())
                             .build());
         }
-        if (emu.grasscutter.game.player.SnezhnayaFrigid.isGranted(player)) {
+        // Everywhere, not only in Snezhnaya: the client's team keeps the values it was built with, at
+        // the login or after a domain, and ignores changes of a value it did not get there. The
+        // gauge then stayed at 0 % for a player who came from another region.
+        {
             var frigidState = emu.grasscutter.game.player.SnezhnayaFrigid.stateOf(player);
             String energy = emu.grasscutter.game.player.SnezhnayaFrigid.ENERGY_GV;
             String frigid = emu.grasscutter.game.player.SnezhnayaFrigid.FRIGID_GV;

@@ -201,6 +201,10 @@ public class Scene {
         return sceneRoutes.get(routeId);
     }
 
+    @Nullable public emu.grasscutter.data.binout.routes.ScenePointArray getPointArray(int arrayId) {
+        return emu.grasscutter.data.binout.routes.ScenePointArray.get(getId(), arrayId);
+    }
+
     public void setPaused(boolean paused) {
         if (this.isPaused != paused) {
             this.getSceneTime(); // Account for elapsed scene time before changing pause state.
@@ -1390,6 +1394,10 @@ public class Scene {
         SceneGroup group = getScriptManager().getGroupById(group_id);
         if (group == null) return -1;
 
+        // A quest that registers the group again wants it back.
+        var saved = getScriptManager().getCachedGroupInstanceById(group_id);
+        if (saved != null) saved.setDead(false);
+
         this.onLoadGroup(new ArrayList<>(List.of(group)));
 
         if (GameData.getGroupReplacements().containsKey(group_id)) onRegisterGroups();
@@ -1503,17 +1511,30 @@ public class Scene {
     }
 
     public void loadTriggerFromGroup(SceneGroup group, String triggerName) {
+        // A group without a script, or a trigger that belongs to no region, must not stop the quest.
+        if (group == null || group.triggers == null || triggerName == null) {
+            Grasscutter.getLogger()
+                    .warn(
+                            "Quest trigger {} of group {} in scene {} has no script",
+                            triggerName,
+                            group == null ? 0 : group.id,
+                            this.getId());
+            return;
+        }
         var manager = this.getScriptManager();
-        int configId = Integer.parseInt(triggerName.substring(13));
         manager.registerTrigger(
                 group.triggers.values().stream()
                         .filter(p -> p.getName().contains(triggerName))
                         .filter(p -> !manager.hasTrigger(group.id, p.getEvent(), p.getName()))
                         .toList());
+        var region = java.util.regex.Pattern.compile("(?:ENTER|LEAVE)_REGION_(\\d{1,9})");
+        var name = region.matcher(triggerName);
+        if (group.regions == null || !name.matches()) return;
+        int configId = Integer.parseInt(name.group(1));
         if (manager.hasRegion(group.id, configId)) return;
         group.regions.values().stream()
                 .filter(q -> q.config_id == configId)
-                .map(region -> new EntityRegion(this, region))
+                .map(meta -> new EntityRegion(this, meta))
                 .forEach(manager::registerRegion);
     }
 
@@ -1544,6 +1565,12 @@ public class Scene {
             if (cachedInstance != null) {
                 cachedInstance.setLuaGroup(group);
                 groupInstance = cachedInstance;
+            }
+
+            // A group its script declared dead stays known, but nothing of it appears again.
+            if (groupInstance.isDead()) {
+                this.loadedGroups.add(group);
+                continue;
             }
 
             emu.grasscutter.game.dailytask.DailyTaskGroupLifecycle.load(

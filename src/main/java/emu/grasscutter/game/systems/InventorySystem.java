@@ -847,6 +847,9 @@ public class InventorySystem extends BaseGameSystem {
 
         // Call PlayerLevelAvatarEvent.
         new PlayerLevelAvatarEvent(player, oldLevel, avatar).call();
+        if (oldLevel != level)
+            emu.grasscutter.game.quest.AvatarEnhanceQuests.onAvatarChanged(
+                    player.getQuestManager());
     }
 
     public void upgradeAvatarFetterLevel(Player player, Avatar avatar, int expGain) {

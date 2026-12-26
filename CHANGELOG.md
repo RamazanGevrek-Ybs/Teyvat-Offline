@@ -4,10 +4,30 @@ Changes per release of Grasscutter. Release tags are `v<game version>-N`, for ex
 `v7.3.0-1`, where `N` counts releases for that game version. Changes waiting for the next release
 are listed under **Unreleased**.
 
-This repository starts with v7.3.0-13. The older releases and the history before it are in
+This repository starts with v7.3.0-13, together with v7.2.0-31.3, the last release for game version
+7.2.0. The other releases and the history before are in
 [Grasscutter-old](https://github.com/propanisen/Grasscutter-old).
 
-## Unreleased
+## v7.3.0-14 (2026-12-26)
+
+> [!IMPORTANT]
+> **This release needs the current resource pack** (`Server/world_quest_starts.json` and
+> `Server/withering_zones.json` are new).
+> Run `./ServerUpdate.sh` (Windows: `ServerUpdate.cmd`) in the server folder: it updates the jar,
+> the start scripts, `data/` and a resource pack cloned with git. **A resource pack from a zip has
+> to be replaced by hand.** Coming from v7.3.0-7 or older: see
+> [Updating](docs/setup.md#updating).
+
+### Highlights
+- **New home.** The project now has its own repository and is no longer a fork. The address is
+  unchanged; updating works as before.
+- One-time domains give the reward for their first completion, also for those completed earlier,
+  and the Temple of the Lion can be finished.
+- 174 more world quests can start, and "Witch's Homework" opens.
+- Withering Zones in Sumeru can be cleared.
+- City reputation with levels, rewards and the residents' requests.
+- The world boss "Chimeric Shellspinner" in Snezhnaya can be fought.
+- 377 places that stayed empty load their content, most of them puzzles.
 
 ### Added
 - 174 more world quests can start. Their data only says that they wait for something, not for
@@ -19,15 +39,21 @@ This repository starts with v7.3.0-13. The older releases and the history before
 - "Witch's Homework" opens with "Unexpected Commission". Eleven of its twelve character quests can
   start. Only Varka's is not offered: no data says where its training dummies stand. (Mona's and
   Nicole's are played to their end, the others are not tested)
+- Quests can set the party, lock it and give it back, and switch the named states of an area.
+  (not tested in the game yet)
 - Gadgets move along the numbered points the scripts give them, such as the Electroseelies of
   Inazuma and the beam emitters of the Sumeru desert. Before, they stayed where they were or
   disappeared. (an Electroseelie is followed to its chest in the game, the emitters are not tested)
+- More script functions: values on gadgets (the hourglass trials), running challenges, regions,
+  health in percent, map points and skipping time. (not tested in the game yet)
 - Places and quests can turn the camera to what matters, such as a door that opens or a chest that
   appears. (tested in the game at one place)
 - City reputation: points for finished quests, levels and their rewards, and the residents' weekly
   requests from level 2 on. (tested in Mondstadt; the other cities use the same code) What a city
   opens at level 2 opens too. (not tested in the game yet) Bounties and exploration are still
   missing.
+- Reputation with the six tribes of Natlan: quests, levels and level rewards. (not tested in the
+  game yet)
 - Being wet makes the cold of Snezhnaya 20 % faster (tested in the game), swimming much faster and
   a fire slower (not tested). It snows lightly there; the data has no weather areas for it.
 - Quests can show scenery for as long as they need it, such as the floating island of Nicole's
@@ -37,30 +63,60 @@ This repository starts with v7.3.0-13. The older releases and the history before
   those of the other bosses. (tested in the game)
 - Five parts of southern Snezhnaya were never loaded, so their enemies, chests and plants were
   missing. (only the arena of the new boss is tested in the game)
+- Gardening in the Serenitea Pot: sowing in the fields, growing, harvesting and weeding. (not tested
+  in the game yet)
 
 ### Fixed
+- 377 places kept their content in a form the server did not read and stayed empty, most of them
+  puzzles in Inazuma, Enkanomiya, The Chasm and Sumeru. They load now, and keep their progress.
+  (not tested in the game yet)
 - Withering Zones in Sumeru can be cleared: the branches no longer vanish by themselves, the
   guardians appear once all three are gone, and destroying the Withering Tumor opens the chest.
   (guardians, tumor and chest tested in the game; hitting a branch not yet)
 - Objects that change their own state when hit, or tell the script of their area that something
   happened to them, were not heard by the server. (the second one is tested with a Withering Zone)
+- 521 area scripts could not see the name of the timer, value or switch that called them, so
+  lifts, wind currents and puzzles stopped halfway. (not tested in the game yet)
+- 26 script functions that places and quests use were missing, and a script stopped at the
+  first one it met. The remaining unknown actions are skipped, so the rest of the script still runs.
 - The cold gauge of Snezhnaya is right at once when the player comes from another region. (tested
   in the game)
+- "New chapter" messages of running quests no longer appear again at every login.
+- Talks that take the player somewhere did not in 26 newer talks, among them the ends of several
+  "Witch's Homework" quests. (not tested in the game yet)
 - `/spawn` refused in the open world, because its limit counted everything the world had loaded. It
   only counts spawned entities now. (tested in the game)
 - Scripts that wait for one certain gadget to change, such as one chest to be opened, never heard
   of it (81 places in 20 scripts). (one of them is tested in the game)
 - A player who logged out in a quest room comes back outside, and the quest now goes back to
   entering it instead of waiting for something inside. (tested in the game)
+- The links in the start message, on the wish pages and in the default announcement lead to this
+  project. (not tested in the game yet)
+- One quest with broken data no longer keeps the other quests from loading at login.
+- Quests that begin a day after another one did not start: one of them has an incomplete condition,
+  and that stopped the check for all of them. (not tested in the game yet)
+- `/entity <config id> --state` made indestructible objects destructible. (not tested in the game yet)
 - The Temple of the Lion could not be finished: its second challenge, "Number of times Frozen cannot
   exceed 5 time(s)", was unknown to the server and never began, so there was no reward and no way out.
   The same goes for three places in the open world. (tested in the Temple of the Lion)
+- Two more kinds of challenges never began: reaching the places in time (27 places) and doing
+  something a number of times (camp leaders, corner lamps, two quest domains). (not tested in the
+  game yet)
 - One-time domains, such as Eagle's Gate and the Temple of the Lion, give the reward for their first
-  completion. Domains completed earlier are paid out at the next login. (tested in the Temple of the
-  Lion)
+  completion. Domains completed earlier are paid out at the next login. (tested in both
+  domains)
+- Domains that ask for a group of enemies, such as Eagle's Gate, counted as finished after the first
+  enemy. They now finish when the whole group is defeated. 37 dungeons use this
+  rule. (tested in dungeon 4020)
+- The domain in scene 40016 (dungeon 4018) counted as finished after the first of its three puzzles,
+  because the puzzle and the final fight had the same number. (not tested in the game yet)
+- The flowers of the "Guardian Blade of Drifting Snow" and the "Wavebinder" had no rewards and could
+  not be claimed. (not tested in the game yet)
 - The reward tables in `rewards/` were copied once and never updated again. Unchanged files now
   follow each new version; a file you edited stays as it is. (tested with an update of a running
   server)
+- Area scripts could not see their own settings when they used shared scripts, and a script with
+  several shared parts got only the first one. (not tested in the game yet)
 
 ## v7.3.0-13 (2026-12-26)
 

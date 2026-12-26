@@ -80,6 +80,13 @@ class ConfigRouteDeadlineTest {
             return route;
         }
 
+        ScenePointArray array;
+
+        @Override
+        public ScenePointArray getPointArray(int id) {
+            return array != null && array.getPointArrayId() == id ? array : null;
+        }
+
         @Override
         public SceneScriptManager getScriptManager() {
             return manager;

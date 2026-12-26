@@ -134,6 +134,13 @@ public final class EntityCommand implements CommandHandler {
                 && (def == null || def >= 0);
     }
 
+    /** Endless HP means indestructible, and only an explicit HP value takes that away. */
+    static float newHp(float previousHp, float max, Integer maxHp, Integer hp) {
+        if (hp == null && (maxHp == null || Float.isInfinite(previousHp))) return previousHp;
+        float wanted = hp != null ? hp : previousHp;
+        return max > 0 ? Math.min(wanted, max) : wanted;
+    }
+
     private static void applyFightProps(
             GameEntity entity, Integer maxHp, Integer hp, Integer atk, Integer def) {
         var changed = new ArrayList<FightProperty>();
@@ -144,8 +151,7 @@ public final class EntityCommand implements CommandHandler {
             setFightProperty(entity, FightProperty.FIGHT_PROP_MAX_HP, max, changed);
         }
         // A lower maximum clamps the existing current HP as well.
-        float newHp = hp != null ? hp : previousHp;
-        if (max > 0) newHp = Math.min(newHp, max);
+        float newHp = newHp(previousHp, max, maxHp, hp);
         if (hp != null || newHp != previousHp) {
             setFightProperty(entity, FightProperty.FIGHT_PROP_CUR_HP, newHp, changed);
             if (newHp < previousHp) {

@@ -222,6 +222,41 @@ final class PlayerProgressManagerOpenStateTest {
     }
 
     @Test
+    void reputationOpensItsCityFeatureAtTheLevelOfTheTable() {
+        var previous = new ArrayList<>(GameData.getOpenStateList());
+        var cities = GameData.getReputationCityDataMap();
+        var previousCity = cities.get(1);
+        try {
+            cities.put(
+                    1,
+                    new Gson()
+                            .fromJson(
+                                    "{\"cityId\":1}",
+                                    emu.grasscutter.data.excels.ReputationCityData.class));
+            GameData.getOpenStateList().clear();
+            state(
+                            "{\"id\":1404,\"cond\":[{\"DIEOFOGAIIN\":2,\"cond_type\":\"OPEN_STATE_CITY_REPUTATION_LEVEL\",\"param\":1},{}]}")
+                    .onLoad();
+            var player = new Player();
+            var progress = player.getProgressManager();
+            var reputation = new emu.grasscutter.game.city.CityReputationData();
+            player.setCityReputation(new HashMap<>(Map.of(1, reputation)));
+
+            progress.tryUnlockOpenStates(false);
+            assertEquals(0, progress.getOpenState(1404));
+
+            reputation.setLevel(2);
+            progress.tryUnlockOpenStates(false);
+            assertEquals(1, progress.getOpenState(1404));
+        } finally {
+            if (previousCity == null) cities.remove(1);
+            else cities.put(1, previousCity);
+            GameData.getOpenStateList().clear();
+            GameData.getOpenStateList().addAll(previous);
+        }
+    }
+
+    @Test
     void otherTalksAndOtherParentsCannotUnlockTheStarterBoundary() {
         var previous = new ArrayList<>(GameData.getOpenStateList());
         try {

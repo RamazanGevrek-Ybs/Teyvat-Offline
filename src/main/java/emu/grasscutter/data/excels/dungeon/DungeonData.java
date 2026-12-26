@@ -46,6 +46,14 @@ public class DungeonData extends GameResource {
     @Getter private int quitSettleCountdownTime;
     @Getter private List<SettleShowType> settleShows;
     @Getter private int passRewardPreviewID;
+
+    /** One-time domains: the reward of the first completion. The 7.3 data has no readable name. */
+    @Getter
+    @SerializedName(
+            value = "firstPassRewardPreviewID",
+            alternate = {"GBIIDJANMJM"})
+    private int firstPassRewardPreviewID;
+
     @Getter private int statueCostID;
     @Getter private int statueCostCount;
 

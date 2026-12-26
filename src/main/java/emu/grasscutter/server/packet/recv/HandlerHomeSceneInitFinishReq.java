@@ -42,5 +42,7 @@ public class HandlerHomeSceneInitFinishReq extends PacketHandler {
         if (PacketOpcodes.HomeSceneInitFinishRsp > 0) {
             session.send(new PacketHomeSceneInitFinishRsp());
         }
+        if (session.getPlayer().getScene() instanceof emu.grasscutter.game.home.HomeScene realm)
+            realm.getFarm().sendTo(session.getPlayer());
     }
 }

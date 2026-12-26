@@ -1,39 +1,35 @@
 package emu.grasscutter.server.packet.recv;
 
 import com.google.protobuf.CodedInputStream;
-import com.google.protobuf.CodedOutputStream;
+import emu.grasscutter.game.city.CityReputationManager;
 import emu.grasscutter.net.packet.*;
+import emu.grasscutter.net.proto.GetCityReputationInfoRspOuterClass.GetCityReputationInfoRsp;
 import emu.grasscutter.server.game.GameSession;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
 /**
  * Talking to a city's reputation officer (Hertha in Mondstadt) asks for the city's reputation.
  *
- * <p>In the 7.3 protocol dump the request carries the city id in field 10, and the response
- * carries retcode in field 11, the city id in field 5 and the reputation info in field 4 (7.2:
- * request 4; response 5, 8 and 12). City reputation is not implemented and the fields
- * inside the reputation info are still obfuscated. Without any response the client waited for one;
- * with an empty reputation info it opened a blank reputation page that could not be closed. The
- * response now carries RET_CITY_REPUTATION_ENTRANCE_NOT_OPEN: the page does not open (tested
- * 2026-12-12), but the client shows no message either, so the server says why in the chat.
+ * <p>A city without reputation tables gets RET_CITY_REPUTATION_ENTRANCE_NOT_OPEN. The page stays
+ * closed then; an empty answer opened a blank page that could not be left.
  */
 @Opcodes(PacketOpcodes.GetCityReputationInfoReq)
 public class HandlerGetCityReputationInfoReq extends PacketHandler {
     static final int REQ_CITY_ID = 10;
-    static final int RSP_CITY_ID = 5;
-    static final int RSP_RETCODE = 11;
     static final int RET_CITY_REPUTATION_ENTRANCE_NOT_OPEN = 7109;
-    static final String NOT_OPEN_MESSAGE =
-            "City reputation is not available on this server yet.";
 
     @Override
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
-        var rsp = new BasePacket(PacketOpcodes.GetCityReputationInfoRsp);
-        rsp.setData(response(cityId(payload)));
-        session.send(rsp);
-        var player = session.getPlayer();
-        if (player != null) player.dropMessage(NOT_OPEN_MESSAGE);
+        int cityId = cityId(payload);
+        var rsp = GetCityReputationInfoRsp.newBuilder().setCityId(cityId);
+        if (CityReputationManager.hasReputation(cityId)) {
+            rsp.setCityReputationInfo(new CityReputationManager(session.getPlayer()).info(cityId));
+        } else {
+            rsp.setRetcode(RET_CITY_REPUTATION_ENTRANCE_NOT_OPEN);
+        }
+        var packet = new BasePacket(PacketOpcodes.GetCityReputationInfoRsp);
+        packet.setData(rsp);
+        session.send(packet);
     }
 
     static int cityId(byte[] payload) throws IOException {
@@ -47,14 +43,5 @@ public class HandlerGetCityReputationInfoReq extends PacketHandler {
             else if (!in.skipField(tag)) break;
         }
         return cityId;
-    }
-
-    static byte[] response(int cityId) throws IOException {
-        var bytes = new ByteArrayOutputStream();
-        var out = CodedOutputStream.newInstance(bytes);
-        out.writeInt32(RSP_RETCODE, RET_CITY_REPUTATION_ENTRANCE_NOT_OPEN);
-        if (cityId != 0) out.writeUInt32(RSP_CITY_ID, cityId);
-        out.flush();
-        return bytes.toByteArray();
     }
 }

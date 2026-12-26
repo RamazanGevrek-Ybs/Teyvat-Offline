@@ -1411,7 +1411,7 @@ public final class PacketOpcodes {
     // public static final int CGPFDGIFKFB = -488;
     public static final int _MusicGameBookSettleReq = 21847; // 7.1: 3829
     // public static final int KMHKCIHABNO = -489;
-    public static final int AcceptCityReputationRequestReq = 0; // 7.1 CmdId unknown (7.0: 9030)
+    public static final int AcceptCityReputationRequestReq = 29677; // 7.3 dump by fields; may be the cancel one, see CityReputationManager
     // public static final int GCGGetArenaHistoryInfoRsp = -490;
     public static final int PlayerLevelRewardUpdateNotify = 20819; // 7.1: 28500
     public static final int EntityTagChangeNotify = 8065; // 7.1: 23737
@@ -1584,7 +1584,8 @@ public final class PacketOpcodes {
     // public static final int KKDCFBIECBM = -552;
     public static final int _AvatarGainTraceEffectNotify = 25485; // 7.1: 9421
     public static final int TrialAvatarFirstPassDungeonNotify = 28136; // 7.1: 4976
-    // public static final int HILALKOAEJC = 4172;
+    public static final int HomePlantSeedRsp = 4172; // 7.3 (named dump)
+    public static final int HomePlantWeedRsp = 25644; // 7.3 (named dump)
     public static final int UpdateSalvageBundleMarkReq = 0; // 7.2 CmdId unknown (7.1: 24452)
     public static final int _UgcVoteReq = 24510; // 7.1: 8551
     // public static final int GKBLDPINOBK = -553;
@@ -2714,7 +2715,7 @@ public final class PacketOpcodes {
     public static final int GetActivityScheduleRsp = 22849; // 7.1: 22111
     public static final int GetSignInRewardRsp = 26467; // 7.1: 8291
     // public static final int IEDNIJODHEJ = -951;
-    public static final int CancelCityReputationRequestReq = 0; // 7.1 CmdId unknown (7.0: 28154)
+    public static final int CancelCityReputationRequestReq = 27210; // 7.3 dump by fields; may be the accept one
     // public static final int HOJOHIGBKFB = -952;
     public static final int _GetBeyondPlayerDetailRsp = 1998; // 7.1: 4162
     public static final int _MiscRenameDataNotify = 6891; // 7.1: 7064
@@ -3175,6 +3176,16 @@ public final class PacketOpcodes {
     public static final int FinishMainCoopRsp = 27827;
     public static final int MainCoopUpdateNotify = 6055;
     public static final int TribalChapterDataNotify = 2797;
+    public static final int GetCityTribalReputationInfoReq = 9295; // 7.3 dump
+    public static final int GetCityTribalReputationInfoRsp = 308; // 7.3 dump
+    public static final int GetTribalReputationInfoReq = 3937; // 7.3 dump
+    public static final int GetTribalReputationInfoRsp = 25130; // 7.3 dump
+    public static final int TribalReputationExpNotify = 8117; // 7.3 dump
+    public static final int TribalReputationDataNotify = 21609; // 7.3 dump
+    public static final int TakeTribalReputationLevelRewardReq = 2574; // 7.3 dump
+    public static final int TakeTribalReputationLevelRewardRsp = 5927; // 7.3 dump
+    public static final int TakeTribalReputationParentQuestReq = 29001; // 7.3 dump
+    public static final int TakeTribalReputationParentQuestRsp = 25983; // 7.3 dump
     public static final int TakeCoopRewardReq = 6220;
     public static final int TakeCoopRewardRsp = 8028;
     public static final int UnlockCoopChapterReq = 24378;

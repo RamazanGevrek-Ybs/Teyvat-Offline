@@ -1,0 +1,9 @@
+// 7.3 CmdId 2574
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message TakeTribalReputationLevelRewardReq {
+  uint32 tribe_id = 13;
+  uint32 level = 4;
+}

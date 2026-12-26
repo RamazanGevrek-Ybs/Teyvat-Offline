@@ -15,8 +15,10 @@ public abstract class ChallengeFactory {
         challengeFactoryHandlers.add(new KillMonsterCountChallengeFactoryHandler());
         challengeFactoryHandlers.add(new KillMonsterInTimeChallengeFactoryHandler());
         challengeFactoryHandlers.add(new KillMonsterTimeChallengeFactoryHandler());
+        challengeFactoryHandlers.add(new KillMonsterFrozenLessChallengeFactoryHandler());
         challengeFactoryHandlers.add(new SurviveChallengeFactoryHandler());
         challengeFactoryHandlers.add(new TriggerInTimeChallengeFactoryHandler());
+        challengeFactoryHandlers.add(new TriggerCountChallengeFactoryHandler());
         challengeFactoryHandlers.add(new KillMonsterCountInTimeIncChallengeFactoryHandler());
     }
 

@@ -4,6 +4,7 @@ import emu.grasscutter.config.Configuration;
 import emu.grasscutter.scripts.constants.EventType;
 import emu.grasscutter.scripts.data.ScriptArgs;
 import lombok.Getter;
+import lombok.Setter;
 
 /** A Lua time axis uses scene ticks, with markers measured from the start of each cycle. */
 final class SceneTimeAxis {
@@ -15,6 +16,7 @@ final class SceneTimeAxis {
     private int taskId;
     private int nextMarker;
     private long elapsedTicks;
+    @Setter private boolean paused;
 
     SceneTimeAxis(
             SceneScriptManager handle,
@@ -43,6 +45,7 @@ final class SceneTimeAxis {
 
     /** Advances one tick and tells the manager when a one-shot axis has finished. */
     boolean tick() {
+        if (paused) return false;
         elapsedTicks++;
         while (nextMarker < markerTicks.length && markerTicks[nextMarker] <= elapsedTicks) {
             handle.callEvent(

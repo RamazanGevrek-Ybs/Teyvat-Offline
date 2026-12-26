@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "HomePlantFieldData.proto";
+
+message HomePlantFieldNotify {
+  HomePlantFieldData field = 7;
+}

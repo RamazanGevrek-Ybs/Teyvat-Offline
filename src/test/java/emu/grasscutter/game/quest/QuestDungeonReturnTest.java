@@ -78,6 +78,23 @@ class QuestDungeonReturnTest {
         assertNull(QuestDungeonReturn.enteringStepToRepeat(List.of(enter, leaving, guarded)));
     }
 
+    @Test
+    void aLoginOutsideTellsARunningStepThatItsRoomWasLeft() {
+        var chest =
+                step(
+                        7615907,
+                        7,
+                        "QUEST_CONTENT_LUA_NOTIFY",
+                        0,
+                        "\"failCond\":[{\"type\":\"QUEST_CONTENT_LEAVE_SCENE\",\"param\":[20354,0]}]");
+        chest.setState(QuestState.QUEST_STATE_UNFINISHED);
+        assertEquals(Set.of(20354), QuestDungeonReturn.scenesLeft(List.of(hidden, chest), 3));
+        assertEquals(Set.of(), QuestDungeonReturn.scenesLeft(List.of(hidden, chest), 20354));
+
+        chest.setState(QuestState.QUEST_STATE_FINISHED);
+        assertEquals(Set.of(), QuestDungeonReturn.scenesLeft(List.of(hidden, chest), 3));
+    }
+
     private GameQuest step(int id, int order, String finish, int param, String fail) {
         var data =
                 GSON.fromJson(

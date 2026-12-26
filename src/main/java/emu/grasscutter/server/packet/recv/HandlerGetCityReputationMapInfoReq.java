@@ -4,8 +4,7 @@ import emu.grasscutter.net.packet.*;
 import emu.grasscutter.server.game.GameSession;
 
 /**
- * City reputation is not implemented, and CityReputationRewardInfo is still obfuscated, so there is
- * nothing meaningful to fill the reward list with. An empty response is wire-identical to a message
+ * The reward list only drives the red dots on the map and is left empty. An empty response is wire-identical to a message
  * carrying only defaults (retcode 0, no rewards): the client opens the reputation map empty instead
  * of re-sending the request and filling the console with "Unhandled packet".
  */

@@ -34,6 +34,13 @@ public class HomeBlockItem {
     // client landed in persistentFurnitureList with an empty deployFurnitureList.
     int furnitureListRevision;
 
+    @lombok.EqualsAndHashCode.Exclude @lombok.ToString.Exclude
+    transient byte[] fieldsSource;
+
+    @lombok.EqualsAndHashCode.Exclude @lombok.ToString.Exclude
+    transient List<emu.grasscutter.net.proto.HomeBlockFieldDataOuterClass.HomeBlockFieldData>
+            fields;
+
     public static HomeBlockItem parseFrom(HomeworldDefaultSaveData.HomeBlock homeBlock) {
         // create from default setting
         return HomeBlockItem.of()
@@ -126,7 +133,20 @@ public class HomeBlockItem {
         return proto.build();
     }
 
-    // TODO implement farm field.
+    /** The fields for gardening; they are only kept in the layout the client saved. */
+    public List<emu.grasscutter.net.proto.HomeBlockFieldDataOuterClass.HomeBlockFieldData>
+            getFields() {
+        var saved = this.arrangementData;
+        if (saved == null || !GameConstants.VERSION.equals(this.arrangementDataVersion))
+            return List.of();
+        // Asked every second while plants grow, so the layout is only read once per save.
+        if (this.fieldsSource != saved) {
+            this.fields = this.toProto().getFieldListList();
+            this.fieldsSource = saved;
+        }
+        return this.fields;
+    }
+
     public List<? extends HomeMarkPointProtoFactory> getMarkPointProtoFactories() {
         this.reassignIfNull();
         for (var npc : this.deployNPCList) {

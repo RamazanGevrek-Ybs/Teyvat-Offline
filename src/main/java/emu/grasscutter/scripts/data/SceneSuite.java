@@ -20,6 +20,16 @@ public class SceneSuite {
     public transient List<SceneTrigger> sceneTriggers = List.of();
     public transient List<SceneRegion> sceneRegions = List.of();
 
+    /** Gadget states and variables a flow group writes per suite; empty in ordinary groups. */
+    public transient Map<Integer, Integer> gadgetStates = Map.of();
+
+    public transient List<SceneVar> flowVariables = List.of();
+
+    /** The state this suite gives a gadget: a flow suite names it, others leave it to the gadget. */
+    public int stateOf(SceneGadget gadget) {
+        return gadgetStates.getOrDefault(gadget.config_id, gadget.state);
+    }
+
     public void init(SceneGroup sceneGroup) {
         if (sceneGroup.monsters != null) {
             this.sceneMonsters =

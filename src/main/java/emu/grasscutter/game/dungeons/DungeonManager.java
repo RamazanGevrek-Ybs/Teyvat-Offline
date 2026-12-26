@@ -98,6 +98,19 @@ public final class DungeonManager {
         domainPreparation.complete(null);
     }
 
+    /** Whether this dungeon is still to be passed by defeating the given monster group. */
+    boolean waitsForGroup(int groupId) {
+        return !isEnded()
+                && passConfigData.getConds() != null
+                && passConfigData.getConds().stream()
+                        .anyMatch(
+                                cond ->
+                                        cond.getCondType()
+                                                        == DungeonPassConditionType
+                                                                .DUNGEON_COND_KILL_GROUP_MONSTER
+                                                && cond.getParam()[0] == groupId);
+    }
+
     public void triggerEvent(DungeonPassConditionType conditionType, int... params) {
         if (isEnded()) {
             return;
@@ -499,6 +512,7 @@ public final class DungeonManager {
                     if (successfully) {
                         var dungeonId = this.getDungeonData().getId();
                         p.getPlayerProgress().markDungeonAsComplete(dungeonId);
+                        DungeonFirstPass.grant(p, dungeonId);
                         try {
                             emu.grasscutter.game.player.InvestigationHandbookHelper.trigger(
                                     p,

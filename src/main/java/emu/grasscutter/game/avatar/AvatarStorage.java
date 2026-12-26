@@ -69,6 +69,8 @@ public class AvatarStorage extends BasePlayerManager implements Iterable<Avatar>
         this.avatarsGuid.put(avatar.getGuid(), avatar);
 
         avatar.save();
+        emu.grasscutter.game.quest.AvatarEnhanceQuests.onAvatarChanged(
+                getPlayer().getQuestManager());
 
         return true;
     }

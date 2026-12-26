@@ -4,6 +4,17 @@ import emu.grasscutter.game.dungeons.challenge.WorldChallenge;
 import emu.grasscutter.server.packet.send.PacketChallengeDataNotify;
 
 public class InTimeTrigger extends ChallengeTrigger {
+    /** The number the challenge's own text gives the remaining time, such as the 2 in "#2#s". */
+    private final int paramIndex;
+
+    public InTimeTrigger() {
+        this(2);
+    }
+
+    public InTimeTrigger(int paramIndex) {
+        this.paramIndex = paramIndex;
+    }
+
     @Override
     public void onBegin(WorldChallenge challenge) {
         // Show time remaining UI. Value is an absolute scene-time deadline:
@@ -11,7 +22,7 @@ public class InTimeTrigger extends ChallengeTrigger {
         // long-lived scenes cannot display "9:27 left -> 0:27" from a bare duration.
         var scene = challenge.getScene();
         int deadline = challenge.getStartedAt() + challenge.getTimeLimit();
-        scene.broadcastPacket(new PacketChallengeDataNotify(challenge, 2, deadline));
+        scene.broadcastPacket(new PacketChallengeDataNotify(challenge, paramIndex, deadline));
     }
 
     @Override

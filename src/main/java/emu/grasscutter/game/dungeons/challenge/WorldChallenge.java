@@ -275,6 +275,11 @@ public class WorldChallenge {
         this.challengeTriggers.forEach(t -> t.onGroupTrigger(this, trigger));
     }
 
+    public void onAvatarFrozen() {
+        if (!inProgress()) return;
+        this.challengeTriggers.forEach(t -> t.onAvatarFrozen(this));
+    }
+
     public void onGadgetDamage(EntityGadget gadget) {
         if (!inProgress()) {
             return;

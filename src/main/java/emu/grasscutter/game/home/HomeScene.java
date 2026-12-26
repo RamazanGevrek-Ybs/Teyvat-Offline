@@ -10,6 +10,9 @@ import emu.grasscutter.net.proto.VisionTypeOuterClass;
 import emu.grasscutter.server.packet.send.PacketSceneTimeNotify;
 
 public class HomeScene extends Scene {
+    @lombok.Getter private final emu.grasscutter.game.home.farm.HomeFarm farm =
+            new emu.grasscutter.game.home.farm.HomeFarm(this);
+
     public HomeScene(HomeWorld world, SceneData sceneData) {
         super(world, sceneData);
         this.setDontDestroyWhenEmpty(true);
@@ -44,6 +47,7 @@ public class HomeScene extends Scene {
                 .values()
                 .forEach(gameEntity -> gameEntity.onTick(this.getSceneTimeSeconds()));
 
+        this.farm.tick();
         this.finishLoading();
         this.tickCount++;
         var now = System.currentTimeMillis();
@@ -54,6 +58,7 @@ public class HomeScene extends Scene {
     }
 
     public void onEnterEditModeFinish() {
+        this.farm.onEditMode(true);
         this.removeEntities(
                 this.getEntities().values().stream()
                         .filter(gameEntity -> gameEntity instanceof EntityHomeAnimal)
@@ -63,6 +68,7 @@ public class HomeScene extends Scene {
 
     public void onLeaveEditMode() {
         this.addEntities(this.getSceneItem().getAnimals(this));
+        this.farm.onEditMode(false);
     }
 
     @Override

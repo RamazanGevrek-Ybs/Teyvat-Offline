@@ -1,0 +1,9 @@
+// 7.3 CmdId 9816
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message TakeCityReputationParentQuestReq {
+  repeated uint32 parent_quest_list = 5;
+  uint32 city_id = 4;
+}

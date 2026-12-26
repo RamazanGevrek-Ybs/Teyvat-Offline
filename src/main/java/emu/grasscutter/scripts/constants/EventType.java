@@ -124,4 +124,17 @@ public class EventType {
     public static final int EVENT_PLATFORM_ARRIVAL = 2701;
     public static final int EVENT_PLAYER_BACK_GALLERY_REVIVE_POINT = 2800;
     public static final int EVENT_GALLERY_CANNOT_START_AFTER_COUNTDOWN = 2801;
+
+    // Named by the scripts, original numbers unknown. The numbers stay inside the server.
+    public static final int EVENT_DEATH_ZONE_STATUS_CHANGE = 2900;
+    public static final int EVENT_DEATH_ZONE_OBSERVE = 2901;
+    public static final int EVENT_GADGET_CHAIN_LEVEL_CHANGE = 2902;
+    public static final int EVENT_ARANARA_COLLECTION_COLLECTED = 2903;
+    public static final int EVENT_CUSTOM_GADGET_SLOT_MAP_CHANGED = 2904;
+    public static final int EVENT_GRAVEN_PHOTO_REFRESH_GROUP = 2905;
+    public static final int EVENT_GCG_TAVERN_SCENE_REFRESH = 2906;
+    public static final int EVENT_GALLERY_PRE_START = 2907;
+    public static final int EVENT_GALLERY_PLAYER_LEAVE_SCENE = 2908;
+    public static final int EVENT_TRAINING_FUNGUS_SELECT_DONE = 2909;
+    public static final int EVENT_CHAR_AMUSEMENT_DUNGEON_ALL_PLAYER_ENTER = 2910;
 }

@@ -33,6 +33,19 @@ public final class RestoredQuestExecs {
      * <p>Nod-Krai Act VI enters the night version of Nasha Town (dungeon 1282) through the entry
      * at point 1814, which the data only locks again at the end (602705). Without the unlock the
      * entry never showed and "Go to Nasha Town" could not finish, so 602701 unlocks it.
+     *
+     * <p>The character quests of "Witch's Revelation" (74692 to 74698) go into their story scene
+     * from a talk at the fortune-teller's stall. Point 2108 next to it is the entry to Diona's only;
+     * it is open while her quest leads there and closes once the fight is won. The objects of the
+     * stall are in group 133401845, which only 74717 names, after the last of the seven quests; the
+     * quests at the stall load it.
+     *
+     * <p>"Witch's Homework" the same way: 1000404 (Mona) and 7009204 open the entries the end of the
+     * quest closes, 1000501 (Albedo) and 1000704 (Venti) load the group the quest drops.
+     * 1000706 takes trial Venti (168) away when it ends or fails, so it also hands him out. Its group
+     * comes from the scripts table, but one list has to be in one table. 7615901
+     * (Nicole) shows the floating island 7615902 hides again, 7615905 opens the entry to her room with a stand-in door
+     * and 7615907 puts the chest there. Mona's and Nicole's are tested.
      */
     static final String MANUAL = "/quests/restored_execs_manual.json";
 

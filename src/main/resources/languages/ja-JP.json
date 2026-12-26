@@ -49,7 +49,7 @@
       "router_error": "[Dispatch] ルーターを接続できません。"
     },
     "status": {
-      "free_software": "Grasscutterはフリーソフトウェアです。 これにお金を払ったのなら、詐欺にあった可能性があります。 ホームページ: https://github.com/Grasscutters/Grasscutter",
+      "free_software": "Grasscutterはフリーソフトウェアです。 これにお金を払ったのなら、詐欺にあった可能性があります。 ホームページ: https://github.com/propanisen/Grasscutter",
       "starting": "Grasscutterを起動中...",
       "shutdown": "シャットダウンしています...",
       "done": "起動完了!ヘルプが必要な場合は、次のように入力してください \"help\"",

@@ -29,7 +29,8 @@ import java.util.regex.Pattern;
             QUEST_CONTENT_OBTAIN_VARIOUS_ITEM,
             QUEST_CONTENT_UNLOCKED_RECIPE,
             QUEST_CONTENT_NOT_UNLOCKED_RECIPE,
-            QUEST_CONTENT_SPECIFIC_WIDGET_ATTACHED
+            QUEST_CONTENT_SPECIFIC_WIDGET_ATTACHED,
+            QUEST_CONTENT_SCENE_LEVEL_TAG_EQ
         })
 public final class ContentCurrentState extends BaseContent {
     private static final SceneDummyPoints SCENE_DUMMY_POINTS = new SceneDummyPoints();
@@ -85,7 +86,8 @@ public final class ContentCurrentState extends BaseContent {
         int required =
                 switch (type) {
                     case QUEST_CONTENT_PRESENT_AT_SPECIFIC_SCENE,
-                            QUEST_CONTENT_SPECIFIC_WIDGET_ATTACHED ->
+                            QUEST_CONTENT_SPECIFIC_WIDGET_ATTACHED,
+                            QUEST_CONTENT_SCENE_LEVEL_TAG_EQ ->
                             1;
                     default -> 2;
                 };
@@ -117,6 +119,9 @@ public final class ContentCurrentState extends BaseContent {
             case QUEST_CONTENT_SPECIFIC_WIDGET_ATTACHED ->
                     player.getWidgetId() == expected[0]
                             && player.getInventory().hasWidget(expected[0]);
+            case QUEST_CONTENT_SCENE_LEVEL_TAG_EQ ->
+                    player.getProgressManager() != null
+                            && player.getProgressManager().isLevelTagActive(expected[0]);
             case QUEST_CONTENT_PARENT_QUEST_STATE_EQUAL -> {
                 var parent = player.getQuestManager().getMainQuestById(expected[0]);
                 yield parent != null && parent.getState().getValue() == expected[1];
@@ -177,7 +182,8 @@ public final class ContentCurrentState extends BaseContent {
                     QUEST_CONTENT_OBTAIN_VARIOUS_ITEM,
                     QUEST_CONTENT_UNLOCKED_RECIPE,
                     QUEST_CONTENT_SPECIFIC_WIDGET_ATTACHED,
-                    QUEST_CONTENT_NOT_UNLOCKED_RECIPE ->
+                    QUEST_CONTENT_NOT_UNLOCKED_RECIPE,
+                    QUEST_CONTENT_SCENE_LEVEL_TAG_EQ ->
                     true;
             default -> false;
         };
@@ -197,7 +203,8 @@ public final class ContentCurrentState extends BaseContent {
         }
     }
 
-    static Position parsePoint(String spec, int sceneId) {
+    /** A named point of the scene, or one written out as "[scene_id:x,y,z,...]". */
+    public static Position parsePoint(String spec, int sceneId) {
         if (spec == null || spec.isBlank()) return null;
         var point = spec.trim();
         if (!point.startsWith("[")) return SCENE_DUMMY_POINTS.resolve(sceneId, point);

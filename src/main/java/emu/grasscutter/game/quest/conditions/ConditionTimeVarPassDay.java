@@ -16,8 +16,10 @@ public class ConditionTimeVarPassDay extends BaseCondition {
             String paramStr,
             int... params) {
         val mainQuestId = condition.getParam()[0];
-        val timeVarIndex = condition.getParam()[1];
-        val minDays = condition.getParam()[2];
+        // Quest 7380201 leaves the timer out when it is 0: [3013, 1] is one day after timer 0.
+        boolean hasIndex = condition.getParam().length > 2;
+        val timeVarIndex = hasIndex ? condition.getParam()[1] : 0;
+        val minDays = condition.getParam()[hasIndex ? 2 : 1];
 
         val mainQuest = owner.getQuestManager().getMainQuestById(mainQuestId);
 

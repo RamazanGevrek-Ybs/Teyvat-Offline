@@ -26,6 +26,7 @@ import emu.grasscutter.game.world.Position;
 import emu.grasscutter.game.world.Scene;
 import emu.grasscutter.scripts.data.SceneGroup;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import picocli.CommandLine;
 import picocli.CommandLine.Option;
@@ -162,14 +163,13 @@ public final class SpawnCommand implements CommandHandler {
             param.rot = rot;
             param.scene = targetPlayer.getScene();
 
-            if (param.scene.getEntities().size() + param.amount > GAME_OPTIONS.sceneEntityLimit) {
-                param.amount =
-                        Math.max(
-                                Math.min(
-                                        GAME_OPTIONS.sceneEntityLimit
-                                                - param.scene.getEntities().size(),
-                                        param.amount),
-                                0);
+            int allowed =
+                    allowedAmount(
+                            param.scene.getEntities().values(),
+                            param.amount,
+                            GAME_OPTIONS.sceneEntityLimit);
+            if (allowed < param.amount) {
+                param.amount = allowed;
                 CommandOutput.sendMessage(
                         sender, translate(sender, "commands.spawn.limit_reached", param.amount));
                 if (param.amount <= 0) return;
@@ -188,6 +188,7 @@ public final class SpawnCommand implements CommandHandler {
                     created = createMonster(monsterData, param, spawnPos);
                 }
                 applyCommonParameters(created, param);
+                created.setSpawnedByCommand(true);
                 param.scene.addEntity(created);
             }
             CommandOutput.sendMessage(
@@ -198,6 +199,12 @@ public final class SpawnCommand implements CommandHandler {
                             param.amount,
                             NameIndex.describe(param.id)));
         }
+    }
+
+    /** The world alone fills a scene with more than 1000 entities, so only spawned ones count. */
+    static int allowedAmount(Collection<GameEntity> entities, int amount, int limit) {
+        long spawned = entities.stream().filter(GameEntity::isSpawnedByCommand).count();
+        return (int) Math.max(0, Math.min(amount, limit - spawned));
     }
 
     private static int resolveEntityId(String input) {

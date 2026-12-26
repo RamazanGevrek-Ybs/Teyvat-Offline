@@ -35,6 +35,7 @@ public final class RewardMultiplier {
                     ActionReason.ExpeditionReward,
                     ActionReason.AchievementReward,
                     ActionReason.AchievementGoalReward,
+                    ActionReason.DungeonFirstPass,
                     ActionReason.TowerFirstPassReward,
                     ActionReason.TowerFloorStarReward,
                     ActionReason.TowerSkipFloorReward,

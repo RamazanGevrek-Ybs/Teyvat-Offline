@@ -378,7 +378,8 @@ final class HomeGameplayRegressionTest {
                     new HashSet<>(),
                     0,
                     new HashMap<>(),
-                    new HashSet<>());
+                    new HashSet<>(),
+                    null);
         }
 
         @Override

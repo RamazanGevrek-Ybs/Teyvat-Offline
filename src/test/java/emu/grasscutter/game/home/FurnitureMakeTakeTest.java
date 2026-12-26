@@ -226,6 +226,7 @@ class FurnitureMakeTakeTest {
                     null,
                     0,
                     null,
+                    null,
                     null);
         }
 

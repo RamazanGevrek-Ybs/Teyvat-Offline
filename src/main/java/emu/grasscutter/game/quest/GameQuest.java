@@ -59,6 +59,9 @@ public class GameQuest {
         this.finishTime = 0;
     }
 
+    /** Whether a step that had started before is being set up again. */
+    private transient boolean rewinding;
+
     public void start() {
         if (!this.getMainQuest().prepareRewardIndexActions(this.questData.getBeginExec())) return;
         this.getOwner().getHangoutManager().beforeQuestStart(this);
@@ -93,7 +96,8 @@ public class GameQuest {
 
         this.notifyQuestListUpdate();
 
-        if (ChapterData.getBeginQuestChapterMap().containsKey(subQuestId)) {
+        // A step that runs again, at every login for instance, does not open its chapter anew.
+        if (!this.rewinding && ChapterData.getBeginQuestChapterMap().containsKey(subQuestId)) {
             this.getOwner()
                     .sendPacket(
                             new PacketChapterStateNotify(
@@ -439,7 +443,12 @@ public class GameQuest {
                     q.clearProgress(notifyDelete);
                 });
         clearProgress(notifyDelete);
-        this.start();
+        this.rewinding = true;
+        try {
+            this.start();
+        } finally {
+            this.rewinding = false;
+        }
         return true;
     }
 

@@ -1,7 +1,9 @@
 package emu.grasscutter.game.dungeons.challenge.factory;
 
 import static emu.grasscutter.game.dungeons.challenge.enums.ChallengeType.CHALLENGE_TRIGGER_IN_TIME;
+import static emu.grasscutter.game.dungeons.challenge.enums.ChallengeType.CHALLENGE_TRIGGER_IN_TIME_FLY;
 
+import emu.grasscutter.data.GameData;
 import emu.grasscutter.game.dungeons.challenge.WorldChallenge;
 import emu.grasscutter.game.dungeons.challenge.enums.ChallengeType;
 import emu.grasscutter.game.dungeons.challenge.trigger.*;
@@ -17,7 +19,10 @@ public class TriggerInTimeChallengeFactoryHandler implements ChallengeFactoryHan
         // ActiveChallenge with 56,201,20,2,201,4
         // open chest in time
         // ActiveChallenge with 666,202,30,7,202,1
-        return challengeType == CHALLENGE_TRIGGER_IN_TIME;
+        // reach the places in time
+        // ActiveChallenge with 666,207,70,4,888,8
+        return challengeType == CHALLENGE_TRIGGER_IN_TIME
+                || challengeType == CHALLENGE_TRIGGER_IN_TIME_FLY;
     }
 
     @Override
@@ -45,8 +50,19 @@ public class TriggerInTimeChallengeFactoryHandler implements ChallengeFactoryHan
                 List.of(timeLimit, triggerCount),
                 timeLimit, // Limit
                 triggerCount, // Goal
-                List.of(
-                        new InTimeTrigger(),
-                        new TriggerGroupTriggerTrigger(Integer.toString(triggerTag))));
+                triggers(challengeId, triggerTag));
+    }
+
+    /** The texts count differently: "Barrels: #2#", "Time: #1#s", but only "Time: #2#s" for places. */
+    private static List<ChallengeTrigger> triggers(int challengeId, int tag) {
+        boolean places =
+                GameData.getDungeonChallengeConfigDataMap().get(challengeId).getChallengeType()
+                        == CHALLENGE_TRIGGER_IN_TIME_FLY;
+        return List.of(
+                new InTimeTrigger(places ? 2 : 1),
+                new TriggerGroupTriggerTrigger(
+                        Integer.toString(tag),
+                        places ? TriggerGroupTriggerTrigger.HIDDEN : 2,
+                        0));
     }
 }

@@ -1,0 +1,13 @@
+// 7.3 CmdId 308
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "TribalReputationInfo.proto";
+
+message GetCityTribalReputationInfoRsp {
+  repeated uint32 taken_total_reward_list = 1;
+  repeated TribalReputationSimpleInfo tribe_info_list = 12;
+  uint32 city_id = 14;
+  int32 retcode = 11;
+}

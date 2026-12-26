@@ -1,0 +1,45 @@
+// 7.3
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message CityReputationInfo {
+  uint32 level = 8;
+  uint32 exp = 10;
+  uint32 total_accept_request_num = 5;
+  uint32 next_refresh_time = 4;
+  repeated uint32 taken_level_reward_list = 14;
+  CityReputationHuntInfo hunt_info = 3;
+  CityReputationQuestInfo quest_info = 6;
+  CityReputationRequestInfo request_info = 11;
+  CityReputationExploreInfo explore_info = 13;
+}
+
+message CityReputationHuntInfo {
+  bool is_open = 6;
+  bool has_reward = 13;
+  uint32 cur_week_finish_num = 1;
+}
+
+message CityReputationQuestInfo {
+  bool is_open = 8;
+  repeated uint32 taken_parent_quest_reward_list = 12;
+  repeated uint32 finished_parent_quest_list = 2;
+}
+
+message CityReputationRequestInfo {
+  message RequestInfo {
+    uint32 request_id = 7;
+    uint32 quest_id = 2;
+    bool is_taken_reward = 10;
+  }
+
+  bool is_open = 14;
+  repeated RequestInfo request_info_list = 13;
+}
+
+message CityReputationExploreInfo {
+  bool is_open = 11;
+  uint32 explore_percent = 8;
+  repeated uint32 taken_explore_reward_list = 10;
+}

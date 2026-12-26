@@ -70,9 +70,34 @@ final class QuestTimeVarTest {
                 2, recorder.types().stream().filter(QUEST_CONTENT_TIME_VAR_GT_EQ::equals).count());
     }
 
+    @Test
+    void aDayConditionWithoutTimerMeansTheFirstTimer() {
+        player.getQuestManager().getMainQuests().put(PARENT_ID, parent);
+        parent.days = java.util.Map.of(0, 1L, 1, 5L);
+        assertTrue(daysPassed(PARENT_ID, 1));
+        assertFalse(daysPassed(PARENT_ID, 2));
+        assertTrue(daysPassed(PARENT_ID, 1, 5));
+        assertFalse(daysPassed(PARENT_ID, 1, 6));
+    }
+
+    private boolean daysPassed(int... param) {
+        var condition =
+                JsonUtils.decode(
+                        "{\"param\":" + java.util.Arrays.toString(param) + "}",
+                        emu.grasscutter.data.excels.quest.QuestData.QuestAcceptCondition.class);
+        return new emu.grasscutter.game.quest.conditions.ConditionTimeVarPassDay()
+                .execute(player, null, condition, "");
+    }
+
     private static final class RecordingMainQuest extends GameMainQuest {
         private int saves;
         private long savedTime;
+        private java.util.Map<Integer, Long> days = java.util.Map.of();
+
+        @Override
+        public long getDaysSinceTimeVar(int index) {
+            return days.getOrDefault(index, -1L);
+        }
 
         private RecordingMainQuest(Player player) {
             super(player, PARENT_ID);

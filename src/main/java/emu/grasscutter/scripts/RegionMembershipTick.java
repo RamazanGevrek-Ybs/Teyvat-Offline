@@ -2,6 +2,8 @@ package emu.grasscutter.scripts;
 
 import static emu.grasscutter.GameConstants.ENTITY_ID_BIT_SHIFT;
 
+import emu.grasscutter.game.player.Player;
+import emu.grasscutter.game.entity.EntityAvatar;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.game.entity.EntityRegion;
 import emu.grasscutter.game.entity.GameEntity;
@@ -130,7 +132,8 @@ public final class RegionMembershipTick {
                                         EntityIdType.toEntityType(targetId >> ENTITY_ID_BIT_SHIFT)
                                                 .getValue())
                                 .setSourceEntityId(region.getId())
-                                .setTargetEntityId(targetId));
+                                .setTargetEntityId(targetId)
+                                .setPlayer(playerOf(manager, targetId)));
             }
 
             // Event callbacks can move or remove an entity; retain the live cleanup check.
@@ -156,10 +159,17 @@ public final class RegionMembershipTick {
                                         EntityIdType.toEntityType(targetId >> ENTITY_ID_BIT_SHIFT)
                                                 .getValue())
                                 .setSourceEntityId(region.getId())
-                                .setTargetEntityId(targetId));
+                                .setTargetEntityId(targetId)
+                                .setPlayer(playerOf(manager, targetId)));
             }
         }
         if (lastPositions != null) rememberAvatarPositions(manager, lastPositions);
+    }
+
+    private static Player playerOf(SceneScriptManager manager, int entityId) {
+        return manager.getScene().getEntityById(entityId) instanceof EntityAvatar avatar
+                ? avatar.getPlayer()
+                : null;
     }
 
     private static void rememberAvatarPositions(

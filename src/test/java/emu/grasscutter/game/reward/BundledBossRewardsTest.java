@@ -40,7 +40,7 @@ final class BundledBossRewardsTest {
         assertFalse(css.contains("boss[type=\"weekly\"]"));
         String identities = css.substring(css.indexOf("/* 身份绑定"), css.indexOf("/* 通用等级奖励"));
         assertEquals(
-                48,
+                51,
                 identities
                         .lines()
                         .filter(line -> line.startsWith("boss[type=\"world\"][tag=\""))
@@ -218,7 +218,7 @@ final class BundledBossRewardsTest {
                                 line.substring(line.indexOf("[tag=\"") + 6, line.indexOf("\"] {")))
                         .distinct()
                         .toList();
-        assertEquals(48, bosses.size());
+        assertEquals(51, bosses.size());
         // Compare CSS coverage to the historical native world-Boss roots.
         var nativeRoots = new java.util.HashMap<String, java.util.List<Integer>>();
         var source =
@@ -283,6 +283,14 @@ final class BundledBossRewardsTest {
                 pureMaterial.rangedLoot().keySet().stream()
                         .allMatch(name -> name.startsWith("grasscutter.loot.world_")));
         assertNotNull(config.rollWorldBoss("精密发条机关", 1, new java.util.Random(71)));
+        // Bosses newer than the native tables: each mapped tag must have its own material and gems.
+        for (String boss :
+                new String[] {
+                    "chimeric_shellspinner", "guardian_blade_of_drifting_snow", "wavebinder"
+                }) {
+            assertTrue(
+                    config.rollWorldBoss(boss, 91, new java.util.Random(71)).size() >= 6, boss);
+        }
 
         var dual =
                 css.resolveIds("boss", Map.of("type", "world", "tag", "maguu_kenki", "level", 45));

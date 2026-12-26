@@ -62,7 +62,7 @@ Last updated: 2026-12-26.
 | --- | --- | --- |
 | ✅ | Teleport Waypoints, Statues of The Seven | |
 | ✅ | Chests | Also under water and in the newer regions. |
-| 🟡 | Cold and weather | Warmth and frost in Snezhnaya, Sheer Cold on Dragonspine and in its domain work. The weather follows the place from Mondstadt to Sumeru; the data has no outlines for the later regions. Snowstorms and being wet do not speed the cold up yet. |
+| 🟡 | Cold and weather | Warmth and frost in Snezhnaya, Sheer Cold on Dragonspine and in its domain work. The weather follows the place from Mondstadt to Sumeru; the data has no outlines for the later regions. Being wet speeds the cold up; snowstorms do not yet, and Snezhnaya only has light snow. |
 | ✅ | Viewpoints | |
 | ✅ | Gliding challenges with rings | |
 | ✅ | Knights of Favonius headquarters | Can be entered; maybe not yet early in the story. |
@@ -84,7 +84,7 @@ the map follows is not tested yet.
 | 🟡 | Adventure Rank, World Level | Ascension Quests up to Adventure Rank 55 finished in the game; the one at Adventure Rank 58 is not tested yet. |
 | 🟡 | Achievements | Quests, regions, waypoints, chests and oculi; other kinds not checked. Ley Line blossoms and the Mondstadt/Liyue chest counts are fixed but not yet tested. |
 | ✅ | Characters above level 90 | Raised to 95 and 100 in the menu. A 5-star character drawn again at C6 brings one Masterless Stella Fortuna, the material for it (tested in the game). |
-| ❌ | City reputation | No levels, requests or bounties. The chat says so. |
+| 🟡 | City reputation | Levels, the rewards for quests and levels, and the residents' requests work in Mondstadt; the other cities use the same code and are not tested. Bounties and exploration are missing. |
 | ❔ | Adventurer Handbook | The domain list works, the rest is not tested. |
 | ❔ | Offerings | |
 
@@ -115,10 +115,10 @@ the map follows is not tested yet.
 | 🟡 | Miliastra Wonderland | See below. |
 | ✅ | Ley Line Outcrops | Both kinds give their rewards. Resin is only taken with `resinUsage` on. |
 | ❔ | Stygian Onslaught | |
-| ✅ | Serenitea Pot | Played on 7.3: entering and leaving (over the map), building and saving outside and in the main house, companions with their Companionship EXP, Realm Currency, the Realm Depot, making and cancelling furnishings, Trust Rank up to 4 with its rewards, and changing the realm to Natlan and Nod-Krai, with building and saving there too. Not tested yet: music, visits by friends, the travelling salesman. Not working yet: Paimon as a companion, gardening. |
+| ✅ | Serenitea Pot | Played on 7.3: entering and leaving (over the map), building and saving outside and in the main house, companions with their Companionship EXP, Realm Currency, the Realm Depot, making and cancelling furnishings, Trust Rank up to 4 with its rewards, and changing the realm to Natlan and Nod-Krai, with building and saving there too. Not tested yet: gardening, music, visits by friends, the travelling salesman. Not working yet: Paimon as a companion. |
 | 🟡 | Hangout Events | All 19 chapters are built in. A server-side test reaches all 102 endings; in the game only the start of Kaeya's chapter is tested. After giving up in the middle, story variables from earlier talks are not sent back to the game. |
 | ❔ | Imaginarium Theater | |
-| 🟡 | Fishing, crafting, forging | Crafting at the benches in Liyue Harbor and Mondstadt is tested in the game with v7.3.0-5. Forging was tested on 7.3. Fishing works: the world quest "Exploding Population" is played to its end on 7.3, with casting, the bite, the pull and the catch at both of its spots. The ordinary spot at Cider Lake works too, up to the catch. Not tested yet: the other ordinary spots, other baits, the fish that return after a while. |
+| 🟡 | Fishing, crafting, forging | Crafting at the benches in Liyue Harbor and Mondstadt is tested in the game with v7.3.0-5. Forging was tested on 7.3. Fishing works: the world quest "Exploding Population" is played to its end on 7.3, with casting, the bite, the pull and the catch at both of its spots. The ordinary spots at Cider Lake and Luhua Pool work too; the game switches to the Traveler for it and back. The data has no spots from Fontaine on. Not tested yet: the other ordinary spots, most baits, the fish that return after a while. |
 
 **Miliastra Wonderland (7.3):**
 - Works in the game: making the Wonderland figure (it stays after a new login), the hall with
@@ -137,6 +137,8 @@ the map follows is not tested yet.
 - 1220 of 2050 domain scenes have no scene scripts and cannot be entered; the chat says why.
 - Of the 300 Artifact, Talent and Weapon levels, 124 are not playable: 28 cannot be entered, 96
   open but have no starter key.
+- The one-time domains give the reward for their first completion. Three of the 36 (dungeons 4061,
+  4063 and 4064) cannot be finished: nothing in the data starts their challenge.
 - Domains opened by a puzzle work. Most others with scripts are not tested yet.
 - When the whole team falls in a domain, the death screen shows the revives left, and Revive,
   Restart and Leave work (tested 2026-12-20).

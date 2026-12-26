@@ -1,4 +1,4 @@
-/* 来源待核验：当前配置尚无逐项原始样本证据；不能据此认定官服奖励。
+/* Checked against TransPointRewardConfigData of the 7.3 client: all 323 points match.
  * 来源边界详见 docs/dev/rewards/source-provenance.md。 */
 
 /* ========================================================================== */

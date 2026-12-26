@@ -276,7 +276,9 @@ public class EntityGadget extends EntityBaseGadget {
                                         EventType.EVENT_GADGET_STATE_CHANGE,
                                         state,
                                         configId)
-                                .setParam3(oldState));
+                                .setParam3(oldState)
+                                // A trigger can wait for one gadget by naming it as the source.
+                                .setEventSource(configId));
     }
 
     /** Replace gadget content even if {@link #buildContent()} already assigned one. */
@@ -599,6 +601,11 @@ public class EntityGadget extends EntityBaseGadget {
             return true;
         }
 
+        if (routeConfig instanceof PointArrayRoute route && !route.isFinished()) {
+            startPointArray(route.remaining(position.clone(), rotation.clone()));
+            return true;
+        }
+
         if (routeConfig instanceof ConfigRoute configRoute
                 && !emu.grasscutter.game.quest.LiyueCloudDungeonSupport.isPlatform(this)
                 && !emu.grasscutter.game.quest.MondstadtStoryQuestSupport.isAmberWaterPlatform(this)
@@ -804,6 +811,102 @@ public class EntityGadget extends EntityBaseGadget {
         }
     }
 
+    /**
+     * Sends the gadget through the points a script chose, from where it is now. The scripts are told
+     * about the points that ask for it.
+     */
+    public synchronized void startPointArray(PointArrayRoute route) {
+        invalidatePlatformRouteRun();
+        var scene = getScene();
+        if (routeConfig instanceof ConfigRoute old) {
+            for (int id : old.getScheduledIndexes()) scene.getScheduler().cancelTask(id);
+            old.getScheduledIndexes().clear();
+        }
+        routeConfig = route;
+        scene.broadcastPacket(new PacketSceneTimeNotify(scene));
+        route.startRoute(scene);
+        scene.broadcastPacket(new PacketPlatformChangeRouteNotify(this));
+        scene.broadcastPacket(new PacketPlatformStartRouteNotify(this));
+        var task = new int[] {-1};
+        task[0] =
+                scene.getScheduler()
+                        .scheduleRepeatingTask(
+                                () -> {
+                                    if (!advancePointArray(route))
+                                        scene.getScheduler().cancelTask(task[0]);
+                                },
+                                1);
+    }
+
+    /** Handles the points reached since the last tick; returns whether the gadget still moves. */
+    synchronized boolean advancePointArray(PointArrayRoute route) {
+        while (routeConfig == route && route.isStarted()) {
+            int elapsed = getScene().getSceneTime() - route.getStartSceneTime();
+            if (elapsed < route.arrivalMillis(route.getNextPoint())) return true;
+            var point = route.pointAt(route.getNextPoint());
+            route.setNextPoint(route.getNextPoint() + 1);
+            position.set(point.getPosition());
+            if (route.turns() && point.getRotation() != null) rotation.set(point.getRotation());
+            // A script may send the gadget on from here, so its way ends before the event.
+            if (route.isFinished()) {
+                route.stopRoute(getScene());
+                // Until then the client takes the gadget for a moving one, and an Electroseelie
+                // does not notice that somebody comes near.
+                getScene().broadcastPacket(new PacketPlatformStopRouteNotify(this));
+            }
+            if (point.isReachEvent()) {
+                // Scripts listen to either of the two; both name the array and the point.
+                getScene()
+                        .getScriptManager()
+                        .callEvent(
+                                new ScriptArgs(
+                                                getGroupId(),
+                                                EventType.EVENT_PLATFORM_REACH_POINT,
+                                                getConfigId(),
+                                                route.getPointArrayId())
+                                        .setParam3(point.getPointId())
+                                        .setEventSource(getConfigId()));
+                emitPlatformArrival(route.getPointArrayId(), point.getPointId());
+            }
+        }
+        return false;
+    }
+
+    /** Where a gadget on its way through a point array is now; otherwise its position. */
+    public synchronized Position currentPlatformPosition() {
+        if (routeConfig instanceof PointArrayRoute route && route.isStarted()) {
+            return route.positionAt(getScene().getSceneTime() - route.getStartSceneTime());
+        }
+        return position.clone();
+    }
+
+    /** Sets a value the abilities of this gadget read, for everybody here and who comes later. */
+    public void setServerGlobalValue(String name, float value) {
+        getGlobalAbilityValues().put(name, value);
+        int hash = emu.grasscutter.utils.Utils.abilityHash(name);
+        synchronized (extraGlobalValues) {
+            extraGlobalValues.put(
+                    hash,
+                    AbilityScalarValueEntryOuterClass.AbilityScalarValueEntry.newBuilder()
+                            .setKey(
+                                    AbilityStringOuterClass.AbilityString.newBuilder()
+                                            .setHash(hash)
+                                            .setStr(name))
+                            .setFloatValue(value)
+                            .build());
+        }
+    }
+
+    /** A value set by a script or an ability, otherwise the one the gadget starts with. */
+    public float getServerGlobalValue(String name) {
+        var value = getGlobalAbilityValues().get(name);
+        if (value != null) return value;
+        var config = configGadget == null ? null : configGadget.getGlobalValue();
+        if (config == null || config.getInitServerGlobalValues() == null) return 0;
+        var initial = config.getInitServerGlobalValues().get(name);
+        return initial == null ? 0 : initial.floatValue();
+    }
+
     private void emitPlatformArrival(int routeId, int pointIndex) {
         getScene()
                 .getScriptManager()
@@ -869,6 +972,8 @@ public class EntityGadget extends EntityBaseGadget {
             configRoute.getScheduledIndexes().clear();
         }
 
+        if (routeConfig instanceof PointArrayRoute) position.set(currentPlatformPosition());
+
         routeConfig.stopRoute(getScene());
         if (PacketOpcodes.PlatformStopRouteNotify > 0) {
             getScene().broadcastPacket(new PacketPlatformStopRouteNotify(this));
@@ -921,7 +1026,9 @@ public class EntityGadget extends EntityBaseGadget {
                                         .setFloatValue(value));
                     });
         }
-        this.extraGlobalValues.values().forEach(info::addSgvDynamicValueMap);
+        synchronized (this.extraGlobalValues) {
+            this.extraGlobalValues.values().forEach(info::addSgvDynamicValueMap);
+        }
         return info;
     }
 

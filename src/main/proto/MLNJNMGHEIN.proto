@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "HHEDHCFPEKM.proto";
+import "KBAFLHAFJMA.proto";
+
+message MLNJNMGHEIN {
+  HHEDHCFPEKM DLMJCBBIJAB = 20000;
+  HHEDHCFPEKM NGOLGGAMAMD = 20001;
+  KBAFLHAFJMA ODBAPCEINAM = 20002;
+  float velocity = 20003;
+}

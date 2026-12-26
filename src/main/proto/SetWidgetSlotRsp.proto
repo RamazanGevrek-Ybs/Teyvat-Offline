@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "WidgetSlotOp.proto";
+import "WidgetSlotTag.proto";
+
+message SetWidgetSlotRsp {
+  repeated WidgetSlotTag tag_list = 4;
+  WidgetSlotOp op = 8;
+  int32 retcode = 7;
+  uint32 material_id = 3;
+}

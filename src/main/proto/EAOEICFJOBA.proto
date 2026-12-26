@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "Uint32Pair.proto";
+
+message EAOEICFJOBA {
+  repeated Uint32Pair BGKNOBGMOIP = 20000;
+  uint32 finish_time = 20001;
+  bool KEHLBIHCOBB = 12;
+}

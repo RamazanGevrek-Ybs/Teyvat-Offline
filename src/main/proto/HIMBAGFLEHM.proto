@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "APNLICDADPC.proto";
+import "FGDPACMHDOO.proto";
+import "GKLJODICHJN.proto";
+
+message HIMBAGFLEHM {
+  repeated APNLICDADPC BFPMGFFNFCL = 20000;
+  repeated FGDPACMHDOO BHLNAGPKJIL = 20001;
+  repeated GKLJODICHJN NCNBEDEPFPM = 20002;
+}

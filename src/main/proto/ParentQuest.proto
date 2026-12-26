@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "CAHLGJBEIIJ.proto";
+import "ChildQuest.proto";
+import "InferencePageInfo.proto";
+import "ParentQuestRandomInfo.proto";
+
+message ParentQuest {
+  map<uint32, uint32> time_var_map = 15;
+  repeated ChildQuest child_quest_list = 1;
+  ParentQuestRandomInfo random_info = 13;
+  repeated InferencePageInfo inference_page_list = 5;
+  repeated CAHLGJBEIIJ GFFBOKNBJLC = 8;
+  // 7.2 IGLPPIEKGMH: first component of the client's parent video-key cache.
+  string video_key_1 = 804;
+  repeated int32 quest_var = 3;
+  // 7.2 MGKAKJNCIEI: second component, also sent in GetParentQuestVideoKeyRsp.
+  string video_key_2 = 1140;
+  uint32 parent_quest_state = 14;
+  uint32 accept_time = 2;
+  bool is_random = 7;
+  bool is_finished = 11;
+  bool _is_focus_mode = 6;
+  bool DDHKDIOKFIF = 9;
+  uint32 quest_var_seq = 4;
+  uint32 parent_quest_id = 10;
+}

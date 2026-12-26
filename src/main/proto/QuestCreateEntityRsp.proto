@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "CreateEntityInfo.proto";
+
+message QuestCreateEntityRsp {
+  CreateEntityInfo entity = 14;
+  uint32 entity_id = 11;
+  bool is_rewind = 2;
+  uint32 quest_id = 10;
+  int32 retcode = 3;
+  uint32 parent_quest_id = 6;
+}

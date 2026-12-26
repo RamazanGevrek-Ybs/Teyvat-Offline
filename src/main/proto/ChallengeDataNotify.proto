@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message ChallengeDataNotify {
+  uint32 value = 12;
+  uint32 param_index = 11;
+  uint32 challenge_index = 5;
+}

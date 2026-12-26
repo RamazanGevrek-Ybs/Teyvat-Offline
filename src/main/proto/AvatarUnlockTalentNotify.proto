@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message AvatarUnlockTalentNotify {
+  uint64 avatar_guid = 7;
+  uint32 talent_id = 13;
+  uint32 entity_id = 5;
+  uint32 skill_depot_id = 8;
+}

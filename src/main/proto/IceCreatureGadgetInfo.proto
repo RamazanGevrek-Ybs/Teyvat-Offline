@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "BPAEPJHBOFM.proto";
+import "ProfilePicture.proto";
+import "Vector.proto";
+
+enum IceCreatureLimitType {
+  ICE_CREATURE_LIMIT_TYPE_NONE = 0;
+  ICE_CREATURE_LIMIT_TYPE_AREA_LIMIT = 1;
+  ICE_CREATURE_LIMIT_TYPE_COST_LIMIT = 2;
+}
+
+message IceCreatureGadgetInfo {
+  uint32 area_id = 20000;
+  fixed32 create_time = 9;
+  string creator_nickname = 3;
+  uint32 like_num = 12;
+  string online_id = 2;
+  uint64 guid = 6;
+  uint32 gadget_id = 10;
+  ProfilePicture creator_profile_picture = 1;
+  uint32 unk_9 = 20001;
+  string xbox_gamertag = 8;
+  uint32 entity_id = 14;
+  uint32 creator_uid = 7;
+  Vector pos = 4;
+  uint32 map_layer_id = 11;
+  IceCreatureGadgetDetail detail = 15;
+  uint32 scene_id = 989;
+  bool is_hidden = 138;
+  bool unk_1401 = 1245;
+}
+
+message IceCreatureGadgetDetail {
+  bytes storage = 20000;
+  BPAEPJHBOFM build_detail = 20001;
+}

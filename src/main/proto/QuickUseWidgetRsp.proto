@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ClientCollectorData.proto";
+import "OneoffGatherPointDetectorData.proto";
+import "SkyCrystalDetectorQuickUseResult.proto";
+import "_ClientDetectorResult.proto";
+
+message QuickUseWidgetRsp {
+  int32 retcode = 4;
+  uint32 material_id = 7;
+  uint32 KHEMKPBBNHC = 12;
+  oneof param {
+    OneoffGatherPointDetectorData detector_data = 15;
+    ClientCollectorData client_collector_data = 10;
+    SkyCrystalDetectorQuickUseResult sky_crystal_detector_quick_use_result = 17587;
+    _ClientDetectorResult client_detector_result = 6380;
+  }
+}

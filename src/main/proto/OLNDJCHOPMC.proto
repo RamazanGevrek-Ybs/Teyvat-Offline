@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+
+message OLNDJCHOPMC {
+  Vector rot = 20000;
+  Vector pos = 20001;
+  uint32 point_id = 20002;
+  uint32 card_id = 20003;
+}

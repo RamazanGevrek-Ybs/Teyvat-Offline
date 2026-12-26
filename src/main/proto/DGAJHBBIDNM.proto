@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "KANFGENDGJN.proto";
+import "PKLACFGBAFA.proto";
+
+message DGAJHBBIDNM {
+  repeated KANFGENDGJN IHPFBPKHHNO = 20000;
+  repeated PKLACFGBAFA CLBFJPDNHCG = 20001;
+  uint32 CDFGMOEHFDP = 20002;
+}

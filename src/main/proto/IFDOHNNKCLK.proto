@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message IFDOHNNKCLK {
+  uint32 best_cost_time = 20000;
+  bool is_open = 20001;
+  bool is_finish = 20002;
+  uint32 level_id = 20003;
+}

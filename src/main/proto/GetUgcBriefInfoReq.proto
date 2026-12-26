@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "UgcType.proto";
+
+message GetUgcBriefInfoReq {
+  UgcType ugc_type = 3; // 7.3 dump (15/6 was DelUgcReq)
+  uint64 ugc_guid = 8; // 7.3 dump
+}

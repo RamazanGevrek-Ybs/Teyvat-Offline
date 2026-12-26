@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message LAHCJMJCHCO {
+  float speed = 20000;
+  bool CEPHDOAPCAD = 20001;
+}

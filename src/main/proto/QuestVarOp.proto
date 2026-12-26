@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message QuestVarOp {
+  int32 value = 12;
+  bool is_add = 4;
+  uint32 index = 5;
+}

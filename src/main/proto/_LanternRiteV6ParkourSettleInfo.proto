@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "GalleryStopReason.proto";
+
+message _LanternRiteV6ParkourSettleInfo {
+  uint32 level_id = 6;
+  uint32 collect_num = 5;
+  bool is_new_record = 8;
+  GalleryStopReason reason = 4;
+  uint32 _max_collect_num = 9;
+  uint32 use_time = 14;
+  uint32 score = 2;
+}

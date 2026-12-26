@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "VisionType.proto";
+import "SceneEntityInfo.proto";
+
+message SceneEntityUpdateNotify {
+  uint32 param = 5;
+  repeated SceneEntityInfo entity_list = 1; // 7.3 dump
+  VisionType appear_type = 13; // 7.3 dump
+}

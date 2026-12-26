@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message _BeyondBattlePassProduct {
+  string upgrade_product_id = 15;
+  string normal_product_id = 3;
+  string NBPELODCADF = 20002;
+}

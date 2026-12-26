@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "AbilityScalarValueEntry.proto";
+import "BPAEPJHBOFM.proto";
+import "IceCreatureGadgetInfo.proto";
+import "Vector.proto";
+
+message IceCreatureBuildReq {
+  IceCreatureLimitType limit_type = 15;
+  Vector pos = 14;
+  repeated AbilityScalarValueEntry global_value_list = 4;
+  uint32 map_layer_id = 9;
+  bool unk_11 = 2;
+  BPAEPJHBOFM build_detail = 1;
+  Vector rot = 3;
+  repeated fixed64 replace_guid_list = 20000;
+  uint32 gadget_id = 6;
+}

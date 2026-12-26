@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "DACMDDCLPNH.proto";
+import "GKOENKALADA.proto";
+import "OEHOLOIDPEF.proto";
+
+message NNGBNNMJABP {
+  repeated GKOENKALADA IMGAIHFOHFJ = 20000;
+  repeated OEHOLOIDPEF ELEPHHGAEMM = 20001;
+  DACMDDCLPNH BPIHKBCGHJA = 20002;
+  uint32 level = 20003;
+  uint32 JKOEGDMOGON = 20004;
+  bool FJKGOLJBKIM = 20005;
+  bool OICODBBMDAO = 20006;
+}

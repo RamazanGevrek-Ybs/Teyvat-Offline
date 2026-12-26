@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "PropChangeReason.proto";
+
+message PlayerPropChangeReasonNotify {
+  uint32 prop_type = 7;
+  PropChangeReason reason = 1;
+  float old_value = 13;
+  float cur_value = 3;
+}

@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "OnlinePlayerInfo.proto";
+
+message ScenePlayerInfo {
+  string name = 9;
+  OnlinePlayerInfo online_player_info = 2;
+  uint32 scene_id = 11;
+  bool is_connected = 5;
+  uint32 peer_id = 14;
+  uint32 uid = 12;
+}

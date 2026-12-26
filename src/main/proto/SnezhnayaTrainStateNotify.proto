@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+
+enum SnezhnayaTrainState {
+  SNEZHNAYA_TRAIN_STATE_NONE = 0;
+  SNEZHNAYA_TRAIN_STATE_RUNNING = 1;
+  SNEZHNAYA_TRAIN_STATE_STOPPED = 2;
+}
+
+message SnezhnayaTrainStateNotify {
+  Vector pos = 20000;
+  uint32 dest_station_id = 20001;
+  repeated uint32 reached_station_list = 20002;
+  uint32 curve_id = 7;
+  uint32 segment = 20003;
+  uint32 source_id = 20004;
+  repeated uint32 station_list = 20005;
+  SnezhnayaTrainState state = 20006;
+}

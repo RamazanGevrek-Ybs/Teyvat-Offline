@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message BHJLAGLDHCO {
+  uint32 finish_time = 20000;
+  bool is_finish = 20001;
+  uint32 BLCPLGCJEBJ = 20002;
+}

@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "AbilityControlBlock.proto";
+import "AbilitySyncStateInfo.proto";
+import "AvatarInfo.proto";
+import "SceneAvatarInfo.proto";
+import "SceneEntityInfo.proto";
+import "SceneWeaponInfo.proto";
+import "ServerBuff.proto";
+
+message SceneTeamAvatar {
+  AbilitySyncStateInfo avatar_ability_info = 7;
+  repeated SceneWeaponInfo tps_weapon_list = 1758;
+  SceneEntityInfo scene_entity_info = 5;
+  AbilitySyncStateInfo weapon_ability_info = 12;
+  repeated ServerBuff server_buff_list = 15;
+  AbilityControlBlock ability_control_block = 3;
+  SceneAvatarInfo scene_avatar_info = 11;
+  AvatarInfo avatar_info = 4;
+  uint32 player_uid = 8;
+  bool is_on_scene = 1022;
+  bool is_reconnect = 14;
+  bool is_player_cur_avatar = 2;
+  uint32 weapon_entity_id = 9;
+  uint32 entity_id = 1;
+  uint32 scene_id = 6;
+  uint64 avatar_guid = 13;
+  uint64 weapon_guid = 10;
+}

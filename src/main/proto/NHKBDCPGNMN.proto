@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "_ActivityAvatarInfo.proto";
+
+message NHKBDCPGNMN {
+  repeated _ActivityAvatarInfo select_avatar_list = 8;
+  uint32 max_score = 11;
+  bool is_open = 6;
+  bool is_finish = 5;
+  uint32 level_id = 15;
+}

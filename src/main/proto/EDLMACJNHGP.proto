@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ProfilePicture.proto";
+
+message EDLMACJNHGP {
+  string _creator_online_id = 2;
+  string _xuid = 6;
+  string psn_id = 20000;
+  ProfilePicture profile_picture = 20001;
+  string nickname = 11;
+  string _xbox_gamertag = 20002;
+  uint32 uid = 8;
+  fixed64 LPGBINFHLJD = 20003;
+}

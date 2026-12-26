@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "_BeyondBattlePassMission.proto";
+import "_BeyondBattlePassProduct.proto";
+import "_BeyondBattlePassSchedule.proto";
+
+message _BeyondBattlePassAllDataNotify {
+  _BeyondBattlePassSchedule cur_schedule = 14;
+  _BeyondBattlePassProduct product_info = 10;
+  repeated _BeyondBattlePassMission mission_list = 7;
+  bool _have_cur_beyond_schedule = 12;
+  uint32 GOKJFDPPOHF = 11;
+}

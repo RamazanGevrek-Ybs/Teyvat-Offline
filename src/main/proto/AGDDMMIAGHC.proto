@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "BGNBJMCFEEM.proto";
+import "SkillCdInfo.proto";
+import "_CurrentPhase.proto";
+import "_TacticReturnToBornPosInfo.proto";
+
+message AGDDMMIAGHC {
+  _CurrentPhase AMEILFAPLBD = 20000;
+  _TacticReturnToBornPosInfo HNIIHEABBNM = 20001;
+  repeated SkillCdInfo PKHBKFNODPI = 20002;
+  repeated SkillCdInfo GJMIADFNGDF = 20003;
+  BGNBJMCFEEM JDFIPNGEHHG = 20004;
+  uint32 AIFNFGFAJOC = 2;
+}

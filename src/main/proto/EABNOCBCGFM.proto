@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "AFCJANIEJKC.proto";
+import "EEEPOOPKBPC.proto";
+
+message EABNOCBCGFM {
+  EEEPOOPKBPC FOHNJKCKKPC = 20000;
+  AFCJANIEJKC EJGAEGAPEBA = 20001;
+  uint32 GEPHOFOGHJC = 20002;
+  uint32 round = 20003;
+  uint32 PHDOCOKGBOF = 20004;
+}

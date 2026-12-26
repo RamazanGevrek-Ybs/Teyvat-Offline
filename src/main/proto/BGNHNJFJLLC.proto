@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message BGNHNJFJLLC {
+  string name = 20000;
+  int32 index = 20001;
+  uint32 AENPIDPILAB = 20002;
+  int32 slot_count = 20003;
+  uint32 config_id = 20004;
+}

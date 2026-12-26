@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message MusicGameSettleReq {
+  uint32 correct_hit = 20000;
+  repeated uint32 OEAHADEGEOA = 20001;
+  uint64 ugc_guid = 20002;
+  bool BPNLLFDJJOL = 20003;
+  uint32 score = 20004;
+  uint32 MECALGKAKJK = 20005;
+  uint32 max_combo = 20006;
+  repeated uint32 KPPICEDHMPN = 20007;
+  float speed = 15;
+  uint32 KDAOEDCLEFG = 20009;
+  bool is_save_score = 20010;
+  bool MAMHOPGFOKD = 20011;
+  uint32 NMPPJPOJFDC = 20012;
+  uint32 music_basic_id = 20013;
+  uint32 combo = 20014;
+  uint32 NGALDEAEBHG = 20015;
+  uint32 FCFNKIDLDHJ = 20016;
+  uint32 GDOMKIHOKCC = 20017;
+}

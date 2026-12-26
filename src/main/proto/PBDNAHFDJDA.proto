@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "JGMPOFADACG.proto";
+
+message PBDNAHFDJDA {
+  repeated JGMPOFADACG JFCGNHPCFED = 20000;
+  repeated uint32 affix_list = 20001;
+  uint32 BFMIKLCCDLD = 20002;
+  uint32 _chess_level_up_id = 20003;
+  uint32 _auto_chess_chess_id = 20004;
+  uint32 index = 20005;
+}

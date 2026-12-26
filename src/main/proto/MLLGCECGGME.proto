@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "BHJLAGLDHCO.proto";
+
+message MLLGCECGGME {
+  repeated BHJLAGLDHCO IOEDAJLIHPC = 6;
+  bool is_open = 4;
+  uint32 KHJHFLNMNPC = 8;
+}

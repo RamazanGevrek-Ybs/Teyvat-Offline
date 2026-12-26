@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "FJFKBKCECBC.proto";
+import "JEOKDCIGCFP.proto";
+import "Vector.proto";
+
+message FollowMoveComp {
+  Vector NGLCFKKJGFJ = 20000;
+  Vector NNPNDCFIAMA = 20001;
+  string JOIIBHLCLIC = 2;
+  FJFKBKCECBC NNCDIEHLEDN = 20002;
+  JEOKDCIGCFP PIOLELFOCLI = 5;
+  uint32 OLEEMFGPPBP = 20003;
+  uint32 OLKCJPFLCGC = 20004;
+  JEOKDCIGCFP follow_type = 6;
+}

@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ResVersionConfig.proto";
+
+message RegionInfo {
+  string resource_url_bak = 12;
+  string gateserver_ip = 1;
+  ResVersionConfig next_res_version_config = 35;
+  string PNMHGJPJPPF = 20000;
+  string handbook_url = 16;
+  string GPLMEKCGBIL = 20001;
+  string client_silence_version_suffix = 27;
+  ResVersionConfig res_version_config = 22;
+  string client_version_suffix = 26;
+  string area_type = 7;
+  string pay_callback_url = 3;
+  string data_url = 9;
+  string bulletin_url = 11;
+  string client_silence_data_md5 = 20;
+  string KJNKNEHJMDA = 20002;
+  string data_url_bak = 13;
+  string privacy_policy_url = 33;
+  string official_community_url = 24;
+  string user_center_url = 30;
+  string NKEJHLNPODC = 20003;
+  string game_biz = 36;
+  string KNPIODMJIID = 20004;
+  string client_data_md5 = 19;
+  string GEHCCAFMAML = 20005;
+  string feedback_url = 10;
+  string BHHDFKBGHIL = 20006;
+  string PEPKNNPODEB = 20007;
+  bytes secret_key = 23;
+  string GEFKKPHEPJE = 20008;
+  string next_resource_url = 34;
+  string IJJPBBCJFKN = 20009;
+  string resource_url = 8;
+  string account_bind_url = 31;
+  string cdkey_url = 32;
+  string LMIPNFIMJNA = 20010;
+  string gateserver_domain_name = 29;
+  uint32 client_silence_data_version = 18;
+  uint32 gateserver_port = 2;
+  bool use_gateserver_domain_name = 28;
+  uint32 client_data_version = 14;
+}

@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message IHPAJHCDDIF {
+  repeated uint32 data_list = 20000;
+  int32 GBFLALGBMFD = 20001;
+  uint32 KPLIBHECJBL = 20002;
+  int32 IJFIIPKODAF = 20003;
+}

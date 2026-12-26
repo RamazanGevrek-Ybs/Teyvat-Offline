@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message WearTpsEquipRsp {
+  int32 retcode = 13;
+  uint64 avatar_guid = 15;
+  repeated uint64 equip_guid_list = 14;
+}

@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message _MapMarkRecord {
+  uint32 score = 20000;
+  float _distance = 20001;
+  uint32 _survey_count = 20002;
+}

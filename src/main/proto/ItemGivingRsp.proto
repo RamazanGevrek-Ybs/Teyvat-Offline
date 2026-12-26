@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message ItemGivingRsp {
+  uint32 giving_id = 8;
+  uint32 giving_group_id = 9;
+  int32 retcode = 4;
+}

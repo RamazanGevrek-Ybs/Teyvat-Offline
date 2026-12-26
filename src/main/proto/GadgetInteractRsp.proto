@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "InterOpType.proto";
+import "InteractType.proto";
+
+message GadgetInteractRsp {
+  int32 retcode = 14;
+  InteractType interact_type = 2;
+  uint32 gadget_entity_id = 15;
+  uint32 CJIPKAIPCIB = 5;
+  uint32 gadget_id = 7;
+  InterOpType op_type = 3;
+}

@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "EPHKKEDNINE.proto";
+import "Uint32Pair.proto";
+
+message KLCNKCBIENB {
+  repeated EPHKKEDNINE CLKEEOEPJGB = 20000;
+  Uint32Pair progress = 20001;
+  uint32 max_hp = 20002;
+  uint32 HOAOJBKJFLE = 20003;
+  uint32 hp = 20004;
+}

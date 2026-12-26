@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "_ActivityAvatarInfo.proto";
+
+message DHPCNLIFCNJ {
+  message DGJFGKJJDAK {
+    repeated _ActivityAvatarInfo avatar_list = 20000;
+    uint32 EKLLGJEHJPA = 3;
+    bool IMEPIKDEFHA = 6;
+    uint32 cost_time = 20001;
+    uint32 difficulty = 20002;
+  }
+  message NFPOBMPOEKA {
+    uint32 avatar_type = 20000;
+    uint32 costume_id = 20001;
+    uint32 avatar_id = 20002;
+  }
+  repeated _ActivityAvatarInfo CKFFOEMBBGD = 20000;
+  repeated _ActivityAvatarInfo KJGGFDABONJ = 20001;
+  DHPCNLIFCNJ.DGJFGKJJDAK MFJAFOAHPDA = 10;
+  repeated DHPCNLIFCNJ.NFPOBMPOEKA CIFCCNMBLFA = 20003;
+  bool is_open = 6;
+  bool DAGLJBFPHEK = 7;
+  bool is_finish = 5;
+  uint32 cost_time = 14;
+  uint32 level_id = 12;
+  uint32 EPDCAEBLLHA = 1;
+}

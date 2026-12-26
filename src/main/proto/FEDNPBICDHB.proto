@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message FEDNPBICDHB {
+  repeated uint64 avatar_guid_list = 20000;
+  repeated uint32 _elite_monster_id_list = 20001;
+  repeated uint32 monster_id_list = 20002;
+  bool is_open = 20003;
+  bool is_finish = 20004;
+  uint32 max_score = 20005;
+  uint32 use_time = 20006;
+  uint32 level_id = 20007;
+}

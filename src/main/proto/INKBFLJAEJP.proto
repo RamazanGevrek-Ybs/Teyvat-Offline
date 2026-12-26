@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "_Vector2Int.proto";
+
+message INKBFLJAEJP {
+  _Vector2Int pos = 2;
+  uint32 uid = 1;
+  uint32 JJFKBJHENLI = 20000;
+  int32 rot = 8;
+  uint32 HDACLIOHBJC = 20001;
+  uint32 PBIOFMENBEA = 20002;
+  uint32 NINOCKACDKO = 20003;
+  uint32 score = 3;
+  uint32 LOKEFCNECID = 20004;
+  uint32 HGFLCHNCDLN = 20005;
+  uint32 KFEHIPLFNMI = 20006;
+  uint32 CFCKHNGAPKE = 20007;
+  uint32 AKAPJEMAJHN = 20008;
+  uint32 index = 4;
+  uint32 AEKEMNLLBAF = 20009;
+}

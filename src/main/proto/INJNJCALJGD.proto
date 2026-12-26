@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message INJNJCALJGD {
+  uint32 CMNDIKJCLOH = 20000;
+  uint32 rotation = 20001;
+  uint32 JLAIKBAJKAG = 20002;
+}

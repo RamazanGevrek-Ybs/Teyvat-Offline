@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "KHFBAMPCPPF.proto";
+import "Uint32Pair.proto";
+
+message _AutochessRecordSocialBrief {
+  KHFBAMPCPPF DNBEJHIILMM = 4;
+  repeated uint32 HDKMGJJKEMA = 20000;
+  Uint32Pair progress = 11;
+  repeated uint32 _artifact_id_list = 5;
+  bool NBCEKJJNAHJ = 3;
+  uint32 hp = 1;
+  uint32 AFDKEOOHHPA = 20002;
+  uint32 timestamp = 15;
+  uint32 HOAOJBKJFLE = 20003;
+  uint32 LKPNNFDCJLF = 20004;
+  uint32 GBAIFJIKOON = 20005;
+  uint32 max_hp = 9;
+  uint32 coin = 7;
+}

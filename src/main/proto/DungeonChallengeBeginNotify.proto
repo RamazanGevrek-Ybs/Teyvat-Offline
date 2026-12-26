@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message DungeonChallengeBeginNotify {
+  repeated uint32 uid_list = 6;
+  repeated uint32 param_list = 3;
+  uint32 father_index = 15;
+  uint32 challenge_index = 9;
+  uint32 group_id = 13;
+  uint32 challenge_id = 2;
+}

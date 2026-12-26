@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "GalleryStopReason.proto";
+
+message _ShortVideoSettleInfo {
+  uint32 level_id = 5;
+  uint32 use_time = 12;
+  GalleryStopReason reason = 4;
+}

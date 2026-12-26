@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "_BeyondBattlePassProduct.proto";
+import "_BeyondBattlePassRewardTag.proto";
+import "_BeyondBattlePassUnlockStatus.proto";
+
+message _BeyondBattlePassSchedule {
+  repeated _BeyondBattlePassRewardTag reward_taken_list = 7;
+  _BeyondBattlePassProduct product_info = 10;
+  bool OEGGIOOLJKJ = 5;
+  bool is_extra_paid_reward_taken = 13;
+  uint32 point = 3;
+  uint32 end_time = 9;
+  uint32 begin_time = 6;
+  uint32 CPNNNCPCOBI = 20000;
+  _BeyondBattlePassUnlockStatus unlock_status = 1;
+  uint32 schedule_id = 12;
+  uint32 GOKJFDPPOHF = 20001;
+  uint32 level = 15;
+}

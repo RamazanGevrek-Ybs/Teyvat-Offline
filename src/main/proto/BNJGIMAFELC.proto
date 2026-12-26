@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+
+message BNJGIMAFELC {
+  Vector pos = 20000;
+  uint32 gadget_id = 20001;
+  uint32 group_id = 20002;
+  uint32 type = 20003;
+  uint32 config_id = 20004;
+}

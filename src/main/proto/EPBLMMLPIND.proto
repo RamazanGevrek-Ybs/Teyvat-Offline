@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+
+message EPBLMMLPIND {
+  Vector rot = 20000;
+  Vector pos = 20001;
+}

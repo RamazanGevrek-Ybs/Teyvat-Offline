@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message PLHLLNIIHFM {
+  string name = 20000;
+  float DAIKCJKFELO = 20001;
+  uint32 FHFLGLCGNGN = 20002;
+  int32 type = 20003;
+  uint32 AENPIDPILAB = 20004;
+  float MBCEBOONOED = 20005;
+  bool JAIKAMEDKOB = 20006;
+  bool LGHFIJLEMJE = 20007;
+  bool is_active = 20008;
+  bool is_show = 20009;
+  bool CDPCEOCEJGK = 20010;
+}

@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message FMNPNEKAICI {
+  uint32 best_score = 20000;
+  bool ODDFFNIOBLN = 20001;
+  bool KLGNBKEEEIE = 20002;
+  uint32 level_id = 20003;
+}

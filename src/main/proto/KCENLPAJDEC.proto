@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message KCENLPAJDEC {
+  uint32 level_id = 20000;
+  bool is_finish = 20001;
+  bool is_open = 20002;
+}

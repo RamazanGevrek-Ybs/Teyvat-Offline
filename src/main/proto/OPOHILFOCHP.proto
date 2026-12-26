@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "OJMLCFIPPAM.proto";
+
+message OPOHILFOCHP {
+  repeated uint32 CNIPLLIJAFD = 20000;
+  repeated OJMLCFIPPAM level_info_list = 20001;
+  uint32 HMJDEIANCKN = 20002;
+  uint32 _win_count = 20003;
+  uint32 IAMHNPDGKNA = 20004;
+}

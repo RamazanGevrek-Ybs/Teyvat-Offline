@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message _MoveTeamRsp {
+  uint32 GCAIFOFDGIC = 2; // 7.3 dump, by struct order
+  uint32 NDCOJDIGMAN = 9; // 7.3 dump, by struct order
+  int32 retcode = 7; // 7.3 dump
+}

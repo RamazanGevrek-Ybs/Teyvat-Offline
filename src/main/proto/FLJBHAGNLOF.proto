@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "NNOLNLHNOIO.proto";
+
+message FLJBHAGNLOF {
+  repeated NNOLNLHNOIO IJNNOEEKODG = 20000;
+  repeated uint32 DFDEJLLNPJF = 20001;
+  repeated uint32 FKCIFOHLLBM = 20002;
+  uint32 CMFBOGELCPE = 20003;
+  uint32 ALAKKGOILIC = 20004;
+}

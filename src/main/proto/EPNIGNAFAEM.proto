@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "CDHMHGIAMGM.proto";
+import "IGMCBGMACEJ.proto";
+import "OFBGCMDEAAL.proto";
+
+message EPNIGNAFAEM {
+  CDHMHGIAMGM basic_info = 20000;
+  IGMCBGMACEJ BPNOIGGADDH = 20001;
+  OFBGCMDEAAL IEOFCILLNLM = 20002;
+  uint32 DNCJDAOOGHF = 20003;
+  uint32 data_version = 20004;
+}

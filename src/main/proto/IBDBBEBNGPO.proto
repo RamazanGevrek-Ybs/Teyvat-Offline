@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "HHEDHCFPEKM.proto";
+
+message IBDBBEBNGPO {
+  HHEDHCFPEKM PCGNFBIFNNB = 20000;
+  HHEDHCFPEKM IJFHPCEKJDH = 20001;
+  string LFECKGLBMGP = 20002;
+  string CFLEPBGPEGF = 20003;
+  uint32 filter_type = 20004;
+  int32 AKLMACPJBEM = 20005;
+  int32 JBKILKNBCGK = 20006;
+  float OLIPGCONBJC = 20007;
+  bool MNOFHALNGKC = 20008;
+  bool JEBIEFDANFN = 20009;
+  uint32 GJLPKGCBJGG = 20010;
+  int32 HPFJNPNFHHD = 20011;
+}

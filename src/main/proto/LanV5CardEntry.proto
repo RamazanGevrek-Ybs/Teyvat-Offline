@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message LanV5CardEntry {
+  uint32 IPHHMCDGGCP = 20000;
+  float MIFLBOMJLLO = 20001;
+  uint32 value = 20002;
+  uint32 id = 20003;
+  float HGHDGAIHIHJ = 20004;
+  float JADCKOMEOGC = 13;
+  bool GDNALHJEFPE = 20005;
+  float rot = 20006;
+}

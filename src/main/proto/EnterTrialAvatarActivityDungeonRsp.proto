@@ -1,0 +1,12 @@
+// 7.2 CmdId 29493
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "Retcode.proto";
+
+message EnterTrialAvatarActivityDungeonRsp {
+  uint32 trial_avatar_index_id = 7;
+  uint32 activity_id = 13;
+  int32 retcode = 4;
+}

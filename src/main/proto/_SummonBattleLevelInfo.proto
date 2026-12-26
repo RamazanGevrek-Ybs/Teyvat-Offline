@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "_ActivityAvatarInfo.proto";
+
+message _SummonBattleLevelInfo {
+  repeated _ActivityAvatarInfo avatar_list = 1;
+  uint32 DEADDOKKEHM = 13;
+  uint32 PHICBDKBDDH = 7;
+}

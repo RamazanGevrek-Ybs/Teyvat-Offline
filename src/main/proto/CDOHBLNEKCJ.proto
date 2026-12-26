@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "DOCGOEBMIOH.proto";
+import "PJFELCMPMKJ.proto";
+
+message CDOHBLNEKCJ {
+  repeated PJFELCMPMKJ GPHLIKMIIKI = 20000;
+  PJFELCMPMKJ GLHMFLEIGFA = 20001;
+  uint32 LLMNLCGAFNF = 20002;
+  uint32 id = 20003;
+  uint32 FLGHAOCLOAJ = 20004;
+  uint32 npc_id = 20005;
+  DOCGOEBMIOH MHHNHHHDGDE = 20006;
+  bool DDEFOMCJOCJ = 20007;
+  bool LKIIDNBEBIM = 20008;
+  uint32 KPDEJEOKNGK = 20009;
+}

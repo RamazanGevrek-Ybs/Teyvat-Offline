@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "GalleryStopReason.proto";
+
+message _RankedMatchShootingSettleInfo {
+  bool is_new_record = 9;
+  GalleryStopReason reason = 4;
+  uint32 item_num = 11;
+  uint32 MOEKEMAHBNN = 15;
+  uint32 level_id = 7;
+  uint32 score = 14;
+}

@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "HHEDHCFPEKM.proto";
+import "PLGPJEHKFNC.proto";
+
+message NCEPICHGNNH {
+  PLGPJEHKFNC CEOFIHMJEOG = 20000;
+  PLGPJEHKFNC EEEPKEKDMPA = 20001;
+  PLGPJEHKFNC IHGMMDAGDOG = 20002;
+  PLGPJEHKFNC GKEJKKGEMIC = 20003;
+  PLGPJEHKFNC BDPPPIJOKHI = 20004;
+  HHEDHCFPEKM offset = 20005;
+  bool GBKNFFKAOCO = 20006;
+  bool LJPHJOMHAIF = 20007;
+  bool MMEJJLFLJAC = 20008;
+  float radius = 20009;
+  float ANNNKHCCJBP = 20010;
+  float height = 20011;
+  int32 JNJNEAAAJOH = 20012;
+  float CKBCDLFPHAI = 20013;
+  float IBCBFHJDDKG = 20014;
+  int32 IFOMHEPKODO = 20015;
+  int32 DGBDAMGEGJM = 20016;
+  float OKOLJKOGKMB = 20017;
+  float width = 20018;
+}

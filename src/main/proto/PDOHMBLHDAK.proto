@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "FJFKBKCECBC.proto";
+
+message PDOHMBLHDAK {
+  string ENOPBNNPDFB = 20000;
+  FJFKBKCECBC MNNMOFNEFEK = 4;
+  string PECGECKPLMF = 20001;
+  uint32 JNLJNHALBOC = 20002;
+  uint32 KKHKMDNENCL = 20003;
+}

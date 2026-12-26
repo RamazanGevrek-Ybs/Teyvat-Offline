@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "MathQuaternion.proto";
+import "OLDIEOFBBML.proto";
+import "Vector.proto";
+
+message MoveComp {
+  MathQuaternion BOGKEFMDADE = 20000;
+  Vector MOFGCKLDPPJ = 20001;
+  repeated OLDIEOFBBML ACOLLKOJOBP = 3;
+  Vector FHFMKBHBEEI = 20002;
+  MathQuaternion KNFKNLCHLMB = 20003;
+  Vector init_pos = 5;
+  Vector FOLGPJCEEML = 20005;
+  uint64 DLPEJGHPIIO = 20006;
+}

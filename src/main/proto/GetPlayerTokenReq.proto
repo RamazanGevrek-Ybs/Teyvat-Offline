@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message GetPlayerTokenReq {
+  string BKIICHHOJAF = 20000;
+  string birthday = 541;
+  string country_code = 10;
+  string account_token = 15;
+  string client_ip_str = 11;
+  string _xbox_gamertag = 1379;
+  string online_id = 3;
+  string GGKODKLBGFD = 20001;
+  string _xuid = 289;
+  string auth_appid = 282;
+  string client_rand_key = 1333;
+  string psn_id = 14;
+  string account_uid = 2;
+  string BIIJMKDGAGI = 20002;
+  string FDCECMCNKGC = 20003;
+  string _gate_ticket = 1694;
+  uint32 lang = 340;
+  uint32 authkey_ver = 1241;
+  uint32 uid = 7;
+  uint32 platform_type = 12;
+  uint32 minors_reg_min_age = 626;
+  uint32 channel_id = 9;
+  uint32 sign_type = 1256;
+  bool is_guest = 13;
+  uint32 account_type = 8;
+  uint32 sub_channel_id = 6;
+  uint32 cloud_client_ip = 1;
+  uint32 key_id = 892;
+}

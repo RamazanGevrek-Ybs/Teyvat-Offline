@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ItemParam.proto";
+
+message _AvatarEscoffierSkillCookRsp {
+  repeated ItemParam item_list = 4;
+  uint32 _last_refresh_time = 13;
+  uint32 _finished_weekly_cook_num = 6;
+  int32 retcode = 2;
+}

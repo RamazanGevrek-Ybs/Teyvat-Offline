@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "DEGDFAOEICK.proto";
+
+message EMOLMHKIMBE {
+  int32 EDPBOKBAICA = 20000;
+  uint32 LFMJFCFHJKF = 20001;
+  DEGDFAOEICK KKFBGJGDAJI = 20002;
+}

@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "DACMDDCLPNH.proto";
+import "PHMCFKLKEDO.proto";
+
+message CGGCKMNCAKO {
+  DACMDDCLPNH KOCIGEHDEPP = 20000;
+  uint32 max_level = 20001;
+  PHMCFKLKEDO state = 20002;
+  uint32 level = 20003;
+  uint32 LIGGJOPGIHJ = 20004;
+}

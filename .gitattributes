@@ -1,0 +1,13 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# bat files should be checked out with CRLF line endings
+*.bat text eol=crlf
+
+# shell scripts should be checked out with LF line endings
+gradlew text eol=lf
+
+# Windows scripts of the release package
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf

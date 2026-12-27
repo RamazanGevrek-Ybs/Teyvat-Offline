@@ -55,6 +55,53 @@ class CombatActionProtocolRegressionTest {
         assertEquals(1f, ability.getAbilitySpecials().getFloat(action.overrideMapKey));
     }
 
+    /** Sent back, the value Kinich's cannon reads filled the gauge it had just emptied. */
+    @Test
+    void readingAValueDoesNotSendItBack() throws Exception {
+        var player = new RecordingPlayer();
+        var owner = new TestEntity(1, null);
+        owner.getGlobalAbilityValues().put("NyxValue", 20f);
+        var ability = ability(owner, player);
+        var action = new AbilityModifierAction();
+        action.globalValueKey = "NyxValue";
+        action.overrideMapKey = "DragonValueCache";
+
+        var handler = new ActionSetGlobalValueToOverrideMap();
+        assertTrue(handler.execute(ability, action, ByteString.EMPTY, owner));
+        assertEquals(20f, ability.getAbilitySpecials().getFloat("DragonValueCache"));
+        assertTrue(player.packets.isEmpty());
+
+        // Only a value the formula changed is news for the client.
+        action.abilityFormula = "DummyThrowSpeed";
+        assertTrue(handler.execute(ability, action, ByteString.EMPTY, owner));
+        assertEquals(1, player.packets.size());
+    }
+
+    /** Yae Miko's towers count each other in the client; an answer set the last one back. */
+    @Test
+    void valuesOfClientGadgetsAreNotSentBack() throws Exception {
+        var scene = allocate(RecordingScene.class);
+        scene.packets = new ArrayList<>();
+        var owner = new TestEntity(1, scene);
+        var tower = allocate(EntityClientGadget.class);
+        tower.setId(2);
+        field(GameEntity.class, tower, "scene", scene);
+        field(GameEntity.class, tower, "globalAbilityValues", new java.util.HashMap<String, Float>());
+        var level = "_ABILITY_FOXTOWER_LEVEL";
+        tower.getGlobalAbilityValues().put(level, 1f);
+        var copy = new AbilityModifierAction();
+        copy.srcTarget = "Self";
+        copy.dstTarget = "Owner";
+        copy.srcKey = level;
+        copy.dstKey = level;
+
+        assertTrue(
+                new ActionCopyGlobalValue()
+                        .execute(ability(owner, null), copy, ByteString.EMPTY, tower));
+        assertEquals(1f, owner.getGlobalAbilityValues().get(level).floatValue());
+        assertTrue(scene.packets.isEmpty());
+    }
+
     @Test
     void casterOriginOwnerFindsTheGadgetsOffFieldSummoner() throws Exception {
         var player = new RecordingPlayer();

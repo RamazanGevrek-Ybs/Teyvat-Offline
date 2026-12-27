@@ -13,7 +13,7 @@ quests, see [story.md](story.md). What changed when is in the [changelog](../CHA
 Only what was really checked gets ✅ or ❌. If you test something marked ❔, please open an issue
 with what you saw.
 
-Last updated: 2026-12-26.
+Last updated: 2026-12-27.
 
 ## Account and menus
 
@@ -115,8 +115,9 @@ the map follows is not tested yet.
 | 🟡 | Miliastra Wonderland | See below. |
 | ✅ | Ley Line Outcrops | Both kinds give their rewards. Resin is only taken with `resinUsage` on. |
 | ❔ | Stygian Onslaught | |
-| ✅ | Serenitea Pot | Played on 7.3: entering and leaving (over the map), building and saving outside and in the main house, companions with their Companionship EXP, Realm Currency, the Realm Depot, making and cancelling furnishings, Trust Rank up to 4 with its rewards, and changing the realm to Natlan and Nod-Krai, with building and saving there too. Not tested yet: gardening, music, visits by friends, the travelling salesman. Not working yet: Paimon as a companion. |
+| ✅ | Serenitea Pot | Played on 7.3: entering and leaving (over the map), building and saving outside and in the main house, companions with their Companionship EXP, Realm Currency, the Realm Depot, making and cancelling furnishings, the Trust Rank rewards up to rank 10, and changing the realm to Natlan and Nod-Krai, with building and saving there too. Gardening works: sowing, sprouts, ripe plants and harvesting. Paimon can be placed as a companion and talks. The travelling salesman sells his goods. The music of the main house can be changed, stays after leaving, and more songs can be unlocked. Not tested yet: clearing a bed, the music outside, visits by friends. |
 | 🟡 | Hangout Events | All 19 chapters are built in. A server-side test reaches all 102 endings; in the game only the start of Kaeya's chapter is tested. After giving up in the middle, story variables from earlier talks are not sent back to the game. |
+| 🟡 | Card game (Genius Invokation TCG) | Diona's four lessons, the first duel against Sucrose and duels against opponents in the world are won in the game, also with autoplay. Missing: own decks (every duel uses the starting deck), card shop, rewards, card levels, invitation duels, weekly guests, duels between players. Some opponents have no rules yet. |
 | ❔ | Imaginarium Theater | |
 | 🟡 | Fishing, crafting, forging | Crafting at the benches in Liyue Harbor and Mondstadt is tested in the game with v7.3.0-5. Forging was tested on 7.3. Fishing works: the world quest "Exploding Population" is played to its end on 7.3, with casting, the bite, the pull and the catch at both of its spots. The ordinary spots at Cider Lake and Luhua Pool work too; the game switches to the Traveler for it and back. The data has no spots from Fontaine on. Not tested yet: the other ordinary spots, most baits, the fish that return after a while. |
 

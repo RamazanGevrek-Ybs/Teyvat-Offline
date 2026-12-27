@@ -15,5 +15,6 @@ public class HandlerNpcTalkReq extends PacketHandler {
         session.getPlayer().getTalkManager().triggerTalkAction(req.getTalkId(), npcEntityId);
         session.send(
                 new PacketNpcTalkRsp(req.getNpcEntityId(), req.getTalkId(), req.getEntityId()));
+        emu.grasscutter.game.gcg.GcgSystem.onTalk(session.getPlayer(), req.getTalkId());
     }
 }

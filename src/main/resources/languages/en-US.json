@@ -491,6 +491,9 @@
     "debug": {
       "description": "Useful debugging commands for developers."
     },
+    "cards": {
+      "description": "Card game: \"cards auto on\" lets the server play your cards."
+    },
     "barrier": {
       "description": "Remove or restore the starter-region barrier for an online player."
     },

@@ -4,6 +4,7 @@ import com.google.protobuf.ByteString;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction;
 import emu.grasscutter.game.ability.Ability;
+import emu.grasscutter.game.entity.EntityClientGadget;
 import emu.grasscutter.game.entity.GameEntity;
 
 @AbilityAction(AbilityModifierAction.Type.CopyGlobalValue)
@@ -41,6 +42,9 @@ public final class ActionCopyGlobalValue extends AbilityActionHandler {
         // Apply the new global value.
         destination.getGlobalAbilityValues().put(action.dstKey, value);
         destination.onAbilityValueUpdate();
+
+        // What a client gadget holds is known better by the client, see ActionSetGlobalValue.
+        if (source instanceof EntityClientGadget) return true;
 
         // Send a value update packet.
         notifyGlobalValue(ability, destination, action.dstKey, value);

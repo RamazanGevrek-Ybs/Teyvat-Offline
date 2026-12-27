@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "HomeLimitedShop.proto";
+
+message HomeLimitedShopGoodsListRsp {
+  HomeLimitedShop shop = 5;
+  int32 retcode = 4;
+}

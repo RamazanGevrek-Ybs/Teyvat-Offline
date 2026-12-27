@@ -48,6 +48,7 @@ on PC and on Android. These parts are not complete yet:
 | Domains | Many newer ones are not playable, among them 124 of the 300 Artifact, Talent and Weapon levels. |
 | Spiral Abyss | Only the first chamber is tested. |
 | Battle Pass, achievements | Many missions and achievements do not count yet. |
+| Card game | Lessons and duels work, also with autoplay; no own decks, card shop or rewards yet. |
 | Miliastra Wonderland | Figure, hall and merchant work; levels do not. |
 
 Everything in detail, with what is tested and what is not: [docs/status.md](docs/status.md).
@@ -189,6 +190,11 @@ remain with the distribution.
 This server continues **AstaPS** by MeChen618 and its contributors, which is based on the original
 **Grasscutter**; reference projects were **LunaGC** and **HunkyMeow**. Protocol definitions are
 sourced from **Shizuki♡**.
+
+The rules and cards of the card game come from **genius-invokation** by Piovium Labs and its
+contributors, under the GNU AGPL v3 or later (packages `@gi-tcg/core` and `@gi-tcg/data`). They run
+in the V8 engine through **Javet** (Apache License 2.0). How `rules.js` is built, with a list of
+everything inside, is in [tools/card-game-rules](tools/card-game-rules/README.md).
 
 The client patch, [hk4e-patch-universal](https://github.com/propanisen/hk4e-patch-universal),
 continues work by [capyb2222](https://github.com/capyb2222/animegamepatch),

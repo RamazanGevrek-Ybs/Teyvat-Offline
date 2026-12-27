@@ -2,6 +2,7 @@ package emu.grasscutter.server.packet.recv;
 
 import emu.grasscutter.data.GameData;
 import emu.grasscutter.game.inventory.GameItem;
+import emu.grasscutter.game.inventory.InventoryAddResult;
 import emu.grasscutter.game.inventory.InventoryGrantBuilder;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.props.ActionReason;
@@ -52,10 +53,19 @@ public class HandlerGetHomeLevelUpRewardReq extends PacketHandler {
                 session.send(new PacketGetHomeLevelUpRewardRsp(level, Retcode.RET_FAIL));
                 return;
             }
-            if (!player.getInventory()
-                    .addItems(rewards, ActionReason.GetHomeLevelupReward)
-                    .allAccepted()) {
-                session.send(new PacketGetHomeLevelUpRewardRsp(level, Retcode.RET_FAIL));
+            var receipt =
+                    player.getInventory().addItems(rewards, ActionReason.GetHomeLevelupReward);
+            if (!receipt.allAccepted()) {
+                boolean full =
+                        receipt.entries().stream()
+                                .anyMatch(
+                                        entry ->
+                                                entry.status()
+                                                        == InventoryAddResult.Status.CAPACITY_FULL);
+                session.send(
+                        new PacketGetHomeLevelUpRewardRsp(
+                                level,
+                                full ? Retcode.RET_PACK_EXCEED_MAX_WEIGHT : Retcode.RET_FAIL));
                 return;
             }
 

@@ -66,6 +66,27 @@ public class HomeworldDefaultSaveData {
                 value = "persistentFurnitures",
                 alternate = {"persistentFurnitureList", "GJGNLIINBGB", "MLIODLGDFHJ"})
         List<HomeFurniture> persistentFurnitures;
+
+        /** Where the travelling salesman may stand. */
+        List<DjinnPlace> weekendDjinnInfoList;
+    }
+
+    /** The first place for the travelling salesman, or null. */
+    public DjinnPlace getSalesmanPlace() {
+        if (homeBlockLists == null) return null;
+        return homeBlockLists.stream()
+                .filter(block -> block.getWeekendDjinnInfoList() != null)
+                .flatMap(block -> block.getWeekendDjinnInfoList().stream())
+                .filter(place -> place.getPos() != null)
+                .findFirst()
+                .orElse(null);
+    }
+
+    @Data
+    @FieldDefaults(level = AccessLevel.PRIVATE)
+    public static class DjinnPlace {
+        Position pos;
+        Position rot;
     }
 
     @Data

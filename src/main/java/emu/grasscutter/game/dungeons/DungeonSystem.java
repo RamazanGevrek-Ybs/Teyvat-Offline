@@ -312,7 +312,7 @@ public final class DungeonSystem extends BaseGameSystem {
         exitDungeon(player, null, null);
     }
 
-    private java.util.concurrent.Future<?> exitDungeon(
+    public java.util.concurrent.Future<?> exitDungeon(
             Player player, Integer entryScene, Position entryPos) {
         Scene scene = player.getScene();
 

@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "HomeLimitedShopGoods.proto";
+
+message HomeLimitedShopBuyGoodsReq {
+  HomeLimitedShopGoods goods = 14;
+  uint32 buy_count = 6;
+}

@@ -35,8 +35,23 @@ public final class TalkConfigData extends GameResource {
             alternate = {"_nextTalks"})
     private List<Integer> nextTalks;
 
+    private List<Condition> beginCond;
+
+    /** The quest steps this talk waits for. */
+    private transient List<Integer> steps = List.of();
+
     @Override
     public void onLoad() {
+        if (this.beginCond != null) {
+            this.steps =
+                    this.beginCond.stream()
+                            .filter(cond -> "QUEST_COND_STATE_EQUAL".equals(cond.type))
+                            .map(cond -> cond.param[0])
+                            .filter(step -> step.matches("\\d{1,9}"))
+                            .map(Integer::parseInt)
+                            .toList();
+            this.beginCond = null;
+        }
         this.finishExec =
                 this.finishExec == null
                         ? List.of()
@@ -47,6 +62,11 @@ public final class TalkConfigData extends GameResource {
             this.questId =
                     Integer.parseInt(id.length() < 5 ? "0" : id.substring(0, id.length() - 2));
         }
+    }
+
+    private static class Condition {
+        private String type;
+        private String[] param;
     }
 
     @Data

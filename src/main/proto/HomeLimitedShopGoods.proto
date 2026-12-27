@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ItemParam.proto";
+
+message HomeLimitedShopGoods {
+  repeated ItemParam cost_item_list = 11;
+  ItemParam goods_item = 13;
+  uint32 goods_id = 9;
+  uint32 bought_num = 6;
+  // 4 and 5 have the same field names in the client as 4 and 14 of ShopGoods.
+  uint32 disable_type = 4;
+  uint32 buy_limit = 5;
+}

@@ -140,6 +140,11 @@ dependencies {
     // Lua script engine library.
     implementation 'org.luaj:luaj-jse:3.0.1'
 
+    // Script engine (V8) for the rules of the card game (src/main/resources/gcg/rules.js).
+    implementation 'com.caoccao.javet:javet:6.0.5'
+    implementation 'com.caoccao.javet:javet-v8-linux-x86_64:6.0.5'
+    implementation 'com.caoccao.javet:javet-v8-windows-x86_64:6.0.5'
+
     // Java HTTP server library.
     implementation 'io.javalin:javalin:7.3.0'
     // Java WebSocket server & client library.

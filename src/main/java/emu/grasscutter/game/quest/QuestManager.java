@@ -1077,33 +1077,15 @@ public final class QuestManager extends BasePlayerManager {
             }
             val acceptCond = questData.getAcceptCond();
             acceptProgressLists.putIfAbsent(questData.getId(), new int[acceptCond.size()]);
-            for (int i = 0; i < acceptCond.size(); i++) {
-                val condition = acceptCond.get(i);
-                // Quest-state conditions are live gates. An earlier NOT_EQUAL
-                // may become false before the other prerequisite finishes. Global
-                // variables are read the same way: a variable that is never set keeps
-                // its default, so no event would ever report it (the Chasm step 7104430
-                // waits for 7104405 to still be 0).
-                boolean liveQuestState =
-                        isLiveAcceptCondition(condition.getType())
-                                || ConditionMainCoopStart.continuesFromSavePoint(condition);
-                if (condition.getType() == condType || liveQuestState) {
-                    boolean result =
-                            questSystem.triggerCondition(
-                                    owner, questData, condition, paramStr, params);
-                    int[] progress = acceptProgressLists.get(questData.getId());
-                    if (liveQuestState) {
-                        QuestProgress.recordCurrent(progress, i, result);
-                    } else {
-                        QuestProgress.recordMatch(progress, i, result);
-                    }
-                }
-            }
-
             boolean shouldAccept =
-                    LogicType.calculate(
-                            questData.getAcceptCondComb(),
-                            acceptProgressLists.get(questData.getId()));
+                    meetsAcceptConditions(
+                            questSystem,
+                            owner,
+                            questData,
+                            acceptProgressLists.get(questData.getId()),
+                            condType,
+                            paramStr,
+                            params);
             if (this.loggedQuests.contains(questData.getId())) {
                 Grasscutter.getLogger()
                         .debug(
@@ -1139,10 +1121,46 @@ public final class QuestManager extends BasePlayerManager {
         LiyueDainsleifEntrySupport.onConditionEvent(this, condType, params);
     }
 
+    /** Takes over what an event says about the conditions of a quest, and whether it starts now. */
+    static boolean meetsAcceptConditions(
+            QuestSystem system,
+            Player owner,
+            QuestData questData,
+            int[] progress,
+            QuestCond condType,
+            String paramStr,
+            int... params) {
+        val acceptCond = questData.getAcceptCond();
+        for (int i = 0; i < acceptCond.size(); i++) {
+            val condition = acceptCond.get(i);
+            // Quest-state conditions are live gates. An earlier NOT_EQUAL
+            // may become false before the other prerequisite finishes. Global
+            // variables are read the same way: a variable that is never set keeps
+            // its default, so no event would ever report it (the Chasm step 7104430
+            // waits for 7104405 to still be 0).
+            boolean liveQuestState =
+                    isLiveAcceptCondition(condition.getType())
+                            || ConditionMainCoopStart.continuesFromSavePoint(condition);
+            if (condition.getType() == condType || liveQuestState) {
+                boolean result =
+                        system.triggerCondition(
+                                owner, questData, condition, paramStr, params);
+                                if (liveQuestState) {
+                    QuestProgress.recordCurrent(progress, i, result);
+                } else {
+                    QuestProgress.recordMatch(progress, i, result);
+                }
+            }
+        }
+        return LogicType.calculate(questData.getAcceptCondComb(), progress);
+    }
+
     /** Conditions read from the player's current state rather than from the event. */
     static boolean isLiveAcceptCondition(QuestCond type) {
         return type == QuestCond.QUEST_COND_STATE_EQUAL
                 || type == QuestCond.QUEST_COND_STATE_NOT_EQUAL
+                // A rank reached long ago is not reported again either.
+                || type == QuestCond.QUEST_COND_PLAYER_LEVEL_EQUAL_GREATER
                 || type == QuestCond.QUEST_COND_QUEST_GLOBAL_VAR_EQUAL
                 || type == QuestCond.QUEST_COND_QUEST_GLOBAL_VAR_GREATER
                 || type == QuestCond.QUEST_COND_QUEST_GLOBAL_VAR_LESS

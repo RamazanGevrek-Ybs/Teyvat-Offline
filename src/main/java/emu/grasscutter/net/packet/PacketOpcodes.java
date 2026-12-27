@@ -549,7 +549,7 @@ public final class PacketOpcodes {
     // public static final int BGKGECKFKOA = 3006;
     public static final int InstableSprayGalleryInfoNotify = 3922; // 7.1: 7115
     public static final int BounceConjuringSettleNotify = 0; // 7.2 CmdId unknown (7.1: 23073)
-    // public static final int GCGGameBriefDataNotify = 2790; // 7.3 (not yet verified in game)
+    public static final int GCGGameBriefDataNotify = 2790; // 7.3 (not yet verified in game)
     // public static final int OAHPBMPCGHG = -165;
     // public static final int FJAAIPIEIOJ = -166;
     public static final int BattlePassMissionUpdateNotify = 3483; // 7.1: 7080
@@ -594,7 +594,7 @@ public final class PacketOpcodes {
     public static final int PlayerEnterDungeonReq = 26399; // 7.1: 20931
     // public static final int DFMBODMPEJH = -181;
     public static final int _LanV6CardSetFavoriteReq = 22590; // 7.1: 27440
-    // public static final int GCGDSChangeDeckNameReq = 6436; // 7.3 (not yet verified in game)
+    public static final int GCGDSChangeDeckNameReq = 6436; // 7.3 (not yet verified in game)
     // public static final int FHNEICPMMBL = -183;
     // public static final int KOFAKOBPNKP = 1013;
     public static final int GCGInviteGuestBattleRsp = 6462; // 7.1: 20235
@@ -1315,7 +1315,7 @@ public final class PacketOpcodes {
     public static final int EvtAnimatorParameterNotify = 27418; // 7.1: 28555
     public static final int HomeFishFarmingInfoNotify = 8885; // 7.1: 2148
     public static final int OpActivityUpdateNotify = 26719; // 7.1: 9674
-    // public static final int GCGAskDuelRsp = 21064; // 7.3 (not yet verified in game)
+    public static final int GCGAskDuelRsp = 21064; // 7.3 (not yet verified in game)
     public static final int _SeekerDetectorDataNotify = 2081; // 7.1: 20875
     public static final int MailChangeNotify = 8908; // 7.1: 23925
     // public static final int BMEOCPEIBHG = 24525;
@@ -1544,7 +1544,7 @@ public final class PacketOpcodes {
     // public static final int DLOMILCFHPB = -536;
     public static final int ChooseCurAvatarTeamRsp = 21023; // 7.1: 29488
     public static final int GCGStartChallengeByCheckRewardRsp = 25286; // 7.1: 4269
-    // public static final int GCGDSDeckSaveReq = 4166; // 7.3 (not yet verified in game)
+    public static final int GCGDSDeckSaveReq = 4166; // 7.3 (not yet verified in game)
     // public static final int _TakeAquariumTaskRewardRsp = 29330; // 7.3 (not yet verified in game)
     // public static final int CEOEBCGEIKF = 25751;
     public static final int SceneEntityDrownReq = 5203; // 7.1: 2178
@@ -1822,10 +1822,10 @@ public final class PacketOpcodes {
     public static final int ChessPickCardNotify = 0; // 7.2 CmdId unknown (7.1: 1515)
     public static final int InstableSprayLevelFinishNotify = 0; // 7.2 CmdId unknown (7.1: 25466)
     public static final int HomeAvtarAllFinishRewardNotify = 27980; // 7.3 dump-verified (number only, no proto yet)
-    // public static final int GCGDSDeckSaveRsp = 27949; // 7.3 (not yet verified in game)
+    public static final int GCGDSDeckSaveRsp = 27949; // 7.3 (not yet verified in game)
     public static final int QuestUpdateQuestTimeVarNotify = 7568; // 7.3 (not yet verified in game)
     // public static final int LHOBLEHEMLB = 3362;
-    // public static final int GCGDSCardNumChangeNotify = 5333; // 7.3 (not yet verified in game)
+    public static final int GCGDSCardNumChangeNotify = 5333; // 7.3 (not yet verified in game)
     public static final int PlantFlowerEditFlowerCombinationReq =
             0; // 7.2 CmdId unknown (7.1: 27553)
     public static final int RogueDiaryCoinAddNotify = 0; // 7.2 CmdId unknown (7.1: 26917)
@@ -1931,7 +1931,7 @@ public final class PacketOpcodes {
     public static final int BrickBreakerSettleNotify = 0; // 7.2 CmdId unknown (7.1: 8393)
     public static final int _SetWidgetSettingRsp = 4390; // 7.1: 23887
     public static final int _WispCageTakeRewardRsp = 24138; // 7.3 dump-verified (number only, no proto yet)
-    // public static final int GCGDSDeckUpdateNotify = 23226; // 7.3 (not yet verified in game)
+    public static final int GCGDSDeckUpdateNotify = 23226; // 7.3 (not yet verified in game)
     public static final int TakeReunionMissionRewardRsp = 4712; // 7.1: 24710
     public static final int VintageMarketFinishStorePlayRsp = 0; // 7.2 CmdId unknown (7.1: 21705)
     // public static final int BPNPPHFDKMN = -680;
@@ -2030,7 +2030,7 @@ public final class PacketOpcodes {
     // public static final int CLDFFMNGPGI = -718;
     public static final int WatcherEventTypeNotify = 5505; // 7.1: 8155
     public static final int _ExchangeItemRsp = 0; // 7.2 CmdId unknown (7.1: 1160)
-    // public static final int GCGDSDataNotify = 29595; // 7.3 (not yet verified in game)
+    public static final int GCGDSDataNotify = 29595; // 7.3 (not yet verified in game)
     public static final int QuestDestroyEntityRsp = 2136; // 7.1: 23804
     public static final int TowerBriefDataNotify = 2214; // 7.1: 7704
     public static final int ItemGivingRsp = 26402; // 7.1: 6261
@@ -2552,6 +2552,27 @@ public final class PacketOpcodes {
     public static final int PlayerCookArgsReq = 22608; // 7.1: 4694
     public static final int HomeLimitedShopInfoChangeNotify = 28324; // 7.1: 3323
     public static final int GCGOperationReq = 7881; // 7.1: 28526
+    public static final int GCGStartChallengeReq = 2453; // 7.3 (not yet verified in game)
+    public static final int GCGAskDuelReq = 23412; // 7.3, seen in game
+    public static final int GCGDuelPrepareReq = 22077; // 7.3, seen in game
+    public static final int GCGInitFinishReq = 5004; // 7.3 (not yet verified in game)
+    public static final int GCGInitFinishRsp = 21001; // 7.3 (not yet verified in game)
+    public static final int GCGOperationRsp = 871; // 7.3 (not yet verified in game)
+    public static final int GCGDuelPrepareRsp = 3459; // 7.3 (not yet verified in game)
+    public static final int GCGBackToDuelReq = 28667; // 7.3 (not yet verified in game)
+    public static final int GCGStartChallengeByCheckRewardReq = 27880; // 7.3 (not yet verified in game)
+    public static final int GCGDSCardProficiencyNotify = 3699; // 7.3 (not yet verified in game)
+    public static final int GCGDSDeleteDeckReq = 29946; // 7.3 (not yet verified in game)
+    public static final int GCGDSChangeCurDeckReq = 1585; // 7.3 (not yet verified in game)
+    public static final int GCGDSChangeCardBackReq = 24214; // 7.3 (not yet verified in game)
+    public static final int GCGDSChangeCardFaceReq = 22715; // 7.3 (not yet verified in game)
+    public static final int GCGDSChangeCardFaceRsp = 2062; // 7.3 (not yet verified in game)
+    public static final int GCGDSChangeFieldReq = 27457; // 7.3 (not yet verified in game)
+    public static final int GCGDSCardBackUnlockNotify = 4830; // 7.3 (not yet verified in game)
+    public static final int GCGDSFieldUnlockNotify = 2933; // 7.3 (not yet verified in game)
+    public static final int GCGGrowthLevelTakeRewardReq = 6272; // 7.3 (not yet verified in game)
+    public static final int GCGGrowthLevelTakeRewardRsp = 21638; // 7.3 (not yet verified in game)
+    public static final int GCGLevelChallengeDeleteNotify = 21211; // 7.3 (not yet verified in game)
     // public static final int PFBOLCHBFBL = -904;
     public static final int PlayerQuitFromMpNotify = 2718; // 7.1: 20318
     // public static final int OOFHPJAFEFC = -905;
@@ -2837,6 +2858,7 @@ public final class PacketOpcodes {
     public static final int SalvageEscortSettleNotify = 0; // 7.2 CmdId unknown (7.1: 28358)
     public static final int DungeonEntryInfoRsp = 22635; // 7.1: 9782
     // public static final int IOGCAMIBAJD = -986;
+    public static final int HomeLimitedShopGoodsListReq = 20576; // 7.3 (named dump; seen in game)
     public static final int HomeLimitedShopGoodsListRsp = 21652; // 7.1: 7013
     // public static final int BMPEKCMBIAI = -987;
     public static final int _QuestFocusModeNotify = 2854; // 7.1: 28334
@@ -2967,7 +2989,7 @@ public final class PacketOpcodes {
     // public static final int MEDIAICHPDL = -1038;
     public static final int ChannellerSlabLoopDungeonTakeFirstPassRewardRsp =
             0; // 7.2 CmdId unknown (7.1: 8009)
-    // public static final int GCGDSChangeDeckNameRsp = 1117; // 7.3 (not yet verified in game)
+    public static final int GCGDSChangeDeckNameRsp = 1117; // 7.3 (not yet verified in game)
     public static final int ChannellerSlabLoopDungeonTakeFirstPassRewardReq =
             0; // 7.2 CmdId unknown (7.1: 4222)
     public static final int SetPlayerNameRsp = 22888; // 7.1: 20824

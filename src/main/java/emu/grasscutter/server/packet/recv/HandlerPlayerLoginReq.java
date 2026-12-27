@@ -23,6 +23,7 @@ public class HandlerPlayerLoginReq extends PacketHandler {
             return;
         }
 
+        session.setLanguage(emu.grasscutter.game.gcg.GcgAutoButton.languageOf(payload));
         Player player = session.getPlayer();
         var intro = GAME_OPTIONS.newAccountIntro;
         boolean freshAccount = player.getAvatars().getAvatarCount() == 0;

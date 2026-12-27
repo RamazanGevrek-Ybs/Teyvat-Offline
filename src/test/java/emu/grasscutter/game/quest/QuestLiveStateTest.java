@@ -1,5 +1,6 @@
 package emu.grasscutter.game.quest;
 
+import static emu.grasscutter.game.quest.enums.QuestCond.*;
 import static emu.grasscutter.game.quest.enums.QuestContent.QUEST_CONTENT_COMPLETE_TALK;
 import static emu.grasscutter.game.quest.enums.QuestState.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -9,6 +10,8 @@ import emu.grasscutter.ServerResourceFixture;
 import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.excels.quest.QuestData;
 import emu.grasscutter.game.player.Player;
+import emu.grasscutter.game.props.PlayerProperty;
+import emu.grasscutter.game.quest.enums.QuestCond;
 import java.util.HashMap;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -82,6 +85,61 @@ class QuestLiveStateTest {
             if (previous == null) GameData.getQuestDataMap().remove(1404417);
             else GameData.getQuestDataMap().put(1404417, previous);
         }
+    }
+
+    /**
+     * "Come Try Genius Invokation TCG!" needs a finished quest and Adventure Rank 32. Both can lie
+     * far in the past when the quest is added to the server.
+     */
+    @Test
+    void aRankReachedLongAgoCountsForANewQuest() throws ReflectiveOperationException {
+        var player = new Player();
+        var parent = loadParent(player);
+        parent.setOwner(player);
+        player.getQuestManager().getMainQuests().put(14044, parent);
+        var doneData =
+                GSON.fromJson(
+                        "{subId:1404417,mainId:14044,finishCond:[],failCond:[]}", QuestData.class);
+        var previous = GameData.getQuestDataMap().put(1404417, doneData);
+        try {
+            var done = new GameQuest(parent, doneData);
+            done.setState(QUEST_STATE_FINISHED);
+            parent.getChildQuests().put(1404417, done);
+            var cards =
+                    GSON.fromJson(
+                            """
+                            {"subId":7066501,"mainId":70665,"acceptCondComb":"LOGIC_AND","acceptCond":[
+                              {"type":"QUEST_COND_STATE_EQUAL","param":[1404417,3]},
+                              {"type":"QUEST_COND_PLAYER_LEVEL_EQUAL_GREATER","param":[32]}]}
+                            """,
+                            QuestData.class);
+            // The login only reports the finished quest again.
+            assertTrue(startsAtRank(player, cards, 52, QUEST_COND_STATE_EQUAL, 1404417, 3));
+            assertTrue(startsAtRank(player, cards, 32, QUEST_COND_STATE_EQUAL, 1404417, 3));
+            assertFalse(startsAtRank(player, cards, 31, QUEST_COND_STATE_EQUAL, 1404417, 3));
+            // Everybody else gets it with the rank.
+            assertTrue(
+                    startsAtRank(player, cards, 32, QUEST_COND_PLAYER_LEVEL_EQUAL_GREATER, 32));
+            done.setState(QUEST_STATE_UNFINISHED);
+            assertFalse(
+                    startsAtRank(player, cards, 52, QUEST_COND_PLAYER_LEVEL_EQUAL_GREATER, 52));
+        } finally {
+            if (previous == null) GameData.getQuestDataMap().remove(1404417);
+            else GameData.getQuestDataMap().put(1404417, previous);
+        }
+    }
+
+    private static boolean startsAtRank(
+            Player player, QuestData quest, int rank, QuestCond event, int... params) {
+        player.getProperties().put(PlayerProperty.PROP_PLAYER_LEVEL.getId(), rank);
+        return QuestManager.meetsAcceptConditions(
+                new QuestSystem(null),
+                player,
+                quest,
+                new int[quest.getAcceptCond().size()],
+                event,
+                "",
+                params);
     }
 
     private static GameMainQuest loadParent(Player player) throws ReflectiveOperationException {

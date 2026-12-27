@@ -23,6 +23,7 @@ it as a service and updating it. The short version is in the [README](../README.
 | | |
 | --- | --- |
 | Java | **Java 21** to run, **JDK 21** to build. |
+| System | Linux or Windows. The card game needs a 64-bit Intel or AMD processor (x86-64). |
 | MongoDB | Community Server, running before the server starts. |
 | Resources | The resource pack from [Grasscutter-Resource](https://github.com/propanisen/Grasscutter-Resource), in `resources/` next to the jar. |
 | Game client | The anime game, version 7.3.0 (`GenshinImpact.exe`), with a client patch (see below). |
@@ -297,20 +298,21 @@ official download server. The app itself is built with
 
 To fill the folder, use `mirror.py` from Grasscutter-Android's
 [server-mirror](https://github.com/propanisen/Grasscutter-Android/tree/main/server-mirror) folder
-(Python 3 and adb, Linux, Windows or macOS):
+(Python 3, Linux, Windows or macOS):
 
 ```sh
 cd Grasscutter-Android/server-mirror
 python3 mirror.py --to /opt/gc-mirror
 ```
 
-- It guides you through everything: it asks for the device (a phone over USB or Waydroid), shows
-  how to turn on USB debugging or starts Waydroid, and offers to start the game.
-- It asks which voice languages the mirror gets, copies the game data (about 1.3 GB) from the
-  device because that part cannot be downloaded, then copies or downloads graphics, audio and
-  videos. At the end it writes the values the region file needs.
-- **Install the official game on the device first**, in the version you want. **Always pick
-  "Full Resources"** in its download menu. No root is needed.
+- It guides you through everything. First it asks where the game data (about 1.3 GB) comes from,
+  because that part cannot be downloaded: the folder of the Windows game 7.3.0 is enough (not tested
+  on a phone yet), or a phone over USB or Waydroid with the official game (both need adb).
+- It asks which voice languages the mirror gets, then copies or downloads graphics, audio and
+  videos. At the end it writes the region file `OSRELAndroid7.3.0.json`: copy it into the server's
+  folder `data/version/7.3.0`.
+- With a phone or Waydroid, **install the official game there first**, in the version you want, and
+  **always pick "Full Resources"** in its download menu. No root is needed.
 - Details and all options: [server-mirror/README.md](https://github.com/propanisen/Grasscutter-Android/blob/main/server-mirror/README.md).
 
 #### Windows hotfix data
@@ -500,6 +502,8 @@ deleted once no 7.2.0 phone is left.
 In-game commands start with `/`; in the server console the `/` is left out. `help` lists commands,
 `help <command> [subcommand...]` shows syntax and aliases. The console supports Tab completion and
 shows the matching syntax for invalid arguments.
+
+`cards auto on` lets the server play your cards in the card game, `cards auto off` gives them back.
 
 Player selectors: `@UID`, `username@`, or `username@UID`. Account management is console-only.
 

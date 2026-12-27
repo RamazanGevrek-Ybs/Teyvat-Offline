@@ -17,6 +17,7 @@ import emu.grasscutter.data.excels.activity.ActivityWatcherData;
 import emu.grasscutter.data.excels.avatar.*;
 import emu.grasscutter.data.excels.codex.*;
 import emu.grasscutter.data.excels.dungeon.*;
+import emu.grasscutter.data.excels.gcg.*;
 import emu.grasscutter.data.excels.giving.GivingData;
 import emu.grasscutter.data.excels.giving.GivingGroupData;
 import emu.grasscutter.data.excels.monster.MonsterCurveData;
@@ -385,6 +386,46 @@ public final class GameData {
 
     @Getter
     private static final Int2ObjectMap<HomeWorldPlantData> homeWorldPlantDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<HomeWorldLimitShopData> homeWorldLimitShopDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<GcgCardData> gcgCardDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<GcgCharData> gcgCharDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<GcgDeckData> gcgDeckDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<GcgGameData> gcgGameDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<GcgGameGroupData> gcgGameGroupDataMap =
+            new Int2ObjectLinkedOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<GcgQuestLevelData> gcgQuestLevelDataMap =
+            new Int2ObjectLinkedOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<GcgSkillData> gcgSkillDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<GcgWorldLevelData> gcgWorldLevelDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<HomeWorldLeastShopData> homeWorldLeastShopDataMap =
             new Int2ObjectOpenHashMap<>();
 
     @Getter

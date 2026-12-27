@@ -8,9 +8,41 @@ This repository starts with v7.3.0-13, together with v7.2.0-31.3, the last relea
 7.2.0. The other releases and the history before are in
 [Grasscutter-old](https://github.com/propanisen/Grasscutter-old).
 
-## Unreleased
+## v7.3.0-15 (2026-12-27)
+
+> [!IMPORTANT]
+> **This release needs the current resource pack** (`Server/card_game_lessons.json` is new,
+> `Server/world_quest_starts.json` changed).
+> Run `./ServerUpdate.sh` (Windows: `ServerUpdate.cmd`) in the server folder: it updates the jar,
+> the start scripts, `data/` and a resource pack cloned with git. **A resource pack from a zip has
+> to be replaced by hand.** Coming from v7.3.0-7 or older: see
+> [Updating](docs/setup.md#updating).
+
+### Highlights
+- **The card game can be played:** Diona's lessons, the first duels of its quest and duels against
+  opponents in the world, with the rules and cards up to 7.3.0.
+- **Autoplay:** a button on the card table lets the server play your cards.
+- Kinich, Yae Miko and Alhaitham: wrong gauge, tower level and number of hits fixed.
+- The travelling salesman of the Serenitea Pot sells his goods.
 
 ### Added
+- **Card game.** The quest "Come Try Genius Invokation TCG!" starts from Adventure Rank 32, once the
+  Prologue is finished. Diona's four lessons with all her explanations, the first duel against
+  Sucrose and the duel against an opponent in the world are won in the game. After the quest step
+  with the card case, opponents in the world offer a duel.
+- The opponents play by themselves, some stronger than others: weakest in the quest, strongest in the
+  boss duels. How well each one plays is this server's own choice; the game data does not say it.
+- **Autoplay** in the card game: click the text at the lower left of the table, or press T, or L3 on
+  a controller. The same turns it off again. It stays on for the next duels until you log out, and is
+  not offered in Diona's lessons and the first duel against Sucrose. `/cards auto on` and
+  `/cards auto off` do the same. The text is in 14 languages. (tested in the game in German with
+  mouse, keyboard and controller; the other languages are not tested)
+- Still missing in the card game: building your own deck (every duel uses the starting deck), the
+  card shop, rewards, card levels, invitation duels, weekly guests and duels between players. Some
+  opponents cannot be played, because their characters have no rules yet. The game shows "It is
+  still your turn" also when the opponent's turn begins.
+- The card game runs on Linux and Windows with a 64-bit Intel or AMD processor. On other systems the
+  rest of the server is meant to work as before. (not tested)
 - The travelling salesman of the Serenitea Pot sells his goods. In the original he only comes at the
   weekend; here he stays all week and brings new goods every Monday. (tested in the game)
 
@@ -22,6 +54,8 @@ This repository starts with v7.3.0-13, together with v7.2.0-31.3, the last relea
 - **Alhaitham:** his Elemental Burst deals all its hits: 4 without mirrors, 8 with two mirrors.
   (issue #4, tested in the game)
 - Opening the travelling salesman's shop hung the game, because the server did not answer.
+- A trust rank reward that does not fit into the full furnishing storage says so instead of
+  "Unknown error". (not tested in the game yet)
 - The travelling salesman stood inside Tubby. He has his own place in each realm now. (tested
   in one realm)
 

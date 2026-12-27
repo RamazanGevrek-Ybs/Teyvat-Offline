@@ -38,6 +38,9 @@ public class GameSession implements GameSessionManager.KcpChannel {
         return manualCutscenes.consume(cutsceneId);
     }
 
+    /** The number the client uses for its language, 0 if it named none. */
+    @Getter @Setter private int language;
+
     @Getter private long encryptSeed = Crypto.ENCRYPT_SEED;
     private byte[] encryptKey = Crypto.ENCRYPT_KEY;
 

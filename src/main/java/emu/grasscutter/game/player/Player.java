@@ -1782,6 +1782,7 @@ public class Player implements PlayerHook, FieldFetch {
         SheerCold.onTick(this);
         SnezhnayaFrigid.onTick(this);
         AreaWeather.onTick(this);
+        emu.grasscutter.game.gcg.GcgSystem.onTick(this);
 
         // Settles an Arlecchino burst whose damage frame never arrived - a cast that hit
         // nothing sends no AttackResult, so nothing else would ever clear the debt.
@@ -2205,6 +2206,7 @@ public class Player implements PlayerHook, FieldFetch {
         session.send(new PacketCodexDataFullNotify(this));
         session.send(new PacketPushTipsAllDataNotify(PushTipsManager.of(this).states()));
         session.send(new PacketAllWidgetDataNotify(this));
+        emu.grasscutter.game.gcg.GcgSystem.onLogin(this);
 
         this.achievements.onLogin(this);
 
@@ -2293,6 +2295,7 @@ public class Player implements PlayerHook, FieldFetch {
             // Static per-player combat state (and the repeating tasks some of it drives) would
             // otherwise keep this player and their world reachable after they leave.
             PlayerRuntimeStateCleanup.clear(this);
+            emu.grasscutter.game.gcg.GcgSystem.onLogout(this);
 
             // Leaving the dungeon (trial team, TPS traveler) must not keep the player in the world:
             // a world left behind keeps ticking and sending to the closed session forever.

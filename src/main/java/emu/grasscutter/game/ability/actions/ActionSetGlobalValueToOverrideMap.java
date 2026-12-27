@@ -46,7 +46,8 @@ public final class ActionSetGlobalValueToOverrideMap extends AbilityActionHandle
         // Most actions name no formula at all. Reading it as one threw before the override map was
         // ever written, so every ability that came through here - Xilonen's and Citlali's bullets,
         // Mavuika's motorcycle - lost the value it was setting, not just the formula.
-        if ("DummyThrowSpeed".equals(abilityFormula)) {
+        boolean changed = "DummyThrowSpeed".equals(abilityFormula);
+        if (changed) {
             globalValue =
                     Float.valueOf(
                             globalValue.floatValue()
@@ -57,6 +58,9 @@ public final class ActionSetGlobalValueToOverrideMap extends AbilityActionHandle
         entity.getGlobalAbilityValues().put(globalValueKey, globalValue);
         ability.getAbilitySpecials().put(action.overrideMapKey, globalValue.floatValue());
         entity.onAbilityValueUpdate();
+        // The action only reads the value. Sent back, it undoes what the client did in between:
+        // Kinich's cannon reads his full gauge and empties it, and the old value filled it again.
+        if (!changed) return true;
         // A team member who is not on the field has no scene (Columbina's E sets values on her
         // while she is off-field); tell the ability's own player instead of throwing.
         var scene = entity.getScene();

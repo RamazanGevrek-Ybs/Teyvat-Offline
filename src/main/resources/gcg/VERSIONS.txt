@@ -1,0 +1,19 @@
+ajv 8.21.0 MIT
+arkregex 0.0.15 MIT
+@ark/schema 0.56.9 MIT
+arktype 2.2.10 MIT
+@ark/util 0.56.9 MIT
+@bufbuild/protobuf 2.17.0 (Apache-2.0 AND BSD-3-Clause)
+core-js 3.52.0 MIT
+fast-deep-equal 3.1.5 MIT
+fast-text-encoding 1.0.6 Apache-2.0
+fast-uri 3.1.9 BSD-3-Clause
+@gi-tcg/core 0.23.0 None
+@gi-tcg/data 0.23.0 None
+@gi-tcg/gts-runtime 0.8.1 Apache-2.0
+@gi-tcg/typings 0.23.0 None
+@gi-tcg/utils 0.23.0 None
+immer 11.2.26 MIT
+json-schema-traverse 1.0.0 MIT
+remeda 2.62.4 MIT
+require-from-string 2.0.2 MIT

@@ -48,6 +48,7 @@ be bought right in the wish screen with Primogems or Genesis Crystals.
 | What | Official game | Here | Setting |
 | --- | --- | --- | --- |
 | Artifacts | Only from domains, bosses and chests. | The general store (shop 1004) sells 5-star pieces of every artifact set for 20,000 Mora each, with random substats. | |
+| Travelling salesman in the Serenitea Pot | Only at the weekend. | All week, with new goods every Monday at 04:00. | |
 
 ## Menus and pages
 
@@ -57,6 +58,13 @@ be bought right in the wish screen with Primogems or Genesis Crystals.
 | Feedback button | official support page | This server's own `/feedback` page. | `dispatch.feedbackUrl` |
 | Community button | HoYoLAB | This project on GitHub. | `dispatch.communityUrl` |
 | Watermark | none | `Grasscutter 7.3.0 \| UID: <uid>` in the bottom right corner. | |
+
+## Card game
+
+| What | Official game | Here | Setting |
+| --- | --- | --- | --- |
+| Autoplay | Not available. | A button on the table (T, or L3 on a controller) lets the server play your cards. Not in Diona's lessons and the first duel against Sucrose. | |
+| Strength of the opponents | Set per opponent. | Chosen by this server: weakest in the quest, strongest in the boss duels. | |
 
 ## Achievements
 

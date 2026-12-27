@@ -89,6 +89,10 @@ public final class ActionSetGlobalValue extends AbilityActionHandler {
             target.setConvertToHpDebt(computedValue > 0f);
         }
 
+        // A client gadget lives in the client, which has long worked on when the answer arrives: Yae
+        // Miko's third Sesshou Sakura counted the other two and was then set back to level 1.
+        if (target instanceof EntityClientGadget) return true;
+
         // Team abilities run against a pseudo-entity that is in no scene, so this fired four
         // NPEs on every single login before the guard.
         if (!AbilityManager.isServerOwnedChain()) {

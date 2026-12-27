@@ -1,0 +1,1235 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ItemParam.proto";
+import "ProfilePicture.proto";
+import "Uint32Pair.proto";
+import "GCGPlayCardCostInfo.proto";
+
+// Every message of the card game except the event modes. The numbers are those of client 7.3.0;
+// the client carries no names for some fields, which are marked until they were seen in a duel.
+
+message GCGStartChallengeReq {
+  uint32 level_id = 10;
+  uint32 config_id = 5;
+  GCGLevelType level_type = 3;
+}
+
+message GCGStartChallengeRsp {
+  GCGLevelType level_type = 2;
+  int32 retcode = 6;
+  uint32 config_id = 3;
+  uint32 level_id = 8;
+}
+
+message GCGStartChallengeByCheckRewardReq {
+  GCGLevelType level_type = 5;
+  uint32 config_id = 2;
+  uint32 level_id = 6;
+}
+
+message GCGStartChallengeByCheckRewardRsp {
+  int32 retcode = 15;
+  uint32 level_id = 8;
+  uint32 config_id = 3;
+  GCGLevelType level_type = 13;
+}
+
+message GCGGameBriefDataNotify {
+  GCGGameBriefData gcg_brief_data = 7;
+  bool is_new_game = 11;
+}
+
+message GCGGameBriefData {
+  repeated GCGPlayerBriefData player_brief_list = 5;
+  GCGGameBusinessType business_type = 7;
+  uint32 platform_type = 11;
+  uint32 game_uid = 8;
+  uint32 game_id = 9;
+  uint32 verify_code = 1;
+}
+
+message GCGPlayerBriefData {
+  repeated uint32 card_id_list = 8;
+  map<uint32, uint32> card_face_map = 6;
+  ProfilePicture profile_picture = 12;
+  string online_id = 14;
+  string xbox_gamertag = 4;
+  string psn_id = 10;
+  string nick_name = 1;
+  uint32 uid = 13;
+  uint32 controller_id = 5;
+}
+
+message GCGAskDuelRsp {
+  GCGDuel duel = 10;
+  int32 retcode = 3;
+}
+
+message GCGDuel {
+  repeated GCGControllerShowInfo show_info_list = 12;
+  repeated GCGDuelChallenge challenge_list = 370;
+  repeated GCGPlayerField field_list = 1;
+  repeated GCGPlayerField history_field_list = 877;
+  repeated GCGPVEIntention intention_list = 11;
+  repeated uint32 card_id_list = 4;
+  repeated uint32 forbid_finish_challenge_list = 1945;
+  repeated GCGOpTimer op_timer_list = 960;
+  repeated GCGCard history_card_list = 1314;
+  repeated GCGMessagePack history_msg_pack_list = 1772;
+  repeated GCGCard card_list = 15;
+  repeated GCGGlobalVariable global_variable_list = 53;
+  GCGCostReviseInfo cost_revise = 3;
+  GCGPhase phase = 2;
+  uint32 cur_controller_id = 13;
+  uint32 game_id = 7;
+  uint32 round = 6;
+  GCGGameBusinessType business_type = 9;
+  uint32 server_seq = 10;
+  uint32 operation_seq = 5; // name not yet verified in game
+  uint32 controller_id = 14;
+}
+
+message GCGControllerShowInfo {
+  string nick_name = 2;
+  string psn_id = 8;
+  string xbox_gamertag = 6;
+  string online_id = 12;
+  ProfilePicture profile_picture = 9;
+  uint32 controller_id = 3;
+}
+
+message GCGDuelChallenge {
+  uint32 cur_progress = 3;
+  uint32 total_progress = 1;
+  uint32 challenge_id = 12;
+}
+
+message GCGPlayerField {
+  repeated GCGWaitingCharacter waiting_list = 11;
+  map<uint32, GCGZone> modify_zone_map = 8;
+  repeated GCGDiceSideType dice_side_list = 2;
+  GCGZone on_stage_zone = 5;
+  GCGZone assist_zone = 1;
+  GCGZone summon_zone = 6;
+  GCGZone hand_zone = 10;
+  GCGZone character_zone = 12;
+  uint32 deck_card_num = 15;
+  uint32 on_stage_character_guid = 9;
+  bool is_passed = 4;
+  bool is_legend_used = 1656;
+  uint32 card_back_show_id = 7; // name not yet verified in game
+  uint32 dice_count = 3;
+  uint32 field_show_id = 13; // name not yet verified in game
+  uint32 refresh_count = 1361;
+  uint32 controller_id = 14;
+}
+
+message GCGWaitingCharacter {
+  uint32 cond_count = 10;
+  uint32 card_id = 11;
+}
+
+message GCGZone {
+  repeated uint32 card_list = 6;
+}
+
+message GCGPVEIntention {
+  repeated uint32 skill_id_list = 12;
+  uint32 card_guid = 4;
+}
+
+message GCGOpTimer {
+  uint32 controller_id = 4;
+  fixed64 begin_time = 10;
+  fixed64 time_stamp = 3;
+}
+
+message GCGCard {
+  repeated uint32 skill_id_list = 15;
+  repeated GCGSkillLimitsInfo skill_limits_list = 4;
+  repeated uint32 tag_list = 1;
+  repeated GCGToken token_list = 10;
+  uint32 controller_id = 6;
+  uint32 guid = 11;
+  uint32 face_type = 8;
+  bool is_show = 14;
+  uint32 id = 13;
+}
+
+message GCGSkillLimitsInfo {
+  repeated GCGLimitsInfo limits_list = 8;
+  uint32 skill_id = 9;
+}
+
+message GCGLimitsInfo {
+  uint32 limit_value = 7;
+  uint32 limit_type = 9;
+}
+
+message GCGToken {
+  uint32 value = 2;
+  uint32 key = 1;
+}
+
+message GCGMessagePack {
+  repeated GCGMessage msg_list = 2;
+  uint32 action_trans_id = 9;
+  GCGActionType action_type = 3;
+  uint32 controller_id = 10;
+}
+
+message GCGMessage {
+  oneof message {
+    GCGMsgTokenChange token_change = 14;
+    GCGMsgPhaseChange phase_change = 8;
+    GCGMsgAddCards add_cards = 2;
+    GCGMsgRemoveCards remove_cards = 15;
+    GCGMsgSelectOnStage select_on_stage = 11;
+    GCGMsgDiceRoll dice_roll = 10;
+    GCGMsgDiceReroll dice_reroll = 13;
+    GCGMsgPass pass = 7;
+    GCGMsgCharDie char_die = 5;
+    GCGMsgSkillResult skill_result = 6;
+    GCGMsgCostDice cost_dice = 9;
+    GCGMsgAddDice add_dice = 12;
+    GCGMsgMoveCard move_card = 1;
+    GCGMsgUseSkill use_skill = 3;
+    GCGMsgNewCard new_card = 1236;
+    GCGMsgUpdateController update_controller = 470;
+    GCGMsgModifyAdd modify_add = 278;
+    GCGMsgModifyRemove modify_remove = 788;
+    GCGMsgUseSkillEnd use_skill_end = 1615;
+    GCGMsgDuelDataChange duel_data_change = 387;
+    GCGMsgClientPerform client_perform = 544;
+    GCGMsgGameOver game_over = 109;
+    GCGMsgOpTimer op_timer = 401;
+    GCGMsgWaitingListChange waiting_list_change = 351;
+    GCGMsgCardUpdate card_update = 1463;
+    GCGMsgSelectOnStageByEffect select_on_stage_by_effect = 2044;
+    GCGMsgCostRevise cost_revise = 1962;
+    GCGMsgPhaseContinue phase_continue = 1944;
+    GCGMsgPVEIntentionInfo pve_intention_info = 2016;
+    GCGMsgPVEIntentionChange pve_intention_change = 382;
+    GCGMsgSkillLimitsChange skill_limits_change = 1828;
+    GCGMsgNoDamageSkillResult no_damage_skill_result = 521;
+    GCGMsgReactionBegin reaction_begin = 1006;
+    GCGMsgReactionEnd reaction_end = 1172;
+    GCGMsgUseLegend use_legend = 1877;
+    GCGMsgCardHenshin card_henshin = 2046;
+    GCGMsgZoneShuffle zone_shuffle = 1436;
+    GCGMsgTransferCardToOpponent transfer_card_to_opponent = 1425;
+    GCGMsgDiscoverEnd discover_end = 1826;
+    GCGMsgBustCards bust_cards = 487;
+    GCGMsgChangeCharacterIndex change_character_index = 1138;
+    GCGMsgFieldUpdate field_update = 1961;
+    GCGMsgElementMasteryChange element_mastery_change = 636;
+    GCGMsgDiscoverRefreshCount discover_refresh_count = 908;
+    GCGMsgDiscoverRefresh discover_refresh = 551;
+    GCGMsgBreakUp break_up = 790;
+    GCGMsgReplaceChar replace_char = 135;
+    GCGMsgAddAttachmentCard add_attachment_card = 216;
+    GCGMsgGlobalVariableChange global_variable_change = 587;
+  }
+}
+
+message GCGMsgTokenChange {
+  uint32 before = 12;
+  GCGReason reason = 2;
+  uint32 after = 1;
+  uint32 token_type = 4;
+  uint32 card_guid = 7;
+}
+
+message GCGMsgPhaseChange {
+  repeated Uint32Pair allow_controller_list = 6;
+  GCGPhaseDetail detail = 13;
+  GCGPhaseType before_phase = 8;
+  GCGPhaseType after_phase = 11;
+}
+
+message GCGPhaseDetail {
+  oneof detail {
+    GCGDiscover discover = 1;
+  }
+}
+
+message GCGDiscover {
+  repeated uint32 guid_list = 9;
+  bool is_can_refresh = 13;
+  bool is_continue = 3;
+  uint32 extra_info = 12;
+}
+
+message GCGMsgAddCards {
+  repeated uint32 card_guid_list = 11;
+  uint32 controller_id = 4;
+  GCGZoneType zone = 8;
+  GCGReason reason = 14;
+  uint32 pos = 12;
+}
+
+message GCGMsgRemoveCards {
+  repeated uint32 card_guid_list = 7;
+  GCGReason reason = 11;
+  GCGZoneType zone = 14;
+  uint32 controller_id = 10;
+}
+
+message GCGMsgSelectOnStage {
+  GCGReason reason = 9;
+  uint32 controller_id = 5;
+  uint32 card_guid = 12;
+}
+
+message GCGMsgDiceRoll {
+  repeated GCGDiceSideType dice_side_list = 12;
+  uint32 controller_id = 7;
+  uint32 dice_num = 5;
+}
+
+message GCGMsgDiceReroll {
+  repeated GCGDiceSideType dice_side_list = 8;
+  repeated uint32 select_dice_index_list = 1;
+  uint32 controller_id = 11;
+}
+
+message GCGMsgPass {
+  uint32 controller_id = 13;
+}
+
+message GCGMsgCharDie {
+  uint32 card_guid = 5;
+  uint32 controller_id = 2;
+}
+
+message GCGMsgSkillResult {
+  repeated GCGDamageDetail detail_list = 10;
+  uint32 skill_id = 6;
+  uint32 before_hp = 8;
+  uint32 damage = 4;
+  uint32 src_card_guid = 7; // name not yet verified in game
+  uint32 effect_element = 11; // name not yet verified in game
+  uint32 result_seq = 14; // name not yet verified in game
+  uint32 last_hp = 15; // name not yet verified in game
+  uint32 flag = 5; // name not yet verified in game
+  uint32 from_result_seq = 12; // name not yet verified in game
+  uint32 target_card_guid = 3;
+}
+
+message GCGDamageDetail {
+  uint32 skill_id = 3;
+  uint32 card_guid = 12;
+}
+
+message GCGMsgCostDice {
+  repeated uint32 select_dice_index_list = 9;
+  GCGReason reason = 3;
+  uint32 controller_id = 2;
+}
+
+message GCGMsgAddDice {
+  map<uint32, GCGDiceSideType> before_dice_map = 1;
+  map<uint32, GCGDiceSideType> dice_map = 7;
+  uint32 controller_id = 3;
+  GCGReason reason = 13;
+  int32 change_count = 11;
+}
+
+message GCGMsgMoveCard {
+  repeated uint32 card_guid_list = 2;
+  repeated uint32 fail_guid_list = 9;
+  uint32 controller_id = 12;
+  GCGZoneType from = 6;
+  GCGZoneType to = 15;
+  GCGReason reason = 3;
+}
+
+message GCGMsgUseSkill {
+  uint32 skill_id = 15;
+  uint32 card_guid = 1;
+}
+
+message GCGMsgNewCard {
+  GCGCard card = 12;
+}
+
+message GCGMsgUpdateController {
+  repeated Uint32Pair allow_controller_list = 14;
+}
+
+message GCGMsgModifyAdd {
+  repeated uint32 card_guid_list = 6;
+  GCGReason reason = 9;
+  uint32 controller_id = 3;
+  uint32 owner_card_guid = 15;
+  uint32 pos = 4;
+}
+
+message GCGMsgModifyRemove {
+  repeated uint32 card_guid_list = 1;
+  uint32 owner_card_guid = 6;
+  GCGReason reason = 8;
+  uint32 controller_id = 7;
+}
+
+message GCGMsgUseSkillEnd {
+  uint32 card_guid = 2;
+  uint32 skill_id = 6;
+}
+
+message GCGMsgDuelDataChange {
+  uint32 round = 9;
+}
+
+message GCGMsgClientPerform {
+  repeated uint32 param_list = 15;
+  GCGClientPerformType perform_type = 14;
+}
+
+message GCGMsgGameOver {
+  uint32 win_controller_id = 3;
+  GCGEndReason end_reason = 11;
+}
+
+message GCGMsgOpTimer {
+  fixed64 begin_time = 14;
+  fixed64 time_stamp = 3;
+  uint32 controller_id = 13;
+  GCGPhaseType phase = 15;
+}
+
+message GCGMsgWaitingListChange {
+  uint32 cur_index = 4;
+  uint32 controller_id = 1;
+}
+
+message GCGMsgCardUpdate {
+  GCGCard card = 8;
+}
+
+message GCGMsgSelectOnStageByEffect {
+  uint32 controller_id = 8;
+  uint32 skill_id = 10;
+  uint32 card_guid = 2;
+}
+
+message GCGMsgCostRevise {
+  GCGCostReviseInfo cost_revise = 6;
+  uint32 controller_id = 14;
+}
+
+message GCGCostReviseInfo {
+  repeated Uint32Pair reboot_dice_side_list = 7;
+  repeated GCGPlayCardCostInfo play_card_cost_list = 5;
+  repeated GCGSelectOnStageCostInfo select_on_stage_cost_list = 15;
+  repeated GCGAttackCostInfo attack_cost_list = 1;
+  repeated uint32 can_use_skill_id_list = 13;
+  repeated uint32 can_use_hand_card_id_list = 10;
+  repeated GCGVehicleCostInfo vehicle_cost_list = 8;
+  bool is_can_attack = 3;
+}
+
+message GCGSelectOnStageCostInfo {
+  repeated Uint32Pair cost_list = 8;
+  uint32 card_guid = 11;
+}
+
+message GCGAttackCostInfo {
+  repeated Uint32Pair cost_list = 7;
+  uint32 skill_id = 10;
+}
+
+message GCGVehicleCostInfo {
+  repeated Uint32Pair cost_list = 2;
+  uint32 skill_id = 14;
+}
+
+message GCGMsgPhaseContinue {
+}
+
+message GCGMsgPVEIntentionInfo {
+  map<uint32, GCGMsgPVEIntention> intention_map = 9;
+}
+
+message GCGMsgPVEIntention {
+  repeated uint32 skill_id_list = 11;
+  uint32 card_guid = 2;
+}
+
+message GCGMsgPVEIntentionChange {
+  repeated GCGMsgPVEIntention change_intention_list = 11;
+  GCGIntentionChangeType change_type = 2;
+}
+
+message GCGMsgSkillLimitsChange {
+  repeated GCGCardSkillLimitsInfo card_limits_change_list = 6;
+  GCGReason reason = 13;
+  uint32 controller_id = 12;
+}
+
+message GCGCardSkillLimitsInfo {
+  repeated GCGSkillLimitsInfo skill_limits_list = 3;
+  uint32 card_guid = 1;
+}
+
+message GCGMsgNoDamageSkillResult {
+  repeated GCGDamageDetail detail_list = 5;
+  uint32 result_seq = 9; // name not yet verified in game
+  uint32 src_card_guid = 15; // name not yet verified in game
+  uint32 from_result_seq = 13; // name not yet verified in game
+  uint32 skill_id = 1;
+  uint32 target_card_guid = 11;
+  uint32 effect_element = 3; // name not yet verified in game
+}
+
+message GCGMsgReactionBegin {
+  uint32 card_guid = 4;
+  uint32 skill_id = 15;
+}
+
+message GCGMsgReactionEnd {
+  uint32 skill_id = 3;
+}
+
+message GCGMsgUseLegend {
+  uint32 card_guid = 14;
+  bool is_legend_used = 12;
+  uint32 controller_id = 10;
+}
+
+message GCGMsgCardHenshin {
+  GCGCard card = 2;
+}
+
+message GCGMsgZoneShuffle {
+  GCGZoneType zone_type = 3;
+  uint32 controller_id = 6;
+}
+
+message GCGMsgTransferCardToOpponent {
+  GCGReason reason = 4;
+  GCGZoneType zone_type = 11;
+}
+
+message GCGMsgDiscoverEnd {
+  uint32 controller_id = 2;
+  uint32 card_guid = 6;
+}
+
+message GCGMsgBustCards {
+  repeated uint32 guid_list = 13;
+  GCGReason reason = 9;
+  uint32 controller_id = 3;
+}
+
+message GCGMsgChangeCharacterIndex {
+  repeated uint32 new_character_index_list = 2;
+  uint32 controller_id = 14;
+}
+
+message GCGMsgFieldUpdate {
+  repeated GCGCard card_list = 7;
+  map<uint32, GCGZone> modify_zone_map = 13;
+  GCGZone character_zone = 4;
+  GCGZone summon_zone = 12;
+  GCGZone assist_zone = 15;
+  GCGZone hand_zone = 11;
+  GCGZone on_stage_zone = 1;
+  uint32 deck_card_num = 8;
+  uint32 controller_id = 10;
+}
+
+message GCGMsgElementMasteryChange {
+  uint32 controller_id = 14;
+  uint32 value = 11;
+}
+
+message GCGMsgDiscoverRefreshCount {
+  uint32 refresh_count = 4;
+  uint32 controller_id = 10;
+}
+
+message GCGMsgDiscoverRefresh {
+  repeated uint32 guid_list = 11;
+  uint32 controller_id = 4;
+  uint32 refresh_count = 15;
+}
+
+message GCGMsgBreakUp {
+  GCGCard card = 10;
+}
+
+message GCGMsgReplaceChar {
+  uint32 new_card_guid = 12; // name not yet verified in game
+  uint32 old_card_guid = 7; // name not yet verified in game
+}
+
+message GCGMsgAddAttachmentCard {
+  uint32 controller_id = 6;
+  uint32 card_id = 11;
+  GCGZoneType zone_type = 5;
+}
+
+message GCGMsgGlobalVariableChange {
+  GCGGlobalVariable variable = 4;
+}
+
+message GCGGlobalVariable {
+  oneof value {
+    uint32 uint_value = 3;
+    GCGGlobalVariableList uint_array = 12;
+  }
+  uint32 type = 6;
+  uint32 id = 11;
+  uint32 controller_id = 8;
+}
+
+message GCGGlobalVariableList {
+  repeated uint32 value_list = 12;
+}
+
+message GCGPhase {
+  map<uint32, uint32> allow_controller_map = 14;
+  GCGPhaseDetail detail = 3;
+  GCGPhaseType phase_type = 4;
+}
+
+message GCGInitFinishRsp {
+  int32 retcode = 15;
+}
+
+message GCGDuelPrepareRsp {
+  int32 retcode = 9;
+}
+
+message GCGBackToDuelReq {
+  bool is_back = 6;
+}
+
+message GCGOperationReq {
+  GCGOperation op = 14;
+  uint32 op_seq = 6;
+  uint32 redirect_uid = 1;
+}
+
+message GCGOperation {
+  oneof op {
+    GCGOperationRedraw op_redraw = 6;
+    GCGOperationOnStageSelect op_select_on_stage = 14;
+    GCGOperationReroll op_reroll = 10;
+    GCGOperationAttack op_attack = 3;
+    GCGOperationPass op_pass = 13;
+    GCGOperationPlayCard op_play_card = 2;
+    GCGOperationReboot op_reboot = 8;
+    GCGOperationSurrender op_surrender = 12;
+    GCGOperationVehicle op_vehicle = 15;
+    GCGOperationDiscover op_discover = 9;
+    GCGOperationChangeCharacterIndex op_change_character_index = 11;
+    GCGOperationDiscoverRefresh op_discover_refresh = 7;
+  }
+}
+
+message GCGOperationRedraw {
+  repeated uint32 card_list = 9;
+}
+
+message GCGOperationOnStageSelect {
+  repeated uint32 cost_dice_index_list = 8;
+  uint32 card_guid = 14;
+}
+
+message GCGOperationReroll {
+  repeated uint32 dice_index_list = 11;
+}
+
+message GCGOperationAttack {
+  repeated uint32 cost_dice_index_list = 3;
+  repeated uint32 target_card_guid_list = 7;
+  uint32 skill_id = 8;
+}
+
+message GCGOperationPass {
+}
+
+message GCGOperationPlayCard {
+  repeated uint32 cost_dice_index_list = 6;
+  repeated uint32 target_card_guid_list = 8;
+  uint32 card_guid = 13;
+  uint32 replace_card_guid = 2;
+}
+
+message GCGOperationReboot {
+  repeated uint32 dice_index_list = 1;
+  repeated uint32 cost_card_guid_list = 15;
+}
+
+message GCGOperationSurrender {
+}
+
+message GCGOperationVehicle {
+  repeated uint32 target_card_guid_list = 5;
+  repeated uint32 cost_dice_index_list = 12;
+  uint32 skill_id = 13;
+}
+
+message GCGOperationDiscover {
+  uint32 index = 13; // name not yet verified in game
+  uint32 card_guid = 12;
+}
+
+message GCGOperationChangeCharacterIndex {
+  repeated uint32 new_character_index_list = 8;
+}
+
+message GCGOperationDiscoverRefresh {
+}
+
+message GCGOperationRsp {
+  uint32 op_seq = 15;
+  int32 retcode = 5;
+}
+
+message GCGMessagePackNotify {
+  repeated GCGMessagePack msg_pack_list = 8;
+  uint32 server_seq = 7;
+}
+
+message GCGHeartBeatNotify {
+  uint32 server_seq = 6;
+}
+
+message GCGSettleNotify {
+  oneof detail {
+    GCGPVEActivitySettle pve_activity_settle = 580;
+    GCGArenaSettle arena_settle = 1807;
+    GCGPveInfiniteActivitySettle pve_infinite_activity_settle = 1013;
+    GCGAutoBattleCardActivitySettle auto_battle_card_activity_settle = 1746;
+  }
+  repeated uint32 finished_challenge_id_list = 12;
+  repeated uint32 forbid_finish_challenge_list = 6;
+  repeated ItemParam reward_item_list = 7;
+  uint32 win_controller_id = 9;
+  GCGEndReason reason = 11;
+  GCGGameBusinessType business_type = 4;
+  bool is_win = 15;
+  uint32 game_id = 5;
+}
+
+message GCGPVEActivitySettle {
+  repeated uint32 score_list = 6;
+  bool is_new_record = 3;
+  uint32 level_id = 14;
+}
+
+message GCGArenaSettle {
+}
+
+message GCGPveInfiniteActivitySettle {
+  bool is_new_record = 1;
+  uint32 level_id = 7;
+  uint32 score = 12;
+}
+
+message GCGAutoBattleCardActivitySettle {
+}
+
+message GCGSettleOptionReq {
+  GCGSettleOption option = 9;
+}
+
+message GCGSettleOptionRsp {
+  GCGSettleOption option = 13;
+  int32 retcode = 7;
+}
+
+message GCGSkillPreviewNotify {
+  repeated GCGSkillPreviewTargetInfo skill_target_preview_list = 4; // name not yet verified in game
+  repeated GCGSkillPreviewVehicleInfo vehicle_preview_list = 5; // name not yet verified in game
+  repeated GCGChangeOnstageInfo change_onstage_preview_list = 13;
+  repeated GCGSkillPreviewPlayCardInfo play_card_list = 12; // name not yet verified in game
+  repeated GCGSkillPreviewInfo skill_preview_list = 10;
+  uint32 controller_id = 3;
+  uint32 onstage_card_guid = 1;
+}
+
+message GCGSkillPreviewTargetInfo {
+  GCGSkillPreviewInfo info = 10;
+  uint32 target_card_guid = 4;
+  uint32 skill_id = 2; // name not yet verified in game
+}
+
+message GCGSkillPreviewInfo {
+  repeated GCGSkillPreviewCardInfo add_card_list = 2; // name not yet verified in game
+  repeated GCGSkillPreviewCardInfo rm_card_list = 10; // name not yet verified in game
+  map<uint32, GCGSkillPreviewElementReactionInfo> reaction_info_map = 5;
+  repeated GCGSkillPreviewOnstageChangeInfo change_onstage_character_list = 1;
+  map<uint32, GCGSkillPreviewTokenChangeInfo> card_token_change_map = 8;
+  map<uint32, GCGSkillPreviewHpInfo> hp_info_map = 6;
+  GCGSkillPreviewExtraInfo extra_info = 14;
+  uint32 skill_id = 4;
+}
+
+message GCGSkillPreviewCardInfo {
+  uint32 operator_type = 9;
+  uint32 controller_id = 8;
+  uint32 card_id = 11;
+  GCGZoneType zone_type = 10;
+  uint32 card_guid = 13;
+  uint32 face_type = 6;
+  uint32 owner_card_guid = 2;
+}
+
+message GCGSkillPreviewElementReactionInfo {
+  repeated uint32 source_list = 7;
+  repeated GCGSkillPreviewReactionInfo reaction_list = 6;
+  repeated uint32 fresh_list = 3;
+}
+
+message GCGSkillPreviewReactionInfo {
+  uint32 target_element = 15; // name not yet verified in game
+  uint32 source_element = 7; // name not yet verified in game
+}
+
+message GCGSkillPreviewOnstageChangeInfo {
+}
+
+message GCGSkillPreviewTokenChangeInfo {
+  repeated GCGSkillPreviewTokenInfo token_change_list = 2;
+}
+
+message GCGSkillPreviewTokenInfo {
+  uint32 before_value = 14; // name not yet verified in game
+  uint32 token_type = 2;
+  uint32 after_value = 1; // name not yet verified in game
+}
+
+message GCGSkillPreviewHpInfo {
+  uint32 hp_change_value = 9;
+  bool is_revive = 7;
+  GCGSkillHpChangeType change_type = 4;
+}
+
+message GCGSkillPreviewExtraInfo {
+}
+
+message GCGSkillPreviewVehicleInfo {
+  GCGSkillPreviewInfo info = 3;
+  uint32 skill_id = 4; // name not yet verified in game
+  uint32 target_card_guid = 11;
+}
+
+message GCGChangeOnstageInfo {
+  GCGSkillPreviewInfo change_onstage_preview_info = 6;
+  bool is_quick = 9;
+  uint32 card_guid = 5;
+}
+
+message GCGSkillPreviewPlayCardInfo {
+  GCGSkillPreviewInfo info = 5;
+  uint32 target_card_guid = 8;
+  uint32 hand_card_guid = 13;
+}
+
+message GCGBasicDataNotify {
+  repeated uint32 level_reward_taken_list = 9;
+  uint32 level = 12;
+  uint32 exp = 13;
+}
+
+message GCGGrowthLevelNotify {
+  uint32 level = 13;
+  uint32 exp = 4;
+}
+
+message GCGGrowthLevelRewardNotify {
+  repeated uint32 level_reward_taken_list = 1;
+}
+
+message GCGGrowthLevelTakeRewardReq {
+  uint32 level = 3;
+}
+
+message GCGGrowthLevelTakeRewardRsp {
+  uint32 level = 3;
+  int32 retcode = 6;
+}
+
+message GCGLevelChallengeNotify {
+  repeated GCGLevelData level_list = 5;
+  repeated uint32 unlock_world_challenge_list = 15;
+  repeated GCGBossChallengeData unlock_boss_challenge_list = 3;
+}
+
+message GCGLevelData {
+  repeated uint32 finished_challenge_id_list = 15;
+  uint32 level_id = 11;
+}
+
+message GCGBossChallengeData {
+  repeated uint32 unlock_level_id_list = 11;
+  uint32 id = 13;
+}
+
+message GCGLevelChallengeFinishNotify {
+  repeated uint32 finished_challenge_id_list = 5;
+  uint32 level_id = 7;
+}
+
+message GCGLevelChallengeDeleteNotify {
+  repeated uint32 level_id_list = 3;
+}
+
+message GCGBossChallengeUpdateNotify {
+  GCGBossChallengeData boss_challenge = 3;
+}
+
+message GCGTavernNpcInfoNotify {
+  GCGTavernNpcInfo character_npc = 4;
+}
+
+message GCGTavernNpcInfo {
+  uint32 level_id = 4;
+  uint32 scene_point_id = 1;
+  uint32 id = 6;
+}
+
+message GCGWeekChallengeInfoNotify {
+  repeated GCGWeekChallengeInfo challenge_info_list = 9;
+  bool is_notify_npc_change = 12;
+  uint32 next_refresh_time = 8;
+}
+
+message GCGWeekChallengeInfo {
+  uint32 unlock_time = 1;
+  uint32 npc_id = 11;
+  bool is_finished = 13;
+}
+
+message GCGChallengeUpdateNotify {
+  GCGDuelChallenge challenge = 7;
+  uint32 server_seq = 15;
+}
+
+message GCGDSDataNotify {
+  repeated GCGDSCardData card_list = 13;
+  repeated GCGDSDeckData deck_list = 11;
+  repeated uint32 unlock_card_back_id_list = 4; // name not yet verified in game
+  repeated uint32 unlock_field_id_list = 10; // name not yet verified in game
+  repeated uint32 unlock_card_face_id_list = 5; // name not yet verified in game
+  uint32 cur_deck_id = 2;
+}
+
+message GCGDSCardData {
+  repeated uint32 face_type_list = 12; // name not yet verified in game
+  repeated uint32 proficiency_reward_taken_list = 8; // name not yet verified in game
+  uint32 face_type = 1;
+  uint32 card_id = 10;
+  uint32 num = 2;
+  uint32 proficiency = 6;
+}
+
+message GCGDSDeckData {
+  repeated uint32 character_card_list = 1;
+  repeated uint32 card_list = 12;
+  string name = 15;
+  uint32 id = 9;
+  uint32 card_back_id = 13;
+  fixed32 create_time = 14;
+  uint32 field_id = 8;
+  bool is_valid = 10;
+}
+
+message GCGDSCardNumChangeNotify {
+  uint32 card_id = 5;
+  uint32 num = 11;
+}
+
+message GCGDSCardProficiencyNotify {
+  uint32 card_id = 15;
+  uint32 proficiency = 5;
+}
+
+message GCGDSDeckSaveReq {
+  repeated uint32 character_card_list = 6;
+  repeated uint32 card_list = 5;
+  string name = 13;
+  uint32 deck_id = 2;
+}
+
+message GCGDSDeckSaveRsp {
+  bool is_valid = 9;
+  fixed32 create_time = 8;
+  int32 retcode = 11;
+  uint32 deck_id = 6;
+}
+
+message GCGDSDeckUpdateNotify {
+  uint32 deck_id = 5;
+  bool is_valid = 4;
+}
+
+message GCGDSChangeCurDeckReq {
+  uint32 deck_id = 3;
+}
+
+message GCGDSDeleteDeckReq {
+  uint32 deck_id = 6;
+}
+
+message GCGDSChangeDeckNameReq {
+  string name = 3;
+  bool is_only_check = 14;
+  uint32 deck_id = 9;
+}
+
+message GCGDSChangeDeckNameRsp {
+  string name = 12;
+  int32 retcode = 4;
+  uint32 deck_id = 13;
+  bool is_only_check = 6;
+}
+
+message GCGDSChangeCardBackReq {
+  uint32 card_back_id = 9;
+  uint32 deck_id = 4;
+}
+
+message GCGDSChangeCardFaceReq {
+  uint32 card_id = 5;
+  uint32 face_type = 9;
+}
+
+message GCGDSChangeCardFaceRsp {
+  uint32 face_type = 10;
+  int32 retcode = 12;
+  uint32 card_id = 8;
+}
+
+message GCGDSChangeFieldReq {
+  uint32 deck_id = 2;
+  uint32 field_id = 7;
+}
+
+message GCGDSCardBackUnlockNotify {
+  uint32 card_back_id = 12;
+}
+
+message GCGDSFieldUnlockNotify {
+  uint32 field_id = 9;
+}
+
+message GCGGameCreateFailReasonNotify {
+  enum GCGGameCreateReason {
+    GCG_GAME_CREATE_REASON_NONE = 0;
+    GCG_GAME_CREATE_REASON_GAME_MAX = 1;
+    GCG_GAME_CREATE_REASON_CLIENT_VERSION_NOT_LATEST = 2;
+    GCG_GAME_CREATE_REASON_RESOURCE_NOT_COMPLETE = 3;
+    GCG_GAME_CREATE_REASON_TIMEOUT = 4;
+    GCG_GAME_CREATE_REASON_OPPONENT_CLIENT_VERSION_NOT_LATEST = 5;
+  }
+  GCGGameCreateReason reason = 5;
+}
+
+enum GCGLevelType {
+  GCG_LEVEL_TYPE_NONE = 0;
+  GCG_LEVEL_TYPE_CONST = 1;
+  GCG_LEVEL_TYPE_WEEK = 2;
+  GCG_LEVEL_TYPE_WORLD = 3;
+  GCG_LEVEL_TYPE_BOSS = 4;
+  GCG_LEVEL_TYPE_CHARACTER = 5;
+  GCG_LEVEL_TYPE_BREAK = 6;
+  GCG_LEVEL_TYPE_QUEST = 7;
+  GCG_LEVEL_TYPE_GUIDE_GROUP = 8;
+  GCG_LEVEL_TYPE_OTHER = 9;
+  GCG_LEVEL_TYPE_JOURNEY = 10;
+  GCG_LEVEL_TYPE_PVE = 11;
+  GCG_LEVEL_TYPE_PVE_INFINITE = 12;
+  GCG_LEVEL_TYPE_PVE_PUZZLE = 13;
+}
+
+enum GCGGameBusinessType {
+  GCG_GAME_BUSINESS_TYPE_NONE = 0;
+  GCG_GAME_BUSINESS_TYPE_GM = 1;
+  GCG_GAME_BUSINESS_TYPE_MATCH = 2;
+  GCG_GAME_BUSINESS_TYPE_PVP = 3;
+  GCG_GAME_BUSINESS_TYPE_TAVERN_CHALLENGE = 4;
+  GCG_GAME_BUSINESS_TYPE_CONST_CHALLENGE = 5;
+  GCG_GAME_BUSINESS_TYPE_WORLD_CHALLENGE = 6;
+  GCG_GAME_BUSINESS_TYPE_BOSS_CHALLENGE = 7;
+  GCG_GAME_BUSINESS_TYPE_WEEK_CHALLENGE = 8;
+  GCG_GAME_BUSINESS_TYPE_BREAK_CHALLENGE = 9;
+  GCG_GAME_BUSINESS_TYPE_QUEST = 10;
+  GCG_GAME_BUSINESS_TYPE_GUIDE_GROUP = 11;
+  GCG_GAME_BUSINESS_TYPE_OTHER = 12;
+  GCG_GAME_BUSINESS_TYPE_ACTIVITY_JOURNEY = 13;
+  GCG_GAME_BUSINESS_TYPE_PVE_ACTIVITY = 14;
+  GCG_GAME_BUSINESS_TYPE_ARENA = 15;
+  GCG_GAME_BUSINESS_TYPE_ACTIVITY_PVE_INFINITE = 16;
+  GCG_GAME_BUSINESS_TYPE_ACTIVITY_PVE_PUZZLE = 17;
+  GCG_GAME_BUSINESS_TYPE_ACTIVITY_PVE_AUTO_BATTLE_CARD = 18;
+}
+
+enum GCGDiceSideType {
+  GCG_DICE_SIDE_TYPE_INVALID = 0;
+  GCG_DICE_SIDE_TYPE_CRYO = 1;
+  GCG_DICE_SIDE_TYPE_HYDRO = 2;
+  GCG_DICE_SIDE_TYPE_PYRO = 3;
+  GCG_DICE_SIDE_TYPE_ELECTRO = 4;
+  GCG_DICE_SIDE_TYPE_GEO = 5;
+  GCG_DICE_SIDE_TYPE_DENDRO = 6;
+  GCG_DICE_SIDE_TYPE_ANEMO = 7;
+  GCG_DICE_SIDE_TYPE_PAIMON = 8;
+}
+
+enum GCGReason {
+  GCG_REASON_DEFAULT = 0;
+  GCG_REASON_EFFECT = 1;
+  GCG_REASON_COST = 2;
+  GCG_REASON_GM = 3;
+  GCG_REASON_ATTACK = 4;
+  GCG_REASON_REBOOT = 5;
+  GCG_REASON_PLAY_CARD = 6;
+  GCG_REASON_QUICKLY_ONSTAGE = 7;
+  GCG_REASON_REMOVE_AFTER_DIE = 8;
+  GCG_REASON_INIT = 9;
+  GCG_REASON_EFFECT_DAMAGE = 10;
+  GCG_REASON_EFFECT_HEAL = 11;
+  GCG_REASON_EFFECT_REVIVE = 12;
+  GCG_REASON_INIT_ONSTAGE = 13;
+  GCG_REASON_DIE_ONSTAGE = 14;
+  GCG_REASON_SELECT_ONSTAGE = 15;
+  GCG_REASON_CHARACTER_DIE = 16;
+  GCG_REASON_REVIVE_WHEN_DEATH = 17;
+  GCG_REASON_TRANSFER_TO_OPPONENT = 18;
+  GCG_REASON_TRANSFER_DICE = 19;
+  GCG_REASON_PLAY_CARD_BEING_COUNTER = 20;
+  GCG_REASON_USE_VEHICLE_SKILL = 21;
+  GCG_REASON_DISCOVER = 22;
+  GCG_REASON_ABC_RECALCULATE = 23;
+  GCG_REASON_ABC_CHARGE_UP = 24;
+  GCG_REASON_CHAR_REPLACE = 25;
+  GCG_REASON_CHAR_BREAK_UP = 26;
+  GCG_REASON_RETURN_ALL_MODIFIER = 27;
+  GCG_REASON_REFRESH_LIFE_TOKEN = 28;
+  GCG_REASON_CARD_DICE_COST_CHANGE = 29;
+  GCG_REASON_AUTO_PLAY_HAND_CARD = 30;
+  GCG_REASON_AUTO_PLAY_HAND_CARD_BEING_COUNTER = 31;
+}
+
+enum GCGPhaseType {
+  GCG_PHASE_TYPE_INVALID = 0;
+  GCG_PHASE_TYPE_START = 1;
+  GCG_PHASE_TYPE_DRAW = 2;
+  GCG_PHASE_TYPE_ON_STAGE = 3;
+  GCG_PHASE_TYPE_DICE = 4;
+  GCG_PHASE_TYPE_MAIN = 5;
+  GCG_PHASE_TYPE_END = 6;
+  GCG_PHASE_TYPE_DIE = 7;
+  GCG_PHASE_TYPE_FIN = 8;
+  GCG_PHASE_TYPE_PRE_MAIN = 9;
+  GCG_PHASE_TYPE_REROLL = 10;
+  GCG_PHASE_TYPE_REDRAW = 11;
+  GCG_PHASE_TYPE_DISCOVER = 12;
+  GCG_PHASE_TYPE_AUTO_BATTLE_CARD_START = 13;
+  GCG_PHASE_TYPE_AUTO_BATTLE_CARD_MAIN = 14;
+  GCG_PHASE_TYPE_AUTO_BATTLE_CARD_PRE_MAIN = 15;
+}
+
+enum GCGZoneType {
+  GCG_ZONE_TYPE_INVALID = 0;
+  GCG_ZONE_TYPE_DECK = 1;
+  GCG_ZONE_TYPE_HAND = 2;
+  GCG_ZONE_TYPE_CHARACTER = 3;
+  GCG_ZONE_TYPE_MODIFY = 4;
+  GCG_ZONE_TYPE_SUMMON = 5;
+  GCG_ZONE_TYPE_ASSIST = 7;
+  GCG_ZONE_TYPE_ONSTAGE = 8;
+  GCG_ZONE_TYPE_RULE = 9;
+}
+
+enum GCGClientPerformType {
+  GCG_CLIENT_PERFORM_TYPE_INVALID = 0;
+  GCG_CLIENT_PERFORM_TYPE_CARD_EXCHANGE = 1;
+  GCG_CLIENT_PERFORM_TYPE_FIRST_HAND = 2;
+  GCG_CLIENT_PERFORM_TYPE_REROLL = 3;
+  GCG_CLIENT_PERFORM_TYPE_PREFORM_COST_REVISE = 4;
+  GCG_CLIENT_PERFORM_TYPE_REDRAW = 5;
+  GCG_CLIENT_PERFORM_TYPE_HISTORY = 6;
+  GCG_PERFORM_BEFORE_HENSHIN = 7;
+}
+
+enum GCGEndReason {
+  GCG_END_REASON_DEFAULT = 0;
+  GCG_END_REASON_DIE = 1;
+  GCG_END_REASON_SURRENDER = 2;
+  GCG_END_REASON_DISCONNECTED = 3;
+  GCG_END_REASON_ROUND_LIMIT = 4;
+  GCG_END_REASON_GM = 5;
+  GCG_END_REASON_NO_PLAYER = 6;
+  GCG_END_REASON_GIVE_UP = 7;
+  GCG_END_REASON_INIT_TIMEOUT = 8;
+  GCG_END_REASON_EFFECT = 9;
+  GCG_END_REASON_EXPIRE_TIMEOUT = 10;
+}
+
+enum GCGIntentionChangeType {
+  GCG_INTENTION_CHANGE_TYPE_NONE = 0;
+  GCG_INTENTION_CHANGE_TYPE_RM = 1;
+}
+
+enum GCGActionType {
+  GCG_ACTION_TYPE_NONE = 0;
+  GCG_ACTION_TYPE_SPECIAL_PHASE = 1;
+  GCG_ACTION_TYPE_NEXT_PHASE = 2;
+  GCG_ACTION_TYPE_DRAW = 3;
+  GCG_ACTION_TYPE_REDRAW = 4;
+  GCG_ACTION_TYPE_SELECT_ONSTAGE = 5;
+  GCG_ACTION_TYPE_ROLL = 6;
+  GCG_ACTION_TYPE_REROLL = 7;
+  GCG_ACTION_TYPE_ATTACK = 8;
+  GCG_ACTION_TYPE_PLAY_CARD = 9;
+  GCG_ACTION_TYPE_PASS = 10;
+  GCG_ACTION_TYPE_REBOOT = 11;
+  GCG_ACTION_TYPE_GAME_OVER = 12;
+  GCG_ACTION_TYPE_TRIGGER = 13;
+  GCG_ACTION_TYPE_PHASE_EXIT = 14;
+  GCG_ACTION_TYPE_CUSTOM = 15;
+  GCG_ACTION_TYPE_NOTIFY_COST = 16;
+  GCG_ACTION_TYPE_AFTER_OPERATION = 17;
+  GCG_ACTION_TYPE_USE_SKILL = 18;
+  GCG_ACTION_TYPE_NOTIFY_SKILL_PREVIEW = 19;
+  GCG_ACTION_TYPE_PREVIEW_ATTACK = 20;
+  GCG_ACTION_TYPE_PREVIEW_AFTER_ATTACK = 21;
+  GCG_ACTION_TYPE_SEND_MESSAGE = 22;
+  GCG_ACTION_TYPE_WAITING_CHARACTER = 23;
+  GCG_ACTION_TYPE_TRIGGER_SKILL = 24;
+  GCG_ACTION_TYPE_BEFORE_NEXT_OPERATION = 25;
+  GCG_ACTION_TYPE_REMOVE_CHARACTER_CARD = 26;
+  GCG_ACTION_ONSTAGE_CHECK = 27;
+  GCG_ACTION_RECORD_BEFORE_OPERATION_DICE_NUM = 28;
+  GCG_ACTION_CREATE_AUTO_OPERATION = 29;
+  GCG_ACTION_START_CONTROLLER_TIMER = 30;
+  GCG_ACTION_USE_VEHICLE_SKILL = 31;
+  GCG_ACTION_PREVIEW_USE_VEHICLE_SKILL = 32;
+  GCG_ACTION_DISCOVER = 33;
+  GCG_ACTION_AUTO_BATTLE_CARD_PLAY_CARD = 35;
+  GCG_ACTION_CHANGE_CHARACTER_INDEX = 36;
+  GCG_ACTION_DISCOVER_REFRESH = 37;
+  GCG_ACTION_REPLACE_CHARACTER = 38;
+  GCG_ACTION_AUTO_PLAY_HAND_CARD = 39;
+}
+
+enum GCGSettleOption {
+  GCG_SETTLE_OPTION_OPT_NONE = 0;
+  GCG_SETTLE_OPTION_OPT_EXIT = 1;
+  GCG_SETTLE_OPTION_OPT_CONTINUE = 2;
+  GCG_SETTLE_OPTION_OPT_RESTART = 3;
+}
+
+enum GCGSkillHpChangeType {
+  GCG_SKILL_HP_CHANGE_TYPE_NONE = 0;
+  GCG_SKILL_HP_CHANGE_TYPE_DAMAGE = 1;
+  GCG_SKILL_HP_CHANGE_TYPE_HEAL = 2;
+}

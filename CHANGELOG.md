@@ -15,6 +15,12 @@ This repository starts with v7.3.0-13, together with v7.2.0-31.3, the last relea
   weekend; here he stays all week and brings new goods every Monday. (tested in the game)
 
 ### Fixed
+- **Kinich** could fire two Scalespiker Cannons with one full gauge. The gauge is empty after the shot
+  and has to be filled again. (issue #4, tested in the game)
+- **Yae Miko:** the last of three Sesshou Sakura stayed at level 1. All three reach the highest level
+  now. (issue #4, tested in the game without constellations)
+- **Alhaitham:** his Elemental Burst deals all its hits: 4 without mirrors, 8 with two mirrors.
+  (issue #4, tested in the game)
 - Opening the travelling salesman's shop hung the game, because the server did not answer.
 - The travelling salesman stood inside Tubby. He has his own place in each realm now. (tested
   in one realm)

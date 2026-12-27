@@ -41,6 +41,9 @@ public class GameSession implements GameSessionManager.KcpChannel {
     /** The number the client uses for its language, 0 if it named none. */
     @Getter @Setter private int language;
 
+    /** The player is on a phone or tablet. */
+    @Getter @Setter private boolean mobile;
+
     @Getter private long encryptSeed = Crypto.ENCRYPT_SEED;
     private byte[] encryptKey = Crypto.ENCRYPT_KEY;
 

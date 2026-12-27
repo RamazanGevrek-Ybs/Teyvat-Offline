@@ -60919,21 +60919,21 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
     int getCanUseSkillIdList(int index);
 
     /**
-     * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
-     * @return A list containing the canUseHandCardGuidList.
+     * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
+     * @return A list containing the canUseHandCardIdList.
      */
-    java.util.List<java.lang.Integer> getCanUseHandCardGuidListList();
+    java.util.List<java.lang.Integer> getCanUseHandCardIdListList();
     /**
-     * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
-     * @return The count of canUseHandCardGuidList.
+     * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
+     * @return The count of canUseHandCardIdList.
      */
-    int getCanUseHandCardGuidListCount();
+    int getCanUseHandCardIdListCount();
     /**
-     * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
+     * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
      * @param index The index of the element to return.
-     * @return The canUseHandCardGuidList at the given index.
+     * @return The canUseHandCardIdList at the given index.
      */
-    int getCanUseHandCardGuidList(int index);
+    int getCanUseHandCardIdList(int index);
 
     /**
      * <code>repeated .GCGVehicleCostInfo vehicle_cost_list = 8;</code>
@@ -60992,7 +60992,7 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
       selectOnStageCostList_ = java.util.Collections.emptyList();
       attackCostList_ = java.util.Collections.emptyList();
       canUseSkillIdList_ = emptyIntList();
-      canUseHandCardGuidList_ = emptyIntList();
+      canUseHandCardIdList_ = emptyIntList();
       vehicleCostList_ = java.util.Collections.emptyList();
     }
 
@@ -61208,35 +61208,35 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
     }
     private int canUseSkillIdListMemoizedSerializedSize = -1;
 
-    public static final int CAN_USE_HAND_CARD_GUID_LIST_FIELD_NUMBER = 10;
+    public static final int CAN_USE_HAND_CARD_ID_LIST_FIELD_NUMBER = 10;
     @SuppressWarnings("serial")
-    private com.google.protobuf.Internal.IntList canUseHandCardGuidList_ =
+    private com.google.protobuf.Internal.IntList canUseHandCardIdList_ =
         emptyIntList();
     /**
-     * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
-     * @return A list containing the canUseHandCardGuidList.
+     * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
+     * @return A list containing the canUseHandCardIdList.
      */
     @java.lang.Override
     public java.util.List<java.lang.Integer>
-        getCanUseHandCardGuidListList() {
-      return canUseHandCardGuidList_;
+        getCanUseHandCardIdListList() {
+      return canUseHandCardIdList_;
     }
     /**
-     * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
-     * @return The count of canUseHandCardGuidList.
+     * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
+     * @return The count of canUseHandCardIdList.
      */
-    public int getCanUseHandCardGuidListCount() {
-      return canUseHandCardGuidList_.size();
+    public int getCanUseHandCardIdListCount() {
+      return canUseHandCardIdList_.size();
     }
     /**
-     * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
+     * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
      * @param index The index of the element to return.
-     * @return The canUseHandCardGuidList at the given index.
+     * @return The canUseHandCardIdList at the given index.
      */
-    public int getCanUseHandCardGuidList(int index) {
-      return canUseHandCardGuidList_.getInt(index);
+    public int getCanUseHandCardIdList(int index) {
+      return canUseHandCardIdList_.getInt(index);
     }
-    private int canUseHandCardGuidListMemoizedSerializedSize = -1;
+    private int canUseHandCardIdListMemoizedSerializedSize = -1;
 
     public static final int VEHICLE_COST_LIST_FIELD_NUMBER = 8;
     @SuppressWarnings("serial")
@@ -61320,12 +61320,12 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
       for (int i = 0; i < vehicleCostList_.size(); i++) {
         output.writeMessage(8, vehicleCostList_.get(i));
       }
-      if (getCanUseHandCardGuidListList().size() > 0) {
+      if (getCanUseHandCardIdListList().size() > 0) {
         output.writeUInt32NoTag(82);
-        output.writeUInt32NoTag(canUseHandCardGuidListMemoizedSerializedSize);
+        output.writeUInt32NoTag(canUseHandCardIdListMemoizedSerializedSize);
       }
-      for (int i = 0; i < canUseHandCardGuidList_.size(); i++) {
-        output.writeUInt32NoTag(canUseHandCardGuidList_.getInt(i));
+      for (int i = 0; i < canUseHandCardIdList_.size(); i++) {
+        output.writeUInt32NoTag(canUseHandCardIdList_.getInt(i));
       }
       if (getCanUseSkillIdListList().size() > 0) {
         output.writeUInt32NoTag(106);
@@ -61383,17 +61383,17 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
           }
       {
         int dataSize = 0;
-        for (int i = 0; i < canUseHandCardGuidList_.size(); i++) {
+        for (int i = 0; i < canUseHandCardIdList_.size(); i++) {
           dataSize += com.google.protobuf.CodedOutputStream
-            .computeUInt32SizeNoTag(canUseHandCardGuidList_.getInt(i));
+            .computeUInt32SizeNoTag(canUseHandCardIdList_.getInt(i));
         }
         size += dataSize;
-        if (!getCanUseHandCardGuidListList().isEmpty()) {
+        if (!getCanUseHandCardIdListList().isEmpty()) {
           size += 1;
           size += com.google.protobuf.CodedOutputStream
               .computeInt32SizeNoTag(dataSize);
         }
-        canUseHandCardGuidListMemoizedSerializedSize = dataSize;
+        canUseHandCardIdListMemoizedSerializedSize = dataSize;
       }
       {
         int dataSize = 0;
@@ -61452,8 +61452,8 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
           .equals(other.getAttackCostListList())) return false;
       if (!getCanUseSkillIdListList()
           .equals(other.getCanUseSkillIdListList())) return false;
-      if (!getCanUseHandCardGuidListList()
-          .equals(other.getCanUseHandCardGuidListList())) return false;
+      if (!getCanUseHandCardIdListList()
+          .equals(other.getCanUseHandCardIdListList())) return false;
       if (!getVehicleCostListList()
           .equals(other.getVehicleCostListList())) return false;
       if (getIsCanAttack()
@@ -61489,9 +61489,9 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
         hash = (37 * hash) + CAN_USE_SKILL_ID_LIST_FIELD_NUMBER;
         hash = (53 * hash) + getCanUseSkillIdListList().hashCode();
       }
-      if (getCanUseHandCardGuidListCount() > 0) {
-        hash = (37 * hash) + CAN_USE_HAND_CARD_GUID_LIST_FIELD_NUMBER;
-        hash = (53 * hash) + getCanUseHandCardGuidListList().hashCode();
+      if (getCanUseHandCardIdListCount() > 0) {
+        hash = (37 * hash) + CAN_USE_HAND_CARD_ID_LIST_FIELD_NUMBER;
+        hash = (53 * hash) + getCanUseHandCardIdListList().hashCode();
       }
       if (getVehicleCostListCount() > 0) {
         hash = (37 * hash) + VEHICLE_COST_LIST_FIELD_NUMBER;
@@ -61660,7 +61660,7 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
         }
         bitField0_ = (bitField0_ & ~0x00000008);
         canUseSkillIdList_ = emptyIntList();
-        canUseHandCardGuidList_ = emptyIntList();
+        canUseHandCardIdList_ = emptyIntList();
         if (vehicleCostListBuilder_ == null) {
           vehicleCostList_ = java.util.Collections.emptyList();
         } else {
@@ -61756,8 +61756,8 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
           result.canUseSkillIdList_ = canUseSkillIdList_;
         }
         if (((from_bitField0_ & 0x00000020) != 0)) {
-          canUseHandCardGuidList_.makeImmutable();
-          result.canUseHandCardGuidList_ = canUseHandCardGuidList_;
+          canUseHandCardIdList_.makeImmutable();
+          result.canUseHandCardIdList_ = canUseHandCardIdList_;
         }
         if (((from_bitField0_ & 0x00000080) != 0)) {
           result.isCanAttack_ = isCanAttack_;
@@ -61891,14 +61891,14 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
           }
           onChanged();
         }
-        if (!other.canUseHandCardGuidList_.isEmpty()) {
-          if (canUseHandCardGuidList_.isEmpty()) {
-            canUseHandCardGuidList_ = other.canUseHandCardGuidList_;
-            canUseHandCardGuidList_.makeImmutable();
+        if (!other.canUseHandCardIdList_.isEmpty()) {
+          if (canUseHandCardIdList_.isEmpty()) {
+            canUseHandCardIdList_ = other.canUseHandCardIdList_;
+            canUseHandCardIdList_.makeImmutable();
             bitField0_ |= 0x00000020;
           } else {
-            ensureCanUseHandCardGuidListIsMutable();
-            canUseHandCardGuidList_.addAll(other.canUseHandCardGuidList_);
+            ensureCanUseHandCardIdListIsMutable();
+            canUseHandCardIdList_.addAll(other.canUseHandCardIdList_);
           }
           onChanged();
         }
@@ -62014,16 +62014,16 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
               } // case 66
               case 80: {
                 int v = input.readUInt32();
-                ensureCanUseHandCardGuidListIsMutable();
-                canUseHandCardGuidList_.addInt(v);
+                ensureCanUseHandCardIdListIsMutable();
+                canUseHandCardIdList_.addInt(v);
                 break;
               } // case 80
               case 82: {
                 int length = input.readRawVarint32();
                 int limit = input.pushLimit(length);
-                ensureCanUseHandCardGuidListIsMutable();
+                ensureCanUseHandCardIdListIsMutable();
                 while (input.getBytesUntilLimit() > 0) {
-                  canUseHandCardGuidList_.addInt(input.readUInt32());
+                  canUseHandCardIdList_.addInt(input.readUInt32());
                 }
                 input.popLimit(limit);
                 break;
@@ -63094,85 +63094,85 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGDiceSideType defaultValue) {
         return this;
       }
 
-      private com.google.protobuf.Internal.IntList canUseHandCardGuidList_ = emptyIntList();
-      private void ensureCanUseHandCardGuidListIsMutable() {
-        if (!canUseHandCardGuidList_.isModifiable()) {
-          canUseHandCardGuidList_ = makeMutableCopy(canUseHandCardGuidList_);
+      private com.google.protobuf.Internal.IntList canUseHandCardIdList_ = emptyIntList();
+      private void ensureCanUseHandCardIdListIsMutable() {
+        if (!canUseHandCardIdList_.isModifiable()) {
+          canUseHandCardIdList_ = makeMutableCopy(canUseHandCardIdList_);
         }
         bitField0_ |= 0x00000020;
       }
       /**
-       * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
-       * @return A list containing the canUseHandCardGuidList.
+       * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
+       * @return A list containing the canUseHandCardIdList.
        */
       public java.util.List<java.lang.Integer>
-          getCanUseHandCardGuidListList() {
-        canUseHandCardGuidList_.makeImmutable();
-        return canUseHandCardGuidList_;
+          getCanUseHandCardIdListList() {
+        canUseHandCardIdList_.makeImmutable();
+        return canUseHandCardIdList_;
       }
       /**
-       * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
-       * @return The count of canUseHandCardGuidList.
+       * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
+       * @return The count of canUseHandCardIdList.
        */
-      public int getCanUseHandCardGuidListCount() {
-        return canUseHandCardGuidList_.size();
+      public int getCanUseHandCardIdListCount() {
+        return canUseHandCardIdList_.size();
       }
       /**
-       * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
+       * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
        * @param index The index of the element to return.
-       * @return The canUseHandCardGuidList at the given index.
+       * @return The canUseHandCardIdList at the given index.
        */
-      public int getCanUseHandCardGuidList(int index) {
-        return canUseHandCardGuidList_.getInt(index);
+      public int getCanUseHandCardIdList(int index) {
+        return canUseHandCardIdList_.getInt(index);
       }
       /**
-       * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
+       * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
        * @param index The index to set the value at.
-       * @param value The canUseHandCardGuidList to set.
+       * @param value The canUseHandCardIdList to set.
        * @return This builder for chaining.
        */
-      public Builder setCanUseHandCardGuidList(
+      public Builder setCanUseHandCardIdList(
           int index, int value) {
 
-        ensureCanUseHandCardGuidListIsMutable();
-        canUseHandCardGuidList_.setInt(index, value);
+        ensureCanUseHandCardIdListIsMutable();
+        canUseHandCardIdList_.setInt(index, value);
         bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
       /**
-       * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
-       * @param value The canUseHandCardGuidList to add.
+       * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
+       * @param value The canUseHandCardIdList to add.
        * @return This builder for chaining.
        */
-      public Builder addCanUseHandCardGuidList(int value) {
+      public Builder addCanUseHandCardIdList(int value) {
 
-        ensureCanUseHandCardGuidListIsMutable();
-        canUseHandCardGuidList_.addInt(value);
+        ensureCanUseHandCardIdListIsMutable();
+        canUseHandCardIdList_.addInt(value);
         bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
       /**
-       * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
-       * @param values The canUseHandCardGuidList to add.
+       * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
+       * @param values The canUseHandCardIdList to add.
        * @return This builder for chaining.
        */
-      public Builder addAllCanUseHandCardGuidList(
+      public Builder addAllCanUseHandCardIdList(
           java.lang.Iterable<? extends java.lang.Integer> values) {
-        ensureCanUseHandCardGuidListIsMutable();
+        ensureCanUseHandCardIdListIsMutable();
         com.google.protobuf.AbstractMessageLite.Builder.addAll(
-            values, canUseHandCardGuidList_);
+            values, canUseHandCardIdList_);
         bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
       /**
-       * <code>repeated uint32 can_use_hand_card_guid_list = 10;</code>
+       * <code>repeated uint32 can_use_hand_card_id_list = 10;</code>
        * @return This builder for chaining.
        */
-      public Builder clearCanUseHandCardGuidList() {
-        canUseHandCardGuidList_ = emptyIntList();
+      public Builder clearCanUseHandCardIdList() {
+        canUseHandCardIdList_ = emptyIntList();
         bitField0_ = (bitField0_ & ~0x00000020);
         onChanged();
         return this;
@@ -143826,434 +143826,434 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGSkillPreviewHpInfo defaultValue) {
       "\n\010skill_id\030\n \001(\r\022\021\n\tcard_guid\030\002 \001(\r\"R\n\020G" +
       "CGMsgCostRevise\022\'\n\013cost_revise\030\006 \001(\0132\022.G" +
       "CGCostReviseInfo\022\025\n\rcontroller_id\030\016 \001(\r\"" +
-      "\351\002\n\021GCGCostReviseInfo\022*\n\025reboot_dice_sid" +
+      "\347\002\n\021GCGCostReviseInfo\022*\n\025reboot_dice_sid" +
       "e_list\030\007 \003(\0132\013.Uint32Pair\0221\n\023play_card_c" +
       "ost_list\030\005 \003(\0132\024.GCGPlayCardCostInfo\022<\n\031" +
       "select_on_stage_cost_list\030\017 \003(\0132\031.GCGSel" +
       "ectOnStageCostInfo\022,\n\020attack_cost_list\030\001" +
       " \003(\0132\022.GCGAttackCostInfo\022\035\n\025can_use_skil" +
-      "l_id_list\030\r \003(\r\022#\n\033can_use_hand_card_gui" +
-      "d_list\030\n \003(\r\022.\n\021vehicle_cost_list\030\010 \003(\0132" +
-      "\023.GCGVehicleCostInfo\022\025\n\ris_can_attack\030\003 " +
-      "\001(\010\"M\n\030GCGSelectOnStageCostInfo\022\036\n\tcost_" +
-      "list\030\010 \003(\0132\013.Uint32Pair\022\021\n\tcard_guid\030\013 \001" +
-      "(\r\"E\n\021GCGAttackCostInfo\022\036\n\tcost_list\030\007 \003" +
-      "(\0132\013.Uint32Pair\022\020\n\010skill_id\030\n \001(\r\"F\n\022GCG" +
-      "VehicleCostInfo\022\036\n\tcost_list\030\002 \003(\0132\013.Uin" +
-      "t32Pair\022\020\n\010skill_id\030\016 \001(\r\"\025\n\023GCGMsgPhase" +
-      "Continue\"\244\001\n\026GCGMsgPVEIntentionInfo\022@\n\ri" +
-      "ntention_map\030\t \003(\0132).GCGMsgPVEIntentionI" +
-      "nfo.IntentionMapEntry\032H\n\021IntentionMapEnt" +
-      "ry\022\013\n\003key\030\001 \001(\r\022\"\n\005value\030\002 \001(\0132\023.GCGMsgP" +
-      "VEIntention:\0028\001\">\n\022GCGMsgPVEIntention\022\025\n" +
-      "\rskill_id_list\030\013 \003(\r\022\021\n\tcard_guid\030\002 \001(\r\"" +
-      "|\n\030GCGMsgPVEIntentionChange\0222\n\025change_in" +
-      "tention_list\030\013 \003(\0132\023.GCGMsgPVEIntention\022" +
-      ",\n\013change_type\030\002 \001(\0162\027.GCGIntentionChang" +
-      "eType\"\206\001\n\027GCGMsgSkillLimitsChange\0228\n\027car" +
-      "d_limits_change_list\030\006 \003(\0132\027.GCGCardSkil" +
-      "lLimitsInfo\022\032\n\006reason\030\r \001(\0162\n.GCGReason\022" +
-      "\025\n\rcontroller_id\030\014 \001(\r\"[\n\026GCGCardSkillLi" +
-      "mitsInfo\022.\n\021skill_limits_list\030\003 \003(\0132\023.GC" +
-      "GSkillLimitsInfo\022\021\n\tcard_guid\030\001 \001(\r\"\312\001\n\031" +
-      "GCGMsgNoDamageSkillResult\022%\n\013detail_list" +
-      "\030\005 \003(\0132\020.GCGDamageDetail\022\022\n\nresult_seq\030\t" +
-      " \001(\r\022\025\n\rsrc_card_guid\030\017 \001(\r\022\027\n\017from_resu" +
-      "lt_seq\030\r \001(\r\022\020\n\010skill_id\030\001 \001(\r\022\030\n\020target" +
-      "_card_guid\030\013 \001(\r\022\026\n\016effect_element\030\003 \001(\r" +
-      "\":\n\023GCGMsgReactionBegin\022\021\n\tcard_guid\030\004 \001" +
-      "(\r\022\020\n\010skill_id\030\017 \001(\r\"%\n\021GCGMsgReactionEn" +
-      "d\022\020\n\010skill_id\030\003 \001(\r\"S\n\017GCGMsgUseLegend\022\021" +
-      "\n\tcard_guid\030\016 \001(\r\022\026\n\016is_legend_used\030\014 \001(" +
-      "\010\022\025\n\rcontroller_id\030\n \001(\r\"+\n\021GCGMsgCardHe" +
-      "nshin\022\026\n\004card\030\002 \001(\0132\010.GCGCard\"K\n\021GCGMsgZ" +
-      "oneShuffle\022\037\n\tzone_type\030\003 \001(\0162\014.GCGZoneT" +
-      "ype\022\025\n\rcontroller_id\030\006 \001(\r\"[\n\034GCGMsgTran" +
-      "sferCardToOpponent\022\032\n\006reason\030\004 \001(\0162\n.GCG" +
-      "Reason\022\037\n\tzone_type\030\013 \001(\0162\014.GCGZoneType\"" +
-      "=\n\021GCGMsgDiscoverEnd\022\025\n\rcontroller_id\030\002 " +
-      "\001(\r\022\021\n\tcard_guid\030\006 \001(\r\"W\n\017GCGMsgBustCard" +
-      "s\022\021\n\tguid_list\030\r \003(\r\022\032\n\006reason\030\t \001(\0162\n.G" +
-      "CGReason\022\025\n\rcontroller_id\030\003 \001(\r\"U\n\032GCGMs" +
-      "gChangeCharacterIndex\022 \n\030new_character_i" +
-      "ndex_list\030\002 \003(\r\022\025\n\rcontroller_id\030\016 \001(\r\"\374" +
-      "\002\n\021GCGMsgFieldUpdate\022\033\n\tcard_list\030\007 \003(\0132" +
-      "\010.GCGCard\022>\n\017modify_zone_map\030\r \003(\0132%.GCG" +
-      "MsgFieldUpdate.ModifyZoneMapEntry\022 \n\016cha" +
-      "racter_zone\030\004 \001(\0132\010.GCGZone\022\035\n\013summon_zo" +
-      "ne\030\014 \001(\0132\010.GCGZone\022\035\n\013assist_zone\030\017 \001(\0132" +
-      "\010.GCGZone\022\033\n\thand_zone\030\013 \001(\0132\010.GCGZone\022\037" +
-      "\n\ron_stage_zone\030\001 \001(\0132\010.GCGZone\022\025\n\rdeck_" +
-      "card_num\030\010 \001(\r\022\025\n\rcontroller_id\030\n \001(\r\032>\n" +
-      "\022ModifyZoneMapEntry\022\013\n\003key\030\001 \001(\r\022\027\n\005valu" +
-      "e\030\002 \001(\0132\010.GCGZone:\0028\001\"B\n\032GCGMsgElementMa" +
-      "steryChange\022\025\n\rcontroller_id\030\016 \001(\r\022\r\n\005va" +
-      "lue\030\013 \001(\r\"J\n\032GCGMsgDiscoverRefreshCount\022" +
-      "\025\n\rrefresh_count\030\004 \001(\r\022\025\n\rcontroller_id\030" +
-      "\n \001(\r\"X\n\025GCGMsgDiscoverRefresh\022\021\n\tguid_l" +
-      "ist\030\013 \003(\r\022\025\n\rcontroller_id\030\004 \001(\r\022\025\n\rrefr" +
-      "esh_count\030\017 \001(\r\"\'\n\rGCGMsgBreakUp\022\026\n\004card" +
-      "\030\n \001(\0132\010.GCGCard\"A\n\021GCGMsgReplaceChar\022\025\n" +
-      "\rnew_card_guid\030\014 \001(\r\022\025\n\rold_card_guid\030\007 " +
-      "\001(\r\"b\n\027GCGMsgAddAttachmentCard\022\025\n\rcontro" +
-      "ller_id\030\006 \001(\r\022\017\n\007card_id\030\013 \001(\r\022\037\n\tzone_t" +
-      "ype\030\005 \001(\0162\014.GCGZoneType\"B\n\032GCGMsgGlobalV" +
-      "ariableChange\022$\n\010variable\030\004 \001(\0132\022.GCGGlo" +
-      "balVariable\"\221\001\n\021GCGGlobalVariable\022\024\n\nuin" +
-      "t_value\030\003 \001(\rH\000\022,\n\nuint_array\030\014 \001(\0132\026.GC" +
-      "GGlobalVariableListH\000\022\014\n\004type\030\006 \001(\r\022\n\n\002i" +
-      "d\030\013 \001(\r\022\025\n\rcontroller_id\030\010 \001(\rB\007\n\005value\"" +
-      "+\n\025GCGGlobalVariableList\022\022\n\nvalue_list\030\014" +
-      " \003(\r\"\312\001\n\010GCGPhase\022?\n\024allow_controller_ma" +
-      "p\030\016 \003(\0132!.GCGPhase.AllowControllerMapEnt" +
-      "ry\022\037\n\006detail\030\003 \001(\0132\017.GCGPhaseDetail\022!\n\np" +
-      "hase_type\030\004 \001(\0162\r.GCGPhaseType\0329\n\027AllowC" +
-      "ontrollerMapEntry\022\013\n\003key\030\001 \001(\r\022\r\n\005value\030" +
-      "\002 \001(\r:\0028\001\"#\n\020GCGInitFinishRsp\022\017\n\007retcode" +
-      "\030\017 \001(\005\"$\n\021GCGDuelPrepareRsp\022\017\n\007retcode\030\t" +
-      " \001(\005\"#\n\020GCGBackToDuelReq\022\017\n\007is_back\030\006 \001(" +
-      "\010\"R\n\017GCGOperationReq\022\031\n\002op\030\016 \001(\0132\r.GCGOp" +
-      "eration\022\016\n\006op_seq\030\006 \001(\r\022\024\n\014redirect_uid\030" +
-      "\001 \001(\r\"\332\004\n\014GCGOperation\022(\n\top_redraw\030\006 \001(" +
-      "\0132\023.GCGOperationRedrawH\000\0228\n\022op_select_on" +
-      "_stage\030\016 \001(\0132\032.GCGOperationOnStageSelect" +
-      "H\000\022(\n\top_reroll\030\n \001(\0132\023.GCGOperationRero" +
-      "llH\000\022(\n\top_attack\030\003 \001(\0132\023.GCGOperationAt" +
-      "tackH\000\022$\n\007op_pass\030\r \001(\0132\021.GCGOperationPa" +
-      "ssH\000\022-\n\014op_play_card\030\002 \001(\0132\025.GCGOperatio" +
-      "nPlayCardH\000\022(\n\top_reboot\030\010 \001(\0132\023.GCGOper" +
-      "ationRebootH\000\022.\n\014op_surrender\030\014 \001(\0132\026.GC" +
-      "GOperationSurrenderH\000\022*\n\nop_vehicle\030\017 \001(" +
-      "\0132\024.GCGOperationVehicleH\000\022,\n\013op_discover" +
-      "\030\t \001(\0132\025.GCGOperationDiscoverH\000\022F\n\031op_ch" +
-      "ange_character_index\030\013 \001(\0132!.GCGOperatio" +
-      "nChangeCharacterIndexH\000\022;\n\023op_discover_r" +
-      "efresh\030\007 \001(\0132\034.GCGOperationDiscoverRefre" +
-      "shH\000B\004\n\002op\"\'\n\022GCGOperationRedraw\022\021\n\tcard" +
-      "_list\030\t \003(\r\"L\n\031GCGOperationOnStageSelect" +
-      "\022\034\n\024cost_dice_index_list\030\010 \003(\r\022\021\n\tcard_g" +
-      "uid\030\016 \001(\r\"-\n\022GCGOperationReroll\022\027\n\017dice_" +
-      "index_list\030\013 \003(\r\"c\n\022GCGOperationAttack\022\034" +
-      "\n\024cost_dice_index_list\030\003 \003(\r\022\035\n\025target_c" +
-      "ard_guid_list\030\007 \003(\r\022\020\n\010skill_id\030\010 \001(\r\"\022\n" +
-      "\020GCGOperationPass\"\201\001\n\024GCGOperationPlayCa" +
-      "rd\022\034\n\024cost_dice_index_list\030\006 \003(\r\022\035\n\025targ" +
-      "et_card_guid_list\030\010 \003(\r\022\021\n\tcard_guid\030\r \001" +
-      "(\r\022\031\n\021replace_card_guid\030\002 \001(\r\"J\n\022GCGOper" +
-      "ationReboot\022\027\n\017dice_index_list\030\001 \003(\r\022\033\n\023" +
-      "cost_card_guid_list\030\017 \003(\r\"\027\n\025GCGOperatio" +
-      "nSurrender\"d\n\023GCGOperationVehicle\022\035\n\025tar" +
-      "get_card_guid_list\030\005 \003(\r\022\034\n\024cost_dice_in" +
-      "dex_list\030\014 \003(\r\022\020\n\010skill_id\030\r \001(\r\"8\n\024GCGO" +
-      "perationDiscover\022\r\n\005index\030\r \001(\r\022\021\n\tcard_" +
-      "guid\030\014 \001(\r\"D\n GCGOperationChangeCharacte" +
-      "rIndex\022 \n\030new_character_index_list\030\010 \003(\r" +
-      "\"\035\n\033GCGOperationDiscoverRefresh\"2\n\017GCGOp" +
-      "erationRsp\022\016\n\006op_seq\030\017 \001(\r\022\017\n\007retcode\030\005 " +
-      "\001(\005\"R\n\024GCGMessagePackNotify\022&\n\rmsg_pack_" +
-      "list\030\010 \003(\0132\017.GCGMessagePack\022\022\n\nserver_se" +
-      "q\030\007 \001(\r\"(\n\022GCGHeartBeatNotify\022\022\n\nserver_" +
-      "seq\030\006 \001(\r\"\213\004\n\017GCGSettleNotify\0225\n\023pve_act" +
-      "ivity_settle\030\304\004 \001(\0132\025.GCGPVEActivitySett" +
-      "leH\000\022(\n\014arena_settle\030\217\016 \001(\0132\017.GCGArenaSe" +
-      "ttleH\000\022F\n\034pve_infinite_activity_settle\030\365" +
-      "\007 \001(\0132\035.GCGPveInfiniteActivitySettleH\000\022M" +
-      "\n auto_battle_card_activity_settle\030\322\r \001(" +
-      "\0132 .GCGAutoBattleCardActivitySettleH\000\022\"\n" +
-      "\032finished_challenge_id_list\030\014 \003(\r\022$\n\034for" +
-      "bid_finish_challenge_list\030\006 \003(\r\022$\n\020rewar" +
-      "d_item_list\030\007 \003(\0132\n.ItemParam\022\031\n\021win_con" +
-      "troller_id\030\t \001(\r\022\035\n\006reason\030\013 \001(\0162\r.GCGEn" +
-      "dReason\022+\n\rbusiness_type\030\004 \001(\0162\024.GCGGame" +
-      "BusinessType\022\016\n\006is_win\030\017 \001(\010\022\017\n\007game_id\030" +
-      "\005 \001(\rB\010\n\006detail\"S\n\024GCGPVEActivitySettle\022" +
-      "\022\n\nscore_list\030\006 \003(\r\022\025\n\ris_new_record\030\003 \001" +
-      "(\010\022\020\n\010level_id\030\016 \001(\r\"\020\n\016GCGArenaSettle\"V" +
-      "\n\034GCGPveInfiniteActivitySettle\022\025\n\ris_new" +
-      "_record\030\001 \001(\010\022\020\n\010level_id\030\007 \001(\r\022\r\n\005score" +
-      "\030\014 \001(\r\"!\n\037GCGAutoBattleCardActivitySettl" +
-      "e\"6\n\022GCGSettleOptionReq\022 \n\006option\030\t \001(\0162" +
-      "\020.GCGSettleOption\"G\n\022GCGSettleOptionRsp\022" +
-      " \n\006option\030\r \001(\0162\020.GCGSettleOption\022\017\n\007ret" +
-      "code\030\007 \001(\005\"\347\002\n\025GCGSkillPreviewNotify\022=\n\031" +
-      "skill_target_preview_list\030\004 \003(\0132\032.GCGSki" +
-      "llPreviewTargetInfo\0229\n\024vehicle_preview_l" +
-      "ist\030\005 \003(\0132\033.GCGSkillPreviewVehicleInfo\022:" +
-      "\n\033change_onstage_preview_list\030\r \003(\0132\025.GC" +
-      "GChangeOnstageInfo\0224\n\016play_card_list\030\014 \003" +
-      "(\0132\034.GCGSkillPreviewPlayCardInfo\0220\n\022skil" +
-      "l_preview_list\030\n \003(\0132\024.GCGSkillPreviewIn" +
-      "fo\022\025\n\rcontroller_id\030\003 \001(\r\022\031\n\021onstage_car" +
-      "d_guid\030\001 \001(\r\"k\n\031GCGSkillPreviewTargetInf" +
-      "o\022\"\n\004info\030\n \001(\0132\024.GCGSkillPreviewInfo\022\030\n" +
-      "\020target_card_guid\030\004 \001(\r\022\020\n\010skill_id\030\002 \001(" +
-      "\r\"\321\005\n\023GCGSkillPreviewInfo\022/\n\radd_card_li" +
-      "st\030\002 \003(\0132\030.GCGSkillPreviewCardInfo\022.\n\014rm" +
-      "_card_list\030\n \003(\0132\030.GCGSkillPreviewCardIn" +
-      "fo\022D\n\021reaction_info_map\030\005 \003(\0132).GCGSkill" +
-      "PreviewInfo.ReactionInfoMapEntry\022H\n\035chan" +
-      "ge_onstage_character_list\030\001 \003(\0132!.GCGSki" +
-      "llPreviewOnstageChangeInfo\022K\n\025card_token" +
-      "_change_map\030\010 \003(\0132,.GCGSkillPreviewInfo." +
-      "CardTokenChangeMapEntry\0228\n\013hp_info_map\030\006" +
-      " \003(\0132#.GCGSkillPreviewInfo.HpInfoMapEntr" +
-      "y\022-\n\nextra_info\030\016 \001(\0132\031.GCGSkillPreviewE" +
-      "xtraInfo\022\020\n\010skill_id\030\004 \001(\r\032[\n\024ReactionIn" +
-      "foMapEntry\022\013\n\003key\030\001 \001(\r\0222\n\005value\030\002 \001(\0132#",
-      ".GCGSkillPreviewElementReactionInfo:\0028\001\032" +
-      "Z\n\027CardTokenChangeMapEntry\022\013\n\003key\030\001 \001(\r\022" +
-      ".\n\005value\030\002 \001(\0132\037.GCGSkillPreviewTokenCha" +
-      "ngeInfo:\0028\001\032H\n\016HpInfoMapEntry\022\013\n\003key\030\001 \001" +
-      "(\r\022%\n\005value\030\002 \001(\0132\026.GCGSkillPreviewHpInf" +
-      "o:\0028\001\"\270\001\n\027GCGSkillPreviewCardInfo\022\025\n\rope" +
-      "rator_type\030\t \001(\r\022\025\n\rcontroller_id\030\010 \001(\r\022" +
-      "\017\n\007card_id\030\013 \001(\r\022\037\n\tzone_type\030\n \001(\0162\014.GC" +
-      "GZoneType\022\021\n\tcard_guid\030\r \001(\r\022\021\n\tface_typ" +
-      "e\030\006 \001(\r\022\027\n\017owner_card_guid\030\002 \001(\r\"\202\001\n\"GCG" +
-      "SkillPreviewElementReactionInfo\022\023\n\013sourc" +
-      "e_list\030\007 \003(\r\0223\n\rreaction_list\030\006 \003(\0132\034.GC" +
-      "GSkillPreviewReactionInfo\022\022\n\nfresh_list\030" +
-      "\003 \003(\r\"M\n\033GCGSkillPreviewReactionInfo\022\026\n\016" +
-      "target_element\030\017 \001(\r\022\026\n\016source_element\030\007" +
-      " \001(\r\"\"\n GCGSkillPreviewOnstageChangeInfo" +
-      "\"V\n\036GCGSkillPreviewTokenChangeInfo\0224\n\021to" +
-      "ken_change_list\030\002 \003(\0132\031.GCGSkillPreviewT" +
-      "okenInfo\"Y\n\030GCGSkillPreviewTokenInfo\022\024\n\014" +
-      "before_value\030\016 \001(\r\022\022\n\ntoken_type\030\002 \001(\r\022\023" +
-      "\n\013after_value\030\001 \001(\r\"o\n\025GCGSkillPreviewHp" +
-      "Info\022\027\n\017hp_change_value\030\t \001(\r\022\021\n\tis_revi" +
-      "ve\030\007 \001(\010\022*\n\013change_type\030\004 \001(\0162\025.GCGSkill" +
-      "HpChangeType\"\032\n\030GCGSkillPreviewExtraInfo" +
-      "\"l\n\032GCGSkillPreviewVehicleInfo\022\"\n\004info\030\003" +
-      " \001(\0132\024.GCGSkillPreviewInfo\022\020\n\010skill_id\030\004" +
-      " \001(\r\022\030\n\020target_card_guid\030\013 \001(\r\"v\n\024GCGCha" +
-      "ngeOnstageInfo\0229\n\033change_onstage_preview" +
-      "_info\030\006 \001(\0132\024.GCGSkillPreviewInfo\022\020\n\010is_" +
-      "quick\030\t \001(\010\022\021\n\tcard_guid\030\005 \001(\r\"s\n\033GCGSki" +
-      "llPreviewPlayCardInfo\022\"\n\004info\030\005 \001(\0132\024.GC" +
-      "GSkillPreviewInfo\022\030\n\020target_card_guid\030\010 " +
-      "\001(\r\022\026\n\016hand_card_guid\030\r \001(\r\"Q\n\022GCGBasicD" +
-      "ataNotify\022\037\n\027level_reward_taken_list\030\t \003" +
-      "(\r\022\r\n\005level\030\014 \001(\r\022\013\n\003exp\030\r \001(\r\"2\n\024GCGGro" +
-      "wthLevelNotify\022\r\n\005level\030\r \001(\r\022\013\n\003exp\030\004 \001" +
-      "(\r\"=\n\032GCGGrowthLevelRewardNotify\022\037\n\027leve" +
-      "l_reward_taken_list\030\001 \003(\r\",\n\033GCGGrowthLe" +
-      "velTakeRewardReq\022\r\n\005level\030\003 \001(\r\"=\n\033GCGGr" +
-      "owthLevelTakeRewardRsp\022\r\n\005level\030\003 \001(\r\022\017\n" +
-      "\007retcode\030\006 \001(\005\"\234\001\n\027GCGLevelChallengeNoti" +
-      "fy\022!\n\nlevel_list\030\005 \003(\0132\r.GCGLevelData\022#\n" +
-      "\033unlock_world_challenge_list\030\017 \003(\r\0229\n\032un" +
-      "lock_boss_challenge_list\030\003 \003(\0132\025.GCGBoss" +
-      "ChallengeData\"D\n\014GCGLevelData\022\"\n\032finishe" +
-      "d_challenge_id_list\030\017 \003(\r\022\020\n\010level_id\030\013 " +
-      "\001(\r\"@\n\024GCGBossChallengeData\022\034\n\024unlock_le" +
-      "vel_id_list\030\013 \003(\r\022\n\n\002id\030\r \001(\r\"U\n\035GCGLeve" +
-      "lChallengeFinishNotify\022\"\n\032finished_chall" +
-      "enge_id_list\030\005 \003(\r\022\020\n\010level_id\030\007 \001(\r\"6\n\035" +
-      "GCGLevelChallengeDeleteNotify\022\025\n\rlevel_i" +
-      "d_list\030\003 \003(\r\"M\n\034GCGBossChallengeUpdateNo" +
-      "tify\022-\n\016boss_challenge\030\003 \001(\0132\025.GCGBossCh" +
-      "allengeData\"B\n\026GCGTavernNpcInfoNotify\022(\n" +
-      "\rcharacter_npc\030\004 \001(\0132\021.GCGTavernNpcInfo\"" +
-      "H\n\020GCGTavernNpcInfo\022\020\n\010level_id\030\004 \001(\r\022\026\n" +
-      "\016scene_point_id\030\001 \001(\r\022\n\n\002id\030\006 \001(\r\"\211\001\n\032GC" +
-      "GWeekChallengeInfoNotify\0222\n\023challenge_in" +
-      "fo_list\030\t \003(\0132\025.GCGWeekChallengeInfo\022\034\n\024" +
-      "is_notify_npc_change\030\014 \001(\010\022\031\n\021next_refre" +
-      "sh_time\030\010 \001(\r\"P\n\024GCGWeekChallengeInfo\022\023\n" +
-      "\013unlock_time\030\001 \001(\r\022\016\n\006npc_id\030\013 \001(\r\022\023\n\013is" +
-      "_finished\030\r \001(\010\"T\n\030GCGChallengeUpdateNot" +
-      "ify\022$\n\tchallenge\030\007 \001(\0132\021.GCGDuelChalleng" +
-      "e\022\022\n\nserver_seq\030\017 \001(\r\"\316\001\n\017GCGDSDataNotif" +
-      "y\022!\n\tcard_list\030\r \003(\0132\016.GCGDSCardData\022!\n\t" +
-      "deck_list\030\013 \003(\0132\016.GCGDSDeckData\022 \n\030unloc" +
-      "k_card_back_id_list\030\004 \003(\r\022\034\n\024unlock_fiel" +
-      "d_id_list\030\n \003(\r\022 \n\030unlock_card_face_id_l" +
-      "ist\030\005 \003(\r\022\023\n\013cur_deck_id\030\002 \001(\r\"\224\001\n\rGCGDS" +
-      "CardData\022\026\n\016face_type_list\030\014 \003(\r\022%\n\035prof" +
-      "iciency_reward_taken_list\030\010 \003(\r\022\021\n\tface_" +
-      "type\030\001 \001(\r\022\017\n\007card_id\030\n \001(\r\022\013\n\003num\030\002 \001(\r" +
-      "\022\023\n\013proficiency\030\006 \001(\r\"\250\001\n\rGCGDSDeckData\022" +
-      "\033\n\023character_card_list\030\001 \003(\r\022\021\n\tcard_lis" +
-      "t\030\014 \003(\r\022\014\n\004name\030\017 \001(\t\022\n\n\002id\030\t \001(\r\022\024\n\014car" +
-      "d_back_id\030\r \001(\r\022\023\n\013create_time\030\016 \001(\007\022\020\n\010" +
-      "field_id\030\010 \001(\r\022\020\n\010is_valid\030\n \001(\010\"8\n\030GCGD" +
-      "SCardNumChangeNotify\022\017\n\007card_id\030\005 \001(\r\022\013\n" +
-      "\003num\030\013 \001(\r\"B\n\032GCGDSCardProficiencyNotify" +
-      "\022\017\n\007card_id\030\017 \001(\r\022\023\n\013proficiency\030\005 \001(\r\"a" +
-      "\n\020GCGDSDeckSaveReq\022\033\n\023character_card_lis" +
-      "t\030\006 \003(\r\022\021\n\tcard_list\030\005 \003(\r\022\014\n\004name\030\r \001(\t" +
-      "\022\017\n\007deck_id\030\002 \001(\r\"[\n\020GCGDSDeckSaveRsp\022\020\n" +
-      "\010is_valid\030\t \001(\010\022\023\n\013create_time\030\010 \001(\007\022\017\n\007" +
-      "retcode\030\013 \001(\005\022\017\n\007deck_id\030\006 \001(\r\":\n\025GCGDSD" +
-      "eckUpdateNotify\022\017\n\007deck_id\030\005 \001(\r\022\020\n\010is_v" +
-      "alid\030\004 \001(\010\"(\n\025GCGDSChangeCurDeckReq\022\017\n\007d" +
-      "eck_id\030\003 \001(\r\"%\n\022GCGDSDeleteDeckReq\022\017\n\007de" +
-      "ck_id\030\006 \001(\r\"N\n\026GCGDSChangeDeckNameReq\022\014\n" +
-      "\004name\030\003 \001(\t\022\025\n\ris_only_check\030\016 \001(\010\022\017\n\007de" +
-      "ck_id\030\t \001(\r\"_\n\026GCGDSChangeDeckNameRsp\022\014\n" +
-      "\004name\030\014 \001(\t\022\017\n\007retcode\030\004 \001(\005\022\017\n\007deck_id\030" +
-      "\r \001(\r\022\025\n\ris_only_check\030\006 \001(\010\"?\n\026GCGDSCha" +
-      "ngeCardBackReq\022\024\n\014card_back_id\030\t \001(\r\022\017\n\007" +
-      "deck_id\030\004 \001(\r\"<\n\026GCGDSChangeCardFaceReq\022" +
-      "\017\n\007card_id\030\005 \001(\r\022\021\n\tface_type\030\t \001(\r\"M\n\026G" +
-      "CGDSChangeCardFaceRsp\022\021\n\tface_type\030\n \001(\r" +
-      "\022\017\n\007retcode\030\014 \001(\005\022\017\n\007card_id\030\010 \001(\r\"8\n\023GC" +
-      "GDSChangeFieldReq\022\017\n\007deck_id\030\002 \001(\r\022\020\n\010fi" +
-      "eld_id\030\007 \001(\r\"1\n\031GCGDSCardBackUnlockNotif" +
-      "y\022\024\n\014card_back_id\030\014 \001(\r\"*\n\026GCGDSFieldUnl" +
-      "ockNotify\022\020\n\010field_id\030\t \001(\r\"\214\003\n\035GCGGameC" +
-      "reateFailReasonNotify\022B\n\006reason\030\005 \001(\01622." +
-      "GCGGameCreateFailReasonNotify.GCGGameCre" +
-      "ateReason\"\246\002\n\023GCGGameCreateReason\022\037\n\033GCG" +
-      "_GAME_CREATE_REASON_NONE\020\000\022#\n\037GCG_GAME_C" +
-      "REATE_REASON_GAME_MAX\020\001\0224\n0GCG_GAME_CREA" +
-      "TE_REASON_CLIENT_VERSION_NOT_LATEST\020\002\0220\n" +
-      ",GCG_GAME_CREATE_REASON_RESOURCE_NOT_COM" +
-      "PLETE\020\003\022\"\n\036GCG_GAME_CREATE_REASON_TIMEOU" +
-      "T\020\004\022=\n9GCG_GAME_CREATE_REASON_OPPONENT_C" +
-      "LIENT_VERSION_NOT_LATEST\020\005*\215\003\n\014GCGLevelT" +
-      "ype\022\027\n\023GCG_LEVEL_TYPE_NONE\020\000\022\030\n\024GCG_LEVE" +
-      "L_TYPE_CONST\020\001\022\027\n\023GCG_LEVEL_TYPE_WEEK\020\002\022" +
-      "\030\n\024GCG_LEVEL_TYPE_WORLD\020\003\022\027\n\023GCG_LEVEL_T" +
-      "YPE_BOSS\020\004\022\034\n\030GCG_LEVEL_TYPE_CHARACTER\020\005" +
-      "\022\030\n\024GCG_LEVEL_TYPE_BREAK\020\006\022\030\n\024GCG_LEVEL_" +
-      "TYPE_QUEST\020\007\022\036\n\032GCG_LEVEL_TYPE_GUIDE_GRO" +
-      "UP\020\010\022\030\n\024GCG_LEVEL_TYPE_OTHER\020\t\022\032\n\026GCG_LE" +
-      "VEL_TYPE_JOURNEY\020\n\022\026\n\022GCG_LEVEL_TYPE_PVE" +
-      "\020\013\022\037\n\033GCG_LEVEL_TYPE_PVE_INFINITE\020\014\022\035\n\031G" +
-      "CG_LEVEL_TYPE_PVE_PUZZLE\020\r*\236\006\n\023GCGGameBu" +
-      "sinessType\022\037\n\033GCG_GAME_BUSINESS_TYPE_NON" +
-      "E\020\000\022\035\n\031GCG_GAME_BUSINESS_TYPE_GM\020\001\022 \n\034GC" +
-      "G_GAME_BUSINESS_TYPE_MATCH\020\002\022\036\n\032GCG_GAME" +
-      "_BUSINESS_TYPE_PVP\020\003\022+\n\'GCG_GAME_BUSINES" +
-      "S_TYPE_TAVERN_CHALLENGE\020\004\022*\n&GCG_GAME_BU" +
-      "SINESS_TYPE_CONST_CHALLENGE\020\005\022*\n&GCG_GAM" +
-      "E_BUSINESS_TYPE_WORLD_CHALLENGE\020\006\022)\n%GCG" +
-      "_GAME_BUSINESS_TYPE_BOSS_CHALLENGE\020\007\022)\n%" +
-      "GCG_GAME_BUSINESS_TYPE_WEEK_CHALLENGE\020\010\022" +
-      "*\n&GCG_GAME_BUSINESS_TYPE_BREAK_CHALLENG" +
-      "E\020\t\022 \n\034GCG_GAME_BUSINESS_TYPE_QUEST\020\n\022&\n" +
-      "\"GCG_GAME_BUSINESS_TYPE_GUIDE_GROUP\020\013\022 \n" +
-      "\034GCG_GAME_BUSINESS_TYPE_OTHER\020\014\022+\n\'GCG_G" +
-      "AME_BUSINESS_TYPE_ACTIVITY_JOURNEY\020\r\022\'\n#" +
-      "GCG_GAME_BUSINESS_TYPE_PVE_ACTIVITY\020\016\022 \n" +
-      "\034GCG_GAME_BUSINESS_TYPE_ARENA\020\017\0220\n,GCG_G" +
-      "AME_BUSINESS_TYPE_ACTIVITY_PVE_INFINITE\020" +
-      "\020\022.\n*GCG_GAME_BUSINESS_TYPE_ACTIVITY_PVE" +
-      "_PUZZLE\020\021\0228\n4GCG_GAME_BUSINESS_TYPE_ACTI" +
-      "VITY_PVE_AUTO_BATTLE_CARD\020\022*\241\002\n\017GCGDiceS" +
-      "ideType\022\036\n\032GCG_DICE_SIDE_TYPE_INVALID\020\000\022" +
-      "\033\n\027GCG_DICE_SIDE_TYPE_CRYO\020\001\022\034\n\030GCG_DICE" +
-      "_SIDE_TYPE_HYDRO\020\002\022\033\n\027GCG_DICE_SIDE_TYPE" +
-      "_PYRO\020\003\022\036\n\032GCG_DICE_SIDE_TYPE_ELECTRO\020\004\022" +
-      "\032\n\026GCG_DICE_SIDE_TYPE_GEO\020\005\022\035\n\031GCG_DICE_" +
-      "SIDE_TYPE_DENDRO\020\006\022\034\n\030GCG_DICE_SIDE_TYPE" +
-      "_ANEMO\020\007\022\035\n\031GCG_DICE_SIDE_TYPE_PAIMON\020\010*" +
-      "\322\007\n\tGCGReason\022\026\n\022GCG_REASON_DEFAULT\020\000\022\025\n" +
-      "\021GCG_REASON_EFFECT\020\001\022\023\n\017GCG_REASON_COST\020" +
-      "\002\022\021\n\rGCG_REASON_GM\020\003\022\025\n\021GCG_REASON_ATTAC" +
-      "K\020\004\022\025\n\021GCG_REASON_REBOOT\020\005\022\030\n\024GCG_REASON" +
-      "_PLAY_CARD\020\006\022\036\n\032GCG_REASON_QUICKLY_ONSTA" +
-      "GE\020\007\022\037\n\033GCG_REASON_REMOVE_AFTER_DIE\020\010\022\023\n" +
-      "\017GCG_REASON_INIT\020\t\022\034\n\030GCG_REASON_EFFECT_" +
-      "DAMAGE\020\n\022\032\n\026GCG_REASON_EFFECT_HEAL\020\013\022\034\n\030" +
-      "GCG_REASON_EFFECT_REVIVE\020\014\022\033\n\027GCG_REASON" +
-      "_INIT_ONSTAGE\020\r\022\032\n\026GCG_REASON_DIE_ONSTAG" +
-      "E\020\016\022\035\n\031GCG_REASON_SELECT_ONSTAGE\020\017\022\034\n\030GC" +
-      "G_REASON_CHARACTER_DIE\020\020\022 \n\034GCG_REASON_R" +
-      "EVIVE_WHEN_DEATH\020\021\022#\n\037GCG_REASON_TRANSFE" +
-      "R_TO_OPPONENT\020\022\022\034\n\030GCG_REASON_TRANSFER_D" +
-      "ICE\020\023\022&\n\"GCG_REASON_PLAY_CARD_BEING_COUN" +
-      "TER\020\024\022 \n\034GCG_REASON_USE_VEHICLE_SKILL\020\025\022" +
-      "\027\n\023GCG_REASON_DISCOVER\020\026\022\036\n\032GCG_REASON_A" +
-      "BC_RECALCULATE\020\027\022\034\n\030GCG_REASON_ABC_CHARG" +
-      "E_UP\020\030\022\033\n\027GCG_REASON_CHAR_REPLACE\020\031\022\034\n\030G" +
-      "CG_REASON_CHAR_BREAK_UP\020\032\022\"\n\036GCG_REASON_" +
-      "RETURN_ALL_MODIFIER\020\033\022!\n\035GCG_REASON_REFR" +
-      "ESH_LIFE_TOKEN\020\034\022$\n GCG_REASON_CARD_DICE" +
-      "_COST_CHANGE\020\035\022\"\n\036GCG_REASON_AUTO_PLAY_H" +
-      "AND_CARD\020\036\0220\n,GCG_REASON_AUTO_PLAY_HAND_" +
-      "CARD_BEING_COUNTER\020\037*\347\003\n\014GCGPhaseType\022\032\n" +
-      "\026GCG_PHASE_TYPE_INVALID\020\000\022\030\n\024GCG_PHASE_T" +
-      "YPE_START\020\001\022\027\n\023GCG_PHASE_TYPE_DRAW\020\002\022\033\n\027" +
-      "GCG_PHASE_TYPE_ON_STAGE\020\003\022\027\n\023GCG_PHASE_T" +
-      "YPE_DICE\020\004\022\027\n\023GCG_PHASE_TYPE_MAIN\020\005\022\026\n\022G" +
-      "CG_PHASE_TYPE_END\020\006\022\026\n\022GCG_PHASE_TYPE_DI" +
-      "E\020\007\022\026\n\022GCG_PHASE_TYPE_FIN\020\010\022\033\n\027GCG_PHASE" +
-      "_TYPE_PRE_MAIN\020\t\022\031\n\025GCG_PHASE_TYPE_REROL" +
-      "L\020\n\022\031\n\025GCG_PHASE_TYPE_REDRAW\020\013\022\033\n\027GCG_PH" +
-      "ASE_TYPE_DISCOVER\020\014\022)\n%GCG_PHASE_TYPE_AU" +
-      "TO_BATTLE_CARD_START\020\r\022(\n$GCG_PHASE_TYPE" +
-      "_AUTO_BATTLE_CARD_MAIN\020\016\022,\n(GCG_PHASE_TY" +
-      "PE_AUTO_BATTLE_CARD_PRE_MAIN\020\017*\366\001\n\013GCGZo" +
-      "neType\022\031\n\025GCG_ZONE_TYPE_INVALID\020\000\022\026\n\022GCG" +
-      "_ZONE_TYPE_DECK\020\001\022\026\n\022GCG_ZONE_TYPE_HAND\020" +
-      "\002\022\033\n\027GCG_ZONE_TYPE_CHARACTER\020\003\022\030\n\024GCG_ZO" +
-      "NE_TYPE_MODIFY\020\004\022\030\n\024GCG_ZONE_TYPE_SUMMON" +
-      "\020\005\022\030\n\024GCG_ZONE_TYPE_ASSIST\020\007\022\031\n\025GCG_ZONE" +
-      "_TYPE_ONSTAGE\020\010\022\026\n\022GCG_ZONE_TYPE_RULE\020\t*" +
-      "\314\002\n\024GCGClientPerformType\022#\n\037GCG_CLIENT_P" +
-      "ERFORM_TYPE_INVALID\020\000\022)\n%GCG_CLIENT_PERF" +
-      "ORM_TYPE_CARD_EXCHANGE\020\001\022&\n\"GCG_CLIENT_P" +
-      "ERFORM_TYPE_FIRST_HAND\020\002\022\"\n\036GCG_CLIENT_P" +
-      "ERFORM_TYPE_REROLL\020\003\022/\n+GCG_CLIENT_PERFO" +
-      "RM_TYPE_PREFORM_COST_REVISE\020\004\022\"\n\036GCG_CLI" +
-      "ENT_PERFORM_TYPE_REDRAW\020\005\022#\n\037GCG_CLIENT_" +
-      "PERFORM_TYPE_HISTORY\020\006\022\036\n\032GCG_PERFORM_BE" +
-      "FORE_HENSHIN\020\007*\321\002\n\014GCGEndReason\022\032\n\026GCG_E" +
-      "ND_REASON_DEFAULT\020\000\022\026\n\022GCG_END_REASON_DI" +
-      "E\020\001\022\034\n\030GCG_END_REASON_SURRENDER\020\002\022\037\n\033GCG" +
-      "_END_REASON_DISCONNECTED\020\003\022\036\n\032GCG_END_RE" +
-      "ASON_ROUND_LIMIT\020\004\022\025\n\021GCG_END_REASON_GM\020" +
-      "\005\022\034\n\030GCG_END_REASON_NO_PLAYER\020\006\022\032\n\026GCG_E" +
-      "ND_REASON_GIVE_UP\020\007\022\037\n\033GCG_END_REASON_IN" +
-      "IT_TIMEOUT\020\010\022\031\n\025GCG_END_REASON_EFFECT\020\t\022" +
-      "!\n\035GCG_END_REASON_EXPIRE_TIMEOUT\020\n*^\n\026GC" +
-      "GIntentionChangeType\022\"\n\036GCG_INTENTION_CH" +
-      "ANGE_TYPE_NONE\020\000\022 \n\034GCG_INTENTION_CHANGE" +
-      "_TYPE_RM\020\001*\276\n\n\rGCGActionType\022\030\n\024GCG_ACTI" +
-      "ON_TYPE_NONE\020\000\022!\n\035GCG_ACTION_TYPE_SPECIA" +
-      "L_PHASE\020\001\022\036\n\032GCG_ACTION_TYPE_NEXT_PHASE\020" +
-      "\002\022\030\n\024GCG_ACTION_TYPE_DRAW\020\003\022\032\n\026GCG_ACTIO" +
-      "N_TYPE_REDRAW\020\004\022\"\n\036GCG_ACTION_TYPE_SELEC" +
-      "T_ONSTAGE\020\005\022\030\n\024GCG_ACTION_TYPE_ROLL\020\006\022\032\n" +
-      "\026GCG_ACTION_TYPE_REROLL\020\007\022\032\n\026GCG_ACTION_" +
-      "TYPE_ATTACK\020\010\022\035\n\031GCG_ACTION_TYPE_PLAY_CA" +
-      "RD\020\t\022\030\n\024GCG_ACTION_TYPE_PASS\020\n\022\032\n\026GCG_AC" +
-      "TION_TYPE_REBOOT\020\013\022\035\n\031GCG_ACTION_TYPE_GA" +
-      "ME_OVER\020\014\022\033\n\027GCG_ACTION_TYPE_TRIGGER\020\r\022\036" +
-      "\n\032GCG_ACTION_TYPE_PHASE_EXIT\020\016\022\032\n\026GCG_AC" +
-      "TION_TYPE_CUSTOM\020\017\022\037\n\033GCG_ACTION_TYPE_NO" +
-      "TIFY_COST\020\020\022#\n\037GCG_ACTION_TYPE_AFTER_OPE" +
-      "RATION\020\021\022\035\n\031GCG_ACTION_TYPE_USE_SKILL\020\022\022" +
-      "(\n$GCG_ACTION_TYPE_NOTIFY_SKILL_PREVIEW\020" +
-      "\023\022\"\n\036GCG_ACTION_TYPE_PREVIEW_ATTACK\020\024\022(\n" +
-      "$GCG_ACTION_TYPE_PREVIEW_AFTER_ATTACK\020\025\022" +
-      " \n\034GCG_ACTION_TYPE_SEND_MESSAGE\020\026\022%\n!GCG" +
-      "_ACTION_TYPE_WAITING_CHARACTER\020\027\022!\n\035GCG_" +
-      "ACTION_TYPE_TRIGGER_SKILL\020\030\022)\n%GCG_ACTIO" +
-      "N_TYPE_BEFORE_NEXT_OPERATION\020\031\022)\n%GCG_AC" +
-      "TION_TYPE_REMOVE_CHARACTER_CARD\020\032\022\034\n\030GCG" +
-      "_ACTION_ONSTAGE_CHECK\020\033\022/\n+GCG_ACTION_RE" +
-      "CORD_BEFORE_OPERATION_DICE_NUM\020\034\022$\n GCG_" +
-      "ACTION_CREATE_AUTO_OPERATION\020\035\022%\n!GCG_AC" +
-      "TION_START_CONTROLLER_TIMER\020\036\022 \n\034GCG_ACT" +
-      "ION_USE_VEHICLE_SKILL\020\037\022(\n$GCG_ACTION_PR" +
-      "EVIEW_USE_VEHICLE_SKILL\020 \022\027\n\023GCG_ACTION_" +
-      "DISCOVER\020!\022)\n%GCG_ACTION_AUTO_BATTLE_CAR" +
-      "D_PLAY_CARD\020#\022%\n!GCG_ACTION_CHANGE_CHARA" +
-      "CTER_INDEX\020$\022\037\n\033GCG_ACTION_DISCOVER_REFR" +
-      "ESH\020%\022 \n\034GCG_ACTION_REPLACE_CHARACTER\020&\022" +
-      "\"\n\036GCG_ACTION_AUTO_PLAY_HAND_CARD\020\'*\230\001\n\017" +
-      "GCGSettleOption\022\036\n\032GCG_SETTLE_OPTION_OPT" +
-      "_NONE\020\000\022\036\n\032GCG_SETTLE_OPTION_OPT_EXIT\020\001\022" +
-      "\"\n\036GCG_SETTLE_OPTION_OPT_CONTINUE\020\002\022!\n\035G" +
-      "CG_SETTLE_OPTION_OPT_RESTART\020\003*\201\001\n\024GCGSk" +
-      "illHpChangeType\022!\n\035GCG_SKILL_HP_CHANGE_T" +
-      "YPE_NONE\020\000\022#\n\037GCG_SKILL_HP_CHANGE_TYPE_D" +
-      "AMAGE\020\001\022!\n\035GCG_SKILL_HP_CHANGE_TYPE_HEAL" +
-      "\020\002B\033\n\031emu.grasscutter.net.protob\006proto3"
+      "l_id_list\030\r \003(\r\022!\n\031can_use_hand_card_id_" +
+      "list\030\n \003(\r\022.\n\021vehicle_cost_list\030\010 \003(\0132\023." +
+      "GCGVehicleCostInfo\022\025\n\ris_can_attack\030\003 \001(" +
+      "\010\"M\n\030GCGSelectOnStageCostInfo\022\036\n\tcost_li" +
+      "st\030\010 \003(\0132\013.Uint32Pair\022\021\n\tcard_guid\030\013 \001(\r" +
+      "\"E\n\021GCGAttackCostInfo\022\036\n\tcost_list\030\007 \003(\013" +
+      "2\013.Uint32Pair\022\020\n\010skill_id\030\n \001(\r\"F\n\022GCGVe" +
+      "hicleCostInfo\022\036\n\tcost_list\030\002 \003(\0132\013.Uint3" +
+      "2Pair\022\020\n\010skill_id\030\016 \001(\r\"\025\n\023GCGMsgPhaseCo" +
+      "ntinue\"\244\001\n\026GCGMsgPVEIntentionInfo\022@\n\rint" +
+      "ention_map\030\t \003(\0132).GCGMsgPVEIntentionInf" +
+      "o.IntentionMapEntry\032H\n\021IntentionMapEntry" +
+      "\022\013\n\003key\030\001 \001(\r\022\"\n\005value\030\002 \001(\0132\023.GCGMsgPVE" +
+      "Intention:\0028\001\">\n\022GCGMsgPVEIntention\022\025\n\rs" +
+      "kill_id_list\030\013 \003(\r\022\021\n\tcard_guid\030\002 \001(\r\"|\n" +
+      "\030GCGMsgPVEIntentionChange\0222\n\025change_inte" +
+      "ntion_list\030\013 \003(\0132\023.GCGMsgPVEIntention\022,\n" +
+      "\013change_type\030\002 \001(\0162\027.GCGIntentionChangeT" +
+      "ype\"\206\001\n\027GCGMsgSkillLimitsChange\0228\n\027card_" +
+      "limits_change_list\030\006 \003(\0132\027.GCGCardSkillL" +
+      "imitsInfo\022\032\n\006reason\030\r \001(\0162\n.GCGReason\022\025\n" +
+      "\rcontroller_id\030\014 \001(\r\"[\n\026GCGCardSkillLimi" +
+      "tsInfo\022.\n\021skill_limits_list\030\003 \003(\0132\023.GCGS" +
+      "killLimitsInfo\022\021\n\tcard_guid\030\001 \001(\r\"\312\001\n\031GC" +
+      "GMsgNoDamageSkillResult\022%\n\013detail_list\030\005" +
+      " \003(\0132\020.GCGDamageDetail\022\022\n\nresult_seq\030\t \001" +
+      "(\r\022\025\n\rsrc_card_guid\030\017 \001(\r\022\027\n\017from_result" +
+      "_seq\030\r \001(\r\022\020\n\010skill_id\030\001 \001(\r\022\030\n\020target_c" +
+      "ard_guid\030\013 \001(\r\022\026\n\016effect_element\030\003 \001(\r\":" +
+      "\n\023GCGMsgReactionBegin\022\021\n\tcard_guid\030\004 \001(\r" +
+      "\022\020\n\010skill_id\030\017 \001(\r\"%\n\021GCGMsgReactionEnd\022" +
+      "\020\n\010skill_id\030\003 \001(\r\"S\n\017GCGMsgUseLegend\022\021\n\t" +
+      "card_guid\030\016 \001(\r\022\026\n\016is_legend_used\030\014 \001(\010\022" +
+      "\025\n\rcontroller_id\030\n \001(\r\"+\n\021GCGMsgCardHens" +
+      "hin\022\026\n\004card\030\002 \001(\0132\010.GCGCard\"K\n\021GCGMsgZon" +
+      "eShuffle\022\037\n\tzone_type\030\003 \001(\0162\014.GCGZoneTyp" +
+      "e\022\025\n\rcontroller_id\030\006 \001(\r\"[\n\034GCGMsgTransf" +
+      "erCardToOpponent\022\032\n\006reason\030\004 \001(\0162\n.GCGRe" +
+      "ason\022\037\n\tzone_type\030\013 \001(\0162\014.GCGZoneType\"=\n" +
+      "\021GCGMsgDiscoverEnd\022\025\n\rcontroller_id\030\002 \001(" +
+      "\r\022\021\n\tcard_guid\030\006 \001(\r\"W\n\017GCGMsgBustCards\022" +
+      "\021\n\tguid_list\030\r \003(\r\022\032\n\006reason\030\t \001(\0162\n.GCG" +
+      "Reason\022\025\n\rcontroller_id\030\003 \001(\r\"U\n\032GCGMsgC" +
+      "hangeCharacterIndex\022 \n\030new_character_ind" +
+      "ex_list\030\002 \003(\r\022\025\n\rcontroller_id\030\016 \001(\r\"\374\002\n" +
+      "\021GCGMsgFieldUpdate\022\033\n\tcard_list\030\007 \003(\0132\010." +
+      "GCGCard\022>\n\017modify_zone_map\030\r \003(\0132%.GCGMs" +
+      "gFieldUpdate.ModifyZoneMapEntry\022 \n\016chara" +
+      "cter_zone\030\004 \001(\0132\010.GCGZone\022\035\n\013summon_zone" +
+      "\030\014 \001(\0132\010.GCGZone\022\035\n\013assist_zone\030\017 \001(\0132\010." +
+      "GCGZone\022\033\n\thand_zone\030\013 \001(\0132\010.GCGZone\022\037\n\r" +
+      "on_stage_zone\030\001 \001(\0132\010.GCGZone\022\025\n\rdeck_ca" +
+      "rd_num\030\010 \001(\r\022\025\n\rcontroller_id\030\n \001(\r\032>\n\022M" +
+      "odifyZoneMapEntry\022\013\n\003key\030\001 \001(\r\022\027\n\005value\030" +
+      "\002 \001(\0132\010.GCGZone:\0028\001\"B\n\032GCGMsgElementMast" +
+      "eryChange\022\025\n\rcontroller_id\030\016 \001(\r\022\r\n\005valu" +
+      "e\030\013 \001(\r\"J\n\032GCGMsgDiscoverRefreshCount\022\025\n" +
+      "\rrefresh_count\030\004 \001(\r\022\025\n\rcontroller_id\030\n " +
+      "\001(\r\"X\n\025GCGMsgDiscoverRefresh\022\021\n\tguid_lis" +
+      "t\030\013 \003(\r\022\025\n\rcontroller_id\030\004 \001(\r\022\025\n\rrefres" +
+      "h_count\030\017 \001(\r\"\'\n\rGCGMsgBreakUp\022\026\n\004card\030\n" +
+      " \001(\0132\010.GCGCard\"A\n\021GCGMsgReplaceChar\022\025\n\rn" +
+      "ew_card_guid\030\014 \001(\r\022\025\n\rold_card_guid\030\007 \001(" +
+      "\r\"b\n\027GCGMsgAddAttachmentCard\022\025\n\rcontroll" +
+      "er_id\030\006 \001(\r\022\017\n\007card_id\030\013 \001(\r\022\037\n\tzone_typ" +
+      "e\030\005 \001(\0162\014.GCGZoneType\"B\n\032GCGMsgGlobalVar" +
+      "iableChange\022$\n\010variable\030\004 \001(\0132\022.GCGGloba" +
+      "lVariable\"\221\001\n\021GCGGlobalVariable\022\024\n\nuint_" +
+      "value\030\003 \001(\rH\000\022,\n\nuint_array\030\014 \001(\0132\026.GCGG" +
+      "lobalVariableListH\000\022\014\n\004type\030\006 \001(\r\022\n\n\002id\030" +
+      "\013 \001(\r\022\025\n\rcontroller_id\030\010 \001(\rB\007\n\005value\"+\n" +
+      "\025GCGGlobalVariableList\022\022\n\nvalue_list\030\014 \003" +
+      "(\r\"\312\001\n\010GCGPhase\022?\n\024allow_controller_map\030" +
+      "\016 \003(\0132!.GCGPhase.AllowControllerMapEntry" +
+      "\022\037\n\006detail\030\003 \001(\0132\017.GCGPhaseDetail\022!\n\npha" +
+      "se_type\030\004 \001(\0162\r.GCGPhaseType\0329\n\027AllowCon" +
+      "trollerMapEntry\022\013\n\003key\030\001 \001(\r\022\r\n\005value\030\002 " +
+      "\001(\r:\0028\001\"#\n\020GCGInitFinishRsp\022\017\n\007retcode\030\017" +
+      " \001(\005\"$\n\021GCGDuelPrepareRsp\022\017\n\007retcode\030\t \001" +
+      "(\005\"#\n\020GCGBackToDuelReq\022\017\n\007is_back\030\006 \001(\010\"" +
+      "R\n\017GCGOperationReq\022\031\n\002op\030\016 \001(\0132\r.GCGOper" +
+      "ation\022\016\n\006op_seq\030\006 \001(\r\022\024\n\014redirect_uid\030\001 " +
+      "\001(\r\"\332\004\n\014GCGOperation\022(\n\top_redraw\030\006 \001(\0132" +
+      "\023.GCGOperationRedrawH\000\0228\n\022op_select_on_s" +
+      "tage\030\016 \001(\0132\032.GCGOperationOnStageSelectH\000" +
+      "\022(\n\top_reroll\030\n \001(\0132\023.GCGOperationReroll" +
+      "H\000\022(\n\top_attack\030\003 \001(\0132\023.GCGOperationAtta" +
+      "ckH\000\022$\n\007op_pass\030\r \001(\0132\021.GCGOperationPass" +
+      "H\000\022-\n\014op_play_card\030\002 \001(\0132\025.GCGOperationP" +
+      "layCardH\000\022(\n\top_reboot\030\010 \001(\0132\023.GCGOperat" +
+      "ionRebootH\000\022.\n\014op_surrender\030\014 \001(\0132\026.GCGO" +
+      "perationSurrenderH\000\022*\n\nop_vehicle\030\017 \001(\0132" +
+      "\024.GCGOperationVehicleH\000\022,\n\013op_discover\030\t" +
+      " \001(\0132\025.GCGOperationDiscoverH\000\022F\n\031op_chan" +
+      "ge_character_index\030\013 \001(\0132!.GCGOperationC" +
+      "hangeCharacterIndexH\000\022;\n\023op_discover_ref" +
+      "resh\030\007 \001(\0132\034.GCGOperationDiscoverRefresh" +
+      "H\000B\004\n\002op\"\'\n\022GCGOperationRedraw\022\021\n\tcard_l" +
+      "ist\030\t \003(\r\"L\n\031GCGOperationOnStageSelect\022\034" +
+      "\n\024cost_dice_index_list\030\010 \003(\r\022\021\n\tcard_gui" +
+      "d\030\016 \001(\r\"-\n\022GCGOperationReroll\022\027\n\017dice_in" +
+      "dex_list\030\013 \003(\r\"c\n\022GCGOperationAttack\022\034\n\024" +
+      "cost_dice_index_list\030\003 \003(\r\022\035\n\025target_car" +
+      "d_guid_list\030\007 \003(\r\022\020\n\010skill_id\030\010 \001(\r\"\022\n\020G" +
+      "CGOperationPass\"\201\001\n\024GCGOperationPlayCard" +
+      "\022\034\n\024cost_dice_index_list\030\006 \003(\r\022\035\n\025target" +
+      "_card_guid_list\030\010 \003(\r\022\021\n\tcard_guid\030\r \001(\r" +
+      "\022\031\n\021replace_card_guid\030\002 \001(\r\"J\n\022GCGOperat" +
+      "ionReboot\022\027\n\017dice_index_list\030\001 \003(\r\022\033\n\023co" +
+      "st_card_guid_list\030\017 \003(\r\"\027\n\025GCGOperationS" +
+      "urrender\"d\n\023GCGOperationVehicle\022\035\n\025targe" +
+      "t_card_guid_list\030\005 \003(\r\022\034\n\024cost_dice_inde" +
+      "x_list\030\014 \003(\r\022\020\n\010skill_id\030\r \001(\r\"8\n\024GCGOpe" +
+      "rationDiscover\022\r\n\005index\030\r \001(\r\022\021\n\tcard_gu" +
+      "id\030\014 \001(\r\"D\n GCGOperationChangeCharacterI" +
+      "ndex\022 \n\030new_character_index_list\030\010 \003(\r\"\035" +
+      "\n\033GCGOperationDiscoverRefresh\"2\n\017GCGOper" +
+      "ationRsp\022\016\n\006op_seq\030\017 \001(\r\022\017\n\007retcode\030\005 \001(" +
+      "\005\"R\n\024GCGMessagePackNotify\022&\n\rmsg_pack_li" +
+      "st\030\010 \003(\0132\017.GCGMessagePack\022\022\n\nserver_seq\030" +
+      "\007 \001(\r\"(\n\022GCGHeartBeatNotify\022\022\n\nserver_se" +
+      "q\030\006 \001(\r\"\213\004\n\017GCGSettleNotify\0225\n\023pve_activ" +
+      "ity_settle\030\304\004 \001(\0132\025.GCGPVEActivitySettle" +
+      "H\000\022(\n\014arena_settle\030\217\016 \001(\0132\017.GCGArenaSett" +
+      "leH\000\022F\n\034pve_infinite_activity_settle\030\365\007 " +
+      "\001(\0132\035.GCGPveInfiniteActivitySettleH\000\022M\n " +
+      "auto_battle_card_activity_settle\030\322\r \001(\0132" +
+      " .GCGAutoBattleCardActivitySettleH\000\022\"\n\032f" +
+      "inished_challenge_id_list\030\014 \003(\r\022$\n\034forbi" +
+      "d_finish_challenge_list\030\006 \003(\r\022$\n\020reward_" +
+      "item_list\030\007 \003(\0132\n.ItemParam\022\031\n\021win_contr" +
+      "oller_id\030\t \001(\r\022\035\n\006reason\030\013 \001(\0162\r.GCGEndR" +
+      "eason\022+\n\rbusiness_type\030\004 \001(\0162\024.GCGGameBu" +
+      "sinessType\022\016\n\006is_win\030\017 \001(\010\022\017\n\007game_id\030\005 " +
+      "\001(\rB\010\n\006detail\"S\n\024GCGPVEActivitySettle\022\022\n" +
+      "\nscore_list\030\006 \003(\r\022\025\n\ris_new_record\030\003 \001(\010" +
+      "\022\020\n\010level_id\030\016 \001(\r\"\020\n\016GCGArenaSettle\"V\n\034" +
+      "GCGPveInfiniteActivitySettle\022\025\n\ris_new_r" +
+      "ecord\030\001 \001(\010\022\020\n\010level_id\030\007 \001(\r\022\r\n\005score\030\014" +
+      " \001(\r\"!\n\037GCGAutoBattleCardActivitySettle\"" +
+      "6\n\022GCGSettleOptionReq\022 \n\006option\030\t \001(\0162\020." +
+      "GCGSettleOption\"G\n\022GCGSettleOptionRsp\022 \n" +
+      "\006option\030\r \001(\0162\020.GCGSettleOption\022\017\n\007retco" +
+      "de\030\007 \001(\005\"\347\002\n\025GCGSkillPreviewNotify\022=\n\031sk" +
+      "ill_target_preview_list\030\004 \003(\0132\032.GCGSkill" +
+      "PreviewTargetInfo\0229\n\024vehicle_preview_lis" +
+      "t\030\005 \003(\0132\033.GCGSkillPreviewVehicleInfo\022:\n\033" +
+      "change_onstage_preview_list\030\r \003(\0132\025.GCGC" +
+      "hangeOnstageInfo\0224\n\016play_card_list\030\014 \003(\013" +
+      "2\034.GCGSkillPreviewPlayCardInfo\0220\n\022skill_" +
+      "preview_list\030\n \003(\0132\024.GCGSkillPreviewInfo" +
+      "\022\025\n\rcontroller_id\030\003 \001(\r\022\031\n\021onstage_card_" +
+      "guid\030\001 \001(\r\"k\n\031GCGSkillPreviewTargetInfo\022" +
+      "\"\n\004info\030\n \001(\0132\024.GCGSkillPreviewInfo\022\030\n\020t" +
+      "arget_card_guid\030\004 \001(\r\022\020\n\010skill_id\030\002 \001(\r\"" +
+      "\321\005\n\023GCGSkillPreviewInfo\022/\n\radd_card_list" +
+      "\030\002 \003(\0132\030.GCGSkillPreviewCardInfo\022.\n\014rm_c" +
+      "ard_list\030\n \003(\0132\030.GCGSkillPreviewCardInfo" +
+      "\022D\n\021reaction_info_map\030\005 \003(\0132).GCGSkillPr" +
+      "eviewInfo.ReactionInfoMapEntry\022H\n\035change" +
+      "_onstage_character_list\030\001 \003(\0132!.GCGSkill" +
+      "PreviewOnstageChangeInfo\022K\n\025card_token_c" +
+      "hange_map\030\010 \003(\0132,.GCGSkillPreviewInfo.Ca" +
+      "rdTokenChangeMapEntry\0228\n\013hp_info_map\030\006 \003" +
+      "(\0132#.GCGSkillPreviewInfo.HpInfoMapEntry\022" +
+      "-\n\nextra_info\030\016 \001(\0132\031.GCGSkillPreviewExt" +
+      "raInfo\022\020\n\010skill_id\030\004 \001(\r\032[\n\024ReactionInfo" +
+      "MapEntry\022\013\n\003key\030\001 \001(\r\0222\n\005value\030\002 \001(\0132#.G",
+      "CGSkillPreviewElementReactionInfo:\0028\001\032Z\n" +
+      "\027CardTokenChangeMapEntry\022\013\n\003key\030\001 \001(\r\022.\n" +
+      "\005value\030\002 \001(\0132\037.GCGSkillPreviewTokenChang" +
+      "eInfo:\0028\001\032H\n\016HpInfoMapEntry\022\013\n\003key\030\001 \001(\r" +
+      "\022%\n\005value\030\002 \001(\0132\026.GCGSkillPreviewHpInfo:" +
+      "\0028\001\"\270\001\n\027GCGSkillPreviewCardInfo\022\025\n\ropera" +
+      "tor_type\030\t \001(\r\022\025\n\rcontroller_id\030\010 \001(\r\022\017\n" +
+      "\007card_id\030\013 \001(\r\022\037\n\tzone_type\030\n \001(\0162\014.GCGZ" +
+      "oneType\022\021\n\tcard_guid\030\r \001(\r\022\021\n\tface_type\030" +
+      "\006 \001(\r\022\027\n\017owner_card_guid\030\002 \001(\r\"\202\001\n\"GCGSk" +
+      "illPreviewElementReactionInfo\022\023\n\013source_" +
+      "list\030\007 \003(\r\0223\n\rreaction_list\030\006 \003(\0132\034.GCGS" +
+      "killPreviewReactionInfo\022\022\n\nfresh_list\030\003 " +
+      "\003(\r\"M\n\033GCGSkillPreviewReactionInfo\022\026\n\016ta" +
+      "rget_element\030\017 \001(\r\022\026\n\016source_element\030\007 \001" +
+      "(\r\"\"\n GCGSkillPreviewOnstageChangeInfo\"V" +
+      "\n\036GCGSkillPreviewTokenChangeInfo\0224\n\021toke" +
+      "n_change_list\030\002 \003(\0132\031.GCGSkillPreviewTok" +
+      "enInfo\"Y\n\030GCGSkillPreviewTokenInfo\022\024\n\014be" +
+      "fore_value\030\016 \001(\r\022\022\n\ntoken_type\030\002 \001(\r\022\023\n\013" +
+      "after_value\030\001 \001(\r\"o\n\025GCGSkillPreviewHpIn" +
+      "fo\022\027\n\017hp_change_value\030\t \001(\r\022\021\n\tis_revive" +
+      "\030\007 \001(\010\022*\n\013change_type\030\004 \001(\0162\025.GCGSkillHp" +
+      "ChangeType\"\032\n\030GCGSkillPreviewExtraInfo\"l" +
+      "\n\032GCGSkillPreviewVehicleInfo\022\"\n\004info\030\003 \001" +
+      "(\0132\024.GCGSkillPreviewInfo\022\020\n\010skill_id\030\004 \001" +
+      "(\r\022\030\n\020target_card_guid\030\013 \001(\r\"v\n\024GCGChang" +
+      "eOnstageInfo\0229\n\033change_onstage_preview_i" +
+      "nfo\030\006 \001(\0132\024.GCGSkillPreviewInfo\022\020\n\010is_qu" +
+      "ick\030\t \001(\010\022\021\n\tcard_guid\030\005 \001(\r\"s\n\033GCGSkill" +
+      "PreviewPlayCardInfo\022\"\n\004info\030\005 \001(\0132\024.GCGS" +
+      "killPreviewInfo\022\030\n\020target_card_guid\030\010 \001(" +
+      "\r\022\026\n\016hand_card_guid\030\r \001(\r\"Q\n\022GCGBasicDat" +
+      "aNotify\022\037\n\027level_reward_taken_list\030\t \003(\r" +
+      "\022\r\n\005level\030\014 \001(\r\022\013\n\003exp\030\r \001(\r\"2\n\024GCGGrowt" +
+      "hLevelNotify\022\r\n\005level\030\r \001(\r\022\013\n\003exp\030\004 \001(\r" +
+      "\"=\n\032GCGGrowthLevelRewardNotify\022\037\n\027level_" +
+      "reward_taken_list\030\001 \003(\r\",\n\033GCGGrowthLeve" +
+      "lTakeRewardReq\022\r\n\005level\030\003 \001(\r\"=\n\033GCGGrow" +
+      "thLevelTakeRewardRsp\022\r\n\005level\030\003 \001(\r\022\017\n\007r" +
+      "etcode\030\006 \001(\005\"\234\001\n\027GCGLevelChallengeNotify" +
+      "\022!\n\nlevel_list\030\005 \003(\0132\r.GCGLevelData\022#\n\033u" +
+      "nlock_world_challenge_list\030\017 \003(\r\0229\n\032unlo" +
+      "ck_boss_challenge_list\030\003 \003(\0132\025.GCGBossCh" +
+      "allengeData\"D\n\014GCGLevelData\022\"\n\032finished_" +
+      "challenge_id_list\030\017 \003(\r\022\020\n\010level_id\030\013 \001(" +
+      "\r\"@\n\024GCGBossChallengeData\022\034\n\024unlock_leve" +
+      "l_id_list\030\013 \003(\r\022\n\n\002id\030\r \001(\r\"U\n\035GCGLevelC" +
+      "hallengeFinishNotify\022\"\n\032finished_challen" +
+      "ge_id_list\030\005 \003(\r\022\020\n\010level_id\030\007 \001(\r\"6\n\035GC" +
+      "GLevelChallengeDeleteNotify\022\025\n\rlevel_id_" +
+      "list\030\003 \003(\r\"M\n\034GCGBossChallengeUpdateNoti" +
+      "fy\022-\n\016boss_challenge\030\003 \001(\0132\025.GCGBossChal" +
+      "lengeData\"B\n\026GCGTavernNpcInfoNotify\022(\n\rc" +
+      "haracter_npc\030\004 \001(\0132\021.GCGTavernNpcInfo\"H\n" +
+      "\020GCGTavernNpcInfo\022\020\n\010level_id\030\004 \001(\r\022\026\n\016s" +
+      "cene_point_id\030\001 \001(\r\022\n\n\002id\030\006 \001(\r\"\211\001\n\032GCGW" +
+      "eekChallengeInfoNotify\0222\n\023challenge_info" +
+      "_list\030\t \003(\0132\025.GCGWeekChallengeInfo\022\034\n\024is" +
+      "_notify_npc_change\030\014 \001(\010\022\031\n\021next_refresh" +
+      "_time\030\010 \001(\r\"P\n\024GCGWeekChallengeInfo\022\023\n\013u" +
+      "nlock_time\030\001 \001(\r\022\016\n\006npc_id\030\013 \001(\r\022\023\n\013is_f" +
+      "inished\030\r \001(\010\"T\n\030GCGChallengeUpdateNotif" +
+      "y\022$\n\tchallenge\030\007 \001(\0132\021.GCGDuelChallenge\022" +
+      "\022\n\nserver_seq\030\017 \001(\r\"\316\001\n\017GCGDSDataNotify\022" +
+      "!\n\tcard_list\030\r \003(\0132\016.GCGDSCardData\022!\n\tde" +
+      "ck_list\030\013 \003(\0132\016.GCGDSDeckData\022 \n\030unlock_" +
+      "card_back_id_list\030\004 \003(\r\022\034\n\024unlock_field_" +
+      "id_list\030\n \003(\r\022 \n\030unlock_card_face_id_lis" +
+      "t\030\005 \003(\r\022\023\n\013cur_deck_id\030\002 \001(\r\"\224\001\n\rGCGDSCa" +
+      "rdData\022\026\n\016face_type_list\030\014 \003(\r\022%\n\035profic" +
+      "iency_reward_taken_list\030\010 \003(\r\022\021\n\tface_ty" +
+      "pe\030\001 \001(\r\022\017\n\007card_id\030\n \001(\r\022\013\n\003num\030\002 \001(\r\022\023" +
+      "\n\013proficiency\030\006 \001(\r\"\250\001\n\rGCGDSDeckData\022\033\n" +
+      "\023character_card_list\030\001 \003(\r\022\021\n\tcard_list\030" +
+      "\014 \003(\r\022\014\n\004name\030\017 \001(\t\022\n\n\002id\030\t \001(\r\022\024\n\014card_" +
+      "back_id\030\r \001(\r\022\023\n\013create_time\030\016 \001(\007\022\020\n\010fi" +
+      "eld_id\030\010 \001(\r\022\020\n\010is_valid\030\n \001(\010\"8\n\030GCGDSC" +
+      "ardNumChangeNotify\022\017\n\007card_id\030\005 \001(\r\022\013\n\003n" +
+      "um\030\013 \001(\r\"B\n\032GCGDSCardProficiencyNotify\022\017" +
+      "\n\007card_id\030\017 \001(\r\022\023\n\013proficiency\030\005 \001(\r\"a\n\020" +
+      "GCGDSDeckSaveReq\022\033\n\023character_card_list\030" +
+      "\006 \003(\r\022\021\n\tcard_list\030\005 \003(\r\022\014\n\004name\030\r \001(\t\022\017" +
+      "\n\007deck_id\030\002 \001(\r\"[\n\020GCGDSDeckSaveRsp\022\020\n\010i" +
+      "s_valid\030\t \001(\010\022\023\n\013create_time\030\010 \001(\007\022\017\n\007re" +
+      "tcode\030\013 \001(\005\022\017\n\007deck_id\030\006 \001(\r\":\n\025GCGDSDec" +
+      "kUpdateNotify\022\017\n\007deck_id\030\005 \001(\r\022\020\n\010is_val" +
+      "id\030\004 \001(\010\"(\n\025GCGDSChangeCurDeckReq\022\017\n\007dec" +
+      "k_id\030\003 \001(\r\"%\n\022GCGDSDeleteDeckReq\022\017\n\007deck" +
+      "_id\030\006 \001(\r\"N\n\026GCGDSChangeDeckNameReq\022\014\n\004n" +
+      "ame\030\003 \001(\t\022\025\n\ris_only_check\030\016 \001(\010\022\017\n\007deck" +
+      "_id\030\t \001(\r\"_\n\026GCGDSChangeDeckNameRsp\022\014\n\004n" +
+      "ame\030\014 \001(\t\022\017\n\007retcode\030\004 \001(\005\022\017\n\007deck_id\030\r " +
+      "\001(\r\022\025\n\ris_only_check\030\006 \001(\010\"?\n\026GCGDSChang" +
+      "eCardBackReq\022\024\n\014card_back_id\030\t \001(\r\022\017\n\007de" +
+      "ck_id\030\004 \001(\r\"<\n\026GCGDSChangeCardFaceReq\022\017\n" +
+      "\007card_id\030\005 \001(\r\022\021\n\tface_type\030\t \001(\r\"M\n\026GCG" +
+      "DSChangeCardFaceRsp\022\021\n\tface_type\030\n \001(\r\022\017" +
+      "\n\007retcode\030\014 \001(\005\022\017\n\007card_id\030\010 \001(\r\"8\n\023GCGD" +
+      "SChangeFieldReq\022\017\n\007deck_id\030\002 \001(\r\022\020\n\010fiel" +
+      "d_id\030\007 \001(\r\"1\n\031GCGDSCardBackUnlockNotify\022" +
+      "\024\n\014card_back_id\030\014 \001(\r\"*\n\026GCGDSFieldUnloc" +
+      "kNotify\022\020\n\010field_id\030\t \001(\r\"\214\003\n\035GCGGameCre" +
+      "ateFailReasonNotify\022B\n\006reason\030\005 \001(\01622.GC" +
+      "GGameCreateFailReasonNotify.GCGGameCreat" +
+      "eReason\"\246\002\n\023GCGGameCreateReason\022\037\n\033GCG_G" +
+      "AME_CREATE_REASON_NONE\020\000\022#\n\037GCG_GAME_CRE" +
+      "ATE_REASON_GAME_MAX\020\001\0224\n0GCG_GAME_CREATE" +
+      "_REASON_CLIENT_VERSION_NOT_LATEST\020\002\0220\n,G" +
+      "CG_GAME_CREATE_REASON_RESOURCE_NOT_COMPL" +
+      "ETE\020\003\022\"\n\036GCG_GAME_CREATE_REASON_TIMEOUT\020" +
+      "\004\022=\n9GCG_GAME_CREATE_REASON_OPPONENT_CLI" +
+      "ENT_VERSION_NOT_LATEST\020\005*\215\003\n\014GCGLevelTyp" +
+      "e\022\027\n\023GCG_LEVEL_TYPE_NONE\020\000\022\030\n\024GCG_LEVEL_" +
+      "TYPE_CONST\020\001\022\027\n\023GCG_LEVEL_TYPE_WEEK\020\002\022\030\n" +
+      "\024GCG_LEVEL_TYPE_WORLD\020\003\022\027\n\023GCG_LEVEL_TYP" +
+      "E_BOSS\020\004\022\034\n\030GCG_LEVEL_TYPE_CHARACTER\020\005\022\030" +
+      "\n\024GCG_LEVEL_TYPE_BREAK\020\006\022\030\n\024GCG_LEVEL_TY" +
+      "PE_QUEST\020\007\022\036\n\032GCG_LEVEL_TYPE_GUIDE_GROUP" +
+      "\020\010\022\030\n\024GCG_LEVEL_TYPE_OTHER\020\t\022\032\n\026GCG_LEVE" +
+      "L_TYPE_JOURNEY\020\n\022\026\n\022GCG_LEVEL_TYPE_PVE\020\013" +
+      "\022\037\n\033GCG_LEVEL_TYPE_PVE_INFINITE\020\014\022\035\n\031GCG" +
+      "_LEVEL_TYPE_PVE_PUZZLE\020\r*\236\006\n\023GCGGameBusi" +
+      "nessType\022\037\n\033GCG_GAME_BUSINESS_TYPE_NONE\020" +
+      "\000\022\035\n\031GCG_GAME_BUSINESS_TYPE_GM\020\001\022 \n\034GCG_" +
+      "GAME_BUSINESS_TYPE_MATCH\020\002\022\036\n\032GCG_GAME_B" +
+      "USINESS_TYPE_PVP\020\003\022+\n\'GCG_GAME_BUSINESS_" +
+      "TYPE_TAVERN_CHALLENGE\020\004\022*\n&GCG_GAME_BUSI" +
+      "NESS_TYPE_CONST_CHALLENGE\020\005\022*\n&GCG_GAME_" +
+      "BUSINESS_TYPE_WORLD_CHALLENGE\020\006\022)\n%GCG_G" +
+      "AME_BUSINESS_TYPE_BOSS_CHALLENGE\020\007\022)\n%GC" +
+      "G_GAME_BUSINESS_TYPE_WEEK_CHALLENGE\020\010\022*\n" +
+      "&GCG_GAME_BUSINESS_TYPE_BREAK_CHALLENGE\020" +
+      "\t\022 \n\034GCG_GAME_BUSINESS_TYPE_QUEST\020\n\022&\n\"G" +
+      "CG_GAME_BUSINESS_TYPE_GUIDE_GROUP\020\013\022 \n\034G" +
+      "CG_GAME_BUSINESS_TYPE_OTHER\020\014\022+\n\'GCG_GAM" +
+      "E_BUSINESS_TYPE_ACTIVITY_JOURNEY\020\r\022\'\n#GC" +
+      "G_GAME_BUSINESS_TYPE_PVE_ACTIVITY\020\016\022 \n\034G" +
+      "CG_GAME_BUSINESS_TYPE_ARENA\020\017\0220\n,GCG_GAM" +
+      "E_BUSINESS_TYPE_ACTIVITY_PVE_INFINITE\020\020\022" +
+      ".\n*GCG_GAME_BUSINESS_TYPE_ACTIVITY_PVE_P" +
+      "UZZLE\020\021\0228\n4GCG_GAME_BUSINESS_TYPE_ACTIVI" +
+      "TY_PVE_AUTO_BATTLE_CARD\020\022*\241\002\n\017GCGDiceSid" +
+      "eType\022\036\n\032GCG_DICE_SIDE_TYPE_INVALID\020\000\022\033\n" +
+      "\027GCG_DICE_SIDE_TYPE_CRYO\020\001\022\034\n\030GCG_DICE_S" +
+      "IDE_TYPE_HYDRO\020\002\022\033\n\027GCG_DICE_SIDE_TYPE_P" +
+      "YRO\020\003\022\036\n\032GCG_DICE_SIDE_TYPE_ELECTRO\020\004\022\032\n" +
+      "\026GCG_DICE_SIDE_TYPE_GEO\020\005\022\035\n\031GCG_DICE_SI" +
+      "DE_TYPE_DENDRO\020\006\022\034\n\030GCG_DICE_SIDE_TYPE_A" +
+      "NEMO\020\007\022\035\n\031GCG_DICE_SIDE_TYPE_PAIMON\020\010*\322\007" +
+      "\n\tGCGReason\022\026\n\022GCG_REASON_DEFAULT\020\000\022\025\n\021G" +
+      "CG_REASON_EFFECT\020\001\022\023\n\017GCG_REASON_COST\020\002\022" +
+      "\021\n\rGCG_REASON_GM\020\003\022\025\n\021GCG_REASON_ATTACK\020" +
+      "\004\022\025\n\021GCG_REASON_REBOOT\020\005\022\030\n\024GCG_REASON_P" +
+      "LAY_CARD\020\006\022\036\n\032GCG_REASON_QUICKLY_ONSTAGE" +
+      "\020\007\022\037\n\033GCG_REASON_REMOVE_AFTER_DIE\020\010\022\023\n\017G" +
+      "CG_REASON_INIT\020\t\022\034\n\030GCG_REASON_EFFECT_DA" +
+      "MAGE\020\n\022\032\n\026GCG_REASON_EFFECT_HEAL\020\013\022\034\n\030GC" +
+      "G_REASON_EFFECT_REVIVE\020\014\022\033\n\027GCG_REASON_I" +
+      "NIT_ONSTAGE\020\r\022\032\n\026GCG_REASON_DIE_ONSTAGE\020" +
+      "\016\022\035\n\031GCG_REASON_SELECT_ONSTAGE\020\017\022\034\n\030GCG_" +
+      "REASON_CHARACTER_DIE\020\020\022 \n\034GCG_REASON_REV" +
+      "IVE_WHEN_DEATH\020\021\022#\n\037GCG_REASON_TRANSFER_" +
+      "TO_OPPONENT\020\022\022\034\n\030GCG_REASON_TRANSFER_DIC" +
+      "E\020\023\022&\n\"GCG_REASON_PLAY_CARD_BEING_COUNTE" +
+      "R\020\024\022 \n\034GCG_REASON_USE_VEHICLE_SKILL\020\025\022\027\n" +
+      "\023GCG_REASON_DISCOVER\020\026\022\036\n\032GCG_REASON_ABC" +
+      "_RECALCULATE\020\027\022\034\n\030GCG_REASON_ABC_CHARGE_" +
+      "UP\020\030\022\033\n\027GCG_REASON_CHAR_REPLACE\020\031\022\034\n\030GCG" +
+      "_REASON_CHAR_BREAK_UP\020\032\022\"\n\036GCG_REASON_RE" +
+      "TURN_ALL_MODIFIER\020\033\022!\n\035GCG_REASON_REFRES" +
+      "H_LIFE_TOKEN\020\034\022$\n GCG_REASON_CARD_DICE_C" +
+      "OST_CHANGE\020\035\022\"\n\036GCG_REASON_AUTO_PLAY_HAN" +
+      "D_CARD\020\036\0220\n,GCG_REASON_AUTO_PLAY_HAND_CA" +
+      "RD_BEING_COUNTER\020\037*\347\003\n\014GCGPhaseType\022\032\n\026G" +
+      "CG_PHASE_TYPE_INVALID\020\000\022\030\n\024GCG_PHASE_TYP" +
+      "E_START\020\001\022\027\n\023GCG_PHASE_TYPE_DRAW\020\002\022\033\n\027GC" +
+      "G_PHASE_TYPE_ON_STAGE\020\003\022\027\n\023GCG_PHASE_TYP" +
+      "E_DICE\020\004\022\027\n\023GCG_PHASE_TYPE_MAIN\020\005\022\026\n\022GCG" +
+      "_PHASE_TYPE_END\020\006\022\026\n\022GCG_PHASE_TYPE_DIE\020" +
+      "\007\022\026\n\022GCG_PHASE_TYPE_FIN\020\010\022\033\n\027GCG_PHASE_T" +
+      "YPE_PRE_MAIN\020\t\022\031\n\025GCG_PHASE_TYPE_REROLL\020" +
+      "\n\022\031\n\025GCG_PHASE_TYPE_REDRAW\020\013\022\033\n\027GCG_PHAS" +
+      "E_TYPE_DISCOVER\020\014\022)\n%GCG_PHASE_TYPE_AUTO" +
+      "_BATTLE_CARD_START\020\r\022(\n$GCG_PHASE_TYPE_A" +
+      "UTO_BATTLE_CARD_MAIN\020\016\022,\n(GCG_PHASE_TYPE" +
+      "_AUTO_BATTLE_CARD_PRE_MAIN\020\017*\366\001\n\013GCGZone" +
+      "Type\022\031\n\025GCG_ZONE_TYPE_INVALID\020\000\022\026\n\022GCG_Z" +
+      "ONE_TYPE_DECK\020\001\022\026\n\022GCG_ZONE_TYPE_HAND\020\002\022" +
+      "\033\n\027GCG_ZONE_TYPE_CHARACTER\020\003\022\030\n\024GCG_ZONE" +
+      "_TYPE_MODIFY\020\004\022\030\n\024GCG_ZONE_TYPE_SUMMON\020\005" +
+      "\022\030\n\024GCG_ZONE_TYPE_ASSIST\020\007\022\031\n\025GCG_ZONE_T" +
+      "YPE_ONSTAGE\020\010\022\026\n\022GCG_ZONE_TYPE_RULE\020\t*\314\002" +
+      "\n\024GCGClientPerformType\022#\n\037GCG_CLIENT_PER" +
+      "FORM_TYPE_INVALID\020\000\022)\n%GCG_CLIENT_PERFOR" +
+      "M_TYPE_CARD_EXCHANGE\020\001\022&\n\"GCG_CLIENT_PER" +
+      "FORM_TYPE_FIRST_HAND\020\002\022\"\n\036GCG_CLIENT_PER" +
+      "FORM_TYPE_REROLL\020\003\022/\n+GCG_CLIENT_PERFORM" +
+      "_TYPE_PREFORM_COST_REVISE\020\004\022\"\n\036GCG_CLIEN" +
+      "T_PERFORM_TYPE_REDRAW\020\005\022#\n\037GCG_CLIENT_PE" +
+      "RFORM_TYPE_HISTORY\020\006\022\036\n\032GCG_PERFORM_BEFO" +
+      "RE_HENSHIN\020\007*\321\002\n\014GCGEndReason\022\032\n\026GCG_END" +
+      "_REASON_DEFAULT\020\000\022\026\n\022GCG_END_REASON_DIE\020" +
+      "\001\022\034\n\030GCG_END_REASON_SURRENDER\020\002\022\037\n\033GCG_E" +
+      "ND_REASON_DISCONNECTED\020\003\022\036\n\032GCG_END_REAS" +
+      "ON_ROUND_LIMIT\020\004\022\025\n\021GCG_END_REASON_GM\020\005\022" +
+      "\034\n\030GCG_END_REASON_NO_PLAYER\020\006\022\032\n\026GCG_END" +
+      "_REASON_GIVE_UP\020\007\022\037\n\033GCG_END_REASON_INIT" +
+      "_TIMEOUT\020\010\022\031\n\025GCG_END_REASON_EFFECT\020\t\022!\n" +
+      "\035GCG_END_REASON_EXPIRE_TIMEOUT\020\n*^\n\026GCGI" +
+      "ntentionChangeType\022\"\n\036GCG_INTENTION_CHAN" +
+      "GE_TYPE_NONE\020\000\022 \n\034GCG_INTENTION_CHANGE_T" +
+      "YPE_RM\020\001*\276\n\n\rGCGActionType\022\030\n\024GCG_ACTION" +
+      "_TYPE_NONE\020\000\022!\n\035GCG_ACTION_TYPE_SPECIAL_" +
+      "PHASE\020\001\022\036\n\032GCG_ACTION_TYPE_NEXT_PHASE\020\002\022" +
+      "\030\n\024GCG_ACTION_TYPE_DRAW\020\003\022\032\n\026GCG_ACTION_" +
+      "TYPE_REDRAW\020\004\022\"\n\036GCG_ACTION_TYPE_SELECT_" +
+      "ONSTAGE\020\005\022\030\n\024GCG_ACTION_TYPE_ROLL\020\006\022\032\n\026G" +
+      "CG_ACTION_TYPE_REROLL\020\007\022\032\n\026GCG_ACTION_TY" +
+      "PE_ATTACK\020\010\022\035\n\031GCG_ACTION_TYPE_PLAY_CARD" +
+      "\020\t\022\030\n\024GCG_ACTION_TYPE_PASS\020\n\022\032\n\026GCG_ACTI" +
+      "ON_TYPE_REBOOT\020\013\022\035\n\031GCG_ACTION_TYPE_GAME" +
+      "_OVER\020\014\022\033\n\027GCG_ACTION_TYPE_TRIGGER\020\r\022\036\n\032" +
+      "GCG_ACTION_TYPE_PHASE_EXIT\020\016\022\032\n\026GCG_ACTI" +
+      "ON_TYPE_CUSTOM\020\017\022\037\n\033GCG_ACTION_TYPE_NOTI" +
+      "FY_COST\020\020\022#\n\037GCG_ACTION_TYPE_AFTER_OPERA" +
+      "TION\020\021\022\035\n\031GCG_ACTION_TYPE_USE_SKILL\020\022\022(\n" +
+      "$GCG_ACTION_TYPE_NOTIFY_SKILL_PREVIEW\020\023\022" +
+      "\"\n\036GCG_ACTION_TYPE_PREVIEW_ATTACK\020\024\022(\n$G" +
+      "CG_ACTION_TYPE_PREVIEW_AFTER_ATTACK\020\025\022 \n" +
+      "\034GCG_ACTION_TYPE_SEND_MESSAGE\020\026\022%\n!GCG_A" +
+      "CTION_TYPE_WAITING_CHARACTER\020\027\022!\n\035GCG_AC" +
+      "TION_TYPE_TRIGGER_SKILL\020\030\022)\n%GCG_ACTION_" +
+      "TYPE_BEFORE_NEXT_OPERATION\020\031\022)\n%GCG_ACTI" +
+      "ON_TYPE_REMOVE_CHARACTER_CARD\020\032\022\034\n\030GCG_A" +
+      "CTION_ONSTAGE_CHECK\020\033\022/\n+GCG_ACTION_RECO" +
+      "RD_BEFORE_OPERATION_DICE_NUM\020\034\022$\n GCG_AC" +
+      "TION_CREATE_AUTO_OPERATION\020\035\022%\n!GCG_ACTI" +
+      "ON_START_CONTROLLER_TIMER\020\036\022 \n\034GCG_ACTIO" +
+      "N_USE_VEHICLE_SKILL\020\037\022(\n$GCG_ACTION_PREV" +
+      "IEW_USE_VEHICLE_SKILL\020 \022\027\n\023GCG_ACTION_DI" +
+      "SCOVER\020!\022)\n%GCG_ACTION_AUTO_BATTLE_CARD_" +
+      "PLAY_CARD\020#\022%\n!GCG_ACTION_CHANGE_CHARACT" +
+      "ER_INDEX\020$\022\037\n\033GCG_ACTION_DISCOVER_REFRES" +
+      "H\020%\022 \n\034GCG_ACTION_REPLACE_CHARACTER\020&\022\"\n" +
+      "\036GCG_ACTION_AUTO_PLAY_HAND_CARD\020\'*\230\001\n\017GC" +
+      "GSettleOption\022\036\n\032GCG_SETTLE_OPTION_OPT_N" +
+      "ONE\020\000\022\036\n\032GCG_SETTLE_OPTION_OPT_EXIT\020\001\022\"\n" +
+      "\036GCG_SETTLE_OPTION_OPT_CONTINUE\020\002\022!\n\035GCG" +
+      "_SETTLE_OPTION_OPT_RESTART\020\003*\201\001\n\024GCGSkil" +
+      "lHpChangeType\022!\n\035GCG_SKILL_HP_CHANGE_TYP" +
+      "E_NONE\020\000\022#\n\037GCG_SKILL_HP_CHANGE_TYPE_DAM" +
+      "AGE\020\001\022!\n\035GCG_SKILL_HP_CHANGE_TYPE_HEAL\020\002" +
+      "B\033\n\031emu.grasscutter.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -144604,7 +144604,7 @@ emu.grasscutter.net.proto.GCGDuelMessages.GCGSkillPreviewHpInfo defaultValue) {
     internal_static_GCGCostReviseInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_GCGCostReviseInfo_descriptor,
-        new java.lang.String[] { "RebootDiceSideList", "PlayCardCostList", "SelectOnStageCostList", "AttackCostList", "CanUseSkillIdList", "CanUseHandCardGuidList", "VehicleCostList", "IsCanAttack", });
+        new java.lang.String[] { "RebootDiceSideList", "PlayCardCostList", "SelectOnStageCostList", "AttackCostList", "CanUseSkillIdList", "CanUseHandCardIdList", "VehicleCostList", "IsCanAttack", });
     internal_static_GCGSelectOnStageCostInfo_descriptor =
       getDescriptor().getMessageType(53);
     internal_static_GCGSelectOnStageCostInfo_fieldAccessorTable = new

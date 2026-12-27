@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Locale;
 
 /**
  * The client has no button that lets the server play the player's cards, so it gets one: a script
@@ -62,5 +63,33 @@ public final class GcgAutoButton {
             // the button is then in English
         }
         return 0;
+    }
+
+    /**
+     * Whether a phone or tablet logs in. The script is compiled for the Windows client, so nobody
+     * else may get it.
+     */
+    public static boolean isMobile(byte[] login) {
+        try {
+            var input = CodedInputStream.newInstance(login);
+            for (int tag = input.readTag(); tag != 0; tag = input.readTag()) {
+                if (tag == 6 << 3) {
+                    // iOS, Android and their cloud versions
+                    int platform = input.readUInt32();
+                    if (platform == 1 || platform == 2) return true;
+                    if (platform == 6 || platform == 7 || platform == 13) return true;
+                } else if (tag == (4 << 3 | 2) || tag == (7 << 3 | 2) || tag == (14 << 3 | 2)) {
+                    // the device, the platform and the version, e.g. OSRELAndroid7.3.0
+                    var text = input.readString().toLowerCase(Locale.ROOT);
+                    if (text.contains("android") || text.contains("iphone")) return true;
+                    if (text.contains("ipad") || text.contains("relios")) return true;
+                } else {
+                    input.skipField(tag);
+                }
+            }
+        } catch (IOException ignored) {
+            return true;
+        }
+        return false;
     }
 }

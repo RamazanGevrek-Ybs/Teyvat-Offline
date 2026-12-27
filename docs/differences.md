@@ -63,7 +63,7 @@ be bought right in the wish screen with Primogems or Genesis Crystals.
 
 | What | Official game | Here | Setting |
 | --- | --- | --- | --- |
-| Autoplay | Not available. | A button on the table (T, or L3 on a controller) lets the server play your cards. Not in Diona's lessons and the first duel against Sucrose. | |
+| Autoplay | Not available. | On PC a button on the table (T, or L3 on a controller), on Android `/cards auto on` in the chat, lets the server play your cards. Not in Diona's lessons and the first duel against Sucrose. | |
 | Strength of the opponents | Set per opponent. | Chosen by this server: weakest in the quest, strongest in the boss duels. | |
 
 ## Achievements

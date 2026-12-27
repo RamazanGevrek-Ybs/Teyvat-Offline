@@ -541,6 +541,7 @@ public final class GcgSystem {
 
     /** Puts the button for it on the player's table. */
     private static void showAuto(Player player) {
+        if (player.getSession().isMobile()) return;
         player.sendPacket(
                 new PacketWindy(
                         GcgAutoButton.script(

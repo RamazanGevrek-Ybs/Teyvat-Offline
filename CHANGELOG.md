@@ -37,6 +37,8 @@ This repository starts with v7.3.0-13, together with v7.2.0-31.3, the last relea
   not offered in Diona's lessons and the first duel against Sucrose. `/cards auto on` and
   `/cards auto off` do the same. The text is in 14 languages. (tested in the game in German with
   mouse, keyboard and controller; the other languages are not tested)
+- On Android there is no button on the table: write `/cards auto on` in the chat before the duel. (the
+  card game is not tested on Android)
 - Still missing in the card game: building your own deck (every duel uses the starting deck), the
   card shop, rewards, card levels, invitation duels, weekly guests and duels between players. Some
   opponents cannot be played, because their characters have no rules yet. The game shows "It is

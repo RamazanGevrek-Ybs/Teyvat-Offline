@@ -23,6 +23,25 @@ final class GcgAutoButtonTest {
         assertEquals(german.length, GcgAutoButton.script(false, 1).length);
     }
 
+    private static byte[] login(int platform, String version) throws IOException {
+        var bytes = new ByteArrayOutputStream();
+        var out = CodedOutputStream.newInstance(bytes);
+        out.writeString(8, "token");
+        out.writeUInt32(6, platform);
+        out.writeString(14, version);
+        out.flush();
+        return bytes.toByteArray();
+    }
+
+    @Test
+    void phonesDoNotGetTheScriptOfTheWindowsClient() throws IOException {
+        assertFalse(GcgAutoButton.isMobile(login(3, "OSRELWin7.3.0")));
+        assertTrue(GcgAutoButton.isMobile(login(2, "OSRELWin7.3.0")));
+        assertTrue(GcgAutoButton.isMobile(login(3, "OSRELAndroid7.3.0")));
+        assertFalse(GcgAutoButton.isMobile(new byte[0]));
+        assertTrue(GcgAutoButton.isMobile(new byte[] {(byte) 0xff}));
+    }
+
     @Test
     void theLoginNamesTheLanguage() throws IOException {
         var bytes = new ByteArrayOutputStream();

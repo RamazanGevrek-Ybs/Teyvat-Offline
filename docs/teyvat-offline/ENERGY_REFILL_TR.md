@@ -14,7 +14,7 @@ Regresyonlar:
 - Burst'süz üye geçerli üyeden önce: sonraki üye veri kaynaklı miktarı bir kez, aynı sebep/flat ayarıyla alır.
 - Aktif normal avatar: veri kaynaklı miktar ve dönüş değeri korunur.
 
-Koordineli Java test sonucu bekleniyor. Gerçek istemci oynanmadı.
+**Gerçek JVM RED:** 1/4 geçti; beklenen 3 regresyon başarısız. **GREEN:** 4/4 geçti, atlanan/hata yok. [Sınıf kanıtı ve tekrar çalıştırma komutu](ENERGY_REFILL_RESULTS.json). Birleşik koşuda ilgisiz hikâye-bölge testi başarısızdı; genel testlerin tamamı geçti iddiası yok. Gerçek oyun testi yok.
 
 ## Diğer incelenen yollar ve sınırlar
 

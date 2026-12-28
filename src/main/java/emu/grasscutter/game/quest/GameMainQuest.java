@@ -837,6 +837,13 @@ public class GameMainQuest {
                                         && matchesContentEvent(condition.getType(), event));
     }
 
+    static boolean isQuestVarContent(QuestContent type) {
+        return type == QuestContent.QUEST_CONTENT_QUEST_VAR_EQUAL
+                || type == QuestContent.QUEST_CONTENT_QUEST_VAR_NOT_EQUAL
+                || type == QuestContent.QUEST_CONTENT_QUEST_VAR_GREATER
+                || type == QuestContent.QUEST_CONTENT_QUEST_VAR_LESS;
+    }
+
     private static boolean matchesContentEvent(QuestContent condition, QuestContent event) {
         return condition == event
                 || (condition == QuestContent.QUEST_CONTENT_LEAVE_SCENE_RANGE_AND_ROOM
@@ -870,6 +877,15 @@ public class GameMainQuest {
             QuestContent event,
             String paramStr,
             int... params) {
+        // Native quest-var events carry the emitting parent in params[2].
+        // A change in another parent must not complete a quest here.
+        if (!failure
+                && isQuestVarContent(event)
+                && params != null
+                && params.length > 2
+                && (quest == null
+                        || quest.getMainQuest() == null
+                        || params[2] != quest.getMainQuest().getParentQuestId())) return false;
         boolean changed = false;
         for (int i = 0; i < conditions.size(); i++) {
             var condition = conditions.get(i);
@@ -881,11 +897,18 @@ public class GameMainQuest {
             if (failure
                     && type == QuestContent.QUEST_CONTENT_LUA_NOTIFY
                     && !isNotifyOf(condition, event, paramStr)) continue;
+            // Finish predicates on quest vars read the current parent state, not historical evidence.
+            // Check every such predicate together before applying the combinator, including on
+            // dialogue/item events. Keep existing failure-event behavior unchanged.
+            boolean liveQuestVar = !failure && isQuestVarContent(type);
             boolean liveState =
                     type == QuestContent.QUEST_CONTENT_QUEST_STATE_EQUAL
-                            || type == QuestContent.QUEST_CONTENT_QUEST_STATE_NOT_EQUAL;
+                            || type == QuestContent.QUEST_CONTENT_QUEST_STATE_NOT_EQUAL
+                            || liveQuestVar;
             if (!liveState && !matchesContentEvent(type, event)) continue;
-            boolean satisfied = system.triggerContent(quest, condition, paramStr, params);
+            boolean satisfied = liveQuestVar
+                    ? system.triggerContent(quest, condition, "")
+                    : system.triggerContent(quest, condition, paramStr, params);
             if (liveState) {
                 int previous = progress[i];
                 QuestProgress.recordCurrent(progress, i, satisfied);
@@ -898,6 +921,10 @@ public class GameMainQuest {
     }
 
     public void tryFinishSubQuests(QuestContent condType, String paramStr, int... params) {
+        if (isQuestVarContent(condType)
+                && params != null
+                && params.length > 2
+                && params[2] != this.parentQuestId) return;
         try {
             List<GameQuest> subQuestsWithCond =
                     getChildQuests().values().stream()

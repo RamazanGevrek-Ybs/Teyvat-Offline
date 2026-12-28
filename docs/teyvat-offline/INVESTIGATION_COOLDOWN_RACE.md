@@ -1,0 +1,7 @@
+# Investigation cooldown race / Araştırma yaratığı bekleme yarışı
+
+**EN:** Four expiry lookup paths read a timestamp and then unconditionally removed its group. A new kill published between those operations could be erased. We extracted the old lookup behavior without changing it, wired it into the existing readers, and reproduced the race deterministically by injecting a newer timestamp after the first read. The fix retries when compare-and-remove fails; its twelve-hour rule, format and existing persistence trigger stay unchanged. Red 1/2 passed (fresh timestamp lost); green 2/2. The earlier atomic timer-store tests also passed 3/3. Retained-block fallback reservation regression 2/2 (unchanged active block stays blocked; departing block clears). This is not a game-client respawn-timing or multiplayer-host verification.
+
+**TR:** Dört bekleme sorgusu zaman damgasını okuyup ardından grup kaydını koşulsuz siliyordu. Arada yeni öldürme kaydı geldiyse o da silinebiliyordu. Aynı eski işlemi yardımcı metoda çıkardık; okuma sonrasında yeni değer yerleştiren deterministik test eski davranışta hatayı gösterdi. Koşullu silme ve yeniden okuma ile yeni kayıt korunuyor. 12 saatlik mevcut süre ve kayıt biçimi değişmedi. Önce 1/2, sonra 2/2 başarılı. Önceki atomik dosya testleri 3/3, fallback bölge koruma testi 2/2. Gerçek oyun/relogin ve resmi zamanlama henüz doğrulanmadı.
+
+Run: `./gradlew test -PskipHandbook=1 -PexcludeTags=integration,pending73 --tests '*InvestigationCooldownTest' --tests '*InvestigationKillStoreTest' --tests '*FallbackSpawnReservationTest'`.

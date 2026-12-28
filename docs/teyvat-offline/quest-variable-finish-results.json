@@ -1,0 +1,66 @@
+{
+  "baseline": "62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3",
+  "tested_in": "Stage4 cloud integration checkout; individual class test results, no game assets/client",
+  "results": [
+    {
+      "class": "emu.grasscutter.game.quest.QuestVariableFinishRecoveryTest",
+      "stage": "baseline with regression tests",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "aTalkCannotCompleteAnAndStepWithAnObsoleteVariableValue()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: array contents differ at index [0], expected: <0> but was: <1>"
+        },
+        {
+          "name": "andFinishConditionsMustHoldInTheSameCurrentParentState()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: array contents differ at index [0], expected: <0> but was: <1>"
+        },
+        {
+          "name": "startingOrResumingUsesSavedVariableStateWithoutInventingFailureEvents()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <1> but was: <0>"
+        },
+        {
+          "name": "aForeignParentVariableUpdateDoesNotCreditThisQuest()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: array contents differ at index [1], expected: <1> but was: <0>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.quest.QuestVariableFinishRecoveryTest",
+      "stage": "patched implementation, same regression tests",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "aTalkCannotCompleteAnAndStepWithAnObsoleteVariableValue()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "andFinishConditionsMustHoldInTheSameCurrentParentState()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "startingOrResumingUsesSavedVariableStateWithoutInventingFailureEvents()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "aForeignParentVariableUpdateDoesNotCreditThisQuest()",
+          "result": "PASS",
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

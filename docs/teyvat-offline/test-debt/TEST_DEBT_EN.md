@@ -1,5 +1,7 @@
 # Teyvat Offline — 7.3.0 legacy test-debt audit
 
+> **Follow-up, 28 December 2026:** The four source-reviewed candidates below were subsequently compiled and executed: 18/18 PASS (13 formerly failing), 0 failures/errors/skips. [Test-only branch and measured JUnit evidence](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/tree/community/port-four-protocol-tests-73/docs/teyvat-offline/test-ports). Combined with the prior daily-login port, 22 historical failures are addressed across separate branches, leaving 222 not shown as resolved. The original audit snapshot below is preserved, including its pre-run candidate status; the full integration branch and live game remain unverified.
+
 **Scope:** source-only audit at upstream `d39e7352260b8962eec408096401da895a0aa840`; wraps the saved 28 December 2026 baseline. No client, proprietary resources, real MongoDB, or on-device play was used. This is an independent documentation / test triage branch, not a change to upstream's production game logic.
 
 ## What the 244 failures actually show

@@ -1,0 +1,1551 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "d39e7352260b8962eec408096401da895a0aa840",
+  "candidate_commit": "62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3",
+  "as_of_utc": "2026-12-28",
+  "scope": "Documented regional evidence items, not exhaustive per-quest database or new playtest",
+  "allowed_statuses": [
+    "NOT_TESTED",
+    "BLOCKED",
+    "SKIPPED",
+    "FORCED",
+    "SOURCE_FIXED",
+    "AUTOMATED_VERIFIED",
+    "CLIENT_VERIFIED"
+  ],
+  "allowed_origins": [
+    "UPSTREAM_REPORTED",
+    "FORK_SYNTHETIC",
+    "NO_REGIONAL_EVIDENCE"
+  ],
+  "sources": {
+    "story": {
+      "url": "https://github.com/propanisen/Grasscutter/blob/d39e7352260b8962eec408096401da895a0aa840/docs/story.md",
+      "blob_sha": "8997b90adf55a4fb90fda45f9d0db44b029c0674",
+      "scope": "2026-12-26 upstream story report"
+    },
+    "status": {
+      "url": "https://github.com/propanisen/Grasscutter/blob/d39e7352260b8962eec408096401da895a0aa840/docs/status.md",
+      "blob_sha": "893f6aaea9ea593f5398ecc118fb3b208ef56f8a",
+      "scope": "2026-12-27 upstream gameplay status"
+    },
+    "walk": {
+      "url": "https://github.com/propanisen/Grasscutter/blob/d39e7352260b8962eec408096401da895a0aa840/docs/dev/story-walk.md",
+      "blob_sha": "832d248c1eb4aa3460f6328cd21cea03f06bc16a",
+      "scope": "Upstream walk method and chapter report, partly older than story.md"
+    },
+    "gaps": {
+      "url": "https://github.com/propanisen/Grasscutter/blob/d39e7352260b8962eec408096401da895a0aa840/docs/dev/quest-data-gaps.md",
+      "blob_sha": "95ec3cfed0c542b13b8720debb121e8f475b3d95",
+      "scope": "Upstream resource scans (mostly 7.2 data), structural limitations"
+    },
+    "playtest": {
+      "url": "https://github.com/propanisen/Grasscutter/blob/d39e7352260b8962eec408096401da895a0aa840/docs/dev/story-playtest.md",
+      "blob_sha": "6c1e6d9bb9adae4fd9958cb2f5a777675e679b22",
+      "scope": "Upstream individual playtest notes, often 7.2"
+    },
+    "changelog": {
+      "url": "https://github.com/propanisen/Grasscutter/blob/d39e7352260b8962eec408096401da895a0aa840/CHANGELOG.md",
+      "scope": "Pinned upstream changelog; historical entries with date/version scope"
+    },
+    "stage3_candidate": {
+      "url": "https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3/docs/teyvat-offline/STAGE3_CANDIDATE.md",
+      "blob_sha": "66b35da278fc4f9d9b3475097de49d47404d479b",
+      "scope": "Fork source/synthetic evidence, no client"
+    },
+    "stage3_tests": {
+      "url": "https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3/docs/teyvat-offline/STAGE3_TESTS.json",
+      "blob_sha": "dd44e1bbf79e9e3e89f88e41f9d6d3ee21d841e7",
+      "scope": "2,216 Java cases, 6 skipped, zero failures; 67 Python passes, source/synthetic"
+    },
+    "stage3_story": {
+      "url": "https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3/docs/teyvat-offline/STORY_AUDIT.md",
+      "blob_sha": "793b4ae272bfd2e7f2a8cb0c9feb66bee1e0b2d2",
+      "scope": "Fork story-report patch checked with synthetic IDs only"
+    },
+    "stage3_tool": {
+      "url": "https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3/tools/storywalk-md.py",
+      "blob_sha": "632b2744eef11dcc10b2fb5d9fa458d16312289c",
+      "scope": "Updated server-walk evidence reporting"
+    },
+    "offline": {
+      "url": "https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3/docs/teyvat-offline/OFFLINE_OPERATIONS_EN.md",
+      "blob_sha": "78640db7b1ac943328b43d46a1896c244a53f9b1",
+      "scope": "Future isolated local stack and privacy-safe diagnostic operation"
+    },
+    "playplan": {
+      "url": "https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3/docs/teyvat-offline/PLAYTEST_TR.md",
+      "blob_sha": "8c7818b4bcb3ae9b3e8ef23deec59f606534d111",
+      "scope": "Existing real-client test plan, not results"
+    }
+  },
+  "our_execution": {
+    "full_story_walk": false,
+    "client_playtest": false,
+    "authorized_scene_resources_present": false,
+    "stage3_java": {
+      "passed": 2210,
+      "failed": 0,
+      "skipped": 6
+    },
+    "stage3_python": {
+      "passed": 67,
+      "failed": 0
+    },
+    "story_report_synthetic_tests": {
+      "red_pass": 0,
+      "red_total": 2,
+      "green_pass": 2,
+      "green_total": 2
+    }
+  },
+  "reported_named_story_and_side_quests": {
+    "reference": "story",
+    "regional_assignment": "Only regional evidence explicitly supported by sources is assigned above; names below are upstream mixed story/side list, not a type-complete or region-complete catalog.",
+    "names": [
+      "Kaeya's Troubles",
+      "Kaeya's Gain",
+      "Mystery of the Arcadian Ruins",
+      "License to Glide",
+      "Glide With the Wind",
+      "Outrider Style",
+      "Mondstadt Glider",
+      "They Call Him Raptor",
+      "Collector of Anemo Sigils",
+      "In the Aftermath",
+      "Ministry Missions",
+      "The Secret of Nantianmen",
+      "An Ode to Yonder City",
+      "A Teapot to Call Home: Part I",
+      "A Teapot to Call Home: Part II",
+      "Idle Teapot Talk",
+      "Exploding Population",
+      "Cooking Showdown (Xiangling)"
+    ]
+  },
+  "unassigned_documented_world_quests": {
+    "status": "CLIENT_VERIFIED",
+    "origin": "UPSTREAM_REPORTED",
+    "reference": [
+      "status",
+      "story",
+      "changelog"
+    ],
+    "names": [
+      "Exploding Population",
+      "A Teapot to Call Home: Part I",
+      "A Teapot to Call Home: Part II"
+    ],
+    "scope": "Upstream named world/side completions; not used as regional denominators."
+  },
+  "additional_inventory_note": {
+    "main_quest_ids": [
+      7025,
+      7026,
+      7027,
+      7029
+    ],
+    "reference": "walk",
+    "status": "NOT_TESTED",
+    "scope": "Carry Act VI chapter but explicitly not part of the act and not started by it; this does not prove blocked or completed."
+  },
+  "cross_scope_counts": {
+    "upstream_7_2_scan": {
+      "reference": "gaps",
+      "archon": {
+        "main_quests": 303,
+        "mains_with_unplayable": 106,
+        "unplayable_steps": 1114
+      },
+      "story": {
+        "main_quests": 467,
+        "mains_with_unplayable": 102,
+        "unplayable_steps": 684
+      },
+      "world": {
+        "main_quests": 3118,
+        "mains_with_unplayable": 470,
+        "unplayable_steps": 1826,
+        "not_offered": 345,
+        "retained": 125
+      },
+      "warning": "Historical 7.2 data scan and external resources, not current Teyvat client completion; per-region denominator incomplete."
+    },
+    "newer_status": {
+      "reference": "status",
+      "world_not_offered": 149,
+      "story_key_quests_openable": 49,
+      "story_key_quests_walk_reached_last_step": 49,
+      "tribal_acts_server_test": 18,
+      "hangout_endings_server_test": 102,
+      "warning": "Different documented snapshot/scope from 7.2 scan. Do not subtract or sum to infer fixed quests; no full current regional counts."
+    },
+    "upstream_walk": {
+      "reference": "walk",
+      "approx_total_steps_finished": 6900,
+      "rank_end": 51,
+      "warning": "Includes automatically completed and skipped/forced steps; not natural client progression."
+    },
+    "upstream_early_archon_gap": {
+      "reference": "gaps",
+      "prologue_to_sumeru_act_v_hidden_unplayable_steps": 1,
+      "warning": "Cross-region aggregate. Do not assign the hidden step to each region."
+    },
+    "confirmed_client_summary": {
+      "reference": "story",
+      "furthest_continuous_story": "The Fond Farewell, Liyue Chapter I Act III",
+      "story_and_side_quests_finished": 18,
+      "warning": "Upstream reports a historical playthrough, not ours. Latest pinned release age and specific version vary by item."
+    }
+  },
+  "regions": [
+    {
+      "region": "mondstadt",
+      "name_en": "Mondstadt",
+      "name_tr": "Mondstadt",
+      "our_live_client": "NOT_TESTED",
+      "our_full_regional_walk": "NOT_TESTED",
+      "regional_completion_proven": false,
+      "categories": {
+        "archon": [
+          {
+            "key": "prologue-client",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream finished Prologue I–III on a new account with workarounds.",
+            "scope_tr": "Upstream yeni hesapta Prologue I–III'ü geçici yöntemlerle tamamladı.",
+            "references": [
+              "story",
+              "playtest"
+            ],
+            "priority": "P0",
+            "limit_en": "Not our run; story-fight climbing and seal behavior still incomplete.",
+            "limit_tr": "Bizim koşumuz değil; hikâye savaşında tırmanma ve mühür davranışı hâlâ eksik.",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "prologue-auto",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream server walk reached ends of Acts I, II and III.",
+            "scope_tr": "Upstream sunucu yürüyüşünde Act I, II, III sonlarına ulaşıldı.",
+            "references": [
+              "walk"
+            ],
+            "priority": "P0",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "prologue-fights",
+            "status": "SKIPPED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Walk bypassed two fights in Act II and two in Act III; mechanism not established by the summary.",
+            "scope_tr": "Yürüyüş Act II'de iki, Act III'te iki dövüşü atladı; özetten yöntem belirlenemiyor.",
+            "references": [
+              "walk"
+            ],
+            "priority": "P0",
+            "counts": {
+              "act_ii_fights_skipped": 2,
+              "act_iii_fights_skipped": 2
+            },
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "seal-dvalin",
+            "status": "BLOCKED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Story Dvalin climbing failed; aim at the weak spot with a bow is an upstream workaround. Seal lights vanish on distant walk, linger after use; battle timer absent.",
+            "scope_tr": "Hikâye Dvalin tırmanışı başarısız; yay ile zayıf noktaya vurma upstream geçici yöntemi. Mühür ışıkları uzaklaşınca kayboluyor, kullanımdan sonra kalıyor; savaş sayacı görünmüyor.",
+            "references": [
+              "story",
+              "playtest"
+            ],
+            "priority": "P0",
+            "known_ids": [
+              {
+                "kind": "gadget",
+                "values": [
+                  42901069
+                ],
+                "reference": "playtest"
+              }
+            ],
+            "limit_en": "Whether story climbing should be allowed at all is not yet established. Weekly boss climbing was tested; do not treat it as the story fight.",
+            "limit_tr": "Hikâye tırmanışının tasarımda bulunup bulunmadığı kesinleşmedi. Haftalık boss tırmanışı test edilmiş; hikâye savaşıyla aynı sayma.",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "chapter1004",
+            "status": "BLOCKED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Later Mondstadt chapter 1004 at AR40: resource scan reports 8/9 main quests and 64/97 steps unplayable.",
+            "scope_tr": "AR40 sonraki Mondstadt 1004 bölümü: taramada 8/9 ana görev, 64/97 adım oynanamaz.",
+            "references": [
+              "gaps"
+            ],
+            "priority": "P2",
+            "known_ids": [
+              {
+                "kind": "chapter",
+                "values": [
+                  1004
+                ],
+                "reference": "gaps"
+              }
+            ],
+            "counts": {
+              "main_quests_with_unplayable_steps": 8,
+              "main_quests_total": 9,
+              "unplayable_steps": 64,
+              "steps_total": 97
+            },
+            "scope_kind": "archon_quest_evidence"
+          }
+        ],
+        "story": [
+          {
+            "key": "amber-razor-walk",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Amber and Razor Story Quests reached the end by server walk.",
+            "scope_tr": "Amber ve Razor karakter hikâyelerinde sunucu yürüyüşü sona ulaştı.",
+            "references": [
+              "walk"
+            ],
+            "priority": "P1",
+            "scope_kind": "story_quest_evidence"
+          },
+          {
+            "key": "amber-razor-fights",
+            "status": "SKIPPED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Four fights in the combined Amber/Razor walk were skipped.",
+            "scope_tr": "Amber/Razor yürüyüşünde toplam dört dövüş atlandı.",
+            "references": [
+              "walk"
+            ],
+            "priority": "P1",
+            "counts": {
+              "fights_skipped_combined": 4
+            },
+            "scope_kind": "story_quest_evidence"
+          },
+          {
+            "key": "kaeya-glider",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream finished Kaeya-related content and glider quest sequence named in story.md.",
+            "scope_tr": "Upstream story.md'de adı geçen Kaeya bağlantılı içerik ve planör görev zincirini bitirdi.",
+            "references": [
+              "story",
+              "playtest"
+            ],
+            "priority": "P1",
+            "limit_en": "Only named quests, not all regional Story Quests.",
+            "limit_tr": "Yalnız adı geçen görevler; bölgedeki tüm karakter hikâyeleri değil.",
+            "scope_kind": "story_quest_evidence"
+          }
+        ],
+        "world": [
+          {
+            "key": "aftermath",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "In the Aftermath finished after destructible roadblocks and totems were fixed (historical playtest).",
+            "scope_tr": "In the Aftermath, engel/totemlerin kırılabilirliği düzeltildikten sonra oynandı ve bitirildi (tarihsel test).",
+            "references": [
+              "story",
+              "playtest"
+            ],
+            "priority": "P1",
+            "scope_kind": "world_quest_evidence"
+          },
+          {
+            "key": "reputation",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Mondstadt reputation quests/level rewards/residents' requests tested; oculi collecting/offering tested in Mondstadt.",
+            "scope_tr": "Mondstadt itibar görevleri/seviye ödülleri/haftalık istekler ve oculus toplama/sunma test edilmiş.",
+            "references": [
+              "status",
+              "changelog"
+            ],
+            "priority": "P1",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "world-gap",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "No comprehensive regional World Quest walk or all-world-group client proof here.",
+            "scope_tr": "Bu bölgede kapsamlı World Quest yürüyüşü veya tüm dünya grupları istemci kanıtı yok.",
+            "references": [
+              "status",
+              "stage3_story"
+            ],
+            "priority": "P1",
+            "scope_kind": "world_quest_coverage_gap"
+          }
+        ]
+      }
+    },
+    {
+      "region": "liyue",
+      "name_en": "Liyue",
+      "name_tr": "Liyue",
+      "our_live_client": "NOT_TESTED",
+      "our_full_regional_walk": "NOT_TESTED",
+      "regional_completion_proven": false,
+      "categories": {
+        "archon": [
+          {
+            "key": "liyue-client",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream finished Chapter I Acts I–III through The Fond Farewell, including three Guizhong Ballistas in Turning Point.",
+            "scope_tr": "Upstream Chapter I Act I–III'ü The Fond Farewell'e kadar ve Turning Point'te üç Guizhong Ballista savaşını tamamladı.",
+            "references": [
+              "story",
+              "status"
+            ],
+            "priority": "P0",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "liyue-auto",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream walk reached Chapter I Acts I–III, Chapter I Act IV, Liyue Chapter II Act IV (Jade Chamber Rising) and listed interlude ends.",
+            "scope_tr": "Upstream yürüyüşü Chapter I Act I–IV, Liyue Chapter II Act IV (Jade Chamber Rising) ve belgelenen ara bölüm sonlarına ulaştı.",
+            "references": [
+              "walk"
+            ],
+            "priority": "P1",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "liyue-fights",
+            "status": "SKIPPED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Walk skipped one fight in Act I, one in Act II, three in Act III.",
+            "scope_tr": "Yürüyüş Act I ve II'de birer, Act III'te üç dövüş atladı.",
+            "references": [
+              "walk"
+            ],
+            "priority": "P1",
+            "counts": {
+              "act_i_fights_skipped": 1,
+              "act_ii_fights_skipped": 1,
+              "act_iii_fights_skipped": 3
+            },
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "corpse",
+            "status": "BLOCKED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Rex Lapis' body remains on Yujing Terrace after The Fond Farewell; upstream identifies client-side rendering, not a server group.",
+            "scope_tr": "The Fond Farewell sonrası Rex Lapis'in bedeni Yujing Terrace'ta kalır; upstream istemci çizimi olarak tanımlıyor, sunucu grubu değil.",
+            "references": [
+              "story"
+            ],
+            "priority": "P1",
+            "scope_kind": "archon_quest_evidence"
+          }
+        ],
+        "story": [
+          {
+            "key": "xiangling",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Xiangling's Cooking Showdown is on the upstream finished-story/side list; ingredient handoff tested.",
+            "scope_tr": "Xiangling Cooking Showdown upstream tamamlanan hikâye/yan görev listesinde; malzeme teslimi test edilmiş.",
+            "references": [
+              "story",
+              "changelog"
+            ],
+            "priority": "P1",
+            "limit_en": "Name-specific, may travel across regions; no entire Liyue Story Quest coverage claim.",
+            "limit_tr": "Yalnız isim bazlı; bölgeler arası geçebilir; tüm Liyue hikâyeleri kapsanmış değil.",
+            "scope_kind": "story_quest_evidence"
+          },
+          {
+            "key": "all-story",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "No full Liyue Story Quest coverage map documented by the pinned sources.",
+            "scope_tr": "Sabit kaynaklarda tam Liyue karakter hikâyesi kapsam haritası yok.",
+            "references": [
+              "story",
+              "walk"
+            ],
+            "priority": "P2",
+            "scope_kind": "story_quest_evidence"
+          }
+        ],
+        "world": [
+          {
+            "key": "liyue-world-tested",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Liyue Jueyun Karst crane statue puzzle and Luhua Pool fishing spot tested; crafting at Liyue Harbor tested.",
+            "scope_tr": "Liyue Jueyun Karst turna heykeli bulmacası, Luhua Pool balık noktası ve Liyue Harbor crafting denendi.",
+            "references": [
+              "status",
+              "changelog"
+            ],
+            "priority": "P1",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "world-other",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "Specific named world/side quests were finished upstream; no complete regional World Quest proof or regional numeric coverage.",
+            "scope_tr": "Upstream adı geçen dünya/yan görevleri bitirdi; bölgesel tüm World Quest kanıtı veya sayısal kapsam yok.",
+            "references": [
+              "story",
+              "status"
+            ],
+            "priority": "P1",
+            "scope_kind": "world_quest_coverage_gap"
+          }
+        ]
+      }
+    },
+    {
+      "region": "inazuma",
+      "name_en": "Inazuma",
+      "name_tr": "Inazuma",
+      "our_live_client": "NOT_TESTED",
+      "our_full_regional_walk": "NOT_TESTED",
+      "regional_completion_proven": false,
+      "categories": {
+        "archon": [
+          {
+            "key": "acts-1-3",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream walk reached Chapter II Acts I–III; once Act I ends Ayaka/Yoimiya free Story Quest handoffs are meant to enable Act II.",
+            "scope_tr": "Upstream yürüyüşü Chapter II Act I–III sonuna ulaştı; Act I sonrası Ayaka/Yoimiya ücretsiz hikâyeleri Act II geçişini sağlamak üzere tasarlandı.",
+            "references": [
+              "walk",
+              "changelog"
+            ],
+            "priority": "P0",
+            "limit_en": "No natural client completion reported for Acts I–III.",
+            "limit_tr": "Act I–III doğal istemci tamamlaması bildirilmemiştir.",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "inazuma-fights",
+            "status": "SKIPPED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Server walk skipped one fight in Act I, two in Act III.",
+            "scope_tr": "Sunucu yürüyüşü Act I bir, Act III iki dövüş atladı.",
+            "references": [
+              "walk"
+            ],
+            "priority": "P0",
+            "counts": {
+              "act_i_fights_skipped": 1,
+              "act_iii_fights_skipped": 2
+            },
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "handoff-fixed",
+            "status": "SOURCE_FIXED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "RequiredStoryChapterSupport starts required free Story Quests rather than consuming Story Keys; source fix reported in v7.2.0-2.",
+            "scope_tr": "RequiredStoryChapterSupport gerekli ücretsiz karakter hikâyelerini Story Key harcamadan başlatır; v7.2.0-2 kaynak düzeltmesi.",
+            "references": [
+              "changelog",
+              "stage3_story"
+            ],
+            "priority": "P0",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "inazuma-live",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "Live Act I→Ayaka/Yoimiya→Act II/III transitions, relog and combat must be tested.",
+            "scope_tr": "Act I→Ayaka/Yoimiya→Act II/III doğal canlı geçiş, yeniden giriş ve dövüşleri kontrol et.",
+            "references": [
+              "story",
+              "stage3_story"
+            ],
+            "priority": "P0",
+            "scope_kind": "archon_quest_evidence"
+          }
+        ],
+        "story": [
+          {
+            "key": "ayaka-yoimiya",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Ayaka and Yoimiya first Story Quests reach their ends in upstream walk.",
+            "scope_tr": "Ayaka ve Yoimiya ilk karakter hikâyeleri upstream yürüyüşünde sona ulaşıyor.",
+            "references": [
+              "walk"
+            ],
+            "priority": "P0",
+            "scope_kind": "story_quest_evidence"
+          },
+          {
+            "key": "chapter-boundary",
+            "status": "SOURCE_FIXED",
+            "origin": "FORK_SYNTHETIC",
+            "scope_en": "Fork Stage3 source/synthetic chapter-boundary support; no regional client verification.",
+            "scope_tr": "Fork Stage3 kaynak/sentetik bölüm sınırı desteği; bölgesel istemci doğrulaması yok.",
+            "references": [
+              "stage3_tests",
+              "stage3_story",
+              "stage3_candidate"
+            ],
+            "priority": "P0",
+            "scope_kind": "story_quest_evidence"
+          }
+        ],
+        "world": [
+          {
+            "key": "electroseelie",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "One Inazuma Electroseelie followed to its chest; Tsurumi fog tested.",
+            "scope_tr": "Bir Inazuma Electroseelie sandığına kadar takip edilmiş; Tsurumi sisi denenmiş.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P1",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "area-load",
+            "status": "SOURCE_FIXED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream source fix for previously empty script-driven places includes Inazuma/Enkanomiya; regional count not available.",
+            "scope_tr": "Daha önce boş script alanlarına upstream kaynak düzeltmesi Inazuma/Enkanomiya'yı kapsıyor; bölgesel sayı yok.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P1",
+            "limit_en": "377 across several regions, not 377 in Inazuma; the changelog says progression not client-tested.",
+            "limit_tr": "377 toplam birkaç bölgeye ait; Inazuma'da 377 değil; changelog ilerleme istemci test edilmedi diyor.",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "inazuma-world",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "Full regional World Quest coverage unavailable.",
+            "scope_tr": "Tüm bölgesel World Quest kapsamı bilinmiyor.",
+            "references": [
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_quest_coverage_gap"
+          }
+        ]
+      }
+    },
+    {
+      "region": "sumeru",
+      "name_en": "Sumeru",
+      "name_tr": "Sumeru",
+      "our_live_client": "NOT_TESTED",
+      "our_full_regional_walk": "NOT_TESTED",
+      "regional_completion_proven": false,
+      "categories": {
+        "archon": [
+          {
+            "key": "sumeru-acts",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream walk reached ends of Chapter III Acts I–V and reported completion of Caribert/Inversion of Genesis as server traversal.",
+            "scope_tr": "Upstream Chapter III Act I–V, Caribert/Inversion of Genesis sunucu yürüyüşü sonuna ulaştığını bildiriyor.",
+            "references": [
+              "walk",
+              "story"
+            ],
+            "priority": "P1",
+            "limit_en": "Full live run stops at Liyue; later traversal includes unplayable steps.",
+            "limit_tr": "Tam canlı oyun Liyue'de duruyor; sonraki yürüyüş oynanamaz adımlar içeriyor.",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "caribert-script",
+            "status": "BLOCKED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Caribert Destined Encounter missing sphere group and empty house; scene-only content unavailable.",
+            "scope_tr": "Caribert Destined Encounter küre grubu eksik, ev boş; sadece sunucuda olan içerik mevcut değil.",
+            "references": [
+              "gaps",
+              "playtest"
+            ],
+            "priority": "P1",
+            "known_ids": [
+              {
+                "kind": "subquest",
+                "values": [
+                  800907
+                ],
+                "reference": "playtest"
+              },
+              {
+                "kind": "subquest",
+                "values": [
+                  800911
+                ],
+                "reference": "gaps"
+              },
+              {
+                "kind": "scene",
+                "values": [
+                  20180
+                ],
+                "reference": "playtest"
+              },
+              {
+                "kind": "group",
+                "values": [
+                  133302739
+                ],
+                "reference": "gaps"
+              }
+            ],
+            "counts": {
+              "caribert_unplayable_steps": 83,
+              "caribert_steps_total": 101
+            },
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "caribert-skips",
+            "status": "SKIPPED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Caribert test account continued with chat-announced scene skips. Cutscene-to-cavern 801214 rule also skips; not yet played there.",
+            "scope_tr": "Caribert test hesabı sohbetle duyurulan sahne atlamalarıyla ilerledi. Mağara 801214 kuralı da atlıyor; orası henüz oynanmamış.",
+            "references": [
+              "story",
+              "playtest",
+              "gaps"
+            ],
+            "priority": "P1",
+            "known_ids": [
+              {
+                "kind": "subquest",
+                "values": [
+                  800909,
+                  801018,
+                  801214
+                ],
+                "reference": "gaps"
+              }
+            ],
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "caribert-forced",
+            "status": "FORCED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Two historical Caribert steps completed by quest finish while rules were being developed; not natural completion.",
+            "scope_tr": "Caribert iki tarihsel adımı kural geliştirilirken quest finish ile bitirildi; doğal tamamlanma değil.",
+            "references": [
+              "playtest"
+            ],
+            "priority": "P1",
+            "known_ids": [
+              {
+                "kind": "subquest",
+                "values": [
+                  800909,
+                  800917
+                ],
+                "reference": "playtest"
+              }
+            ],
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "inversion",
+            "status": "SOURCE_FIXED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Inversion of Genesis deadlock at 303125 repaired; 303102 merchant talk tested separately upstream. Resource scan still reports 3/69 unplayable steps.",
+            "scope_tr": "Inversion of Genesis 303125 deadlock giderildi; 303102 tüccar konuşması ayrı upstream denenmiş. Taramada hâlâ 3/69 oynanamaz adım.",
+            "references": [
+              "gaps",
+              "walk"
+            ],
+            "priority": "P1",
+            "known_ids": [
+              {
+                "kind": "chapter",
+                "values": [
+                  1307
+                ],
+                "reference": "walk"
+              },
+              {
+                "kind": "subquest",
+                "values": [
+                  303125,
+                  303102,
+                  303103,
+                  303123,
+                  303124
+                ],
+                "reference": "gaps"
+              }
+            ],
+            "counts": {
+              "unplayable_steps": 3,
+              "steps_total": 69
+            },
+            "scope_kind": "archon_quest_evidence"
+          }
+        ],
+        "story": [
+          {
+            "key": "sumeru-story",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "Global Story Quest menu/walk evidence exists; no Sumeru-specific complete character Story Quest list established in pinned docs.",
+            "scope_tr": "Genel Story Quest menüsü/yürüyüşü kanıtı var; Sumeru özelinde tam karakter hikâyesi listesi sabit belgede belirlenmedi.",
+            "references": [
+              "status",
+              "story"
+            ],
+            "priority": "P2",
+            "scope_kind": "story_quest_evidence"
+          }
+        ],
+        "world": [
+          {
+            "key": "withering",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Withering Zone guardians/tumor/chest tested upstream; hitting branches not yet tested.",
+            "scope_tr": "Withering Zone koruyucu/tümör/sandık upstream denenmiş; dallara vurma henüz test edilmemiş.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P1",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "sumeru-worldfix",
+            "status": "SOURCE_FIXED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Previously empty script places (shared 377) and missing start actions fixed in source in Sumeru; beam emitters and regional broad coverage not tested.",
+            "scope_tr": "Daha önce boş script alanları (ortak 377), Sumeru eksik başlangıç aksiyonları kaynakta düzeltildi; beam emitters ve geniş bölgesel kapsam denenmedi.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "sumeru-world",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "No complete Sumeru World Quest count or natural playthrough evidence here.",
+            "scope_tr": "Sumeru tüm World Quest sayısı/doğal oynama kanıtı burada yok.",
+            "references": [
+              "gaps",
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_quest_coverage_gap"
+          }
+        ]
+      }
+    },
+    {
+      "region": "fontaine",
+      "name_en": "Fontaine",
+      "name_tr": "Fontaine",
+      "our_live_client": "NOT_TESTED",
+      "our_full_regional_walk": "NOT_TESTED",
+      "regional_completion_proven": false,
+      "categories": {
+        "archon": [
+          {
+            "key": "fontaine-walk",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream server walk reached Chapter IV Acts I–VI ends; chapters 1403–1405 and 1406 named.",
+            "scope_tr": "Upstream sunucu yürüyüşü Chapter IV Act I–VI sonlarına ulaştı; 1403–1405 ve 1406 belirtilmiş.",
+            "references": [
+              "walk",
+              "story"
+            ],
+            "priority": "P1",
+            "known_ids": [
+              {
+                "kind": "chapter",
+                "values": [
+                  1403,
+                  1404,
+                  1405,
+                  1406
+                ],
+                "reference": "walk"
+              }
+            ],
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "fontaine-missing",
+            "status": "BLOCKED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Fontaine resource scan 137/458 unplayable steps (20/29 mains); missing scene scripts cannot be installed from client data.",
+            "scope_tr": "Fontaine kaynak taraması 137/458 oynanamaz adım (20/29 ana görev); sadece sunucuda olan script istemci verisinden sağlanamaz.",
+            "references": [
+              "gaps",
+              "story"
+            ],
+            "priority": "P1",
+            "counts": {
+              "unplayable_steps": 137,
+              "steps_total": 458,
+              "mains_with_unplayable_steps": 20,
+              "mains_total": 29
+            },
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "fontaine-dive",
+            "status": "SOURCE_FIXED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Act I deadlocks 400518/400618 and Act II 400223 repaired in source; hidden quest 74668 starts when a Fontaine statue is unlocked.",
+            "scope_tr": "Act I 400518/400618 ve Act II 400223 deadlock kaynakta giderildi; Fontaine heykeli açılınca gizli 74668 görev başlıyor.",
+            "references": [
+              "gaps",
+              "walk",
+              "changelog"
+            ],
+            "priority": "P1",
+            "known_ids": [
+              {
+                "kind": "subquest",
+                "values": [
+                  400518,
+                  400618,
+                  400223
+                ],
+                "reference": "gaps"
+              },
+              {
+                "kind": "quest",
+                "values": [
+                  74668
+                ],
+                "reference": "gaps"
+              }
+            ],
+            "limit_en": "No client test reported for diving unlock.",
+            "limit_tr": "Dalış açılması için istemci testi raporlanmadı.",
+            "scope_kind": "archon_quest_evidence"
+          }
+        ],
+        "story": [
+          {
+            "key": "fontaine-story",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "Newer Story Quests from around 4.0 may have no goal at some steps; no Fontaine-specific client completion coverage.",
+            "scope_tr": "Yaklaşık 4.0 sonrası hikâyelerde bazı adımlar hedef göstermeyebilir; Fontaine özelinde istemci tamamlanma kapsamı yok.",
+            "references": [
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "story_quest_evidence"
+          }
+        ],
+        "world": [
+          {
+            "key": "fontaine-music",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream Fontaine music records and no-respawn behavior tested.",
+            "scope_tr": "Upstream Fontaine müzik kayıtları ve tekrar oluşmama davranışı test edilmiş.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "fontaine-chests",
+            "status": "SOURCE_FIXED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Shared newer-region chest/oculi duplication and placement corrections include Fontaine; no Fontaine-wide client check.",
+            "scope_tr": "Yeni bölge sandık/oculi çiftleme ve yer düzeltmeleri Fontaine'i içeriyor; bölge çapında istemci kontrolü yok.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "fontaine-fishing",
+            "status": "BLOCKED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Fishing status says data has no spots from Fontaine onward; don't invent spots or classify all quests by that gap.",
+            "scope_tr": "Balık durumu Fontaine ve sonrası spot verisi olmadığını söylüyor; spot uydurma veya tüm görevleri buna göre sınıflandırma.",
+            "references": [
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "fontaine-world",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "No complete Fontaine World Quest evidence.",
+            "scope_tr": "Fontaine tüm World Quest kanıtı yok.",
+            "references": [
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_quest_coverage_gap"
+          }
+        ]
+      }
+    },
+    {
+      "region": "natlan",
+      "name_en": "Natlan",
+      "name_tr": "Natlan",
+      "our_live_client": "NOT_TESTED",
+      "our_full_regional_walk": "NOT_TESTED",
+      "regional_completion_proven": false,
+      "categories": {
+        "archon": [
+          {
+            "key": "natlan-walk",
+            "status": "SKIPPED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Server walk Chapter V 1500–1506 reached endpoint with many script-related skips; no live completion.",
+            "scope_tr": "Sunucu yürüyüşü Chapter V 1500–1506 sonuna çok sayıda script atlamasıyla ulaştı; canlı tamamlanma yok.",
+            "references": [
+              "walk",
+              "story"
+            ],
+            "priority": "P2",
+            "known_ids": [
+              {
+                "kind": "chapter",
+                "values": [
+                  1500,
+                  1501,
+                  1502,
+                  1503,
+                  1504,
+                  1505,
+                  1506
+                ],
+                "reference": "walk"
+              }
+            ],
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "natlan-gaps",
+            "status": "BLOCKED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Resource scan 234/531 unplayable steps, 23/33 mains affected.",
+            "scope_tr": "Kaynak taraması 234/531 oynanamaz adım, 23/33 ana görev etkilenmiş.",
+            "references": [
+              "gaps",
+              "story"
+            ],
+            "priority": "P2",
+            "counts": {
+              "unplayable_steps": 234,
+              "steps_total": 531,
+              "mains_with_unplayable_steps": 23,
+              "mains_total": 33
+            },
+            "scope_kind": "archon_quest_evidence"
+          }
+        ],
+        "story": [
+          {
+            "key": "tribal-walk",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "All 18 Tribal Chronicle acts started/finished in upstream server-side test.",
+            "scope_tr": "18 Tribal Chronicle act upstream sunucu testinde başladı/bitti.",
+            "references": [
+              "status",
+              "changelog"
+            ],
+            "priority": "P2",
+            "counts": {
+              "acts_server_walk": 18
+            },
+            "scope_kind": "story_quest_evidence"
+          },
+          {
+            "key": "tribal-one",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "One Tribal Chronicle act played start to finish and next started; specific act ID not stated.",
+            "scope_tr": "Bir Tribal Chronicle baştan sona oynandı ve sonraki başladı; act kimliği belirtilmemiş.",
+            "references": [
+              "status"
+            ],
+            "priority": "P2",
+            "counts": {
+              "acts_client_finished_reported": 1
+            },
+            "scope_kind": "story_quest_evidence"
+          },
+          {
+            "key": "natlan-story",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "Other Tribal Chronicle acts and Natlan-wide Story Quest coverage remain unverified live.",
+            "scope_tr": "Kalan Tribal Chronicle act'leri ve Natlan genel karakter hikâyeleri canlı doğrulanmamış.",
+            "references": [
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "story_quest_evidence"
+          }
+        ],
+        "world": [
+          {
+            "key": "natlan-chests",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Natlan chest duplicate-spawn correction tested upstream; oculi case not yet tested.",
+            "scope_tr": "Natlan çift sandık oluşumu düzeltmesi upstream denenmiş; oculi vakası henüz test edilmemiş.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "natlan-reputation",
+            "status": "SOURCE_FIXED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Six-tribe reputation and rewards implemented, not yet tested in game.",
+            "scope_tr": "Altı kabile itibar ve ödülü kaynakta var; oyunda henüz denenmedi.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "natlan-phlogiston",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "FORK_SYNTHETIC",
+            "scope_en": "Stage3 test-only phlogiston protocol/fixture port retained locked/outside/replenishment checks; upstream live status still not tested.",
+            "scope_tr": "Stage3 phlogiston protokol/fixture test portu kilitli/dış bölge/dolum kontrollerini korudu; upstream canlı durumu hâlâ test edilmemiş.",
+            "references": [
+              "stage3_tests",
+              "status"
+            ],
+            "priority": "P2",
+            "limit_en": "Synthetic Java fixture, not world quest play.",
+            "limit_tr": "Sentetik Java fixture; dünya görevi oynanışı değil.",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "natlan-world",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "No live full regional World Quest evidence.",
+            "scope_tr": "Bölgesel tam World Quest canlı kanıtı yok.",
+            "references": [
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_quest_coverage_gap"
+          }
+        ]
+      }
+    },
+    {
+      "region": "nod-krai",
+      "name_en": "Nod-Krai",
+      "name_tr": "Nod-Krai",
+      "our_live_client": "NOT_TESTED",
+      "our_full_regional_walk": "NOT_TESTED",
+      "regional_completion_proven": false,
+      "categories": {
+        "archon": [
+          {
+            "key": "nod-prelude",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Prelude–Act V server walk reached endpoint; act and handoff rules used.",
+            "scope_tr": "Prelude–Act V sunucu yürüyüşü sona ulaştı; act/handoff kuralları kullanılmış.",
+            "references": [
+              "walk",
+              "story"
+            ],
+            "priority": "P2",
+            "known_ids": [
+              {
+                "kind": "chapter",
+                "values": [
+                  1602,
+                  1600,
+                  1601,
+                  1603,
+                  1604,
+                  1605
+                ],
+                "reference": "walk"
+              }
+            ],
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "nod-vi-x",
+            "status": "SKIPPED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Newer story report and pinned changelog say server walk reaches Act X with 16 skipped steps in VI–X; older dev walk described a stop at 602731.",
+            "scope_tr": "Yeni story raporu ve sabit changelog Act X'e ulaşıldığını ve VI–X arasında 16 atlanan adımı söylüyor; eski dev walk 602731'de duruyordu.",
+            "references": [
+              "story",
+              "walk",
+              "changelog"
+            ],
+            "priority": "P2",
+            "known_ids": [
+              {
+                "kind": "chapter",
+                "values": [
+                  1606,
+                  1607,
+                  1608,
+                  1609,
+                  1610,
+                  1611
+                ],
+                "reference": "walk"
+              },
+              {
+                "kind": "subquest",
+                "values": [
+                  602731
+                ],
+                "reference": "walk"
+              }
+            ],
+            "counts": {
+              "vi_x_skipped_steps_reported": 16
+            },
+            "limit_en": "Chapter 1607–1611 range denotes Acts VII–X as described by dev docs, not invented one-to-one mapping; no new walk here.",
+            "limit_tr": "1607–1611 aralığı dev belgesindeki VII–X kapsamıdır; birebir chapter/act eşlemesi uydurulmadı; burada yeni yürüyüş yok.",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "nod-columbina",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream Act VI test account reached the talk with Columbina (Nasha Town night entrance), steps 602703/602704 only.",
+            "scope_tr": "Upstream Act VI test hesabı Columbina konuşmasına (Nasha Town gece girişine) ulaştı; yalnız 602703/602704.",
+            "references": [
+              "story",
+              "changelog"
+            ],
+            "priority": "P2",
+            "known_ids": [
+              {
+                "kind": "subquest",
+                "values": [
+                  602703,
+                  602704
+                ],
+                "reference": "story"
+              }
+            ],
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "nod-missing",
+            "status": "BLOCKED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Resource scan from Where the Moon Rises onward: 304/863 unplayable steps, 26/39 mains affected.",
+            "scope_tr": "Where the Moon Rises ve sonrası kaynak taraması 304/863 oynanamaz adım, 26/39 ana görev etkilenmiş.",
+            "references": [
+              "gaps",
+              "story"
+            ],
+            "priority": "P2",
+            "counts": {
+              "unplayable_steps": 304,
+              "steps_total": 863,
+              "mains_with_unplayable_steps": 26,
+              "mains_total": 39
+            },
+            "scope_kind": "archon_quest_evidence"
+          }
+        ],
+        "story": [
+          {
+            "key": "nod-story",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "No complete Nod-Krai-specific Story Quest playthrough evidence; Columbina steps above are Archon, not Story Quest coverage.",
+            "scope_tr": "Nod-Krai özelinde tam karakter hikâyesi kanıtı yok; yukarıdaki Columbina adımları Archon, karakter hikâyesi kapsamı değil.",
+            "references": [
+              "story",
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "story_quest_evidence"
+          }
+        ],
+        "world": [
+          {
+            "key": "nod-chests",
+            "status": "SOURCE_FIXED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Shared chest/oculi duplicate removal includes Nod-Krai; no region-wide client test recorded.",
+            "scope_tr": "Ortak sandık/oculi çift kayıt temizliği Nod-Krai'yi kapsar; bölge genelinde istemci testi kayıtlı değil.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "nod-realm",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Serenitea realm change to Nod-Krai and building/saving tested, not a World Quest.",
+            "scope_tr": "Serenitea Nod-Krai realm değişim ve inşa/kayıt denenmiş; World Quest değildir.",
+            "references": [
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "nod-world",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "No natural full Nod-Krai World Quest evidence.",
+            "scope_tr": "Tam doğal Nod-Krai World Quest kanıtı yok.",
+            "references": [
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_quest_coverage_gap"
+          }
+        ]
+      }
+    },
+    {
+      "region": "snezhnaya",
+      "name_en": "Snezhnaya",
+      "name_tr": "Snezhnaya",
+      "our_live_client": "NOT_TESTED",
+      "our_full_regional_walk": "NOT_TESTED",
+      "regional_completion_proven": false,
+      "categories": {
+        "archon": [
+          {
+            "key": "snezhnaya-i-iv",
+            "status": "AUTOMATED_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream story walk reached ends of Acts I–IV (1700–1703); historical Act I retry-loop repaired.",
+            "scope_tr": "Upstream sunucu yürüyüşü Act I–IV (1700–1703) sonuna ulaştı; tarihsel Act I retry döngüsü giderildi.",
+            "references": [
+              "walk",
+              "gaps"
+            ],
+            "priority": "P2",
+            "known_ids": [
+              {
+                "kind": "chapter",
+                "values": [
+                  1700,
+                  1701,
+                  1702,
+                  1703
+                ],
+                "reference": "walk"
+              },
+              {
+                "kind": "subquest",
+                "values": [
+                  701139
+                ],
+                "reference": "gaps"
+              }
+            ],
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "snezhnaya-v-viii",
+            "status": "SKIPPED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream 2026-12-19 snapshot walk reached end of Acts V–VIII (1704–1707) with 23 script skips; new conditions derived from per-quest files and order.",
+            "scope_tr": "Upstream 19 Aralık snapshot yürüyüşü Act V–VIII (1704–1707) sonuna 23 script atlamasıyla ulaştı; yeni koşullar görev dosyası/sıradan türetildi.",
+            "references": [
+              "walk",
+              "story",
+              "changelog"
+            ],
+            "priority": "P2",
+            "known_ids": [
+              {
+                "kind": "chapter",
+                "values": [
+                  1704,
+                  1705,
+                  1706,
+                  1707
+                ],
+                "reference": "walk"
+              },
+              {
+                "kind": "main_quest",
+                "values": [
+                  7030,
+                  7031,
+                  7023,
+                  7028,
+                  7033,
+                  7034,
+                  7035,
+                  7036,
+                  7037
+                ],
+                "reference": "walk"
+              }
+            ],
+            "counts": {
+              "skipped_steps": 23
+            },
+            "limit_en": "Snapshot test cannot establish a natural earlier chain; order not client-tested.",
+            "limit_tr": "Snapshot testi daha önceki doğal zinciri doğrulamaz; sıra istemciyle denenmedi.",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "snezhnaya-start",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream tried Snezhnaya Act I start only, including chat-announced skip at Paimon step 701104 then next quest.",
+            "scope_tr": "Upstream Snezhnaya Act I başlangıcı denendi; Paimon 701104 adımı sohbetle atlanınca sonraki görev görüldü.",
+            "references": [
+              "story",
+              "walk"
+            ],
+            "priority": "P2",
+            "known_ids": [
+              {
+                "kind": "subquest",
+                "values": [
+                  701104
+                ],
+                "reference": "walk"
+              }
+            ],
+            "limit_en": "Partial start/skip observation; not full act success.",
+            "limit_tr": "Kısmi başlangıç/atlama gözlemi; tam act başarısı değil.",
+            "scope_kind": "archon_quest_evidence"
+          },
+          {
+            "key": "snezhnaya-missing",
+            "status": "BLOCKED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Resource scan 198/365 unplayable steps, 15/22 mains affected. Main quests 7025–7027 and 7029 carry Act VI chapter but are not part of that act, and are not started; this is a separate inventory note, not proof these IDs are blocked.",
+            "scope_tr": "Kaynak taraması 198/365 oynanamaz adım, 15/22 ana görev etkilenmiş. 7025–7027 ve 7029 ana görevleri Act VI chapter taşısa da o act parçası değil ve başlatılmıyor; ayrı envanter notu, bu ID'lerin engelli olduğunun kanıtı değil.",
+            "references": [
+              "gaps",
+              "walk"
+            ],
+            "priority": "P2",
+            "counts": {
+              "unplayable_steps": 198,
+              "steps_total": 365,
+              "mains_with_unplayable_steps": 15,
+              "mains_total": 22
+            },
+            "scope_kind": "archon_quest_evidence"
+          }
+        ],
+        "story": [
+          {
+            "key": "snezhnaya-story",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "No dated Snezhnaya-specific Story Quest complete client evidence available in pinned sources.",
+            "scope_tr": "Sabit kaynaklarda tarihli Snezhnaya özel karakter hikâyesi tam istemci kanıtı yok.",
+            "references": [
+              "story",
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "story_quest_evidence"
+          }
+        ],
+        "world": [
+          {
+            "key": "snezhnaya-chest-boss",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Upstream tested one script chest and oculus, Chimeric Shellspinner arena and rewards; exact official reward amounts unknown.",
+            "scope_tr": "Upstream bir script sandık/oculus ve Chimeric Shellspinner arena/ödülünü denedi; gerçek ödül miktarı bilinmiyor.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "snezhnaya-cold",
+            "status": "CLIENT_VERIFIED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Frost/warmth HUD, HP cost, waypoint reset and relog tested upstream; later-region weather outlines missing.",
+            "scope_tr": "Soğuk/ısı HUD, HP azalması, waypoint sıfırlama ve relog upstream test edilmiş; sonraki bölge hava alanı verileri eksik.",
+            "references": [
+              "changelog",
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "snezhnaya-areas",
+            "status": "SOURCE_FIXED",
+            "origin": "UPSTREAM_REPORTED",
+            "scope_en": "Five previously unloaded southern Snezhnaya areas fixed in source; only new boss arena client-tested.",
+            "scope_tr": "Güney Snezhnaya önceden yüklenmeyen beş alan kaynakta düzeltildi; yalnız yeni boss arenası istemcide test edilmiş.",
+            "references": [
+              "changelog"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_system_context_not_quest_completion"
+          },
+          {
+            "key": "snezhnaya-world",
+            "status": "NOT_TESTED",
+            "origin": "NO_REGIONAL_EVIDENCE",
+            "scope_en": "No complete Snezhnaya World Quest inventory or client progression proof.",
+            "scope_tr": "Tam Snezhnaya World Quest envanteri ve canlı ilerleme kanıtı yok.",
+            "references": [
+              "status"
+            ],
+            "priority": "P2",
+            "scope_kind": "world_quest_coverage_gap"
+          }
+        ]
+      }
+    }
+  ]
+}

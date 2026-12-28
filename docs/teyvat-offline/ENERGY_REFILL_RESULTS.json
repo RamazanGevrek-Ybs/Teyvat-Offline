@@ -1,0 +1,35 @@
+{
+  "base": "2097a0039f31e2f6c64310bd68b6cc60242dc4d3",
+  "test_class": "emu.grasscutter.game.managers.energy.EnergyRefillBurstlessTest",
+  "red": {
+    "counts": {
+      "tests": 4,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "ordinaryActiveRefillStillUsesTheConfiguredBurstCost()",
+        "status": "pass"
+      },
+      {
+        "name": "activeBurstlessAvatarWithADepotDoesNotThrow()",
+        "status": "fail",
+        "message": "java.lang.NullPointerException: Cannot invoke \"emu.grasscutter.data.excels.avatar.AvatarSkillData.getCostElemVal()\" because the return value of \"emu.grasscutter.data.excels.avatar.AvatarSkillDepotData.getEnergySkillData()\" is null"
+      },
+      {
+        "name": "teamRefillSkipsBurstlessMemberAndStillReachesFollowingMember()",
+        "status": "fail",
+        "message": "java.lang.NullPointerException: Cannot invoke \"emu.grasscutter.data.excels.avatar.AvatarSkillData.getCostElemVal()\" because the return value of \"emu.grasscutter.data.excels.avatar.AvatarSkillDepotData.getEnergySkillData()\" is null"
+      },
+      {
+        "name": "activeAvatarWithoutAResolvedDepotDoesNotThrow()",
+        "status": "fail",
+        "message": "java.lang.NullPointerException: Cannot invoke \"emu.grasscutter.data.excels.avatar.AvatarSkillDepotData.getEnergySkillData()\" because the return value of \"emu.grasscutter.game.avatar.Avatar.getSkillDepot()\" is null"
+      }
+    ],
+    "production": "original"
+  },
+  "green": null
+}

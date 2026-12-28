@@ -704,7 +704,7 @@ public final class QuestManager extends BasePlayerManager {
 
         Grasscutter.getLogger()
                 .debug("Changed questGlobalVar {} value from {} to {}", variable, prevVal, newVal);
-        this.triggerQuestGlobalVarAction(variable, setVal);
+        this.persistAndTriggerQuestGlobalVarAction(variable, setVal);
     }
 
     public void incQuestGlobalVarValue(int variable, int inc) {
@@ -718,7 +718,7 @@ public final class QuestManager extends BasePlayerManager {
                         variable,
                         prevVal,
                         newVal);
-        this.triggerQuestGlobalVarAction(variable, newVal);
+        this.persistAndTriggerQuestGlobalVarAction(variable, newVal);
     }
 
     // In MainQuest 998, dec is passed as a positive integer
@@ -733,7 +733,14 @@ public final class QuestManager extends BasePlayerManager {
                         variable,
                         prevVal,
                         newVal);
-        this.triggerQuestGlobalVarAction(variable, newVal);
+        this.persistAndTriggerQuestGlobalVarAction(variable, newVal);
+    }
+
+    private void persistAndTriggerQuestGlobalVarAction(int variable, int value) {
+        // Global quest variables live on Player, not on the GameMainQuest entity. Authored
+        // quest/talk actions must request that write before publishing progress and events.
+        this.getPlayer().save();
+        this.triggerQuestGlobalVarAction(variable, value);
     }
 
     public void triggerQuestGlobalVarAction(int variable, int value) {
@@ -1167,7 +1174,10 @@ public final class QuestManager extends BasePlayerManager {
                 // An event that ended long ago never reports it again; Interlude Act III
                 // (101907) waits for event 2013001 to be over.
                 || type == QuestCond.QUEST_COND_ACTIVITY_END
-                || type == QuestCond.QUEST_COND_MAIN_COOP_ENTER_SAVE_POINT;
+                || type == QuestCond.QUEST_COND_MAIN_COOP_ENTER_SAVE_POINT
+                // Inventory quantities may change before another prerequisite is satisfied.
+                || type == QuestCond.QUEST_COND_PACK_HAVE_ITEM
+                || type == QuestCond.QUEST_COND_ITEM_NUM_LESS_THAN;
     }
 
     boolean hasStarted(int subQuestId) {
@@ -1220,8 +1230,34 @@ public final class QuestManager extends BasePlayerManager {
                 .forEach(type -> queueEvent(type));
         if (isQuestingActive()) LiyueRescuePlotRecovery.replayReportedCompletion(quest);
         // Keep replay checks on the quest event queue, after any queued begin actions.
-        eventExecutor.submit(() -> conditions.forEach(c -> recheckWithEventParams(quest, c)));
+        eventExecutor.submit(() -> {
+            conditions.forEach(c -> recheckWithEventParams(quest, c));
+            recheckSavedQuestVars(quest);
+        });
         if (isQuestingActive()) eventExecutor.submit(() -> GateStepSupport.finishIfGate(quest));
+    }
+
+    /**
+     * Quest variables are persisted on the parent. A step starting or resuming after the write
+     * must evaluate its current variable finish predicates without pretending a new failure event
+     * arrived. One scoped check refreshes all variable predicates together.
+     */
+    private void recheckSavedQuestVars(GameQuest quest) {
+        var parent = quest.getMainQuest();
+        if (parent == null
+                || parent.isFinished()
+                || parent.getState() == ParentQuestState.PARENT_QUEST_STATE_FINISHED
+                || quest.getState() != QuestState.QUEST_STATE_UNFINISHED) return;
+        for (var condition : quest.getQuestData().getFinishCond()) {
+            if (condition == null || !GameMainQuest.isQuestVarContent(condition.getType()))
+                continue;
+            var params = condition.getParam();
+            if (params == null || params.length < 2 || !parent.hasQuestVarSlot(params[0])) continue;
+            int slot = params[0];
+            parent.tryFinishSubQuests(
+                    condition.getType(), "", slot, parent.getQuestVar(slot), parent.getParentQuestId());
+            break;
+        }
     }
 
     private static boolean recheckWithoutEventParams(QuestContent type) {

@@ -1,0 +1,36 @@
+{
+  "phase": "stage4 combined candidate source checkout; full CI excluding integration,pending73, no story walk",
+  "parent": "62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3",
+  "excludeTags": "integration,pending73",
+  "counts": {
+    "tests": 2230,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 6
+  },
+  "classes": 473,
+  "failed_classes": [],
+  "python": {
+    "save": 46,
+    "profile_diagnostics": 19,
+    "story_report": 2,
+    "board": 7,
+    "total": 74,
+    "failures": 0
+  },
+  "full_story_walk": {
+    "baseline": "BLOCKED",
+    "final": "BLOCKED",
+    "run_count": 0,
+    "reason": "authorization of required resource pack not verified",
+    "steps": null,
+    "skipped_steps": null,
+    "forced_steps": null,
+    "live_client": false
+  },
+  "jar": {
+    "bytes": 128599971,
+    "sha256": "c29163bb92e9ad7dd238c29b88670044e52edd25ed70984a20f2ec22fdc2ffe9",
+    "note": "built locally from measured source checkout based on stage3 parent; not uploaded or run with game"
+  }
+}

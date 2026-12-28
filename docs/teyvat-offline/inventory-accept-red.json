@@ -1,0 +1,22 @@
+{
+  "phase": "red inventory with registered adventure-rank second gate",
+  "class": "emu.grasscutter.game.quest.QuestInventoryAcceptTest",
+  "tests": 3,
+  "failures": 3,
+  "errors": 0,
+  "skipped": 0,
+  "failed_cases": [
+    {
+      "name": "itemLessConditionUsesCurrentCountRatherThanAnEarlierMatch()",
+      "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+    },
+    {
+      "name": "inventoryHeldBeforeOtherPrerequisiteCountsAndSpentItemDoesNotStayLatched()",
+      "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+    },
+    {
+      "name": "realInventoryCountNotificationQueuesBothAcceptConditionTypes()",
+      "message": "org.opentest4j.AssertionFailedError: expected: <1> but was: <0>"
+    }
+  ]
+}

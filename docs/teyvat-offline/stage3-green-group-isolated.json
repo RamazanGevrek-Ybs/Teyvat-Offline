@@ -1,0 +1,8 @@
+{
+  "phase": "green group with isolated Lua closures",
+  "class": "emu.grasscutter.scripts.RegionEventGroupIsolationTest",
+  "tests": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

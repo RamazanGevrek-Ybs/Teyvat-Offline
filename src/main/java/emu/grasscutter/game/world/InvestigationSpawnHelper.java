@@ -128,17 +128,7 @@ public final class InvestigationSpawnHelper {
 
     private static void saveKillStore() {
         try {
-            Files.createDirectories(KILL_STORE.getParent());
-            StringBuilder sb = new StringBuilder();
-            sb.append('{');
-            boolean first = true;
-            for (Map.Entry<Integer, Long> e : groupKilledAtMs.entrySet()) {
-                if (!first) sb.append(',');
-                first = false;
-                sb.append('"').append(e.getKey()).append('"').append(':').append(e.getValue());
-            }
-            sb.append('}');
-            Files.writeString(KILL_STORE, sb.toString(), StandardCharsets.UTF_8);
+            InvestigationKillStore.write(KILL_STORE, groupKilledAtMs);
         } catch (Exception e) {
             Grasscutter.getLogger()
                     .warn("InvestigationSpawnHelper kill-store save failed: {}", e.toString());

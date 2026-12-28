@@ -1,5 +1,7 @@
 # Teyvat Offline — 7.3.0 eski test borcu denetimi
 
+> **Takip sonucu, 28 Aralık 2026:** Aşağıdaki dört aday sonradan gerçekten derlendi ve çalıştırıldı: 18/18 PASS (13 önceki başarısız), 0 başarısız/hata/atlanan. [Test-only dalı ve ölçülen JUnit kanıtı](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/tree/community/port-four-protocol-tests-73/docs/teyvat-offline/test-ports). Önceki 9 günlük giriş portuyla birlikte farklı dallarda 22 eski başarısızlık çözüldü; 222 tanesi henüz çözüldüğü gösterilmedi. Aşağıda ilk denetim kaydı, Java koşusu öncesi aday statüsüyle birlikte korunmuştur. Tam birleşik dal ve gerçek oyun hâlâ doğrulanmadı.
+
 **Kapsam:** 28 Aralık 2026 ilk deney sonuçları ve sabit upstream `d39e7352260b8962eec408096401da895a0aa840` kaynak kodu. Oyun istemcisi, özel oyun kaynakları, gerçek MongoDB ve kullanıcının cihazında oynanış kullanılmadı. Bu ayrı deney dalında test borcu denetlenir; üretim sunucu mantığı değiştirilmez.
 
 ## 244 başarısızlığın anlamı

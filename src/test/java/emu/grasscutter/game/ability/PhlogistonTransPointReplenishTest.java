@@ -1,7 +1,5 @@
 package emu.grasscutter.game.ability;
 
-import org.junit.jupiter.api.Tag;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 import emu.grasscutter.data.GameData;
@@ -20,11 +18,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Verified 7.2 EnterTransPointRegionNotify layout and Natlan waypoint/statue phlogiston refill
+ * 7.3 source schema for EnterTransPointRegionNotify and Natlan waypoint/statue phlogiston refill
  * (#112).
  */
-// Pins 7.2 wire numbers; excluded from CI until ported to 7.3 (see CHANGELOG, v7.3.0-1).
-@Tag("pending73")
+// Pins 7.3 source-declared wire fields independently of runtime output.
 final class PhlogistonTransPointReplenishTest {
     private static final int SCENE_TEYVAT = 3;
     private static final int NATLAN_WAYPOINT = 59121;
@@ -39,9 +36,9 @@ final class PhlogistonTransPointReplenishTest {
     }
 
     @Test
-    void enterTransPointRegionNotifyUsesVerifiedSevenTwoFields() throws Exception {
-        // point_id = 42 on field 3 (18 2a), scene_id = 3 on field 4 (20 03).
-        var notify = EnterTransPointRegionNotify.parseFrom(HexFormat.of().parseHex("182a2003"));
+    void enterTransPointRegionNotifyUsesSevenThreeFields() throws Exception {
+        // point_id = 42 on field 1 (08 2a), scene_id = 3 on field 14 (70 03).
+        var notify = EnterTransPointRegionNotify.parseFrom(HexFormat.of().parseHex("082a7003"));
         assertEquals(42, notify.getPointId());
         assertEquals(3, notify.getSceneId());
     }

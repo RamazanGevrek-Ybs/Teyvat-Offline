@@ -10,7 +10,9 @@ public class PacketDailyTaskDataNotify extends BasePacket {
 
         var manager = player.getDailyTaskManager();
         this.setData(
-                manager == null
+                // A failed daily generation preserves the old board for recovery, not for
+                // advertising yesterday's completion or claim status to today's client.
+                manager == null || !manager.hasCurrentBoard()
                         ? DailyTaskProto.dataNotify(0, 0, false)
                         : DailyTaskProto.dataNotify(
                                 manager.getFinishedCount(),

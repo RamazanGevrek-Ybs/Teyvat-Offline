@@ -1,0 +1,94 @@
+{
+  "phase": "green attempt1, live-gate fixture issue to diagnose",
+  "counts": {
+    "tests": 25,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classes": [
+    {
+      "class": "emu.grasscutter.game.quest.QuestFinishEventEligibilityTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.game.quest.QuestGlobalVarPersistenceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.game.quest.QuestInventoryAcceptTest",
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "itemLessConditionUsesCurrentCountRatherThanAnEarlierMatch()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>",
+          "stack_head": [
+            "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>",
+            "\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:190)",
+            "\tat emu.grasscutter.game.quest.QuestInventoryAcceptTest.itemLessConditionUsesCurrentCountRatherThanAnEarlierMatch(QuestInventoryAcceptTest.java:60)"
+          ]
+        },
+        {
+          "name": "inventoryHeldBeforeOtherPrerequisiteCountsAndSpentItemDoesNotStayLatched()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>",
+          "stack_head": [
+            "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>",
+            "\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:190)",
+            "\tat emu.grasscutter.game.quest.QuestInventoryAcceptTest.inventoryHeldBeforeOtherPrerequisiteCountsAndSpentItemDoesNotStayLatched(QuestInventoryAcceptTest.java:45)"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.quest.QuestItemActionsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.game.quest.QuestLiveStateTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.game.quest.QuestSavedConditionsRegressionTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.game.quest.QuestVariableFinishRecoveryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.game.quest.conditions.SignedQuestVariableConditionTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    }
+  ]
+}

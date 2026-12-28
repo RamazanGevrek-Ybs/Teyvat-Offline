@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-28",
+  "upstream": "propanisen/Grasscutter",
+  "release": "v7.3.0-15",
+  "upstream_commit": "d39e7352260b8962eec408096401da895a0aa840",
+  "branch": "community/f2p-baseline",
+  "status": "source_only_baseline_verified",
+  "python_profile": {"pass": 7, "fail": 0},
+  "java_ci": {"pass": 2156, "fail": 0, "skip": 6, "total": 2162},
+  "daily_task_73_port": {"pass": 9, "fail": 0},
+  "live_game_tests": 0,
+  "local_user_computer_used": false,
+  "user_internet_used": false,
+  "upstream_pr_opened": false,
+  "next": [
+    "Wait for user's legitimate 7.3.0 client download and instruction to use the laptop.",
+    "Verify exact client version, available disk and existing Java/MongoDB before transfers.",
+    "Verify authorized resources and launcher requirements separately; do not redistribute game files or leaked scripts.",
+    "Prepare an isolated server directory and test save; preserve original files.",
+    "Run PLAYTEST_TR.md scenarios, reproduce verified failures and add focused tests before any gameplay fixes."
+  ]
+}

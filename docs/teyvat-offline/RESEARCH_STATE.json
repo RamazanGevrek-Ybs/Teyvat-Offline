@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
   "upstream_commit": "d39e7352260b8962eec408096401da895a0aa840",
-  "status": "source_iteration_2_verified_live_playtest_pending",
+  "status": "stage3_candidate_verified_live_playtest_pending",
   "integration_branch": "community/integration-candidate-20261228",
   "integration_commit": "2097a0039f31e2f6c64310bd68b6cc60242dc4d3",
   "independent_branches": [
@@ -35,16 +35,44 @@
   },
   "legacy_failures": {
     "original": 244,
-    "verified_ports": 22,
-    "unresolved": 222
+    "verified_ports": 26,
+    "unresolved": 218
   },
   "live_game_tests": 0,
   "user_pc_used": false,
   "user_internet_used": false,
   "upstream_pr_opened": false,
   "next": [
-    "Source-only if still useful: inspect cooldown expiry race and daily generation atomicity; narrow evidence-backed fixes and separate branches, no unverified official timing claims.",
-    "Further legacy tests only if protocol identity can be corroborated by official pinned source; do not blindly port.",
-    "After user's legitimate client download and invitation: verify disk, version, authorized resources; isolated installation and real playtest; no game files or client downloads on cloud."
+    "Wait for user's legitimate 7.3.0 client download and explicit local setup instruction.",
+    "Check disk, legal resource availability, pinned version, and memory constraints; isolated server, DB and fresh test save; follow STAGE3_CANDIDATE.md.",
+    "Play naturally, log reproducible quest/world/combat problems. No force/skip as success; no upstream PR without approval."
+  ],
+  "upstream_checked_head": "d39e7352260b8962eec408096401da895a0aa840",
+  "stage3_install_branch": "community/install-candidate-stage3-20261228",
+  "stage3_install_commit": "62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3",
+  "stage3_blobs_verified": "46/46",
+  "stage3_java": {
+    "pass": 2210,
+    "fail": 0,
+    "skip": 6,
+    "total": 2216
+  },
+  "stage3_python": {
+    "pass": 67,
+    "fail": 0,
+    "total": 67
+  },
+  "stage3_new_branches": [
+    "community/quest-region-recovery",
+    "community/region-event-isolation",
+    "community/investigation-cooldown-race",
+    "community/resin-recharge-accounting",
+    "community/daily-reward-mapping",
+    "community/combat-maxhp-zero",
+    "community/energy-refill-burstless",
+    "community/port-investigation-phlogiston-73",
+    "experiment/save-files-safety",
+    "experiment/offline-diagnostics-v3",
+    "community/upstream-sync-check-20261228"
   ]
 }

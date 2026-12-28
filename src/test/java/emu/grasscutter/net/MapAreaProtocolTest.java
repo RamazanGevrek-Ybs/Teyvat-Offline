@@ -1,7 +1,5 @@
 package emu.grasscutter.net;
 
-import org.junit.jupiter.api.Tag;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 import emu.grasscutter.net.packet.PacketOpcodes;
@@ -11,15 +9,14 @@ import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import org.junit.jupiter.api.Test;
 
-// Pins 7.2 wire numbers; excluded from CI until ported to 7.3 (see CHANGELOG, v7.3.0-1).
-@Tag("pending73")
+// Pins the current 7.3 source schema, independently of generated classes.
 final class MapAreaProtocolTest {
     @Test
-    void changeNotifyUsesSevenTwoLayout() {
+    void changeNotifyUsesSevenThreeLayout() {
         var packet = new PacketMapAreaChangeNotify(56, true);
         assertEquals(PacketOpcodes.MapAreaChangeNotify, packet.getOpcode());
-        // map_area_info_list on field 12 holding {map_area_id 56, is_open true}.
-        assertEquals("720408381001", HexFormat.of().formatHex(packet.getData()));
+        // map_area_info_list on field 6 holding {map_area_id 56, is_open true}.
+        assertEquals("320408381001", HexFormat.of().formatHex(packet.getData()));
     }
 
     @Test

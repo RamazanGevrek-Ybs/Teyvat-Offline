@@ -1,22 +1,50 @@
 {
   "date": "2026-12-28",
-  "upstream": "propanisen/Grasscutter",
-  "release": "v7.3.0-15",
   "upstream_commit": "d39e7352260b8962eec408096401da895a0aa840",
-  "branch": "community/f2p-baseline",
-  "status": "source_only_baseline_verified",
-  "python_profile": {"pass": 7, "fail": 0},
-  "java_ci": {"pass": 2156, "fail": 0, "skip": 6, "total": 2162},
-  "daily_task_73_port": {"pass": 9, "fail": 0},
+  "status": "source_iteration_2_verified_live_playtest_pending",
+  "integration_branch": "community/integration-candidate-20261228",
+  "integration_commit": "2097a0039f31e2f6c64310bd68b6cc60242dc4d3",
+  "independent_branches": [
+    "community/f2p-baseline",
+    "community/fallback-spawn-reservation",
+    "community/investigation-timer-atomic",
+    "community/daily-stale-notify",
+    "community/story-walk-evidence",
+    "community/story-chapter-boundary",
+    "community/columbina-team-state",
+    "community/legacy-test-debt-audit",
+    "community/port-four-protocol-tests-73",
+    "experiment/save-safety",
+    "docs/linux-mint-offline-install"
+  ],
+  "targeted": {
+    "pass": 48,
+    "fail": 0,
+    "skip": 0
+  },
+  "combined_ci": {
+    "pass": 2185,
+    "fail": 0,
+    "skip": 6,
+    "total": 2191
+  },
+  "save": {
+    "unit_cli_pass": 18,
+    "mongo_integration_pass": 1,
+    "real_save_tested": false
+  },
+  "legacy_failures": {
+    "original": 244,
+    "verified_ports": 22,
+    "unresolved": 222
+  },
   "live_game_tests": 0,
-  "local_user_computer_used": false,
+  "user_pc_used": false,
   "user_internet_used": false,
   "upstream_pr_opened": false,
   "next": [
-    "Wait for user's legitimate 7.3.0 client download and instruction to use the laptop.",
-    "Verify exact client version, available disk and existing Java/MongoDB before transfers.",
-    "Verify authorized resources and launcher requirements separately; do not redistribute game files or leaked scripts.",
-    "Prepare an isolated server directory and test save; preserve original files.",
-    "Run PLAYTEST_TR.md scenarios, reproduce verified failures and add focused tests before any gameplay fixes."
+    "Source-only if still useful: inspect cooldown expiry race and daily generation atomicity; narrow evidence-backed fixes and separate branches, no unverified official timing claims.",
+    "Further legacy tests only if protocol identity can be corroborated by official pinned source; do not blindly port.",
+    "After user's legitimate client download and invitation: verify disk, version, authorized resources; isolated installation and real playtest; no game files or client downloads on cloud."
   ]
 }

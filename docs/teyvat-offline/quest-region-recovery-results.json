@@ -1,0 +1,56 @@
+{
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "tested_in": "stage3 integration checkout, source patch and synthetic test fixture",
+  "results": [
+    {
+      "class": "emu.grasscutter.game.player.QuestRegionTriggerRecoveryTest",
+      "stage": "baseline with new tests",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "leavingRegionSurvivesSavedFlagsBeforeTransientMetadataIsRestored()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NullPointerException: Cannot invoke \"java.util.Map.get(Object)\" because the return value of \"emu.grasscutter.game.quest.GameQuest.getTriggerData()\" is null"
+        },
+        {
+          "name": "inactiveQuestAndWrongGroupCannotRecordARegionTrigger()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <false> but was: <true>"
+        },
+        {
+          "name": "enteringRegionSurvivesPartialMetadataFromAnotherScene()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NullPointerException: Cannot invoke \"emu.grasscutter.data.excels.TriggerExcelConfigData.getGroupId()\" because the return value of \"java.util.Map.get(Object)\" is null"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.player.QuestRegionTriggerRecoveryTest",
+      "stage": "patched implementation, same tests",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "leavingRegionSurvivesSavedFlagsBeforeTransientMetadataIsRestored()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "inactiveQuestAndWrongGroupCannotRecordARegionTrigger()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "enteringRegionSurvivesPartialMetadataFromAnotherScene()",
+          "result": "PASS",
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

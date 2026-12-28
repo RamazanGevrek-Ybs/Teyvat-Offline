@@ -1,0 +1,341 @@
+{
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "excludeTags": "integration",
+  "counts": {
+    "tests": 2545,
+    "failures": 244,
+    "errors": 0,
+    "skipped": 8
+  },
+  "failed_classes": [
+    {
+      "class": "emu.grasscutter.command.commands.ProtoCommandTest",
+      "tests": 7,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.ability.PhlogistonTransPointReplenishTest",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.ability.actions.ActionHealHPArlecchinoTest",
+      "tests": 30,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.achievement.AchievementClaimProtocolTest",
+      "tests": 22,
+      "failures": 9,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.achievement.AchievementGoalRequestProtocolTest",
+      "tests": 38,
+      "failures": 11,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.activity.leylinechallenge.StygianProtocolTest",
+      "tests": 5,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.beyond.BeyondAvatarSystemTest",
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "class": "emu.grasscutter.game.beyond.BeyondHallInitializationTest",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.beyond.BeyondHallSystemTest",
+      "tests": 7,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "class": "emu.grasscutter.game.beyond.BeyondPlayerServicesTest",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.dailytask.DailyTaskLoginSyncTest",
+      "tests": 9,
+      "failures": 9,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.dungeons.DungeonRestartExecutionTest",
+      "tests": 6,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.entity.gadget.OfferingRequestTest",
+      "tests": 42,
+      "failures": 40,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.home.HomeArrangementPersistenceTest",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.home.HomeArrangementSaveHandlerTest",
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.home.HomeWorldRegressionTest",
+      "tests": 8,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.icecreature.IceCreatureWheelTest",
+      "tests": 4,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.managers.blossom.BlossomClaimProtocolTest",
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.managers.energy.EnergyParticleGenerationTest",
+      "tests": 5,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.managers.energy.ParticlePositionProtocolTest",
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.player.ProfileAppearanceTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.quest.exec.ExecLockPointTest",
+      "tests": 14,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.shop.ShopPurchaseProtocolTest",
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.systems.MultiplayerSystemTest",
+      "tests": 10,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.systems.ReliquaryProtocolTest",
+      "tests": 11,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.systems.ReliquaryTransactionTest",
+      "tests": 8,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.AdventureRankRequestSchemaTest",
+      "tests": 8,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.KitkatMappedProtocolTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.MailProtocolTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.MapAreaProtocolTest",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.ProtocolGenerationTest",
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.PushTipsSchemaTest",
+      "tests": 6,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.SnezhnayaTrainProtocolTest",
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.Verified72BindingsTest",
+      "tests": 20,
+      "failures": 20,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.WatcherProtocolTest",
+      "tests": 6,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.WorldPlayerReviveProtocolTest",
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.net.packet.DecodedPacketLoggerTest",
+      "tests": 5,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.game.InvestigationTargetRewardRoutingTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.game.MultiplayerQueryRoutingTest",
+      "tests": 7,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.game.TeamSwitchResponseProtocolTest",
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.NativeCharacterBirthTest",
+      "tests": 6,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.NativeCharacterSelectionTest",
+      "tests": 8,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.ParentQuestVideoRequestTest",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.PlayerLevelRewardClaimTest",
+      "tests": 16,
+      "failures": 16,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.TowerTeamRecoveryTest",
+      "tests": 5,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.WeaponUpgradeRequestTest",
+      "tests": 14,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.packet.send.PacketTakeAchievementGoalRewardRspTest",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

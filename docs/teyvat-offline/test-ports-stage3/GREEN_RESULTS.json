@@ -1,0 +1,71 @@
+{
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "run_scope": "combined targeted cloud run; other stage3 changes present; all two source files match candidate byte-for-byte",
+  "filtered_class_counts": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "aggregate_counts": {
+    "tests": 62,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "aggregate_failure_note": "One unrelated story fixture failure in combined run; not either of these classes. This is not branch-only full CI.",
+  "results": [
+    {
+      "name": "emu.grasscutter.game.ability.PhlogistonTransPointReplenishTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.019",
+      "timestamp": "2026-12-28T13:44:01.108Z",
+      "source_path": "src/test/java/emu/grasscutter/game/ability/PhlogistonTransPointReplenishTest.java",
+      "source_sha256": "019b450549874a661b8b3e6d20fb9106c090978f8ab955f135f80b4a20720102",
+      "junit_xml_sha256": "2164cc88a18fc216be2e685fdf7d40dd91c3bb38879e1311001b96628d4720f6",
+      "testcases": [
+        {
+          "name": "unlockedNatlanWaypointRefillsPhlogistonWithoutTouchingLockedOrOutsidePoints()",
+          "status": "PASS"
+        },
+        {
+          "name": "enterTransPointRegionNotifyUsesSevenThreeFields()",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "emu.grasscutter.server.game.InvestigationTargetRewardRoutingTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.124",
+      "timestamp": "2026-12-28T13:44:01.634Z",
+      "source_path": "src/test/java/emu/grasscutter/server/game/InvestigationTargetRewardRoutingTest.java",
+      "source_sha256": "d2ae825f10f1f499e365199e438d68d924cf338c59b5c3d41a9bfd070e163a00",
+      "junit_xml_sha256": "a9a5d9436bf4b2763d7a6f1fefc6eaeaee4c81299779d27fce611c693e3d2519",
+      "testcases": [
+        {
+          "name": "staleSevenTwoFieldsAreRejectedWithoutInventingAClaimId()",
+          "status": "PASS"
+        },
+        {
+          "name": "chapterClaimUsesTheCurrentChapterIdField()",
+          "status": "PASS"
+        },
+        {
+          "name": "[1] \"10e1d403\", \"60001\"",
+          "status": "PASS"
+        },
+        {
+          "name": "[2] \"10e2d403\", \"60002\"",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

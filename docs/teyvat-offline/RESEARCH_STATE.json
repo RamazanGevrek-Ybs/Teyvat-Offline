@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
   "upstream_commit": "d39e7352260b8962eec408096401da895a0aa840",
-  "status": "stage3_candidate_verified_live_playtest_pending",
+  "status": "stage4_source_candidate_verified_story_walk_blocked_live_playtest_pending",
   "integration_branch": "community/integration-candidate-20261228",
   "integration_commit": "2097a0039f31e2f6c64310bd68b6cc60242dc4d3",
   "independent_branches": [
@@ -43,9 +43,10 @@
   "user_internet_used": false,
   "upstream_pr_opened": false,
   "next": [
-    "Wait for user's legitimate 7.3.0 client download and explicit local setup instruction.",
-    "Check disk, legal resource availability, pinned version, and memory constraints; isolated server, DB and fresh test save; follow STAGE3_CANDIDATE.md.",
-    "Play naturally, log reproducible quest/world/combat problems. No force/skip as success; no upstream PR without approval."
+    "Wait for authorized 7.3.0 resources and user's actual client download/local setup invitation.",
+    "Verify isolated Mongo and backups; legitimate resources and memory/disk. Run documented Story Walk only when lawful and safe.",
+    "Compare Stage3 and Stage4 in separate test saves, natural client first Mondstadt/Liyue/Inazuma, then later arcs. No forced or skipped steps counted.",
+    "For Nod-Krai 602731 inspect actual authorized 7.3 quest-var operations and sequences; no guesses."
   ],
   "upstream_checked_head": "d39e7352260b8962eec408096401da895a0aa840",
   "stage3_install_branch": "community/install-candidate-stage3-20261228",
@@ -74,5 +75,46 @@
     "experiment/save-files-safety",
     "experiment/offline-diagnostics-v3",
     "community/upstream-sync-check-20261228"
-  ]
+  ],
+  "stage4_branch": "community/story-candidate-stage4-20261228",
+  "stage4_commit": "e55c9509305496423c4fd40478ddc8929515aaab",
+  "stage4_blobs_verified": "30/30",
+  "stage4_targeted": {
+    "pass": 25,
+    "fail": 0,
+    "skip": 0
+  },
+  "stage4_java": {
+    "pass": 2224,
+    "fail": 0,
+    "skip": 6,
+    "total": 2230
+  },
+  "stage4_python": {
+    "pass": 74,
+    "fail": 0,
+    "total": 74
+  },
+  "stage4_full_story_walk": {
+    "baseline": "BLOCKED",
+    "final": "BLOCKED",
+    "own_runs": 0,
+    "reason": "resource acquisition and use authority unresolved"
+  },
+  "stage4_independent_branches": [
+    "community/story-inventory-accept",
+    "community/story-signed-vars",
+    "community/story-live-vars",
+    "experiment/stage4-questglobal-save",
+    "community/region-story-evidence-20261228",
+    "community/nod-krai-story-evidence",
+    "docs/story-walk-environment-v4"
+  ],
+  "regional_evidence": {
+    "regions": 8,
+    "categories": 24,
+    "evidence_items": 71,
+    "own_client_tests": 0,
+    "own_story_walk_runs": 0
+  }
 }

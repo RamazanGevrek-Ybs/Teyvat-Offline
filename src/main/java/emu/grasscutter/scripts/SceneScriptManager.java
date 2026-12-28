@@ -1312,6 +1312,12 @@ public class SceneScriptManager {
                     switch (eventType) {
                         case EventType.EVENT_ENTER_REGION, EventType.EVENT_LEAVE_REGION ->
                                 this.getTriggersByEvent(eventType).stream()
+                                        // Region config IDs are local to their scene group.
+                                        .filter(t ->
+                                                t.getCurrentGroup() != null
+                                                        && (params.getGroupId() == 0
+                                                                || t.getCurrentGroup().id
+                                                                        == params.getGroupId()))
                                         .filter(t ->
                                                 (t.getName().length() <= 12
                                                                 || t.getName()
@@ -1456,21 +1462,22 @@ public class SceneScriptManager {
             if (event == EventType.EVENT_ENTER_REGION || event == EventType.EVENT_LEAVE_REGION) {
                 // The region an event names is not always still loaded - get(0) on the empty result
                 // threw out of here, leaving the trigger ongoing and never deregistering it
-                this.regions.values().stream()
-                        .filter(p -> p.getConfigId() == params.param1)
-                        .findFirst()
-                        .ifPresent(region -> {
-                            var metaRegion = region.getMetaRegion();
-                            this.getScene()
-                                    .getPlayers()
-                                    .forEach(p -> {
-                                        if (event == EventType.EVENT_ENTER_REGION) {
-                                            p.onEnterRegion(metaRegion);
-                                        } else {
-                                            p.onLeaveRegion(metaRegion);
-                                        }
-                                    });
-                        });
+                // RegionMembershipTick includes the exact entity ID, group and config ID.
+                // If that instance was unloaded, do not notify a different group's region
+                // or a newly created instance with the same config ID.
+                var region = this.regions.get(params.getSourceEntityId());
+                if (region != null
+                        && region.getGroupId() == params.getGroupId()
+                        && region.getConfigId() == params.param1) {
+                    var metaRegion = region.getMetaRegion();
+                    this.getScene().getPlayers().forEach(p -> {
+                        if (event == EventType.EVENT_ENTER_REGION) {
+                            p.onEnterRegion(metaRegion);
+                        } else {
+                            p.onLeaveRegion(metaRegion);
+                        }
+                    });
+                }
             }
 
             // always deregister on error, otherwise only if the count is reached

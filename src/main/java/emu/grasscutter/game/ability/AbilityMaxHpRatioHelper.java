@@ -289,7 +289,9 @@ public final class AbilityMaxHpRatioHelper {
         if (newMax <= 0f || Float.isNaN(newMax)) {
             return;
         }
-        float fraction = (maxHp > 0f && curHp > 0f) ? Math.min(1f, curHp / maxHp) : 1f;
+        // A modifier changes max HP, not whether the target has been revived.
+        // Preserve the zero fraction just as the avatar stat-rebuild path does.
+        float fraction = curHp <= 0f ? 0f : (maxHp > 0f ? Math.min(1f, curHp / maxHp) : 1f);
         entity.setFightProperty(FightProperty.FIGHT_PROP_MAX_HP, newMax);
         entity.setFightProperty(FightProperty.FIGHT_PROP_CUR_HP, newMax * fraction);
         broadcastHp(entity);

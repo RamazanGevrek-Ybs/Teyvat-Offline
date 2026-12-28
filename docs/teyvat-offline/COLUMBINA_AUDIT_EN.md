@@ -23,7 +23,7 @@ HoYoverse's [Luna IV update details](https://www.hoyolab.com/article/43220659) d
 
 Previously the code read the team value with default 0 and then fell back to the target's value whenever the result was zero. A team that explicitly reports 0 (e.g. spent Dew or ended field) is consequently indistinguishable from a team that has never reported the key. An old local copy of 2 or 1 becomes effective again. The narrow patch uses a nullable map lookup: an explicitly stored 0 is authoritative, while absence still uses the previously supported local fallback.
 
-Synthetic regression tests exercise `PredicateEvaluator.evaluate` with real team state maps, without constructing a live world or running client content. Test cases cover both Dew counters, ended field, absent-team fallback, positive team priority and non-lunar local values. **Execution results are to be recorded after the parent runs the Java regression suite; no test is claimed passed here.**
+Synthetic regression tests exercise `PredicateEvaluator.evaluate` with real team state maps, without constructing a live world or running client content. Test cases cover both Dew counters, ended field, absent-team fallback, positive team priority and non-lunar local values. **RED: 2/4 passed, 2 failed exactly for the reported-zero regression. GREEN after the narrowly scoped fix: 4/4 passed, no errors or skips.** Both runs were actual JVM tests; see [recorded results](COLUMBINA_REGRESSION.json). This does not establish in-client parity.
 
 ## Open questions — require real 7.3.0 client or authorized data
 

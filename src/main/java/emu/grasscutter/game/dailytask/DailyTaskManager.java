@@ -330,39 +330,34 @@ public class DailyTaskManager {
 
         Collections.shuffle(candidates);
 
-        this.dailyTasks.clear();
-
+        // Stage the new quota before touching any stored board. Task creation can fail when
+        // its rank/reward mapping is missing even if the encounter resources are present.
+        List<DailyTask> nextTasks = new ArrayList<>();
         for (DailyTaskData data : candidates) {
-            if (this.dailyTasks.size() >= DAILY_TASK_COUNT) {
-                break;
-            }
-
+            if (nextTasks.size() >= DAILY_TASK_COUNT) break;
             DailyTask task = DailyTask.create(this.player, data.getId());
-
-            if (task != null) {
-                this.dailyTasks.add(task);
-            }
+            if (task != null) nextTasks.add(task);
         }
-
-        this.scoreRewardTaken = false;
-        this.claimedScoreRewardId = 0;
-
-        if (this.dailyTasks.size() < DAILY_TASK_COUNT) {
+        if (nextTasks.size() < DAILY_TASK_COUNT) {
             Grasscutter.getLogger()
                     .warn(
-                            "[DailyTask] Only {} supported commissions were found for city {}.",
-                            this.dailyTasks.size(),
+                            "[DailyTask] Only {} usable commissions were found for city {}; preserving the stored board.",
+                            nextTasks.size(),
                             selectedCityId);
-        } else {
-            Grasscutter.getLogger()
-                    .info(
-                            "[DailyTask] Generated {} commissions from city {} "
-                                    + "for date {}. Filter city is {}.",
-                            this.dailyTasks.size(),
-                            selectedCityId,
-                            generationDate,
-                            this.cityId);
+            return 0;
         }
+
+        this.dailyTasks.clear();
+        this.dailyTasks.addAll(nextTasks);
+        this.scoreRewardTaken = false;
+        this.claimedScoreRewardId = 0;
+        Grasscutter.getLogger()
+                .info(
+                        "[DailyTask] Generated {} commissions from city {} for date {}. Filter city is {}.",
+                        this.dailyTasks.size(),
+                        selectedCityId,
+                        generationDate,
+                        this.cityId);
 
         this.lastGenerationDate = generationDate;
         this.generationSerial++;

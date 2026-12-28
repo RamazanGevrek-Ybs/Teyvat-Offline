@@ -211,6 +211,28 @@ final class DailyTaskEligibilityTest {
     }
 
     @Test
+    void missingRewardMappingDoesNotReplacePriorBoardOrConsumeNewDay() throws Exception {
+        var old = seedFourTasks();
+        set("lastGenerationDate", today() - 1);
+        set("scoreRewardTaken", true);
+        manager.rewardMappingMissing = true;
+
+        assertEquals(0, manager.ensureDailyTasksForToday());
+        assertEquals(today() - 1, manager.getLastGenerationDate());
+        assertTrue(manager.isScoreRewardTaken());
+        assertEquals(old, manager.getDailyTasks());
+        assertSame(old.getFirst(), manager.getDailyTasks().getFirst());
+        assertEquals(0, manager.saves);
+
+        // Resources become available later: the day must still be generatable.
+        manager.rewardMappingMissing = false;
+        assertEquals(4, manager.ensureDailyTasksForToday());
+        assertEquals(today(), manager.getLastGenerationDate());
+        assertFalse(manager.isScoreRewardTaken());
+        assertEquals(1, manager.saves);
+    }
+
+    @Test
     void missingPlayerStillDoesNothing() {
         manager.setPlayer(null);
         assertEquals(0, manager.ensureDailyTasksForToday());
@@ -250,6 +272,7 @@ final class DailyTaskEligibilityTest {
 
     private static final class RecordingManager extends DailyTaskManager {
         int saves;
+        boolean rewardMappingMissing;
 
         RecordingManager(Player player) {
             super(player);
@@ -257,7 +280,7 @@ final class DailyTaskEligibilityTest {
 
         @Override
         public int getRewardId(int taskRewardId) {
-            return 1;
+            return rewardMappingMissing ? 0 : 1;
         }
 
         @Override

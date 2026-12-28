@@ -34,6 +34,7 @@ public class DailyTask {
         }
 
         int rewardId = owner.getDailyTaskManager().getRewardId(data.getTaskRewardId());
+        if (rewardId <= 0) return null;
 
         return new DailyTask(rewardId, dailyTaskId, data.getFinishProgress(), 0, false);
     }

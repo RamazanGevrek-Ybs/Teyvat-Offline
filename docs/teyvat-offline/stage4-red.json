@@ -1,0 +1,99 @@
+{
+  "phase": "red on stage3 candidate production with only new tests added",
+  "counts": {
+    "tests": 14,
+    "failures": 13,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classes": [
+    {
+      "class": "emu.grasscutter.game.quest.QuestGlobalVarPersistenceTest",
+      "tests": 4,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "authoredQuestSetsTwoGlobalVariablesAndRequestsPlayerPersistenceBeforeAnnouncements()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <[{991827=7}, {991828=-3, 991827=7}]> but was: <[]>"
+        },
+        {
+          "name": "authoredTalkIncrementRequestsPlayerPersistenceNotJustParentQuestSave()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <[{991827=7}]> but was: <[]>"
+        },
+        {
+          "name": "authoredQuestDecrementRequestsPlayerPersistenceOfResult()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <[{991827=-3}]> but was: <[]>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.quest.QuestInventoryAcceptTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "itemLessConditionUsesCurrentCountRatherThanAnEarlierMatch()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        },
+        {
+          "name": "inventoryHeldBeforeOtherPrerequisiteCountsAndSpentItemDoesNotStayLatched()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        },
+        {
+          "name": "realInventoryCountNotificationQueuesBothAcceptConditionTypes()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <1> but was: <0>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.quest.QuestVariableFinishRecoveryTest",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "aTalkCannotCompleteAnAndStepWithAnObsoleteVariableValue()",
+          "message": "org.opentest4j.AssertionFailedError: array contents differ at index [0], expected: <0> but was: <1>"
+        },
+        {
+          "name": "andFinishConditionsMustHoldInTheSameCurrentParentState()",
+          "message": "org.opentest4j.AssertionFailedError: array contents differ at index [0], expected: <0> but was: <1>"
+        },
+        {
+          "name": "startingOrResumingUsesSavedVariableStateWithoutInventingFailureEvents()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <1> but was: <0>"
+        },
+        {
+          "name": "aForeignParentVariableUpdateDoesNotCreditThisQuest()",
+          "message": "org.opentest4j.AssertionFailedError: array contents differ at index [1], expected: <1> but was: <0>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.quest.conditions.SignedQuestVariableConditionTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "negativeSentinelValuesAreStillValidQuestVariableStates()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        },
+        {
+          "name": "malformedConditionCannotAbortOtherQuestAcceptanceChecks()",
+          "message": "org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NullPointerException: Cannot load from int array because the return value of \"emu.grasscutter.data.excels.quest.QuestData$QuestAcceptCondition.getParam()\" is null"
+        },
+        {
+          "name": "missingParentAndInvalidSlotDoNotMasqueradeAsNegativeValues()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        }
+      ]
+    }
+  ]
+}

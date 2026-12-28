@@ -1,0 +1,133 @@
+{
+  "base": "62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3",
+  "scope": "static source consistency checks only, read pinned Git objects; no game resources/client/no Java execution/no gameplay",
+  "checks_confirmed": 19,
+  "checks": [
+    {
+      "name": "existing side-step table has 26 distinct entries",
+      "status": "confirmed"
+    },
+    {
+      "name": "602701 previous dependency and replacement running step",
+      "status": "confirmed"
+    },
+    {
+      "name": "602731 starts while 602703 runs",
+      "status": "confirmed"
+    },
+    {
+      "name": "602704 starts while 602703 runs",
+      "status": "confirmed"
+    },
+    {
+      "name": "602702 and 602703 not replaced in this table",
+      "status": "confirmed"
+    },
+    {
+      "name": "existing 602701 normal unlock-point action",
+      "status": "confirmed"
+    },
+    {
+      "name": "stage 6/7/9 start rules exactly match report",
+      "status": "confirmed"
+    },
+    {
+      "name": "no explicit chapter 1608/1610/1611 table start rules",
+      "status": "confirmed"
+    },
+    {
+      "name": "7.3 request declares operation list and sequence",
+      "status": "confirmed"
+    },
+    {
+      "name": "operation value signed / is_add and index present",
+      "status": "confirmed"
+    },
+    {
+      "name": "response+notify both declare parent variable sequence",
+      "status": "confirmed"
+    },
+    {
+      "name": "handler source parses request, but does not use ops or call variable mutators",
+      "status": "confirmed"
+    },
+    {
+      "name": "handler still comments about 7.0-only IDs and sends success response",
+      "status": "confirmed"
+    },
+    {
+      "name": "outgoing message builders do not set sequence",
+      "status": "confirmed"
+    },
+    {
+      "name": "earlier developer walk says 602731 stop and VII-X unreached",
+      "status": "confirmed"
+    },
+    {
+      "name": "later story status says 16 skipped, live only initial town step",
+      "status": "confirmed"
+    },
+    {
+      "name": "changelog claims original order/entrance fix and later Act X walk",
+      "status": "confirmed"
+    },
+    {
+      "name": "initial narrow packet whitelist source mappings match report",
+      "status": "confirmed"
+    },
+    {
+      "name": "additional packet whitelist source mappings match report",
+      "status": "confirmed"
+    }
+  ],
+  "source_sha256": {
+    "src/main/resources/quests/side_steps_derived.json": "2e3dd66620116e63fd2460f835892d486dafa8d08cda8e0b5dc6b4f2d75aac30",
+    "src/main/resources/quests/restored_execs_manual.json": "057e90b613d6423a0aa42e08b27a5aa041fef96ecb7098b9083dd7ac2a0e79b1",
+    "src/main/resources/quests/archon_act_starts.json": "1feca6c5de9d129a9d0be7b0e79b37c8ac037f797a28b1092ebf11ab6a500da1",
+    "src/main/proto/QuestUpdateQuestVarReq.proto": "ad6d07f71551b5eabb44a2917a8de4f733910666bad6339a2b198a11da83da68",
+    "src/main/proto/QuestVarOp.proto": "9f501fdc1fa41c36fc9e1094f198276c1a8e4df804a6524bdddfab605149169b",
+    "src/main/proto/QuestUpdateQuestVarRsp.proto": "319cff66d47500e1c7b057c7aeb7e2e593aac8e4ef807ebbd6ddf5befeb994a3",
+    "src/main/proto/QuestUpdateQuestVarNotify.proto": "d3f063abddfc9a04a8ba5e3cfe87790e26d5647ce3a66f91439b57cf9a8c151d",
+    "src/main/java/emu/grasscutter/server/packet/recv/HandlerQuestUpdateQuestVarReq.java": "85b72fce43a75afa3f3c0a5277df4ac0580899d81a396f56419d94ba044bd2b4",
+    "src/main/java/emu/grasscutter/server/packet/send/PacketQuestUpdateQuestVarRsp.java": "8e681235bd7c212641a98a5f7d67d993f9084a6f0466a12855e10fda57a0d639",
+    "src/main/java/emu/grasscutter/server/packet/send/PacketQuestUpdateQuestVarNotify.java": "1fd464edaaf10d959e7c70e87cac2a929e92653bce68523da1637c821b951eb0",
+    "docs/dev/story-walk.md": "144f6937e352b847a2103320408518755afe47d3387e9b31b95fed37bcdacd3e",
+    "docs/story.md": "f339bde1f349165bf982190a47083f35cbdfb8d331c117211ec7378c13c589b1",
+    "CHANGELOG.md": "131597261353938e4f67ff1d1f0f3ff2ce73f8dc2562ddc8fffd5903ab3a7e95",
+    "src/main/java/emu/grasscutter/net/packet/PacketOpcodes.java": "008c00635f9cfc03b1db4dddb88f8d90d5132520654aa70ba0e53e88d4db0708"
+  },
+  "log_source_opcode_map": {
+    "QuestUpdateQuestVarReq": 9637,
+    "QuestUpdateQuestVarRsp": 7777,
+    "QuestUpdateQuestVarNotify": 3506,
+    "QuestListUpdateNotify": 22427,
+    "QuestProgressUpdateNotify": 22259,
+    "NpcTalkReq": 26297,
+    "NpcTalkRsp": 179,
+    "AddQuestContentProgressReq": 20658,
+    "AddQuestContentProgressRsp": 3146,
+    "PlayerEnterDungeonReq": 26399,
+    "PlayerEnterDungeonRsp": 24530,
+    "PlayerEnterSceneNotify": 28255,
+    "EnterSceneDoneReq": 4107,
+    "EnterSceneDoneRsp": 8167,
+    "DungeonEntryInfoReq": 282,
+    "DungeonEntryInfoRsp": 22635,
+    "QuestTransmitReq": 9943,
+    "QuestTransmitRsp": 1371,
+    "EnterSceneReadyReq": 4492,
+    "EnterSceneReadyRsp": 4095,
+    "SceneInitFinishReq": 29835,
+    "SceneInitFinishRsp": 26449,
+    "QuestCreateEntityReq": 22780,
+    "QuestCreateEntityRsp": 9256,
+    "QuestDestroyEntityReq": 23218,
+    "QuestDestroyEntityRsp": 2136,
+    "QuestDestroyNpcReq": 21946,
+    "QuestDestroyNpcRsp": 28734
+  },
+  "status": "BLOCKED for live story and proposed quest-var packet semantics",
+  "new_production_changes": 0,
+  "new_java_tests": 0,
+  "gameplay_tests": 0
+}

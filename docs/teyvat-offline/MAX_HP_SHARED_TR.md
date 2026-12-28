@@ -11,6 +11,6 @@ Regresyonlar:
 - Canlı hedefte modifier ekle; HP sıfıra ulaşır, modifier kaldırılır, HP sıfır kalır.
 - Canlı hedefte oran ekle/kaldır boyunca değişmez (geriye uyumluluk).
 
-Koordineli Java test sonucu bekleniyor. Gerçek oyun testi yok.
+**Gerçek JVM RED:** 1/3 geçti; beklenen 2 regresyon başarısız. **GREEN:** 3/3 geçti, atlanan/hata yok. [Sınıf kanıtı ve tekrar çalıştırma komutu](MAX_HP_SHARED_RESULTS.json). Birleşik koşuda ilgisiz hikâye-bölge testi başarısızdı; genel testlerin tamamı geçti iddiası yok. Gerçek oyun testi yok.
 
 İstemci sonrası: normal hedef/modifier için pozitif ve sıfır HP, ölümde gerçek entity yaşam döngüsü; avatar C2 için ayrıca artış/azalış, istatistik hesabı, saha dışı, takım değişimi, teleport/yeniden giriş. Beklenen değerler sentetik sabitlerden değil, yetkili kaynaklardan belirlenmeli.

@@ -7,6 +7,7 @@ import emu.grasscutter.ServerResourceFixture;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.world.Scene;
 import emu.grasscutter.net.packet.BasePacket;
+import emu.grasscutter.net.proto.DailyTaskDataNotifyOuterClass.DailyTaskDataNotify;
 import emu.grasscutter.net.proto.WorldOwnerDailyTaskNotifyOuterClass.WorldOwnerDailyTaskNotify;
 import emu.grasscutter.server.game.*;
 import java.lang.reflect.Field;
@@ -77,6 +78,7 @@ final class DailyTaskLoginSyncTest {
         manager.onPlayerLogin();
         assertEquals(List.of(26810, 5059), opcodes());
         assertBoard(1);
+        assertScoreData(1, true);
         assertEquals(0, manager.saves);
         assertEquals(today(), manager.getLastGenerationDate());
         assertTrue(manager.isScoreRewardTaken());
@@ -141,19 +143,30 @@ final class DailyTaskLoginSyncTest {
     }
 
     @Test
-    void staleBoardIsNotAdvertisedWhenTodaysGenerationCannotRun() {
+    void staleBoardIsNotAdvertisedWhenTodaysGenerationCannotRun() throws Exception {
         var gson = new Gson();
         var json = gson.toJsonTree(manager, DailyTaskManager.class).getAsJsonObject();
         json.addProperty("lastGenerationDate", today() - 1);
-        try {
-            attach(gson.fromJson(json, RecordingManager.class));
-        } catch (Exception exception) {
-            throw new AssertionError(exception);
-        }
+        var restored = gson.fromJson(json, RecordingManager.class);
+        restored.noSupportedCities = true;
+        attach(restored);
         manager.onPlayerLogin();
-        if (manager.getLastGenerationDate() == today()) return; // Resources allowed a fresh set.
         assertEquals(List.of(26810), opcodes());
         assertEquals(today() - 1, manager.getLastGenerationDate());
+        assertScoreData(0, false);
+        assertTrue(manager.isScoreRewardTaken()); // Stored state remains available for recovery.
+        assertEquals(4, manager.getDailyTasks().size());
+    }
+
+    private void assertScoreData(int expectedFinished, boolean expectedTaken) throws Exception {
+        var frame = transport.writes.getFirst();
+        var buffer = ByteBuffer.wrap(frame);
+        int header = buffer.getShort(4) & 0xffff;
+        int size = buffer.getInt(6);
+        var data = DailyTaskDataNotify.parseFrom(
+                Arrays.copyOfRange(frame, 10 + header, 10 + header + size));
+        assertEquals(expectedFinished, data.getFinishedNum());
+        assertEquals(expectedTaken, data.getIsTakenScoreReward());
     }
 
     private void assertBoard(int city) throws Exception {
@@ -193,6 +206,12 @@ final class DailyTaskLoginSyncTest {
 
     private static final class RecordingManager extends DailyTaskManager {
         int saves;
+        boolean noSupportedCities;
+
+        @Override
+        public List<Integer> getSupportedCityIds() {
+            return noSupportedCities ? List.of() : super.getSupportedCityIds();
+        }
 
         RecordingManager(Player player) {
             super(player);

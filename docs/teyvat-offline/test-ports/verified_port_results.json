@@ -1,0 +1,134 @@
+{
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "run_scope": "targeted Java run on cloud, with other project test changes present; all four source files match candidate byte-for-byte",
+  "results": [
+    {
+      "name": "emu.grasscutter.net.MapAreaProtocolTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008",
+      "timestamp": "2026-12-28T13:12:14.909Z",
+      "source_path": "src/test/java/emu/grasscutter/net/MapAreaProtocolTest.java",
+      "source_sha256": "710ab563ce17ce7bfb1bc96b0a984c4f473167ab20116611377c322f25bd1e50",
+      "junit_xml_sha256": "8b78546fa42fcf37c03fc46ccee641292fdf419c8b46b2ae7a6ffdec2dcac53c",
+      "testcases": [
+        {
+          "name": "changeNotifyEncodesMultipleMapAreaStates()",
+          "status": "PASS"
+        },
+        {
+          "name": "changeNotifyUsesSevenThreeLayout()",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "emu.grasscutter.net.PushTipsSchemaTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008",
+      "timestamp": "2026-12-28T13:12:14.918Z",
+      "source_path": "src/test/java/emu/grasscutter/net/PushTipsSchemaTest.java",
+      "source_sha256": "053d75589af2ccff48c07537727b0401e56ed49b0c21e1f29515a84e97b24558",
+      "junit_xml_sha256": "7588026a27118a75e15ed6c970e8adfd22827e181f0ced897f69293231b22c89",
+      "testcases": [
+        {
+          "name": "codexRead()",
+          "status": "PASS"
+        },
+        {
+          "name": "reward()",
+          "status": "PASS"
+        },
+        {
+          "name": "readFinish()",
+          "status": "PASS"
+        },
+        {
+          "name": "tipDataAndAllDataNotify()",
+          "status": "PASS"
+        },
+        {
+          "name": "changeNotify()",
+          "status": "PASS"
+        },
+        {
+          "name": "commandIds()",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "emu.grasscutter.net.packet.DecodedPacketLoggerTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.026",
+      "timestamp": "2026-12-28T13:12:14.926Z",
+      "source_path": "src/test/java/emu/grasscutter/net/packet/DecodedPacketLoggerTest.java",
+      "source_sha256": "d9e17082fbd8957b87bfa406602f9f90c858b3f9a7cc0739ac6b231c9766a374",
+      "junit_xml_sha256": "f9265dc746e7fc4bbc61c5fbfb2eefa6bd7d1203dbce63fb67a13f4680f94113",
+      "testcases": [
+        {
+          "name": "malformedNamedPayloadRetainsItsOriginalBytes()",
+          "status": "PASS"
+        },
+        {
+          "name": "packetLoggingFiltersStillApplyToUnrecognizedOpcodes()",
+          "status": "PASS"
+        },
+        {
+          "name": "includesRawWireFieldsAlongsideDecodedPayloadWhenEnabled()",
+          "status": "PASS"
+        },
+        {
+          "name": "decodesByOpcodeEvenWhenHandlerHasAnotherName()",
+          "status": "PASS"
+        },
+        {
+          "name": "unknownOpcodeWithoutHandlerRetainsWireFieldsAndHex()",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "emu.grasscutter.server.game.TeamSwitchResponseProtocolTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.01",
+      "timestamp": "2026-12-28T13:12:14.953Z",
+      "source_path": "src/test/java/emu/grasscutter/server/game/TeamSwitchResponseProtocolTest.java",
+      "source_sha256": "e55a9bcd28781bdcafa6b3a152e5244d5db3cc7f8a36f6661dbc35533d843ae8",
+      "junit_xml_sha256": "4b6442e117f91886cc2d5775f0da6a9a2f3ea91fc47cff814260a139ee69847c",
+      "testcases": [
+        {
+          "name": "[1] 1",
+          "status": "PASS"
+        },
+        {
+          "name": "[2] 2",
+          "status": "PASS"
+        },
+        {
+          "name": "[3] 3",
+          "status": "PASS"
+        },
+        {
+          "name": "[4] 4",
+          "status": "PASS"
+        },
+        {
+          "name": "errorRetcodeUsesSignedInt32Field4()",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

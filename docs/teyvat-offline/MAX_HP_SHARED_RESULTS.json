@@ -1,0 +1,30 @@
+{
+  "base": "2097a0039f31e2f6c64310bd68b6cc60242dc4d3",
+  "test_class": "emu.grasscutter.game.ability.MaxHpRatioPreservesHealthTest",
+  "red": {
+    "counts": {
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "removingABonusAfterHpReachesZeroDoesNotRestoreHealth()",
+        "status": "fail",
+        "message": "org.opentest4j.AssertionFailedError: expected: <0.0> but was: <100.0>"
+      },
+      {
+        "name": "addingAndRemovingAMaxHpBonusNeverResurrectsAZeroHpTarget()",
+        "status": "fail",
+        "message": "org.opentest4j.AssertionFailedError: expected: <0.0> but was: <125.0>"
+      },
+      {
+        "name": "aLivingTargetsHealthFractionStillSurvivesBothUpdates()",
+        "status": "pass"
+      }
+    ],
+    "production": "original"
+  },
+  "green": null
+}

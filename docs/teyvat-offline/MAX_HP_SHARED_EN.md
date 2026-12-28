@@ -11,6 +11,6 @@ Regression cases:
 - Attach on living target, HP reaches zero, remove modifier (current stays zero).
 - Living target retains the same fraction during add/remove (compatibility).
 
-Test results pending coordinated Java run. Gameplay not tested.
+**Actual JVM RED:** 1/3 passed; 2 expected regressions failed. **GREEN:** 3/3 passed, no skips/errors. [Class evidence and reproduction command](MAX_HP_SHARED_RESULTS.json). The aggregate run included an unrelated story-region failure; this is not a claim of a fully green combined suite. Gameplay not tested.
 
 Live checks after client installation: ordinary target and supported modifier with positive/zero HP; real entity lifecycle around death; separate avatar C2 gain/expiry, equipment-stat recalc, off-field, team switch, teleport/relogin. Determine expected results from authorized character data, not synthetic constants.

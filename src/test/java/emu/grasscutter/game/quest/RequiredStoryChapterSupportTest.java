@@ -47,6 +47,61 @@ class RequiredStoryChapterSupportTest {
     }
 
     @Test
+    void chapterDoesNotStartAnEarlierStoryQuestThatSuggestsItsOpening() {
+        chapter("[0, 3]");
+        int earlier = 99119;
+        int earlierStep = 9911901;
+        put(GameData.getMainQuestDataMap(), earlier, main(earlier, earlierStep, "[%d]".formatted(FIRST)));
+        put(
+                GameData.getQuestDataMap(),
+                earlierStep,
+                JsonUtils.decode(
+                        """
+                        {"subId":%d,"mainId":%d,"order":1,"finishCond":[],"failCond":[],
+                         "acceptCond":[{"type":"QUEST_COND_STATE_EQUAL","param":[0,3]}]}
+                        """
+                                .formatted(earlierStep, earlier),
+                        QuestData.class));
+        assertEquals(FIRST, RequiredStoryChapterSupport.chapterHead(END));
+        assertEquals(List.of(FIRST), RequiredStoryChapterSupport.chapterHeadsFor(waiter()));
+    }
+
+    @Test
+    void disconnectedChapterOpeningIsNotStartedByGuessingAnotherHead() {
+        chapter("[0, 3]");
+        // A declared opening that cannot reach the chapter's end.
+        put(GameData.getMainQuestDataMap(), FIRST, main(FIRST, FIRST_STEP, "null"));
+        // The old reverse walk would use this unrelated placeholder as the chapter head.
+        int unrelated = 99119;
+        int unrelatedStep = 9911901;
+        put(GameData.getMainQuestDataMap(), unrelated, main(unrelated, unrelatedStep, "[%d]".formatted(SECOND)));
+        put(
+                GameData.getQuestDataMap(),
+                unrelatedStep,
+                JsonUtils.decode(
+                        """
+                        {"subId":%d,"mainId":%d,"order":1,"finishCond":[],"failCond":[],
+                         "acceptCond":[{"type":"QUEST_COND_STATE_EQUAL","param":[0,3]}]}
+                        """
+                                .formatted(unrelatedStep, unrelated),
+                        QuestData.class));
+        assertEquals(0, RequiredStoryChapterSupport.chapterHead(END));
+    }
+
+    @Test
+    void missingOpeningDataStillUsesExistingRecovery() {
+        chapter("[0, 3]");
+        put(
+                ChapterData.getEndQuestChapterMap(),
+                END,
+                JsonUtils.decode(
+                        "{\"id\":%d,\"beginQuestId\":0,\"endQuestId\":%d,\"needPlayerLevel\":30}"
+                                .formatted(CHAPTER, END),
+                        ChapterData.class));
+        assertEquals(FIRST, RequiredStoryChapterSupport.chapterHead(END));
+    }
+
+    @Test
     void chapterThatStartsOnItsOwnIsLeftAlone() {
         chapter("[1000, 3]"); // A real prerequisite: the chapter starts by itself.
 

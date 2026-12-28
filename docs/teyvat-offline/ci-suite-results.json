@@ -1,0 +1,15 @@
+{
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "change": "DailyTaskLoginSyncTest port to 7.3",
+  "excludeTags": "integration,pending73",
+  "counts": {
+    "tests": 2162,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 6
+  },
+  "classes": 455,
+  "failed_classes": [],
+  "duration_gradle_seconds": 92,
+  "build": "SUCCESSFUL"
+}

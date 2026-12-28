@@ -23,7 +23,7 @@ HoYoverse [Luna IV güncelleme notlarında](https://www.hoyolab.com/article/4322
 
 Eski yol takım değerini varsayılan sıfır ile okuyor ve sıfır gördüğünde yerel hedefe geri dönüyor. Takımın açıkça bildirdiği 0 (dew harcanması veya alanın sonlanması) ile anahtarın hiç bildirilmemesi aynı şeymiş gibi kabul ediliyor. Böylece avatarın eski kopyası 2 veya 1 ise yanlış biçimde yeniden geçerli oluyor. Önerilen değişiklik, anahtar yokluğunu null ile ayırıyor: açık takım değeri 0 ise öncelik onda kalıyor; hiç rapor edilmemiş anahtarda eski yerel geri dönüş korunuyor.
 
-Sentetik regresyon testleri gerçek `PredicateEvaluator.evaluate` girişini takım durum haritalarıyla, canlı dünya veya istemci olmadan çalıştırır. İki dew sayacı, biten alan, yoklukta fallback, pozitif takım önceliği ve ilgisiz yerel anahtarlar kapsanır. **Java test sonuçları ana işlem koşuyu tamamladıktan sonra kayda geçecek; şimdilik başarı iddiası yok.**
+Sentetik regresyon testleri gerçek `PredicateEvaluator.evaluate` girişini takım durum haritalarıyla, canlı dünya veya istemci olmadan çalıştırır. İki dew sayacı, biten alan, yoklukta fallback, pozitif takım önceliği ve ilgisiz yerel anahtarlar kapsanır. **RED: 2/4 geçti, bildirilen sıfır hatasında beklenen iki test başarısız. Düzeltme sonrası GREEN: 4/4 geçti, hata veya atlanan test yok.** İki koşu da gerçek JVM testidir; [kayıtlı sonuçlar](COLUMBINA_REGRESSION.json). Bu, istemci içi eşdeğerliği kanıtlamaz.
 
 ## İstemci veya izinli veri gerektiren açık sorular
 

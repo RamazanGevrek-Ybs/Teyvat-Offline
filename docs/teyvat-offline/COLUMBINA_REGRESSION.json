@@ -1,0 +1,61 @@
+{
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "test_class": "emu.grasscutter.game.ability.ColumbinaTeamGlobalValueTest",
+  "red": {
+    "counts": {
+      "tests": 4,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "ordinaryLocalPredicatesKeepTheirOwnValue()",
+        "status": "pass"
+      },
+      {
+        "name": "spentDewCannotBeResurrectedByAnOlderLocalCopy()",
+        "status": "fail",
+        "message": "org.opentest4j.AssertionFailedError: MoonOvergrowPoint_All ==> expected: <true> but was: <false>"
+      },
+      {
+        "name": "anEndedFieldIsNotStillActiveOnThePreviousAvatar()",
+        "status": "fail",
+        "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+      },
+      {
+        "name": "anUnreportedTeamValueStillAllowsTheExistingLocalFallback()",
+        "status": "pass"
+      }
+    ],
+    "production": "original"
+  },
+  "green": {
+    "counts": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "ordinaryLocalPredicatesKeepTheirOwnValue()",
+        "status": "pass"
+      },
+      {
+        "name": "spentDewCannotBeResurrectedByAnOlderLocalCopy()",
+        "status": "pass"
+      },
+      {
+        "name": "anEndedFieldIsNotStillActiveOnThePreviousAvatar()",
+        "status": "pass"
+      },
+      {
+        "name": "anUnreportedTeamValueStillAllowsTheExistingLocalFallback()",
+        "status": "pass"
+      }
+    ],
+    "production": "patched"
+  },
+  "note": "Tests extracted from RED and GREEN aggregate targeted Gradle runs coordinated in cloud, shared synthetic test fixture, no game client. Other unrelated stage-2 changes were in the workspace; this predicate change and its tests are isolated on this branch."
+}

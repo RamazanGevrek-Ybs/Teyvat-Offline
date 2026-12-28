@@ -1,0 +1,56 @@
+{
+  "baseline": "62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3",
+  "tested_in": "Stage4 cloud integration checkout; individual class test results, no game assets/client",
+  "results": [
+    {
+      "class": "emu.grasscutter.game.quest.conditions.SignedQuestVariableConditionTest",
+      "stage": "baseline with regression tests",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "negativeSentinelValuesAreStillValidQuestVariableStates()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        },
+        {
+          "name": "malformedConditionCannotAbortOtherQuestAcceptanceChecks()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NullPointerException: Cannot load from int array because the return value of \"emu.grasscutter.data.excels.quest.QuestData$QuestAcceptCondition.getParam()\" is null"
+        },
+        {
+          "name": "missingParentAndInvalidSlotDoNotMasqueradeAsNegativeValues()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.quest.conditions.SignedQuestVariableConditionTest",
+      "stage": "patched implementation, same regression tests",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "negativeSentinelValuesAreStillValidQuestVariableStates()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "malformedConditionCannotAbortOtherQuestAcceptanceChecks()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "missingParentAndInvalidSlotDoNotMasqueradeAsNegativeValues()",
+          "result": "PASS",
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

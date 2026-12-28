@@ -1,0 +1,48 @@
+{
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "excludeTags": "integration,pending73",
+  "command": "gradle test -PskipHandbook=1 -PexcludeTags=integration,pending73 --tests *DailyTaskLoginSyncTest --tests *DailyTaskRewardRecoveryTest --tests *SceneFallbackSpawnTest --tests *GachaRotationTest --tests *WelcomeMailsTest",
+  "counts": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classes": [
+    {
+      "class": "emu.grasscutter.game.dailytask.DailyTaskLoginSyncTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.dailytask.DailyTaskRewardRecoveryTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.gacha.GachaRotationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.game.world.SceneFallbackSpawnTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.WelcomeMailsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

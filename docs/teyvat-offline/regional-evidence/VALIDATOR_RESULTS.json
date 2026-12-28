@@ -1,0 +1,22 @@
+{
+  "regions": 8,
+  "categories": 24,
+  "evidence_items": 71,
+  "status_counts": {
+    "AUTOMATED_VERIFIED": 11,
+    "BLOCKED": 9,
+    "CLIENT_VERIFIED": 17,
+    "FORCED": 1,
+    "NOT_TESTED": 15,
+    "SKIPPED": 8,
+    "SOURCE_FIXED": 10
+  },
+  "scope_kind_counts": {
+    "archon_quest_evidence": 31,
+    "story_quest_evidence": 14,
+    "world_quest_coverage_gap": 8,
+    "world_quest_evidence": 1,
+    "world_system_context_not_quest_completion": 17
+  },
+  "note": "Counts are evidence items, not distinct quests or completion rates."
+}

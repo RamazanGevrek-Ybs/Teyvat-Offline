@@ -1,7 +1,5 @@
 package emu.grasscutter.net.packet;
 
-import org.junit.jupiter.api.Tag;
-
 import static emu.grasscutter.config.Configuration.GAME_INFO;
 import static emu.grasscutter.config.Configuration.SERVER;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -13,8 +11,7 @@ import emu.grasscutter.server.packet.recv.HandlerUnionCmdNotify;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-// Pins 7.2 wire numbers; excluded from CI until ported to 7.3 (see CHANGELOG, v7.3.0-1).
-@Tag("pending73")
+// Pins the current 7.3 source schema, independently of generated classes.
 final class DecodedPacketLoggerTest {
     @Test
     void decodesByOpcodeEvenWhenHandlerHasAnotherName() {
@@ -41,7 +38,7 @@ final class DecodedPacketLoggerTest {
 
         assertFalse(decodedOnly.contains("rawWireFields="));
         assertTrue(decodedAndRaw.contains("entity_id: 42"));
-        assertTrue(decodedAndRaw.contains("rawWireFields=#5=varint(42)"));
+        assertTrue(decodedAndRaw.contains("rawWireFields=#15=varint(42)"));
     }
 
     @Test

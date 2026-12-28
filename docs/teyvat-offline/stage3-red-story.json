@@ -1,0 +1,53 @@
+{
+  "phase": "red story production baseline",
+  "counts": {
+    "tests": 6,
+    "failures": 6,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classes": [
+    {
+      "class": "emu.grasscutter.game.player.QuestRegionTriggerRecoveryTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "leavingRegionSurvivesSavedFlagsBeforeTransientMetadataIsRestored()",
+          "message": "org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NullPointerException: Cannot invoke \"java.util.Map.get(Object)\" because the return value of \"emu.grasscutter.game.quest.GameQuest.getTriggerData()\" is null"
+        },
+        {
+          "name": "inactiveQuestAndWrongGroupCannotRecordARegionTrigger()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <false> but was: <true>"
+        },
+        {
+          "name": "enteringRegionSurvivesPartialMetadataFromAnotherScene()",
+          "message": "org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NullPointerException: Cannot invoke \"emu.grasscutter.data.excels.TriggerExcelConfigData.getGroupId()\" because the return value of \"java.util.Map.get(Object)\" is null"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.scripts.RegionEventGroupIsolationTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "staleRegionEntityCannotNotifyReplacementWithSameGroupAndConfig()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        },
+        {
+          "name": "enteringOneGroupDoesNotExecuteAnotherGroupsMatchingRegionTrigger()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <1> but was: <2>"
+        },
+        {
+          "name": "leavingAnUnloadedRegionCannotNotifyAnotherGroupsRegion()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        }
+      ]
+    }
+  ]
+}

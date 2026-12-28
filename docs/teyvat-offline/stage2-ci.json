@@ -1,0 +1,13 @@
+{
+  "phase": "combined CI, all source patches assembled locally, not merged on GitHub",
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "excludeTags": "integration,pending73",
+  "counts": {
+    "tests": 2191,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 6
+  },
+  "classes": 462,
+  "failed_classes": []
+}

@@ -14,7 +14,7 @@ Regression cases:
 - Party with burstless member preceding valid member: the later one receives its configured amount exactly once, with unchanged reason and flat flag.
 - Active ordinary avatar: correct configured amount and return value.
 
-Coordinated Java test execution pending. No real client gameplay exercised.
+**Actual JVM RED:** 1/4 passed; 3 expected regressions failed. **GREEN:** 4/4 passed, no skips/errors. [Class evidence and reproduction command](ENERGY_REFILL_RESULTS.json). The aggregate run included an unrelated story-region failure; this is not a claim of a fully green combined suite. Gameplay not tested.
 
 ## Other reviewed paths and limits
 

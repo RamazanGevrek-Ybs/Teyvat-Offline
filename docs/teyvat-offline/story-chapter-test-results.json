@@ -1,0 +1,93 @@
+{
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "suite": "RequiredStoryChapterSupportTest",
+  "fixture": "synthetic; no client or game resources",
+  "results": [
+    {
+      "stage": "baseline with new tests",
+      "tests": 7,
+      "failures": 2,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "missingOpeningDataStillUsesExistingRecovery()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "stepWaitingForAFreeChapterStartsTheChaptersFirstMainQuest()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "disconnectedChapterOpeningIsNotStartedByGuessingAnotherHead()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <0> but was: <99119>"
+        },
+        {
+          "name": "chapterUnlockedWithAStoryKeyIsLeftToThePlayer()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "chapterDoesNotStartAnEarlierStoryQuestThatSuggestsItsOpening()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <99120> but was: <99119>"
+        },
+        {
+          "name": "waitingForAnArchonQuestStepStartsNothing()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "chapterThatStartsOnItsOwnIsLeftAlone()",
+          "result": "PASS",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "stage": "patched implementation with same tests",
+      "tests": 7,
+      "failures": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "missingOpeningDataStillUsesExistingRecovery()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "stepWaitingForAFreeChapterStartsTheChaptersFirstMainQuest()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "disconnectedChapterOpeningIsNotStartedByGuessingAnotherHead()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "chapterUnlockedWithAStoryKeyIsLeftToThePlayer()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "chapterDoesNotStartAnEarlierStoryQuestThatSuggestsItsOpening()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "waitingForAnArchonQuestStepStartsNothing()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "chapterThatStartsOnItsOwnIsLeftAlone()",
+          "result": "PASS",
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

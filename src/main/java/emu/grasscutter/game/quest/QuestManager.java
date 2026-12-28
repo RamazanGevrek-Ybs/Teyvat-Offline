@@ -704,7 +704,7 @@ public final class QuestManager extends BasePlayerManager {
 
         Grasscutter.getLogger()
                 .debug("Changed questGlobalVar {} value from {} to {}", variable, prevVal, newVal);
-        this.triggerQuestGlobalVarAction(variable, setVal);
+        this.persistAndTriggerQuestGlobalVarAction(variable, setVal);
     }
 
     public void incQuestGlobalVarValue(int variable, int inc) {
@@ -718,7 +718,7 @@ public final class QuestManager extends BasePlayerManager {
                         variable,
                         prevVal,
                         newVal);
-        this.triggerQuestGlobalVarAction(variable, newVal);
+        this.persistAndTriggerQuestGlobalVarAction(variable, newVal);
     }
 
     // In MainQuest 998, dec is passed as a positive integer
@@ -733,7 +733,14 @@ public final class QuestManager extends BasePlayerManager {
                         variable,
                         prevVal,
                         newVal);
-        this.triggerQuestGlobalVarAction(variable, newVal);
+        this.persistAndTriggerQuestGlobalVarAction(variable, newVal);
+    }
+
+    private void persistAndTriggerQuestGlobalVarAction(int variable, int value) {
+        // Global quest variables live on Player, not on the GameMainQuest entity. Authored
+        // quest/talk actions must request that write before publishing progress and events.
+        this.getPlayer().save();
+        this.triggerQuestGlobalVarAction(variable, value);
     }
 
     public void triggerQuestGlobalVarAction(int variable, int value) {

@@ -1,0 +1,53 @@
+{
+  "phase": "before legacy test ports (red)",
+  "run_scope": "red: production baseline except equivalent cooldown extraction; old pending73 tests deliberately included",
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "source_evidence_sha256": "c0b56675c9e3a38ecfd44711f5ae4b060c3e2c81bf0216635aea6eac9737fc21",
+  "source_artifact": "red-core.json root cloud run",
+  "filtered_class_counts": {
+    "tests": 5,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classes": [
+    {
+      "class": "emu.grasscutter.game.ability.PhlogistonTransPointReplenishTest",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "enterTransPointRegionNotifyUsesVerifiedSevenTwoFields()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <42> but was: <0>"
+        }
+      ],
+      "upstream_source_path": "src/test/java/emu/grasscutter/game/ability/PhlogistonTransPointReplenishTest.java",
+      "upstream_git_blob_sha": "fbc4e5ecb7d1b61583d5027647e92b4a7ab1aca6"
+    },
+    {
+      "class": "emu.grasscutter.server.game.InvestigationTargetRewardRoutingTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "chapterClaimUsesTheCurrentChapterIdField()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <1> but was: <0>"
+        },
+        {
+          "name": "[1] \"78e1d403\", \"60001\"",
+          "message": "org.opentest4j.AssertionFailedError: The Experience claim must receive a response ==> expected: <1> but was: <0>"
+        },
+        {
+          "name": "[2] \"78e2d403\", \"60002\"",
+          "message": "org.opentest4j.AssertionFailedError: The Experience claim must receive a response ==> expected: <1> but was: <0>"
+        }
+      ],
+      "upstream_source_path": "src/test/java/emu/grasscutter/server/game/InvestigationTargetRewardRoutingTest.java",
+      "upstream_git_blob_sha": "a18f24205ce9860663e0e4a01442d343c8ddd9ce"
+    }
+  ]
+}

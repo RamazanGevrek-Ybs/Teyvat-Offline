@@ -1,0 +1,88 @@
+{
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "tested_in": "stage3 integration checkout, source patch and synthetic fixtures",
+  "initial_fixture_attempt": {
+    "red": {
+      "class": "emu.grasscutter.scripts.RegionEventGroupIsolationTest",
+      "stage": "baseline with new tests",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "staleRegionEntityCannotNotifyReplacementWithSameGroupAndConfig()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        },
+        {
+          "name": "enteringOneGroupDoesNotExecuteAnotherGroupsMatchingRegionTrigger()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <1> but was: <2>"
+        },
+        {
+          "name": "leavingAnUnloadedRegionCannotNotifyAnotherGroupsRegion()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        }
+      ]
+    },
+    "green": {
+      "tests": 3,
+      "failures": 1,
+      "cause": "Synthetic global Lua counter was not isolated across two chunks; no source behavior assertion removed."
+    }
+  },
+  "final_fixture_results": [
+    {
+      "class": "emu.grasscutter.scripts.RegionEventGroupIsolationTest",
+      "stage": "baseline with revised independent group counters",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "staleRegionEntityCannotNotifyReplacementWithSameGroupAndConfig()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        },
+        {
+          "name": "enteringOneGroupDoesNotExecuteAnotherGroupsMatchingRegionTrigger()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <0> but was: <1>"
+        },
+        {
+          "name": "leavingAnUnloadedRegionCannotNotifyAnotherGroupsRegion()",
+          "result": "FAIL",
+          "failure": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.scripts.RegionEventGroupIsolationTest",
+      "stage": "patched implementation with same revised independent group counters",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "staleRegionEntityCannotNotifyReplacementWithSameGroupAndConfig()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "enteringOneGroupDoesNotExecuteAnotherGroupsMatchingRegionTrigger()",
+          "result": "PASS",
+          "failure": null
+        },
+        {
+          "name": "leavingAnUnloadedRegionCannotNotifyAnotherGroupsRegion()",
+          "result": "PASS",
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

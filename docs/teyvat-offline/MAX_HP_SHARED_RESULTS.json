@@ -26,5 +26,29 @@
     ],
     "production": "original"
   },
-  "green": null
+  "green": {
+    "counts": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "removingABonusAfterHpReachesZeroDoesNotRestoreHealth()",
+        "status": "pass"
+      },
+      {
+        "name": "addingAndRemovingAMaxHpBonusNeverResurrectsAZeroHpTarget()",
+        "status": "pass"
+      },
+      {
+        "name": "aLivingTargetsHealthFractionStillSurvivesBothUpdates()",
+        "status": "pass"
+      }
+    ],
+    "production": "patched"
+  },
+  "note": "The RED/GREEN counts are extracted from the respective JVM class XML reports in combined synthetic targeted cloud runs. The GREEN aggregate had an unrelated story-region test failure; no overall green suite is claimed here. Tested production and test files matched this branch candidate byte-for-byte. No game client, user device, proprietary resources, or real gameplay.",
+  "reproduction": "./gradlew test -PskipHandbook=1 -PexcludeTags=integration,pending73 --tests '*MaxHpRatioPreservesHealthTest'"
 }

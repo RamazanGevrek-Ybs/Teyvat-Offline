@@ -1,0 +1,111 @@
+{
+  "phase": "red (timer persistence new code and test-only ports already present; four production corrections absent)",
+  "counts": {
+    "tests": 42,
+    "failures": 6,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classes": [
+    {
+      "class": "emu.grasscutter.game.ability.ColumbinaTeamGlobalValueTest",
+      "tests": 4,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "spentDewCannotBeResurrectedByAnOlderLocalCopy()",
+          "message": "org.opentest4j.AssertionFailedError: MoonOvergrowPoint_All ==> expected: <true> but was: <false>"
+        },
+        {
+          "name": "anEndedFieldIsNotStillActiveOnThePreviousAvatar()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.dailytask.DailyTaskLoginSyncTest",
+      "tests": 9,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "staleBoardIsNotAdvertisedWhenTodaysGenerationCannotRun()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <0> but was: <1>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.quest.RequiredStoryChapterSupportTest",
+      "tests": 7,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "disconnectedChapterOpeningIsNotStartedByGuessingAnotherHead()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <0> but was: <99119>"
+        },
+        {
+          "name": "chapterDoesNotStartAnEarlierStoryQuestThatSuggestsItsOpening()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <99120> but was: <99119>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.world.FallbackSpawnReservationTest",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "leavingBlockReleasesReservationForDeadEntityThatIsAlreadyRemoved()",
+          "message": "org.opentest4j.AssertionFailedError: A departed dead spawn must not reserve a slot forever ==> expected: <false> but was: <true>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.world.InvestigationKillStoreTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.net.MapAreaProtocolTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.net.PushTipsSchemaTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.net.packet.DecodedPacketLoggerTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.server.game.TeamSwitchResponseProtocolTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    }
+  ]
+}

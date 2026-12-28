@@ -1,0 +1,22 @@
+{
+  "phase": "red group with isolated Lua closures",
+  "class": "emu.grasscutter.scripts.RegionEventGroupIsolationTest",
+  "tests": 3,
+  "failures": 3,
+  "errors": 0,
+  "skipped": 0,
+  "failed_cases": [
+    {
+      "name": "staleRegionEntityCannotNotifyReplacementWithSameGroupAndConfig()",
+      "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+    },
+    {
+      "name": "enteringOneGroupDoesNotExecuteAnotherGroupsMatchingRegionTrigger()",
+      "message": "org.opentest4j.AssertionFailedError: expected: <0> but was: <1>"
+    },
+    {
+      "name": "leavingAnUnloadedRegionCannotNotifyAnotherGroupsRegion()",
+      "message": "org.opentest4j.AssertionFailedError: expected: <true> but was: <false>"
+    }
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "source_upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "baseline_excluded_tags": "integration",
+  "upstream_ci_excluded_tags": [
+    "integration",
+    "pending73"
+  ],
+  "baseline_counts": {
+    "tests": 2545,
+    "failures": 244,
+    "errors": 0,
+    "skipped": 8
+  },
+  "failed_classes_count": 47,
+  "failure_cases_in_pending73_at_upstream": 244,
+  "classification_limits": "Class labels and source inspection, not causal proof for every case. Only resolved_daily_port has an existing subsequent Java pass result; candidates need execution. No new game or Java test run by this audit.",
+  "review_bucket_summary": {
+    "unresolved_without_case_level_diagnostics": {
+      "classes": 29,
+      "historical_tests": 245,
+      "historical_failures": 119,
+      "historical_skipped": 0
+    },
+    "upstream_documented_migration_area_risk": {
+      "classes": 12,
+      "historical_tests": 117,
+      "historical_failures": 100,
+      "historical_skipped": 2
+    },
+    "resolved_daily_port": {
+      "classes": 1,
+      "historical_tests": 9,
+      "historical_failures": 9,
+      "historical_skipped": 0
+    },
+    "opcode_identity_ambiguous": {
+      "classes": 1,
+      "historical_tests": 3,
+      "historical_failures": 3,
+      "historical_skipped": 0
+    },
+    "source_reviewed_test_port_candidate": {
+      "classes": 4,
+      "historical_tests": 18,
+      "historical_failures": 13,
+      "historical_skipped": 0
+    }
+  },
+  "rows": [
+    {
+      "class": "emu.grasscutter.command.commands.ProtoCommandTest",
+      "tests": 7,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/command/commands/ProtoCommandTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.ability.PhlogistonTransPointReplenishTest",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/ability/PhlogistonTransPointReplenishTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.ability.actions.ActionHealHPArlecchinoTest",
+      "tests": 30,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/ability/actions/ActionHealHPArlecchinoTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.achievement.AchievementClaimProtocolTest",
+      "tests": 22,
+      "failures": 9,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/achievement/AchievementClaimProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.achievement.AchievementGoalRequestProtocolTest",
+      "tests": 38,
+      "failures": 11,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/achievement/AchievementGoalRequestProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.activity.leylinechallenge.StygianProtocolTest",
+      "tests": 5,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/activity/leylinechallenge/StygianProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.game.beyond.BeyondAvatarSystemTest",
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 1,
+      "source_path": "src/test/java/emu/grasscutter/game/beyond/BeyondAvatarSystemTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.game.beyond.BeyondHallInitializationTest",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/beyond/BeyondHallInitializationTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": true,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.game.beyond.BeyondHallSystemTest",
+      "tests": 7,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 1,
+      "source_path": "src/test/java/emu/grasscutter/game/beyond/BeyondHallSystemTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.game.beyond.BeyondPlayerServicesTest",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/beyond/BeyondPlayerServicesTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": true,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.game.dailytask.DailyTaskLoginSyncTest",
+      "tests": 9,
+      "failures": 9,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/dailytask/DailyTaskLoginSyncTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "resolved_daily_port"
+    },
+    {
+      "class": "emu.grasscutter.game.dungeons.DungeonRestartExecutionTest",
+      "tests": 6,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/dungeons/DungeonRestartExecutionTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.game.entity.gadget.OfferingRequestTest",
+      "tests": 42,
+      "failures": 40,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/entity/gadget/OfferingRequestTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.game.home.HomeArrangementPersistenceTest",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/home/HomeArrangementPersistenceTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.home.HomeArrangementSaveHandlerTest",
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/home/HomeArrangementSaveHandlerTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.home.HomeWorldRegressionTest",
+      "tests": 8,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/home/HomeWorldRegressionTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.icecreature.IceCreatureWheelTest",
+      "tests": 4,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/icecreature/IceCreatureWheelTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.managers.blossom.BlossomClaimProtocolTest",
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/managers/blossom/BlossomClaimProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.managers.energy.EnergyParticleGenerationTest",
+      "tests": 5,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/managers/energy/EnergyParticleGenerationTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.managers.energy.ParticlePositionProtocolTest",
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/managers/energy/ParticlePositionProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.player.ProfileAppearanceTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/player/ProfileAppearanceTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.quest.exec.ExecLockPointTest",
+      "tests": 14,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/quest/exec/ExecLockPointTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.shop.ShopPurchaseProtocolTest",
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/shop/ShopPurchaseProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.systems.MultiplayerSystemTest",
+      "tests": 10,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/systems/MultiplayerSystemTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.game.systems.ReliquaryProtocolTest",
+      "tests": 11,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/systems/ReliquaryProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.game.systems.ReliquaryTransactionTest",
+      "tests": 8,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/game/systems/ReliquaryTransactionTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.net.AdventureRankRequestSchemaTest",
+      "tests": 8,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/AdventureRankRequestSchemaTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.net.KitkatMappedProtocolTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/KitkatMappedProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.net.MailProtocolTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/MailProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "opcode_identity_ambiguous"
+    },
+    {
+      "class": "emu.grasscutter.net.MapAreaProtocolTest",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/MapAreaProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "source_reviewed_test_port_candidate"
+    },
+    {
+      "class": "emu.grasscutter.net.ProtocolGenerationTest",
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/ProtocolGenerationTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.net.PushTipsSchemaTest",
+      "tests": 6,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/PushTipsSchemaTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "source_reviewed_test_port_candidate"
+    },
+    {
+      "class": "emu.grasscutter.net.SnezhnayaTrainProtocolTest",
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/SnezhnayaTrainProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.net.Verified72BindingsTest",
+      "tests": 20,
+      "failures": 20,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/Verified72BindingsTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.net.WatcherProtocolTest",
+      "tests": 6,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/WatcherProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.net.WorldPlayerReviveProtocolTest",
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/WorldPlayerReviveProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.net.packet.DecodedPacketLoggerTest",
+      "tests": 5,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/net/packet/DecodedPacketLoggerTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "source_reviewed_test_port_candidate"
+    },
+    {
+      "class": "emu.grasscutter.server.game.InvestigationTargetRewardRoutingTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/server/game/InvestigationTargetRewardRoutingTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.server.game.MultiplayerQueryRoutingTest",
+      "tests": 7,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/server/game/MultiplayerQueryRoutingTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.server.game.TeamSwitchResponseProtocolTest",
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/server/game/TeamSwitchResponseProtocolTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "source_reviewed_test_port_candidate"
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.NativeCharacterBirthTest",
+      "tests": 6,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/server/packet/recv/NativeCharacterBirthTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.NativeCharacterSelectionTest",
+      "tests": 8,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/server/packet/recv/NativeCharacterSelectionTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.ParentQuestVideoRequestTest",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/server/packet/recv/ParentQuestVideoRequestTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.PlayerLevelRewardClaimTest",
+      "tests": 16,
+      "failures": 16,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/server/packet/recv/PlayerLevelRewardClaimTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.TowerTeamRecoveryTest",
+      "tests": 5,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/server/packet/recv/TowerTeamRecoveryTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "upstream_documented_migration_area_risk"
+    },
+    {
+      "class": "emu.grasscutter.server.packet.recv.WeaponUpgradeRequestTest",
+      "tests": 14,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/server/packet/recv/WeaponUpgradeRequestTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    },
+    {
+      "class": "emu.grasscutter.server.packet.send.PacketTakeAchievementGoalRewardRspTest",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "source_path": "src/test/java/emu/grasscutter/server/packet/send/PacketTakeAchievementGoalRewardRspTest.java",
+      "class_level_pending73_at_upstream": true,
+      "integration_tag_present_in_file": false,
+      "review_bucket": "unresolved_without_case_level_diagnostics"
+    }
+  ]
+}

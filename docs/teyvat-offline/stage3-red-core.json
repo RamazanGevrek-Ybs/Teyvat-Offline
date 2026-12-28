@@ -1,0 +1,134 @@
+{
+  "phase": "red: production baseline except equivalent cooldown extraction; old pending73 tests deliberately included",
+  "counts": {
+    "tests": 42,
+    "failures": 13,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classes": [
+    {
+      "class": "emu.grasscutter.game.ability.MaxHpRatioPreservesHealthTest",
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "removingABonusAfterHpReachesZeroDoesNotRestoreHealth()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <0.0> but was: <100.0>"
+        },
+        {
+          "name": "addingAndRemovingAMaxHpBonusNeverResurrectsAZeroHpTarget()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <0.0> but was: <125.0>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.ability.PhlogistonTransPointReplenishTest",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "enterTransPointRegionNotifyUsesVerifiedSevenTwoFields()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <42> but was: <0>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.dailytask.DailyTaskEligibilityTest",
+      "tests": 19,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "missingRewardMappingDoesNotReplacePriorBoardOrConsumeNewDay()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <0> but was: <4>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.managers.energy.EnergyRefillBurstlessTest",
+      "tests": 4,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "activeBurstlessAvatarWithADepotDoesNotThrow()",
+          "message": "java.lang.NullPointerException: Cannot invoke \"emu.grasscutter.data.excels.avatar.AvatarSkillData.getCostElemVal()\" because the return value of \"emu.grasscutter.data.excels.avatar.AvatarSkillDepotData.getEnergySkillData()\" is null"
+        },
+        {
+          "name": "teamRefillSkipsBurstlessMemberAndStillReachesFollowingMember()",
+          "message": "java.lang.NullPointerException: Cannot invoke \"emu.grasscutter.data.excels.avatar.AvatarSkillData.getCostElemVal()\" because the return value of \"emu.grasscutter.data.excels.avatar.AvatarSkillDepotData.getEnergySkillData()\" is null"
+        },
+        {
+          "name": "activeAvatarWithoutAResolvedDepotDoesNotThrow()",
+          "message": "java.lang.NullPointerException: Cannot invoke \"emu.grasscutter.data.excels.avatar.AvatarSkillDepotData.getEnergySkillData()\" because the return value of \"emu.grasscutter.game.avatar.Avatar.getSkillDepot()\" is null"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.player.PersistentBenefitsTest",
+      "tests": 7,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "partiallyAcceptedResinRechargeAdvancesOnlyGrantedIntervals()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <1798465259> but was: <1798465319>"
+        },
+        {
+          "name": "rejectedResinRechargeDoesNotConsumeOfflineTimer()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <1798465199> but was: <1798465319>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.game.world.FallbackSpawnReservationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "class": "emu.grasscutter.game.world.InvestigationCooldownTest",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "expirationMustNotEraseAConcurrentNewKill()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <1000> but was: <null>"
+        }
+      ]
+    },
+    {
+      "class": "emu.grasscutter.server.game.InvestigationTargetRewardRoutingTest",
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "name": "chapterClaimUsesTheCurrentChapterIdField()",
+          "message": "org.opentest4j.AssertionFailedError: expected: <1> but was: <0>"
+        },
+        {
+          "name": "[1] \"78e1d403\", \"60001\"",
+          "message": "org.opentest4j.AssertionFailedError: The Experience claim must receive a response ==> expected: <1> but was: <0>"
+        },
+        {
+          "name": "[2] \"78e2d403\", \"60002\"",
+          "message": "org.opentest4j.AssertionFailedError: The Experience claim must receive a response ==> expected: <1> but was: <0>"
+        }
+      ]
+    }
+  ]
+}

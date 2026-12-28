@@ -1,5 +1,7 @@
 # Teyvat Offline — 7.3.0 eski test borcu denetimi
 
+> **Aşama 3 takip sonucu, 28 Aralık 2026:** İki eski sınıfta RED 1/5 PASS (4 FAIL), GREEN 6/6 PASS (bir yeni eski-alan reddi vakası dahil): investigation routing ve Natlan phlogiston doldurma. [Bağımsız test-only dalı ve kesin RED/GREEN kanıtı](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/tree/community/port-investigation-phlogiston-73/docs/teyvat-offline/test-ports-stage3). 244 eski başarısızlığın 26'sı ayrı test portlarında ele alındı; **218'inin çözüldüğü gösterilmedi**. Aşağıdaki önceki 222 sayısının yerini bu ölçüm alır. Yeni oynanış başarı iddiası yok.
+
 > **Takip sonucu, 28 Aralık 2026:** Aşağıdaki dört aday sonradan gerçekten derlendi ve çalıştırıldı: 18/18 PASS (13 önceki başarısız), 0 başarısız/hata/atlanan. [Test-only dalı ve ölçülen JUnit kanıtı](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/tree/community/port-four-protocol-tests-73/docs/teyvat-offline/test-ports). Önceki 9 günlük giriş portuyla birlikte farklı dallarda 22 eski başarısızlık çözüldü; 222 tanesi henüz çözüldüğü gösterilmedi. Aşağıda ilk denetim kaydı, Java koşusu öncesi aday statüsüyle birlikte korunmuştur. Tam birleşik dal ve gerçek oyun hâlâ doğrulanmadı.
 
 **Kapsam:** 28 Aralık 2026 ilk deney sonuçları ve sabit upstream `d39e7352260b8962eec408096401da895a0aa840` kaynak kodu. Oyun istemcisi, özel oyun kaynakları, gerçek MongoDB ve kullanıcının cihazında oynanış kullanılmadı. Bu ayrı deney dalında test borcu denetlenir; üretim sunucu mantığı değiştirilmez.

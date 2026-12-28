@@ -1142,6 +1142,11 @@ public class Scene {
         Set<SpawnDataEntry.GridBlockId> leavingBlocks = new HashSet<>(this.loadedGridBlocks);
         leavingBlocks.removeAll(loadedGridBlocks);
         if (!leavingBlocks.isEmpty()) {
+            // A killed fallback entity has already left getEntities(), so the removal loop
+            // below cannot release its reservation. Release the departing block's reservations
+            // together with the dead markers; still-loaded blocks keep their reservations.
+            this.getSpawnedEntities()
+                    .removeIf(entry -> leavingBlocks.contains(entry.getBlockId()));
             this.getDeadSpawnedEntities()
                     .removeIf(entry -> leavingBlocks.contains(entry.getBlockId()));
         }

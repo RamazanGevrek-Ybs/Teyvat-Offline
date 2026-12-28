@@ -93,6 +93,16 @@ public final class RequiredStoryChapterSupport {
         var endMain = GameData.getMainQuestDataMap().get(end.getMainId());
         if (endMain == null || endMain.getType() != QuestType.LQ) return 0;
 
+        // Chapter metadata names the first subquest explicitly. Never walk backwards into
+        // an earlier Story Quest just because its last main quest suggests this chapter next.
+        // Preserve the old recovery only when the chapter's opening data is missing.
+        var begin = GameData.getQuestDataMap().get(chapter.getBeginQuestId());
+        if (begin != null) {
+            int head = begin.getMainId();
+            if (!storyChainContains(head, end.getMainId())) return 0;
+            return QuestManager.opensUnlinked(head) ? head : 0;
+        }
+
         int head = end.getMainId();
         var seen = new HashSet<Integer>();
         while (seen.add(head)) {
@@ -101,6 +111,24 @@ public final class RequiredStoryChapterSupport {
             head = previous;
         }
         return QuestManager.opensUnlinked(head) ? head : 0;
+    }
+
+    /** Whether the declared chapter opening links to its end through Story Quest mains. */
+    private static boolean storyChainContains(int head, int end) {
+        var seen = new HashSet<Integer>();
+        var pending = new ArrayList<Integer>(List.of(head));
+        while (!pending.isEmpty()) {
+            int current = pending.remove(pending.size() - 1);
+            if (!seen.add(current)) continue;
+            var data = GameData.getMainQuestDataMap().get(current);
+            if (data == null || data.getType() != QuestType.LQ) continue;
+            if (current == end) return true;
+            var next = data.getSuggestTrackMainQuestList();
+            if (next != null) {
+                for (int id : next) pending.add(id);
+            }
+        }
+        return false;
     }
 
     /** The main quest that suggests this one as the next to play, or 0. */

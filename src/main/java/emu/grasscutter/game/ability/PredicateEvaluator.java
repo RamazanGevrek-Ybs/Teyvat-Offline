@@ -191,11 +191,15 @@ public final class PredicateEvaluator {
             var team = ability.getPlayerOwner().getTeamManager().getEntity();
             if (team != null) valueEntity = team;
         }
-        float current = valueEntity.getGlobalAbilityValues().getOrDefault(k, 0f);
-        // Also accept avatar-local copies for AddCount / temp keys.
-        if (current == 0f && valueEntity != target) {
-            current = target.getGlobalAbilityValues().getOrDefault(k, 0f);
-        }
+        // An explicit zero is a real team state (e.g. dew has been spent or the
+        // lunar field has ended), not an absent value. Only fall back when the
+        // team did not report this key, otherwise a stale avatar-local copy
+        // can make drained dew or an ended field appear active.
+        Float teamValue = valueEntity.getGlobalAbilityValues().get(k);
+        float current =
+                teamValue != null
+                        ? teamValue
+                        : target.getGlobalAbilityValues().getOrDefault(k, 0f);
         float bound = readFloat(pred.get("value"), ability);
         Object cmpObj = pred.get("compareType");
         String cmp = cmpObj instanceof String s ? s : "Equal";

@@ -1,0 +1,21 @@
+{
+  "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+  "date": "2026-12-28",
+  "unit_cli": {"total": 18, "pass": 18, "fail": 0},
+  "integration": {
+    "real_mongod": "7.0.24",
+    "database_tools": "100.12.2",
+    "pymongo": "4.13.2",
+    "stores": 2,
+    "collections": 4,
+    "documents": 5,
+    "source_unchanged": true,
+    "occupied_target_refused": true,
+    "corrupt_archive_refused": true,
+    "result": "PASS"
+  },
+  "blocked_alternate": "MongoDB 8.0.13 startup: unavailable CPU sysfs metadata",
+  "live_game_test": false,
+  "cross_release_upgrade_test": false,
+  "user_device_used": false
+}

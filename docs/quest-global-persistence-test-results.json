@@ -1,0 +1,11 @@
+{
+  "base": "62d678fb030e5f11e7d9eeabf2ffb57e197c4bd3",
+  "date": "2026-12-28",
+  "test_class": "emu.grasscutter.game.quest.QuestGlobalVarPersistenceTest",
+  "red": {"tests": 4, "passed": 1, "failures": 3, "errors": 0, "skipped": 0},
+  "red_failure_evidence": "Expected changed variable map save-request snapshots but recorded [] for quest set batch, talk increment, and quest decrement",
+  "green": {"tests": 4, "passed": 4, "failures": 0, "errors": 0, "skipped": 0},
+  "test_environment": "own cloud, JUnit recording Player, combined stage4 target run",
+  "live_mongo_or_game": false,
+  "scope": "asynchronous persistence request before notification, not a durability transaction"
+}

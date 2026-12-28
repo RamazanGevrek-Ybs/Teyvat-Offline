@@ -88,6 +88,11 @@ data/hk4e/announcement/
 
 # Live server state. Never track per-server/player progress in the source repository.
 /data/artifact_transmuter_state.json
+/data/offering_levels.json
+/data/escoffier_skill_cook.json
+# Local updater backups can contain player state and installation files.
+/backups/
+/.update/
 /data/investigation_elite_respawn.json
 /data/explore_claimed.json
 /data/nodkrai_explore_claimed.json

@@ -275,13 +275,10 @@ public final class InvestigationSpawnHelper {
         boolean any = false;
         for (SpawnEntry e : index) {
             if (e.investigationId != investigationId) continue;
-            Long killedAt = groupKilledAtMs.get(e.groupId);
+            Long killedAt = InvestigationCooldown.lookup(
+                    groupKilledAtMs, e.groupId, now, ELITE_RESPAWN_MS).killedAt();
             if (killedAt == null) continue;
             long readyAt = killedAt + ELITE_RESPAWN_MS;
-            if (readyAt <= now) {
-                groupKilledAtMs.remove(e.groupId);
-                continue;
-            }
             any = true;
             if (readyAt < earliest) earliest = readyAt;
         }
@@ -298,10 +295,8 @@ public final class InvestigationSpawnHelper {
         for (SpawnEntry e : index) {
             if (e.investigationId != investigationId) continue;
             saw = true;
-            Long killedAt = groupKilledAtMs.get(e.groupId);
-            if (killedAt == null) return false;
-            if (now - killedAt >= ELITE_RESPAWN_MS) {
-                groupKilledAtMs.remove(e.groupId);
+            if (InvestigationCooldown.lookup(
+                    groupKilledAtMs, e.groupId, now, ELITE_RESPAWN_MS).killedAt() == null) {
                 return false;
             }
         }
@@ -321,28 +316,19 @@ public final class InvestigationSpawnHelper {
     public static boolean isGroupOnKillCooldown(int groupId) {
         if (groupId <= 0) return false;
         ensureKillStoreLoaded();
-        Long killedAt = groupKilledAtMs.get(groupId);
-        if (killedAt == null) return false;
-        long now = System.currentTimeMillis();
-        if (now - killedAt >= ELITE_RESPAWN_MS) {
-            groupKilledAtMs.remove(groupId);
-            saveKillStore();
-            return false;
-        }
-        return true;
+        var result = InvestigationCooldown.lookup(
+                groupKilledAtMs, groupId, System.currentTimeMillis(), ELITE_RESPAWN_MS);
+        if (result.removedExpired()) saveKillStore();
+        return result.killedAt() != null;
     }
 
     private static boolean onKillCooldown(SpawnEntry e, long now) {
         if (e == null) return false;
         ensureKillStoreLoaded();
-        Long killedAt = groupKilledAtMs.get(e.groupId);
-        if (killedAt == null) return false;
-        if (now - killedAt >= ELITE_RESPAWN_MS) {
-            groupKilledAtMs.remove(e.groupId);
-            saveKillStore();
-            return false;
-        }
-        return true;
+        var result = InvestigationCooldown.lookup(
+                groupKilledAtMs, e.groupId, now, ELITE_RESPAWN_MS);
+        if (result.removedExpired()) saveKillStore();
+        return result.killedAt() != null;
     }
 
     static void ensureIndex() {

@@ -1,7 +1,5 @@
 package emu.grasscutter.server.game;
 
-import org.junit.jupiter.api.Tag;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -20,13 +18,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 @ExtendWith(ServerResourceFixture.class)
-// Pins 7.2 wire numbers; excluded from CI until ported to 7.3 (see CHANGELOG, v7.3.0-1).
-@Tag("pending73")
+// Pins 7.3 source-declared wire fields independently of runtime output.
 final class InvestigationTargetRewardRoutingTest {
-    private static final int TARGET_REQUEST_OPCODE = 29063;
+    private static final int TARGET_REQUEST_OPCODE = 3038;
 
     @ParameterizedTest
-    @CsvSource({"78e1d403, 60001", "78e2d403, 60002"})
+    @CsvSource({"10e1d403, 60001", "10e2d403, 60002"})
     void objectiveClaimIsRegisteredAndAnswered(String hex, int objectiveId) throws Exception {
         var router = new GameServerPacketHandler(PacketHandler.class);
         var session = new CaptureSession();
@@ -36,7 +33,8 @@ final class InvestigationTargetRewardRoutingTest {
         assertEquals(1, session.sent.size(), "The Experience claim must receive a response");
         assertEquals(TARGET_REQUEST_OPCODE, PacketOpcodes.TakeInvestigationTargetRewardReq);
         var packet = session.sent.get(0);
-        assertEquals(PacketOpcodes.TakeInvestigationTargetRewardRsp, packet.getOpcode());
+        assertEquals(3362, packet.getOpcode());
+        assertEquals(3362, PacketOpcodes.TakeInvestigationTargetRewardRsp);
         var reply = TakeInvestigationTargetRewardRsp.parseFrom(packet.getData());
         assertEquals(objectiveId, reply.getQuestId());
         // No player: verify routing and rejection without modifying inventory or progress.
@@ -48,14 +46,37 @@ final class InvestigationTargetRewardRoutingTest {
         var router = new GameServerPacketHandler(PacketHandler.class);
         var session = new CaptureSession();
 
-        router.handle(session, 9056, new byte[0], HexFormat.of().parseHex("1806"));
+        router.handle(session, 20195, new byte[0], HexFormat.of().parseHex("6806"));
+        assertEquals(20195, PacketOpcodes.TakeInvestigationRewardReq);
 
         assertEquals(1, session.sent.size());
         var packet = session.sent.getFirst();
-        assertEquals(21327, packet.getOpcode());
+        assertEquals(7075, packet.getOpcode());
+        assertEquals(7075, PacketOpcodes.TakeInvestigationRewardRsp);
         var reply = TakeInvestigationRewardRsp.parseFrom(packet.getData());
         assertEquals(6, reply.getId());
         assertTrue(reply.getRetcode() != 0);
+    }
+
+    @Test
+    void staleSevenTwoFieldsAreRejectedWithoutInventingAClaimId() throws Exception {
+        var router = new GameServerPacketHandler(PacketHandler.class);
+        var session = new CaptureSession();
+
+        // Correct 7.3 route, 7.2 target field 15 (not the canonical field 2).
+        router.handle(
+                session, TARGET_REQUEST_OPCODE, new byte[0], HexFormat.of().parseHex("78e1d403"));
+        assertEquals(1, session.sent.size());
+        var target = TakeInvestigationTargetRewardRsp.parseFrom(session.sent.getFirst().getData());
+        assertEquals(0, target.getQuestId());
+        assertTrue(target.getRetcode() != 0);
+
+        // Correct 7.3 route, 7.2 chapter field 3 (not the canonical field 13).
+        router.handle(session, 20195, new byte[0], HexFormat.of().parseHex("1806"));
+        assertEquals(2, session.sent.size());
+        var chapter = TakeInvestigationRewardRsp.parseFrom(session.sent.getLast().getData());
+        assertEquals(0, chapter.getId());
+        assertTrue(chapter.getRetcode() != 0);
     }
 
     private static final class CaptureSession extends GameSession {

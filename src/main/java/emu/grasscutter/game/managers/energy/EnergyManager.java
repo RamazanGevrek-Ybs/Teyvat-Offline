@@ -477,15 +477,19 @@ public class EnergyManager extends BasePlayerManager {
 
     public boolean refillActiveEnergy() {
         var activeEntity = this.player.getTeamManager().getCurrentAvatarEntity();
-        return activeEntity.addEnergy(
-                activeEntity.getAvatar().getSkillDepot().getEnergySkillData().getCostElemVal());
+        if (activeEntity == null || activeEntity.getAvatar() == null) return false;
+        var skillDepot = activeEntity.getAvatar().getSkillDepot();
+        // Some trial/Beyond avatars have a depot but no burst or energy bar.
+        if (skillDepot == null || skillDepot.getEnergySkillData() == null) return false;
+        return activeEntity.addEnergy(skillDepot.getEnergySkillData().getCostElemVal());
     }
 
     public void refillTeamEnergy(PropChangeReason changeReason, boolean isFlat) {
+        // A burstless teammate must not abort the refill for the rest of the team.
         for (var entityAvatar : this.player.getTeamManager().getActiveTeam()) {
-
+            if (entityAvatar == null || entityAvatar.getAvatar() == null) continue;
             var skillDepot = entityAvatar.getAvatar().getSkillDepot();
-            if (skillDepot != null) {
+            if (skillDepot != null && skillDepot.getEnergySkillData() != null) {
                 entityAvatar.addEnergy(
                         skillDepot.getEnergySkillData().getCostElemVal(), changeReason, isFlat);
             }

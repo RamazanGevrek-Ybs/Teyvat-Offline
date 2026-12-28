@@ -1140,42 +1140,35 @@ public class Player implements PlayerHook, FieldFetch {
                         QuestCond.QUEST_COND_PLAYER_ENTER_REGION,
                         region.getGroupId(),
                         region.config_id);
-        var enterRegionName = "ENTER_REGION_" + region.config_id;
-        this.getQuestManager()
-                .forEachActiveQuest(quest -> {
-                    if (quest.getTriggerData() != null
-                            && quest.getTriggers().containsKey(enterRegionName)
-                            && region.getGroupId()
-                                    == quest.getTriggerData().get(enterRegionName).getGroupId()) {
-
-                        if (!Boolean.TRUE.equals(quest.getTriggers().put(enterRegionName, true))) {
-                            this.getSession().send(new PacketServerCondMeetQuestListUpdateNotify());
-                            this.getQuestManager()
-                                    .queueEvent(
-                                            QuestContent.QUEST_CONTENT_TRIGGER_FIRE,
-                                            quest.getTriggerData().get(enterRegionName).getId(),
-                                            0);
-                        }
-                    }
-                });
+        fireQuestRegionTrigger(region, "ENTER_REGION_");
     }
 
     public void onLeaveRegion(SceneRegion region) {
-        var leaveRegionName = "LEAVE_REGION_" + region.config_id;
+        fireQuestRegionTrigger(region, "LEAVE_REGION_");
+    }
+
+    private void fireQuestRegionTrigger(SceneRegion region, String prefix) {
+        var name = prefix + region.config_id;
         this.getQuestManager()
                 .forEachActiveQuest(quest -> {
-                    if (quest.getTriggers().containsKey(leaveRegionName)
-                            && region.getGroupId()
-                                    == quest.getTriggerData().get(leaveRegionName).getGroupId()) {
+                    if (quest.getState() != QuestState.QUEST_STATE_UNFINISHED
+                            || quest.isRetiredWithParent()
+                            || quest.getTriggerData() == null
+                            || quest.getTriggers() == null
+                            || !quest.getTriggers().containsKey(name)) return;
 
-                        if (!Boolean.TRUE.equals(quest.getTriggers().put(leaveRegionName, true))) {
-                            this.getSession().send(new PacketServerCondMeetQuestListUpdateNotify());
-                            this.getQuestManager()
-                                    .queueEvent(
-                                            QuestContent.QUEST_CONTENT_TRIGGER_FIRE,
-                                            quest.getTriggerData().get(leaveRegionName).getId(),
-                                            0);
-                        }
+                    // The saved flags and transient metadata have different lifetimes.
+                    // On login or a scene switch the metadata can be absent for this name.
+                    var trigger = quest.getTriggerData().get(name);
+                    if (trigger == null || region.getGroupId() != trigger.getGroupId()) return;
+
+                    if (!Boolean.TRUE.equals(quest.getTriggers().put(name, true))) {
+                        this.getSession().send(new PacketServerCondMeetQuestListUpdateNotify());
+                        this.getQuestManager()
+                                .queueEvent(
+                                        QuestContent.QUEST_CONTENT_TRIGGER_FIRE,
+                                        trigger.getId(),
+                                        0);
                     }
                 });
     }

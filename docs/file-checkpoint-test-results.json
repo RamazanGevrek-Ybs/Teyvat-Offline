@@ -1,0 +1,12 @@
+{
+ "upstream": "d39e7352260b8962eec408096401da895a0aa840",
+ "previous_save_safety": "c95e7cb78766850bb152110e1b4d69a4f701f770",
+ "date": "2026-12-28",
+ "unit_cli": {"total": 28, "pass": 28, "fail": 0},
+ "git_ignore_paths": {"new_matches": 4, "previous_unignored_runtime_paths": 2},
+ "manifest_pair": "actual previous Mongo verifier, synthetic archives only",
+ "mongodb_repeated_this_stage": false,
+ "live_game_test": false,
+ "live_save_migration": false,
+ "user_device_used": false
+}

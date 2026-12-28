@@ -123,6 +123,61 @@ class PersistentBenefitsTest {
     }
 
     @Test
+    void rejectedResinRechargeDoesNotConsumeOfflineTimer() {
+        var options = GAME_OPTIONS.resinOptions;
+        boolean oldEnabled = options.resinUsage;
+        int oldCap = options.cap;
+        int oldInterval = options.rechargeTime;
+        options.resinUsage = true;
+        options.cap = 200;
+        options.rechargeTime = 60;
+        try {
+            var player = new ControlledResinPlayer();
+            player.setProperty(PlayerProperty.PROP_PLAYER_RESIN, 100, false);
+            int due = Utils.getCurrentSeconds() - 90;
+            player.setNextResinRefresh(due);
+            player.reject = true;
+            player.getResinManager().rechargeResin();
+            assertEquals(100, player.getProperty(PlayerProperty.PROP_PLAYER_RESIN));
+            assertEquals(due, player.getNextResinRefresh());
+
+            player.reject = false;
+            player.getResinManager().rechargeResin();
+            assertEquals(102, player.getProperty(PlayerProperty.PROP_PLAYER_RESIN));
+            assertEquals(due + 120, player.getNextResinRefresh());
+        } finally {
+            options.resinUsage = oldEnabled;
+            options.cap = oldCap;
+            options.rechargeTime = oldInterval;
+        }
+    }
+
+    @Test
+    void partiallyAcceptedResinRechargeAdvancesOnlyGrantedIntervals() {
+        var options = GAME_OPTIONS.resinOptions;
+        boolean oldEnabled = options.resinUsage;
+        int oldCap = options.cap;
+        int oldInterval = options.rechargeTime;
+        options.resinUsage = true;
+        options.cap = 200;
+        options.rechargeTime = 60;
+        try {
+            var player = new ControlledResinPlayer();
+            player.setProperty(PlayerProperty.PROP_PLAYER_RESIN, 100, false);
+            int due = Utils.getCurrentSeconds() - 90;
+            player.setNextResinRefresh(due);
+            player.partial = true;
+            player.getResinManager().rechargeResin();
+            assertEquals(101, player.getProperty(PlayerProperty.PROP_PLAYER_RESIN));
+            assertEquals(due + 60, player.getNextResinRefresh());
+        } finally {
+            options.resinUsage = oldEnabled;
+            options.cap = oldCap;
+            options.rechargeTime = oldInterval;
+        }
+    }
+
+    @Test
     void lunchBoxSavesFoodSelectionsAndReportsThemOnLogin() throws Exception {
         var items = GameData.getItemDataMap();
         var foodDefinition =
@@ -196,6 +251,20 @@ class PersistentBenefitsTest {
         @Override
         public void sendPacket(BasePacket packet) {
             packets.add(packet);
+        }
+    }
+
+    private static class ControlledResinPlayer extends TestPlayer {
+        boolean reject;
+        boolean partial;
+
+        @Override
+        public boolean setProperty(PlayerProperty prop, int value) {
+            if (prop == PlayerProperty.PROP_PLAYER_RESIN) {
+                if (reject) return false;
+                if (partial) value = Math.min(value, getProperty(prop) + 1);
+            }
+            return super.setProperty(prop, value);
         }
     }
 

@@ -1,7 +1,5 @@
 package emu.grasscutter.game.dailytask;
 
-import org.junit.jupiter.api.Tag;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.google.gson.Gson;
@@ -25,8 +23,7 @@ import sun.misc.Unsafe;
 
 /** Stored-board initialization through real Player/GameSession sending, with no socket or DB. */
 @ExtendWith(ServerResourceFixture.class)
-// Pins 7.2 wire numbers; excluded from CI until ported to 7.3 (see CHANGELOG, v7.3.0-1).
-@Tag("pending73")
+// Pins the 7.3 wire numbers from PacketOpcodes; the board assertions also decode the payload.
 final class DailyTaskLoginSyncTest {
     private RecordingPlayer player;
     private RecordingManager manager;
@@ -78,7 +75,7 @@ final class DailyTaskLoginSyncTest {
     void sameDayLoginDeliversExistingBoardWithoutSaveRerollOrNewCompletion() throws Exception {
         var originalTasks = List.copyOf(manager.getDailyTasks());
         manager.onPlayerLogin();
-        assertEquals(List.of(26315, 27757), opcodes());
+        assertEquals(List.of(26810, 5059), opcodes());
         assertBoard(1);
         assertEquals(0, manager.saves);
         assertEquals(today(), manager.getLastGenerationDate());
@@ -94,7 +91,7 @@ final class DailyTaskLoginSyncTest {
         manager.onPlayerLogin();
         transport.writes.clear();
         manager.onPlayerLogin();
-        assertEquals(List.of(26315, 27757), opcodes());
+        assertEquals(List.of(26810, 5059), opcodes());
         assertBoard(1);
         assertEquals(0, manager.saves);
     }
@@ -108,7 +105,7 @@ final class DailyTaskLoginSyncTest {
         var restored = gson.fromJson(json, RecordingManager.class);
         attach(restored);
         manager.onPlayerLogin();
-        assertEquals(List.of(26315, 27757), opcodes());
+        assertEquals(List.of(26810, 5059), opcodes());
         assertBoard(city);
         assertEquals(city, manager.getCityId());
         assertEquals(0, manager.saves);
@@ -120,7 +117,7 @@ final class DailyTaskLoginSyncTest {
     void underRankPlayerIsNotAdvertisedABoardEvenWithInheritedTasks() {
         player.rank = 11;
         manager.onPlayerLogin();
-        assertEquals(List.of(26315), opcodes());
+        assertEquals(List.of(26810), opcodes());
         assertEquals(0, manager.saves);
         assertEquals(4, manager.getDailyTasks().size());
     }
@@ -129,7 +126,7 @@ final class DailyTaskLoginSyncTest {
     void emptyCurrentQuotaDoesNotAdvertiseAnInventedBoard() {
         manager.getDailyTasks().clear();
         manager.onPlayerLogin();
-        assertEquals(List.of(26315), opcodes());
+        assertEquals(List.of(26810), opcodes());
         assertEquals(0, manager.saves);
         assertTrue(manager.getDailyTasks().isEmpty());
     }
@@ -138,7 +135,7 @@ final class DailyTaskLoginSyncTest {
     void incompleteCurrentQuotaIsPreservedRatherThanRerolledOrAdvertisedAsFour() {
         manager.getDailyTasks().remove(3);
         manager.onPlayerLogin();
-        assertEquals(List.of(26315), opcodes());
+        assertEquals(List.of(26810), opcodes());
         assertEquals(3, manager.getDailyTasks().size());
         assertEquals(0, manager.saves);
     }
@@ -155,7 +152,7 @@ final class DailyTaskLoginSyncTest {
         }
         manager.onPlayerLogin();
         if (manager.getLastGenerationDate() == today()) return; // Resources allowed a fresh set.
-        assertEquals(List.of(26315), opcodes());
+        assertEquals(List.of(26810), opcodes());
         assertEquals(today() - 1, manager.getLastGenerationDate());
     }
 

@@ -74,9 +74,12 @@ def io_bench(root):
     finally:
         for p in owned: p.unlink(missing_ok=True)
         root.rmdir()
-def install_graphics():
+def install_graphics(wine=False):
     require_safe()
-    missing=[p for p in PACKAGES if run(["dpkg","-s",p],5).get("output","").find("Status: install ok installed")<0]
+    packages=("wine64","wine") if wine else PACKAGES
+    limit=128*MIB if wine else 64*MIB
+    max_packages=60 if wine else 30
+    missing=[p for p in packages if run(["dpkg","-s",p],5).get("output","").find("Status: install ok installed")<0]
     if not missing: return dict(status="SKIP",reason="already installed")
     if os.geteuid()!=0: return dict(status="SKIP",reason="not notebook root; no privilege escalation")
     env={**os.environ,"DEBIAN_FRONTEND":"noninteractive","LC_ALL":"C"}
@@ -88,9 +91,16 @@ def install_graphics():
             m=re.match(r"^'https?://[^']+'\s+\S+\s+(\d+)\s+",line)
             if not m: return dict(status="BLOCKED",reason="unparsed size",plan=plan)
             sizes.append(int(m.group(1)))
-    if plan["status"]!="PASS" or not sizes or len(sizes)>30 or sum(sizes)>64*MIB:
-        return dict(status="BLOCKED",reason="package plan missing or over 64MiB/30 packages",plan=plan)
-    return dict(status="ATTEMPTED",planned_download_bytes=sum(sizes),missing=missing,
+    if plan["status"]!="PASS" or not sizes or len(sizes)>max_packages or sum(sizes)>limit:
+        return dict(status="BLOCKED",reason="package plan missing or exceeds bound",plan=plan)
+    disk_plan=None
+    if wine:
+        match=re.search(r"After this operation, ([0-9,.]+) (B|kB|MB|GB) of additional disk space will be used",plan.get("output",""))
+        if match:
+            disk_plan=float(match.group(1).replace(",",""))*{"B":1,"kB":1000,"MB":1000000,"GB":1000000000}[match.group(2)]
+        if disk_plan is None or disk_plan>512*MIB or shutil.disk_usage(tempfile.gettempdir()).free<disk_plan+sum(sizes)+256*MIB:
+            return dict(status="BLOCKED",reason="wine disk plan uncertain or above 512MiB",plan=plan)
+    return dict(status="ATTEMPTED",planned_download_bytes=sum(sizes),planned_disk_bytes=disk_plan,missing=missing,
         result=run(cmd[:1]+["-o","Acquire::Retries=0","-o","Acquire::http::Timeout=15","-o","Acquire::https::Timeout=15"]+cmd[1:],120,env))
 def graphics():
     require_safe()
@@ -131,13 +141,14 @@ def graphics():
     return result
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("mode",choices=["preflight","local","graphics","install","drive"])
+    parser.add_argument("mode",choices=["preflight","local","graphics","install","install-wine","drive"])
     parser.add_argument("--drive-run"); args=parser.parse_args()
     if args.mode=="preflight": value=preflight()
     else:
         require_safe()
         if args.mode=="graphics":value=graphics()
         elif args.mode=="install":value=install_graphics()
+        elif args.mode=="install-wine":value=install_graphics(wine=True)
         elif args.mode=="local":
             with tempfile.TemporaryDirectory(prefix="qa-local-") as tmp: value=io_bench(pathlib.Path(tmp)/"io")
         else:

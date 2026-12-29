@@ -1,0 +1,48 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+
+Failures (4):
+  JUnit Jupiter:ConfigRouteSwitchPublicationTest:switchFromDormantConfigDoesNotStartOrCreditAnything()
+    MethodSource [className = 'emu.grasscutter.game.entity.ConfigRouteSwitchPublicationTest', methodName = 'switchFromDormantConfigDoesNotStartOrCreditAnything', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <100000> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.entity.ConfigRouteSwitchPublicationTest.switchFromDormantConfigDoesNotStartOrCreditAnything(ConfigRouteSwitchPublicationTest.java:90)
+  JUnit Jupiter:ConfigRouteSwitchPublicationTest:missingGadgetMetadataRejectsConversionWithoutPartialMutation()
+    MethodSource [className = 'emu.grasscutter.game.entity.ConfigRouteSwitchPublicationTest', methodName = 'missingGadgetMetadataRejectsConversionWithoutPartialMutation', methodParameterTypes = '']
+    => java.lang.NullPointerException: Cannot read field "rot" because "gadget" is null
+       emu.grasscutter.game.entity.gadget.platform.BaseRoute.<init>(BaseRoute.java:23)
+       emu.grasscutter.game.entity.gadget.platform.ConfigRoute.<init>(ConfigRoute.java:16)
+       emu.grasscutter.scripts.ScriptLib.SetPlatformRouteId(ScriptLib.java:1991)
+       emu.grasscutter.game.entity.ConfigRouteSwitchPublicationTest.missingGadgetMetadataRejectsConversionWithoutPartialMutation(ConfigRouteSwitchPublicationTest.java:82)
+  JUnit Jupiter:ConfigRouteSwitchPublicationTest:pointArrayToSameAuthoredConfigIdStillPublishesTheChangeAndKeepsPosition()
+    MethodSource [className = 'emu.grasscutter.game.entity.ConfigRouteSwitchPublicationTest', methodName = 'pointArrayToSameAuthoredConfigIdStillPublishesTheChangeAndKeepsPosition', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: route change must actually be published ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:266)
+02:45:35 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+       emu.grasscutter.game.entity.ConfigRouteSwitchPublicationTest.lastChange(ConfigRouteSwitchPublicationTest.java:21)
+       emu.grasscutter.game.entity.ConfigRouteSwitchPublicationTest.pointArrayToSameAuthoredConfigIdStillPublishesTheChangeAndKeepsPosition(ConfigRouteSwitchPublicationTest.java:70)
+02:45:35 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+02:45:35 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+02:45:35 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+02:45:35 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+  JUnit Jupiter:ConfigRouteSwitchPublicationTest:activeConfigSwitchPublishesAPausedNewRouteAndRetiresOldCallbacks()
+    MethodSource [className = 'emu.grasscutter.game.entity.ConfigRouteSwitchPublicationTest', methodName = 'activeConfigSwitchPublishesAPausedNewRouteAndRetiresOldCallbacks', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: new dormant path must not advertise active old movement ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:266)
+       emu.grasscutter.game.entity.ConfigRouteSwitchPublicationTest.activeConfigSwitchPublishesAPausedNewRouteAndRetiresOldCallbacks(ConfigRouteSwitchPublicationTest.java:35)
+
+Test run finished after 1434 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         5 tests found           ]
+[         0 tests skipped         ]
+[         5 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         4 tests failed          ]
+

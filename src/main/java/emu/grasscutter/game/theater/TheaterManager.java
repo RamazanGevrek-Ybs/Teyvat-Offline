@@ -256,11 +256,8 @@ public final class TheaterManager extends BasePlayerManager {
 
     /** Tells the client about the run, or that there is none. */
     public void onLogin() {
-        // Toy Medals were mistaken for the phlogiston limit, so older accounts hold 10000 of them.
-        if (!this.player.getTheaterRecord().isMedalsReset()) {
-            this.player.getTheaterRecord().setMedalsReset(true);
-            this.player.setToyMedals(0);
-        }
+        // Preserve persisted balances on ordinary login. The historical 10053 error may be
+        // reviewed separately on a verified backup, never silently migrated on the live account.
         var run = this.run();
         if (run != null) {
             if (run.isArcana() && !run.isSettling()) run.endArcana();

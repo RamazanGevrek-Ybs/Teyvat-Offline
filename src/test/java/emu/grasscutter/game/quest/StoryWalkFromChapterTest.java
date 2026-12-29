@@ -125,11 +125,13 @@ final class StoryWalkFromChapterTest {
         var server = TestPlayers.server();
         var questSystem = GameServer.class.getDeclaredField("questSystem");
         questSystem.setAccessible(true);
-        questSystem.set(server, new QuestSystem(server));
+        var walkQuestSystem = new QuestSystem(server);
+        questSystem.set(server, walkQuestSystem);
         var inventorySystem = GameServer.class.getDeclaredField("inventorySystem");
         inventorySystem.setAccessible(true);
         inventorySystem.set(server, new InventorySystem(server));
         var player = new StoryPlayer(server, UID);
+        var fixtureActions = StoryWalkFixtureTrialGrantHook.install(walkQuestSystem, player);
         var world = TestWorld.create(player);
         world.transferResult = true; // Teleports are recorded; there is no client to load scenes.
         // The test world is built without a server; give it the real scene registry so quests can
@@ -214,8 +216,9 @@ final class StoryWalkFromChapterTest {
         String endReason = "the walk ran out of rounds";
         for (int round = 0; round < MAX_ROUNDS; round++) {
             record(quests, journal, skipped, "done");
-            if (strictPolicy.shouldStop(journal, errors.size())) {
-                endReason = "strict target gate: " + strictPolicy.evaluate(journal, errors.size()).status();
+            if (strictPolicy.shouldStop(journal, errors.size(), fixtureActions.count())) {
+                endReason = "strict target gate: "
+                        + strictPolicy.evaluate(journal, errors.size(), fixtureActions.count()).status();
                 break;
             }
             var waiting = waitingSteps(quests);
@@ -373,11 +376,14 @@ final class StoryWalkFromChapterTest {
             if (finished.add(step.getSubQuestId())) finishedOrder.add(step.getSubQuestId());
         }
 
+        drain();
         record(quests, journal, skipped, "done");
+        var blockedFixtureActions = fixtureActions.evidence();
         for (var step : waitingSteps(quests)) stuck.put(step.getSubQuestId(), describe(step));
-        var strictResult = strictPolicy.evaluate(journal, errors.size());
+        var strictResult = strictPolicy.evaluate(journal, errors.size(), blockedFixtureActions.size());
         writeJournal(
-                quests, journal, stuck, unfinishable, startedFrom, player.getLevel(), strictResult, endReason);
+                quests, journal, stuck, unfinishable, startedFrom, player.getLevel(),
+                strictResult, endReason, blockedFixtureActions);
 
         var report = new StringBuilder();
         report.append("Walk started from ").append(startedFrom).append('\n');
@@ -418,6 +424,8 @@ final class StoryWalkFromChapterTest {
         stuck.forEach(
                 (id, why) -> report.append("  ").append(id).append(' ').append(why).append('\n'));
         report.append("Walk ended: ").append(endReason).append('\n');
+        report.append("Blocked fixture actions: ").append(blockedFixtureActions.size()).append('\n');
+        blockedFixtureActions.forEach(action -> report.append("  ").append(action).append('\n'));
         report.append("Acceptance (simulated only): ").append(strictResult.asMap()).append('\n');
         report.append("Errors: ").append(errors.size()).append('\n');
         errors.forEach(e -> report.append("  ").append(e).append('\n'));
@@ -499,7 +507,8 @@ final class StoryWalkFromChapterTest {
             String startedFrom,
             int rank,
             StoryWalkStrictPolicy.Result strictResult,
-            String endReason)
+            String endReason,
+            List<Map<String, Object>> blockedFixtureActions)
             throws java.io.IOException {
         var steps = new ArrayList<Map<String, Object>>();
         journal.forEach((id, how) -> steps.add(Map.of("sub", id, "how", how)));
@@ -528,6 +537,7 @@ final class StoryWalkFromChapterTest {
         out.put("unfinishable", unfinishable);
         out.put("acceptance", strictResult.asMap());
         out.put("endReason", endReason);
+        out.put("blockedFixtureActions", blockedFixtureActions);
         var file = Path.of("build", "story-walk-from.json").toAbsolutePath();
         Files.writeString(file, emu.grasscutter.utils.JsonUtils.encode(out));
     }

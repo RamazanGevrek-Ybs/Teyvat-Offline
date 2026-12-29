@@ -103,19 +103,35 @@ public class GachaSystem extends BaseGameSystem {
     }
 
     public synchronized void load() {
+        // Explicit private absolute-date calendar, stored outside the bundled jar and pinned by SHA.
+        // A missing/changed file never silently reverts to upstream banners; preserve loaded state.
+        String calendarPin = System.getenv(PrivateBannerCalendar.ENV);
+        List<GachaBanner> privateBanners = null;
+        if (calendarPin != null) {
+            try {
+                var rotation = GAME_OPTIONS.bannerRotation;
+                privateBanners = PrivateBannerCalendar.load(
+                        FileUtils.getDataUserPath("Banners.private.json"), calendarPin,
+                        rotation != null && rotation.enabled);
+            } catch (Exception rejected) {
+                Grasscutter.getLogger().error("Private banner calendar rejected; keeping existing banner table.");
+                return;
+            }
+        }
         getGachaBanners().clear();
         int autoScheduleId = 1000;
         int autoSortId = 9000;
         try {
             var banners =
                     new ArrayList<>(
+                            privateBanners != null ? privateBanners :
                             DataLoader.loadBundledTableToList(
                                     bannerTable(GAME_OPTIONS.bannerRotation), GachaBanner.class));
             banners.removeIf(banner -> skippedInRotation(banner, GAME_OPTIONS.bannerRotation));
             banners.addAll(rotationChronicle(GAME_OPTIONS.bannerRotation));
             if (!banners.isEmpty()) {
                 for (var banner : banners) {
-                    banner.onLoad();
+                    if (privateBanners == null) banner.onLoad();
                     if (banner.isDeprecated()) {
                         Grasscutter.getLogger()
                                 .error(
@@ -160,6 +176,28 @@ public class GachaSystem extends BaseGameSystem {
         for (var banner : this.gachaBanners.values()) {
             banner.ensureFallback4Pools();
         }
+    }
+
+    /** Fail before opening game sockets when the active event pools cannot be drawn. */
+    public synchronized void requireActiveNaturalBannerPools(long now) {
+        boolean character = false, weapon = false;
+        for (var b : getGachaBanners().values()) {
+            if (!PrivateBannerCalendar.isEvent(b) || !b.isActiveAt(now)) continue;
+            b.ensureFallback4Pools();
+            for (int size : new int[]{1, 10}) {
+                var cost = b.getCost(size);
+                if (cost.getCount() <= 0 || !PrivateBannerCalendar.validRewardPools(
+                        id -> GameData.getItemDataMap().get(id) != null, cost.getId(), 0,
+                        b.getFallbackItems3(), b.getRateUpItems4(), b.getRateUpItems5(),
+                        b.getFallbackItems4Pool1(), b.getFallbackItems4Pool2(),
+                        b.getFallbackItems5Pool1(), b.getFallbackItems5Pool2()))
+                    throw new IllegalStateException("Natural active banner reward pool unavailable");
+            }
+            if (b.getBannerType() == GachaBanner.BannerType.WEAPON) weapon = true;
+            else character = true;
+        }
+        if (!character || !weapon)
+            throw new IllegalStateException("Natural active character or weapon banner unavailable");
     }
 
     private synchronized int[] removeC6FromPool(int[] itemPool, Player player) {
@@ -383,6 +421,13 @@ public class GachaSystem extends BaseGameSystem {
             return;
         }
 
+        // The private calendar is fixed, so a plugin must not substitute a banner or pull count.
+        boolean privateCalendar = System.getenv(PrivateBannerCalendar.ENV) != null;
+        if (privateCalendar && (event.getBanner() != banner || event.getWishCount() != times
+                || banner.isRemoveC6FromPool())) {
+            player.sendPacket(new PacketDoGachaRsp(Retcode.RET_GACHA_INAVAILABLE));
+            return;
+        }
         // Set properties.
         banner = event.getBanner();
         times = event.getWishCount();
@@ -396,6 +441,21 @@ public class GachaSystem extends BaseGameSystem {
 
         // Spend currency
         ItemParamData cost = banner.getCost(times);
+        // Source tables may reference assets missing in a particular resource pack. In private
+        // mode validate the actual effective pools before spending currency or increasing pity.
+        BannerPools verifiedPools = null;
+        if (privateCalendar) {
+            verifiedPools = new BannerPools(banner, player);
+            if (cost.getCount() <= 0 || !PrivateBannerCalendar.validRewardPools(
+                    id -> GameData.getItemDataMap().get(id) != null, cost.getId(), wishItemId,
+                    banner.getFallbackItems3(), verifiedPools.rateUpItems4, verifiedPools.rateUpItems5,
+                    verifiedPools.fallbackItems4Pool1, verifiedPools.fallbackItems4Pool2,
+                    verifiedPools.fallbackItems5Pool1, verifiedPools.fallbackItems5Pool2)) {
+                Grasscutter.getLogger().warn("Private banner unavailable: reward or cost data missing; pull not debited.");
+                player.sendPacket(new PacketDoGachaRsp(Retcode.RET_GACHA_INAVAILABLE));
+                return;
+            }
+        }
         if (cost.getCount() > 0 && !inventory.payItem(cost)) {
             player.sendPacket(new PacketDoGachaRsp(Retcode.RET_GACHA_COST_ITEM_NOT_ENOUGH));
             return;
@@ -403,7 +463,7 @@ public class GachaSystem extends BaseGameSystem {
 
         // Add to character
         gachaInfo.addTotalPulls(times);
-        BannerPools pools = new BannerPools(banner, player);
+        BannerPools pools = verifiedPools != null ? verifiedPools : new BannerPools(banner, player);
         List<GachaItem> list = new ArrayList<>();
         int stardust = 0, starglitter = 0, masterlessStella = 0;
         boolean anyRadiance = false; // a lost 50/50 turned by Capturing Radiance in this response

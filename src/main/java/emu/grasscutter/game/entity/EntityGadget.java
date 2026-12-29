@@ -69,7 +69,35 @@ public class EntityGadget extends EntityBaseGadget {
     @Getter(onMethod_ = @Override, lazy = true)
     private final Int2FloatMap fightProperties = new Int2FloatOpenHashMap();
 
-    @Getter @Setter private SceneGadget metaGadget;
+    @Getter private SceneGadget metaGadget;
+
+    /**
+     * This authored quest fence is an invincible Wood-burning controller. The existing v16
+     * roadblock support already restores configured HP for known destructible camp objects.
+     * Scope this experimental exception to the two witnessed fence configs, after group metadata
+     * is bound, and keep their ordinary non-Pyro immunity in damage().
+     */
+    public void setMetaGadget(SceneGadget metadata) {
+        this.metaGadget = metadata;
+        if (isAuthoredQuestBurnFence()
+                && getFightProperty(FightProperty.FIGHT_PROP_CUR_HP) == Float.POSITIVE_INFINITY) {
+            float max = getFightProperty(FightProperty.FIGHT_PROP_MAX_HP);
+            if (Float.isFinite(max) && max > 0f) {
+                setFightProperty(FightProperty.FIGHT_PROP_CUR_HP, max);
+            }
+        }
+    }
+
+    private boolean isAuthoredQuestBurnFence() {
+        return getGadgetId() == 70710408
+                && gadgetData != null
+                && "SceneObj_Area_Dq_Property_Ani_Prop_Fence_01".equals(gadgetData.getJsonName())
+                && getScene() != null && getScene().getId() == 3
+                && getGroupId() == 133209024
+                && (getConfigId() == 24007 || getConfigId() == 24031)
+                && metaGadget != null && metaGadget.gadget_id == getGadgetId()
+                && metaGadget.config_id == getConfigId();
+    }
     @Nullable @Getter ConfigEntityGadget configGadget;
     @Getter @Setter private BaseRoute routeConfig;
 
@@ -552,6 +580,15 @@ public class EntityGadget extends EntityBaseGadget {
             ElementType attackType,
             PropChangeReasonOuterClass.PropChangeReason propChangeReason,
             ChangHpReasonOuterClass.ChangHpReason changeHpReason) {
+        // Only actual positive finite Pyro combat damage enters the normal HP/death pipeline for
+        // this specific authored roadblock. No durability notification grants a death; all
+        // configured locks and modifier invincibility remain enforced by GameEntity.damage.
+        if (isAuthoredQuestBurnFence()) {
+            if (attackType != ElementType.Fire || !Float.isFinite(amount) || amount <= 0f
+                    || isDead()) return;
+            super.damage(amount, killerId, attackType, propChangeReason, changeHpReason);
+            return;
+        }
         // Sealed bramble/frozen/rock chests clear via EnvironmentalSealHelper; never kill them.
         try {
             boolean isChest =

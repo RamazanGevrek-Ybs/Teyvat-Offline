@@ -6,15 +6,16 @@ import emu.grasscutter.data.excels.quest.QuestData;
 import emu.grasscutter.game.props.ClimateType;
 import emu.grasscutter.game.quest.GameQuest;
 import emu.grasscutter.game.quest.QuestValueExec;
+import emu.grasscutter.game.quest.QuestWeatherAreaSupport;
 import emu.grasscutter.game.quest.enums.QuestExec;
 import emu.grasscutter.game.quest.handlers.QuestExecHandler;
 
 /**
- * Controls WeatherExcel gadget activation for quest-driven weather.
+ * Controls WeatherExcel area or gadget activation for quest-driven weather.
  *
  * <p>The first quest parameter is a WeatherExcel area ID (not a scene ID). The second is the
- * activation flag. SceneAreaWeatherNotify carries the matching WeatherExcel gadget ID to the 7.1
- * client.
+ * activation flag. SceneAreaWeatherNotify carries the area/climate and, when present, the
+ * matching WeatherExcel gadget ID.
  */
 @QuestValueExec(QuestExec.QUEST_EXEC_SET_WEATHER_GADGET)
 public final class ExecSetWeatherGadget extends QuestExecHandler {
@@ -58,7 +59,7 @@ public final class ExecSetWeatherGadget extends QuestExecHandler {
         if (activation != 0 && activation != 1) return false;
 
         var data = GameData.getWeatherDataMap().get(areaId);
-        if (data == null || data.getGadgetID() <= 0) {
+        if (!QuestWeatherAreaSupport.hasDefinition(data)) {
             Grasscutter.getLogger()
                     .warn(
                             "[quest-weather] unknown weather area/gadget {} in sub={}",

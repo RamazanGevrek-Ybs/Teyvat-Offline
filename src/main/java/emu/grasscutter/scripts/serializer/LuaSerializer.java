@@ -3,6 +3,7 @@ package emu.grasscutter.scripts.serializer;
 import com.esotericsoftware.reflectasm.*;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.scripts.ScriptUtils;
+import emu.grasscutter.scripts.data.SceneGadget;
 import java.lang.reflect.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -136,6 +137,12 @@ public class LuaSerializer implements Serializer {
         T object = null;
 
         if (type == List.class) {
+            // Only this authored option list needs strict integer-array semantics. Preserve the
+            // historically permissive generic serializer for all other scene metadata.
+            if (field != null && field.getDeclaringClass() == SceneGadget.WorktopConfig.class
+                    && field.getName().equals("init_options")) {
+                return (T) strictWorktopOptions(table);
+            }
             try {
                 Class<?> listType = getListType(type, field);
                 return (T) serializeList(listType, table);
@@ -198,6 +205,26 @@ public class LuaSerializer implements Serializer {
         }
 
         return object;
+    }
+
+    private static List<Integer> strictWorktopOptions(LuaTable table) {
+        if (table == null) return List.of();
+        var keys = table.keys();
+        for (LuaValue key : keys) {
+            if (key.type() != LuaValue.TNUMBER || !key.isint()
+                    || key.toint() < 1 || key.toint() > keys.length) return List.of();
+        }
+        var result = new ArrayList<Integer>(keys.length);
+        for (int i = 1; i <= keys.length; i++) {
+            var value = table.get(i);
+            if (value.type() != LuaValue.TNUMBER || !value.isint()) return List.of();
+            int option = value.toint();
+            // Reject non-positive/out-of-range/non-integral values rather than coercing strings,
+            // truncating floats, or partially accepting a malformed option table.
+            if (option <= 0 || value.todouble() != option) return List.of();
+            result.add(option);
+        }
+        return List.copyOf(result);
     }
 
     public <T> Map<String, FieldMeta> cacheType(Class<T> type) {

@@ -125,8 +125,18 @@ def graphics():
         if r["status"]=="PASS" and x and shutil.which("vkcube"):
             result["vulkan_demo"]=run(head+["vkcube","--c","20"],20,vk)
     else: result["vulkan"]=dict(status="SKIP",reason="lavapipe ICD/vulkaninfo absent")
+    wine=shutil.which("wine")
+    wineserver=shutil.which("wineserver")
+    if wine and wineserver and x:
+        with tempfile.TemporaryDirectory(prefix="qa-wine-builtin-") as tmp:
+            wenv={**env,"WINEPREFIX":str(pathlib.Path(tmp)/"prefix"),"WINEDEBUG":"-all","WINEDLLOVERRIDES":"mscoree,mshtml="}
+            try:
+                r=result["wine_builtin"]=run(head+[wine,"cmd","/c","echo","TEYVAT_WINE_OK"],45,wenv)
+                if r["status"]=="PASS" and not any(line.strip()=="TEYVAT_WINE_OK" for line in r.get("output","").splitlines()):r["status"]="FAIL"
+            finally:run([wineserver,"-k"],10,wenv)
+    else:result["wine_builtin"]=dict(status="SKIP",reason="Wine/wineserver/Xvfb absent; builtin smoke not executed")
     cc=shutil.which("x86_64-w64-mingw32-gcc")
-    if cc and x and shutil.which("wine") and shutil.which("wineserver"):
+    if cc and x and wine and wineserver:
         with tempfile.TemporaryDirectory(prefix="qa-wine-") as tmp:
             p=pathlib.Path(tmp); src=p/"hello.c"; exe=p/"hello.exe"
             src.write_text('#include <stdio.h>\nint main(void){puts("TEYVAT_QA_SYNTHETIC_PE_OK");return 0;}\n')

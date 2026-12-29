@@ -68,6 +68,10 @@ public final class DungeonManager {
     private volatile int startSceneTime = -1;
     private boolean started;
     private final Map<Integer, Integer> loadedEntryTokens = new HashMap<>();
+    // prevScenePoint is a return anchor, inherited across some internal transfers. Track only
+    // the actual entry request for each participant and its current scene token.
+    private record EntryPoint(int token, int point) {}
+    private final Map<Integer, EntryPoint> entryPoints = new HashMap<>();
     private final Map<Integer, Integer> usedRevives = new java.util.concurrent.ConcurrentHashMap<>();
     @Setter @Getter private boolean towerDungeon = false;
 
@@ -414,7 +418,41 @@ public final class DungeonManager {
         for (var player : List.copyOf(scene.getPlayers())) onPlayerLoaded(player);
     }
 
+    /** Called by DungeonSystem after a successful transfer; zero means no authored entry point. */
+    synchronized void rememberEntryPoint(Player player, int point) {
+        if (player.getScene() != scene || scene.getDungeonManager() != this
+                || !scene.getPlayers().contains(player)) return;
+        entryPoints.put(player.getUid(), new EntryPoint(player.getEnterSceneToken(), Math.max(0, point)));
+    }
+
+    synchronized int knownEntryPoint(Player player) {
+        if (player.getScene() != scene || scene.getDungeonManager() != this) return 0;
+        var entry = entryPoints.get(player.getUid());
+        return entry != null && entry.token() == player.getEnterSceneToken() ? entry.point() : 0;
+    }
+
+    /** Only an acknowledged real entry can be replayed from the client's one-ID report. */
+    public boolean replayEnteredDungeon(Player player, int reportedDungeonId) {
+        int point;
+        synchronized (this) {
+            int token = player.getEnterSceneToken();
+            if (isEnded() || reportedDungeonId != dungeonData.getId()
+                    || player.getScene() != scene || scene.getDungeonManager() != this
+                    || player.getSceneLoadState() != SceneLoadState.LOADED
+                    || !scene.getPlayers().contains(player)
+                    || !Objects.equals(loadedEntryTokens.get(player.getUid()), token)
+                    || !Objects.equals(postEntryTokens.get(player.getUid()), token)
+                    || !player.hasAcknowledgedPostEntry(scene, token)) return false;
+            point = knownEntryPoint(player);
+            if (point <= 0) return false;
+        }
+        player.getQuestManager().queueEvent(
+                QuestContent.QUEST_CONTENT_ENTER_DUNGEON, dungeonData.getId(), point);
+        return true;
+    }
+
     public void onPlayerLoaded(Player player) {
+        int point;
         // The scene clock takes the scene monitor. Read it before taking the run monitor.
         int sceneTime = scene.getSceneTimeSeconds();
         synchronized (this) {
@@ -432,10 +470,11 @@ public final class DungeonManager {
                 startSceneTime = sceneTime;
                 started = true;
             }
+            point = knownEntryPoint(player);
         }
 
         player.getQuestManager()
-                .queueEvent(QuestContent.QUEST_CONTENT_ENTER_DUNGEON, dungeonData.getId());
+                .queueEvent(QuestContent.QUEST_CONTENT_ENTER_DUNGEON, dungeonData.getId(), point);
         applyTrialTeam(player);
     }
 

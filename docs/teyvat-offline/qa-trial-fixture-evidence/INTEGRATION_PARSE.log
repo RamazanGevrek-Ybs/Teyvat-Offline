@@ -1,0 +1,8 @@
+PARSED: StoryWalkFixtureActions.java
+PARSED: StoryWalkFixtureTrialGrantHook.java
+PARSED: StoryWalkFixtureTrialGrantHookTest.java
+PARSED: StoryWalkStrictPolicy.java
+PARSED: StoryWalkStrictPolicyChecks.java
+PARSED: StoryWalkFromChapterTest.java
+PARSED: StoryWalkTest.java
+PASS: parse-only all seven sources and Story Walk hook/report/gate order checks; no server dependencies resolved

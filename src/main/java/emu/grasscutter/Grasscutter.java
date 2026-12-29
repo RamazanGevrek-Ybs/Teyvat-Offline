@@ -281,34 +281,49 @@ public final class Grasscutter {
 
     /** Server shutdown event. */
     private static void onShutdown() {
-        // Disable all plugins.
-        if (pluginManager != null) Utils.runAll("Plugin shutdown", pluginManager::disablePlugins);
-        // Shutdown the game server.
-        if (gameServer != null) Utils.runAll("Game server shutdown", gameServer::onServerShutdown);
+        boolean natural = emu.grasscutter.config.NaturalProfilePolicy.enabled();
+        var check = new emu.grasscutter.database.SaveShutdownTracker();
+        if (pluginManager != null) check.run("Plugin shutdown", pluginManager::disablePlugins);
+        if (gameServer != null) {
+            check.run("Game server shutdown", () -> {
+                if (!gameServer.onServerShutdownChecked()) check.fail();
+            });
+        } else if (natural) check.fail();
 
-        // Held until the database writers have drained, so its waits are not cut short.
         boolean interrupted = Thread.interrupted();
+        if (interrupted) check.fail();
         try {
-            // Wait for Grasscutter's thread pool to finish.
             var executor = Grasscutter.getThreadPool();
             executor.shutdown();
             if (!executor.awaitTermination(5, TimeUnit.SECONDS)) {
+                check.fail();
                 executor.shutdownNow();
             }
         } catch (InterruptedException ignored) {
-            // Still drain accepted database writes before restoring the shutdown hook's interrupt.
             interrupted = true;
+            check.fail();
         }
-
-        // Stop admission first, then drain every database writer against one shared deadline.
-        var databaseShutdown = DatabaseHelper.shutdownWriters(Duration.ofSeconds(5));
-        if (!databaseShutdown.completed()) {
-            logger.error(
-                    "Database shutdown incomplete: {} active at timeout, {} accepted tasks never started, interrupted={}; pools={}",
-                    databaseShutdown.activeAtTimeoutTaskCount(),
-                    databaseShutdown.notStartedTaskCount(),
-                    databaseShutdown.interrupted(),
-                    databaseShutdown.pools());
+        try {
+            var databaseShutdown = DatabaseHelper.shutdownWriters(Duration.ofSeconds(5));
+            if (!databaseShutdown.completed() || databaseShutdown.interrupted()
+                    || databaseShutdown.activeAtTimeoutTaskCount() != 0 || databaseShutdown.notStartedTaskCount() != 0) {
+                check.fail();
+                logger.error(
+                        "Database shutdown incomplete: {} active at timeout, {} accepted tasks never started, interrupted={}; pools={}",
+                        databaseShutdown.activeAtTimeoutTaskCount(),
+                        databaseShutdown.notStartedTaskCount(),
+                        databaseShutdown.interrupted(),
+                        databaseShutdown.pools());
+            }
+        } catch (Throwable failure) {
+            check.fail();
+            logger.error("Database shutdown incomplete", failure);
+        }
+        // Launcher also requires owned process exit and scans the scoped log for swallowed failures.
+        // This marker never promises that an async database write was durable.
+        if (natural) {
+            if (check.completed()) logger.info("Permanent save shutdown drain completed");
+            else logger.error("Permanent save shutdown drain incomplete");
         }
         if (interrupted) Thread.currentThread().interrupt();
     }

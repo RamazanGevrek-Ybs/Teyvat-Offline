@@ -39,3 +39,17 @@ java -Xmx1g -jar "$JUNIT" execute --class-path "classes:$JAR" \
   --select-class emu.grasscutter.game.quest.NativeFailurePlotRollbackContractTest
 ```
 Raw result summary: 7 tests found/started/successful, 0 skipped/aborted/failed; exit0. Test invokes actual JAR classes without recompiling production.
+
+## 37303 follow-up — original group-clear predicate (TR / EN)
+
+Pristine v16, same verified official JAR; actual JUnit5/5 passed, 0 fail/skip, 3.341s, exit0. Test `Native37303GroupClearPredicateContractTest.java`, resource-free and test-only. Exact observed 37303 authored CLEAR_GROUP_MONSTER group133001305, but synthetic config IDs11/12. Actual Scene and SceneScriptManager objects allocated without constructors only for their entity/group map methods, real EntityMonster objects allocated with minimal synthetic group/config/dead values. No actual scene loader, spawn, HP/combat, death event, Lua wave or quest completion is claimed.
+
+- Missing instance rejects even matching group event.
+- Live authored monsters and partial group keep the condition false; after controlled post-removal/dead flags it becomes true.
+- Wrong group event rejects even when group is clear; similarly same config in another group is ignored.
+- Actual QuestSystem progress only accepts matching event after no living authored entities and does not double-credit; finished target is no longer eligible.
+- Loaded group with authored configs but no spawned entity returns raw predicate true if a matching event is injected. This is a **known predicate evidence boundary**, not a newly reproduced user-facing bug; native event generation must prove actual activation/death. No injected event here is reported as gameplay success.
+
+Türkçe: Pristine v16 gerçek predicate 5/5. Gerçek kullanıcı oturumunda matching native clear event ve target finish mevcut; ayrıca önceki native fixture ayrı kanıt. Sentetik test yalnız actual predicate ve event source guard'ı doğruluyor; loaded-but-unspawned true olması nedeniyle boş sahne asla otomatik native başarı sayılmamalı. Doğrulanmış yeni upstream bug yok, üretim yaması yok. Full 37303 actual spawn/death/Lua/client fixture ayrı kapsam.
+
+Re-run with the previous compile command replacing the test class path/name by `Native37303GroupClearPredicateContractTest`; run JUnit with `--add-modules jdk.unsupported`. Compiler warns on test-only Unsafe, as expected. No production source recompiled or modified. Combined two test classes: 12/12 limited controls, not end-to-end story completion.

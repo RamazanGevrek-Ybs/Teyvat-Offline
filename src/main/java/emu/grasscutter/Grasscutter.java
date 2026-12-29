@@ -305,6 +305,10 @@ public final class Grasscutter {
         }
         try {
             var databaseShutdown = DatabaseHelper.shutdownWriters(Duration.ofSeconds(5));
+            if (natural && DatabaseHelper.failedAsyncWrites() > 0) {
+                check.fail();
+                logger.error("Database shutdown incomplete: admitted asynchronous write failures={}", DatabaseHelper.failedAsyncWrites());
+            }
             if (!databaseShutdown.completed() || databaseShutdown.interrupted()
                     || databaseShutdown.activeAtTimeoutTaskCount() != 0 || databaseShutdown.notStartedTaskCount() != 0) {
                 check.fail();

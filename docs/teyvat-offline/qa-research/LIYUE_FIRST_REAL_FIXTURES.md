@@ -1,0 +1,9 @@
+# Liyue focused real server tests / İlk gerçek sunucu fixture'ları
+29 Dec 2026 16:43 TRT. Stage5 combined candidate overlay pinned SHA2938e03825c882fdb700a6e45f704e2f56964a893d5b6c25eb5e545068b4ac4d. Fresh synthetic physical Mongo per test, no client/server listener, seeded target starts (not natural chain). Wrong entity rejected, actual Scene.killEntity and QuestManager barrier only, no fabricated target success.
+
+- 102109 actual authored begin suite2/group133107923 creates exact one living config923001. Actual death advances FINISHED and authored end action resets suite1 empty. JUnit 1/1, 13,680ms, exit0, dedicated 27038. Existing real special guard remains intact. 
+- 101103 explicit actual indexed group load simulates player entering grid. Authored initial suite1/group133001092 creates eight actual entities; first seven deaths leave active quest unfinished, eighth advances FINISHED. JUnit 1/1, 14,765ms, exit0, separate 27039. Real walking/visibility streaming is not tested; no source fix needed for server mechanic. 
+- Narrow one-off fixture tests use matching local configuration and explicit env GRASSCUTTER_GROUP_DEATH_PROBE=1 / TEYVAT_GROUP_FIXTURE_MONGO exact loopback; select corresponding class only. Do not use real game saves. 
+- 100314 native activation for nonempty suite still unproven, 102102 and 102205 pending actual targeted checks. Five original discovery forced states remain unchanged. No natural story percentage.
+
+**TR:** Birleşik adayla iki Liyue mekanizması gerçek server fixture geçti. Birinde başlangıç suite2'den tek düşman oluştu ve gerçek son ölümle suite1'e döndü; diğerinde sekiz gerçek düşman oluştu, ilk yedi ölüm görevi bitirmedi, sekizincisi bitirdi. Görev başlangıçları fixture olarak sağlandı, doğal hikâye ve gerçek istemci hareketi/savaş hasarı kanıtlanmadı.

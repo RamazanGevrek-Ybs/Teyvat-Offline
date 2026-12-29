@@ -11,7 +11,10 @@ import java.util.HashSet;
 public final class ExecDelAllSpecificPackItem extends QuestExecHandler {
     @Override
     public boolean execute(GameQuest quest, QuestData.QuestExecParam condition, String... params) {
-        if (params == null || params.length != 1 || params[0] == null) return false;
+        // Restored native actions carry an optional literal zero after the item list.
+        // Do not infer a meaning for any other flag or allow additional arguments.
+        if (params == null || params.length < 1 || params.length > 2 || params[0] == null
+                || (params.length == 2 && !"0".equals(params[1]))) return false;
 
         var itemIds = new HashSet<Integer>();
         try {

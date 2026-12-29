@@ -1,0 +1,419 @@
+{
+  "scope": "partial overlay actual Java21; not full Gradle, client, Mongo, or deployment",
+  "upstream_tag": "v7.3.0-16",
+  "upstream_commit": "277606a80aa9816413410ce2c2fc96864e98065c",
+  "stage_5e": "1ef8ac137c506858130299fb613da651efb38a69",
+  "merged_candidate_remote": "67e32929df2e310de0ea995cbbca635adcf17a8c",
+  "source_tree": "2a4077c66ede5b798b4d3774ae637a15e81bc2b8",
+  "upstream_jar": {
+    "size": 129448489,
+    "sha256": "63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5",
+    "asset_id": 963245475
+  },
+  "dependency_hashes": {
+    "lombok-1.18.48.jar": "85477a4655ebb2c074a9099cfb749be454449fee564d4282610df1b85f7c508b",
+    "junit-platform-console-standalone-6.1.3.jar": "e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec"
+  },
+  "production_source_count": 40,
+  "production_class_count": 107,
+  "test_source_count": 39,
+  "test_class_count": 89,
+  "production_compile_seconds": 25.682,
+  "test_compile_seconds": 16.085,
+  "test_wall_seconds": 16.6,
+  "test_engine_ms": 12122,
+  "production_sources": [
+    {
+      "path": "src/main/java/emu/grasscutter/config/ConfigContainer.java",
+      "sha256": "ed1236218edd107e2a6b1f892309d7fbd8df585b9c59a69849b5cb3100f5f721"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/ability/AbilityMaxHpRatioHelper.java",
+      "sha256": "b3022b20dfcc75d41c30755244eb34b62a38769a8f83be7bcb93052c06cfeb66"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/ability/PredicateEvaluator.java",
+      "sha256": "bbe2227ab748fd415e99265a20d2998f373063fa3f5080a0b8b8bd65573ee912"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/dailytask/DailyTask.java",
+      "sha256": "b51cfb2cb905ec392e01d3224ab49e94837b49fd9360e78a29b026f4276226d9"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/dailytask/DailyTaskManager.java",
+      "sha256": "aeab5d8ebc2a5a327ffefdaccc6beed7022ef150ef8c6b038aea19cba0f8059c"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/dungeons/DomainDungeonHelper.java",
+      "sha256": "64d3bb151f0cecd8103f94f5b0b330ee52d8005a0400f9aeed48773cfa21bd39"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/dungeons/DungeonManager.java",
+      "sha256": "0ce87d54fd586306d95710122579ab8bb41cd4ce9cccd3d297b1496bd7ea36f7"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/dungeons/DungeonSystem.java",
+      "sha256": "29ba4c7c605534af5d3722341e20d10319577c66a9550204cccf4b2bf0ead743"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/entity/EntityGadget.java",
+      "sha256": "088fcc23544d9eb87262d56852409ae448450f7dd78415e0debf60acd07d7ab5"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/entity/gadget/GadgetWorktop.java",
+      "sha256": "39ed2caf962142ab5c68c418b14a37ffa6cd01583ce88d17202f7be9339cb57a"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/gacha/GachaBanner.java",
+      "sha256": "419dcac3840e262bf92473d6bd2053e06a801651ab466162afee437c9e01c26e"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/gacha/GachaSystem.java",
+      "sha256": "a2be818fb39174049a8dd977d3e178564a86ce767004c112797032ea62f7ca48"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/inventory/Inventory.java",
+      "sha256": "734b71d3ca8cf959a113d58cf6857bc874685cb4e56156c2224dd8ae3f09d118"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/managers/ResinManager.java",
+      "sha256": "da452631e25a6e3cf7d517685dfcbe6c1838a285be69897ee7453c7466048232"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/managers/energy/EnergyManager.java",
+      "sha256": "8d3dd86d77604944f1bd5c2640d4075a0ff73b9dfe45fcac532dd8612c560ef2"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/player/Player.java",
+      "sha256": "60de3766914009ddd7ace384e4747810ba7d94c3046e667fad8cb56cdc68ea21"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/player/RespawnPositionHelper.java",
+      "sha256": "f5eb1beab6aff9d5b7f0c799cd1efceda27d6476b9d14c6bfc3242231a094752"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/player/TeamManager.java",
+      "sha256": "60b556d9f5df57cf3c212c8d0bedd4ba10c4b5905987965340606cf8cc1a42a9"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/GameMainQuest.java",
+      "sha256": "d204d18406c30e7f71b3a880b9fb47d220d0adcd00e0880341baa4836a3a3a57"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/QuestManager.java",
+      "sha256": "60e35be66ca64f1df347027cfe1c66d62695cf03dd3b3b770f3197eb55663513"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/QuestWeatherAreaSupport.java",
+      "sha256": "390b16644557fce80064fcd133bee1d01e21b8e022da7c10fd0342d405545e0f"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/QuestWeatherRestore.java",
+      "sha256": "1aba1050e96e3486b6401889a94b7759a6de43edce56447f3f8c5fb78577807e"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/RequiredStoryChapterSupport.java",
+      "sha256": "fd25b2f88ad138f8707407efcecb0dd9a96af9f5ef9461cc6321f9e37cc545ba"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/conditions/BaseConditionQuestVar.java",
+      "sha256": "d954ab14dffc3c635203f9992c62b380b7d0f4948a181699337c4b72dfed45e0"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/content/ContentEnterDungeon.java",
+      "sha256": "bf93b57837d0c338bfabf97b1364043d28dca089f503e5999ec2ce66c2173438"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/exec/ExecRefreshGroupMonster.java",
+      "sha256": "0d22af4c5b63043378a864367c2168b22db0917b7f94bbd2f00fd0699c18df39"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/exec/ExecRefreshGroupSuite.java",
+      "sha256": "c66f1bd7946b86fe6a18ede4dc549444787c5a9048ddeca3c7cae960c09f4f3d"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/exec/ExecRegisterDynamicGroupOnly.java",
+      "sha256": "0a8823833a8b1429cb1ec968c225ed2e971f8189ca07cfa3e492b8c0675bb2a3"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/quest/exec/ExecSetWeatherGadget.java",
+      "sha256": "9d56920ee5af73fda79a9c71012653fdbdc9533ac1070aa5ba9458bd187b84b4"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/theater/TheaterManager.java",
+      "sha256": "a214e285fdd3a8721a8511b2d73ad033c3e78d69bc5faaa240197d7dc79412e1"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/theater/TheaterMedalMigration.java",
+      "sha256": "9dfb68b5aa5d6fa1f2f242211320185a28332119c981f599c7d54509cb35f802"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/world/InvestigationCooldown.java",
+      "sha256": "5ff8ebfbb0dc76d75ae5d1b8b5976be7b80f7ca107d8199537a2a82e0a857c7f"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/world/InvestigationKillStore.java",
+      "sha256": "d96936ab47e7c985bb65fca0064e83b2339837f2922d792ad52bb87a3372e631"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/world/InvestigationSpawnHelper.java",
+      "sha256": "95b2df6fdf4271c609b9254cbe7dffc44fa409b7e5a339d6e2e467a727b6a25a"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/game/world/Scene.java",
+      "sha256": "12d1bb3e0672cecf253f340b4d6c0ed1ff706f3c0bffebf9b911b503440151cd"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/scripts/SceneScriptManager.java",
+      "sha256": "fafd9910813797576645d49336adbf0d74105c821ad02a67dd6e2e810d50c8bd"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/scripts/data/SceneGadget.java",
+      "sha256": "9b635f758c75009a644bb51483f9be4f37e57f6a52c64b2323ab89e7092acb27"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/scripts/serializer/LuaSerializer.java",
+      "sha256": "dcf50f7651b9b9c4b70167280ba75dd58353ab46f8cb0641487890eecb3eaded"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/server/packet/recv/HandlerAddQuestContentProgressReq.java",
+      "sha256": "97b5cd530a2974637c3ec8c47d63965d03361987232556eefa926b8c720c79c6"
+    },
+    {
+      "path": "src/main/java/emu/grasscutter/server/packet/send/PacketDailyTaskDataNotify.java",
+      "sha256": "40901f91ab7286ededaf01b4a6bdb2ef03b9a377c14629b89ce5151f3baba4d9"
+    }
+  ],
+  "test_sources": [
+    {
+      "path": "src/test/java/emu/grasscutter/game/ability/ColumbinaTeamGlobalValueTest.java",
+      "sha256": "a84be83aa92b1ef8ef0ac24f6af0c1718c54767da05163c157572d7867902e33"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/ability/MaxHpRatioPreservesHealthTest.java",
+      "sha256": "4f45a342bb2efb1841ac6d5852b85f2ec0736142595217bb1fb13b90dee8e487"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/ability/PhlogistonTransPointReplenishTest.java",
+      "sha256": "019b450549874a661b8b3e6d20fb9106c090978f8ab955f135f80b4a20720102"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/avatar/TrialTemplateTest.java",
+      "sha256": "da5988fa800f3ff945492494e6d7c307e2fea0f19eea3ea3ecabf33a26d2c90e"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/dailytask/DailyTaskEligibilityTest.java",
+      "sha256": "f56b83dc320496ce868557e9d5c068d7a3469ea04ce25a54dc3462d1c6944198"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/dailytask/DailyTaskLoginSyncTest.java",
+      "sha256": "3fc4bfbd585032f0871eb6f8765e0f1a0f3262e0c1bdffe50c66e923b65593ca"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/dungeons/DungeonPlayerReadyTest.java",
+      "sha256": "b6e7198ec4d6a471f3019119afcdce1a39bdc84bc762588856a9bacae52e35c0"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/dungeons/QuestDungeonChainEntryTest.java",
+      "sha256": "dcebf1f4424d9bca7296093a16df7a7b46e9edb16bc7113ee23b69a898cff277"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/entity/gadget/GadgetWorktopConcurrencyTest.java",
+      "sha256": "33bc9cb5290f298b6b5baf4ff72c2826bf4e3fcdf15151273fe9adabf4264933"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/entity/gadget/GadgetWorktopNativeOptionsTest.java",
+      "sha256": "d3b8dab34003455e08aa562fe83ebec97677353ba3ea6f9f365b8a0f0e2dabb5"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/managers/energy/EnergyRefillBurstlessTest.java",
+      "sha256": "05ef50342088bb59a60f19ee20df76fd05b061fcc91cb257ec80c84eed57cf3d"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/player/PersistentBenefitsTest.java",
+      "sha256": "e52209728b29c29884129050a6658f86c9506fc4e7c6c82e77a3f4336ea7b010"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/player/QuestRegionTriggerRecoveryTest.java",
+      "sha256": "6b681b84a9ce7521dc5c2db1f8e2f2fa34b3d8d9bc1f23b8b6b7aeaa76c755c2"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/player/RespawnPositionPlaytestRegressionTest.java",
+      "sha256": "6b93a6b570b954d866428ce21642bdf5e2591e2447d281bfd6f36372df908243"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestDungeonReturnTest.java",
+      "sha256": "29b553ba7d66a35a08634612f65e620160ad9c82b525f18acf4cb4e85ffed9fa"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestGlobalVarPersistenceTest.java",
+      "sha256": "7039ec05f695d9371a941137b5060c0e30cc862a9bc9fe4c49597f428cb36f87"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestInventoryAcceptTest.java",
+      "sha256": "1c76dea7943d05bb94e5dedd9428026f913a2b3ce5152c2300d56dd63c6f29ce"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestVariableFinishRecoveryTest.java",
+      "sha256": "4ad6e17c5098001a3462eed86f92f7997364516f79f13e041fec79c4950dd054"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestWeatherAreaOnlyTest.java",
+      "sha256": "dd4f558e14d4f7f596aa2d503a10e414de59eecbb213f7d6f230b95728921058"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/RequiredStoryChapterSupportTest.java",
+      "sha256": "262fbf1c1a5a697f797dbf8fb6b6cbe7868288a024b3d62561ab07015ae59f9a"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/conditions/SignedQuestVariableConditionTest.java",
+      "sha256": "08fbc86ff39a67716e3e2667cebf8d7eccfe61c0abd83b82b888619a91f11b7e"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/content/ClearGroupMonsterEventBoundaryTest.java",
+      "sha256": "4afbb88f1b6a499591c2c93315d323f6f2858e2717fc70d2314eff746aa9f659"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/content/ContentEnterDungeonTest.java",
+      "sha256": "1b8ff8da82aebde9d64643d0b4c3abc9f7e1758cb5f2fb61265a6f4536c810a2"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/exec/RegisterDynamicGroupZeroFlagContractTest.java",
+      "sha256": "31f974bb8fb14948c035fc82925442d9c1833beef2ffad22534c79b1800f714f"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/theater/TheaterEntityNamesTest.java",
+      "sha256": "c088e479affb14e4ca8bfbc34402c3d7a110b2b7f486eed8f4755377fcd8dc71"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/theater/TheaterEventsTest.java",
+      "sha256": "51e7335d8a066979106987a0d921fb25b3147585f3523c7b6e93c0963a6a3af2"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/theater/TheaterGuestsTest.java",
+      "sha256": "5ebc1fd351b20afa96268a22c7073abafdf339233b2b87f4b8970069dfdfce9e"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/theater/TheaterMedalMigrationTest.java",
+      "sha256": "35d97cff20061df86c102a1f10d02203dcf66890c1f9fa654944f9a5aa9e81db"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/theater/TheaterRecordTest.java",
+      "sha256": "299718507ce2526875a46a827322e5113f797662649e7091f02e67fe7f019d04"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/theater/TheaterReviewTest.java",
+      "sha256": "83b6fae89c1f15d5e348b75819ef7319ffdadee1c1acb5e41ea0c7e27b6117ae"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/theater/TheaterRunTest.java",
+      "sha256": "4f3dd0a06d7e2111c9fd24d4f2bb760d77a4a80aa36b086dd791562564b5c44b"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/theater/TheaterSeasonsTest.java",
+      "sha256": "3fc0fc7f38c337d3d90afed83e19fa6ced3d5804e4a33a45412893757a683105"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/theater/TheaterWavesTest.java",
+      "sha256": "8b706c8ba4bd67ef7383d82693012b961e172f26ccd2612af769437f1419b3e8"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/world/InvestigationCooldownTest.java",
+      "sha256": "0285195f2d03d8eaa0fef7c3b0c534a1dd5d6a1a5adf83a7aef112c850cb4a3d"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/world/InvestigationKillStoreTest.java",
+      "sha256": "d1c2f13dba19145fedfcadc8df57793cb793d6ebe02059aa370922abfb1552ee"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/scripts/RegionEventGroupIsolationTest.java",
+      "sha256": "e378d56c37e0c13f14f5e544a3122c61482454fae2f7891b64657e171a603fed"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/scripts/SceneScriptManagerSuiteAckContractTest.java",
+      "sha256": "882447e988e6d3977a97ba914d48eee8218ff413c1df41636be98baf511140b4"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/scripts/serializer/LuaSerializerBooleanFieldTest.java",
+      "sha256": "ac9c69d78bfa1421a85b7095a068430d461c780bcd9407163890a998f95122f5"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/server/game/TeamSwitchResponseProtocolTest.java",
+      "sha256": "e55a9bcd28781bdcafa6b3a152e5244d5db3cc7f8a36f6661dbc35533d843ae8"
+    }
+  ],
+  "test_results": {
+    "tests": 176,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tests_by_runtime_class": {
+    "emu.grasscutter.game.ability.ColumbinaTeamGlobalValueTest": 4,
+    "emu.grasscutter.game.ability.MaxHpRatioPreservesHealthTest": 3,
+    "emu.grasscutter.game.ability.PhlogistonTransPointReplenishTest": 2,
+    "emu.grasscutter.game.avatar.TrialTemplateTest": 2,
+    "emu.grasscutter.game.dailytask.DailyTaskEligibilityTest": 19,
+    "emu.grasscutter.game.dailytask.DailyTaskLoginSyncTest": 9,
+    "emu.grasscutter.game.dungeons.DungeonPlayerReadyTest": 6,
+    "emu.grasscutter.game.dungeons.QuestDungeonChainEntryTest": 4,
+    "emu.grasscutter.game.entity.gadget.GadgetWorktopConcurrencyTest": 6,
+    "emu.grasscutter.game.entity.gadget.GadgetWorktopNativeOptionsTest": 5,
+    "emu.grasscutter.game.managers.energy.EnergyRefillBurstlessTest": 4,
+    "emu.grasscutter.game.player.PersistentBenefitsTest": 7,
+    "emu.grasscutter.game.player.QuestRegionTriggerRecoveryTest": 3,
+    "emu.grasscutter.game.player.RespawnPositionPlaytestRegressionTest": 3,
+    "emu.grasscutter.game.quest.QuestDungeonReturnTest": 5,
+    "emu.grasscutter.game.quest.QuestGlobalVarPersistenceTest": 4,
+    "emu.grasscutter.game.quest.QuestInventoryAcceptTest": 3,
+    "emu.grasscutter.game.quest.QuestVariableFinishRecoveryTest": 4,
+    "emu.grasscutter.game.quest.QuestWeatherAreaOnlyTest": 4,
+    "emu.grasscutter.game.quest.RequiredStoryChapterSupportTest": 7,
+    "emu.grasscutter.game.quest.conditions.SignedQuestVariableConditionTest": 3,
+    "emu.grasscutter.game.quest.content.ClearGroupMonsterEventBoundaryTest": 1,
+    "emu.grasscutter.game.quest.content.ContentEnterDungeonTest": 5,
+    "emu.grasscutter.game.quest.exec.RegisterDynamicGroupZeroFlagContractTest": 4,
+    "emu.grasscutter.game.theater.TheaterEntityNamesTest": 1,
+    "emu.grasscutter.game.theater.TheaterEventsTest": 7,
+    "emu.grasscutter.game.theater.TheaterGuestsTest": 1,
+    "emu.grasscutter.game.theater.TheaterMedalMigrationTest": 5,
+    "emu.grasscutter.game.theater.TheaterRecordTest": 4,
+    "emu.grasscutter.game.theater.TheaterReviewTest": 1,
+    "emu.grasscutter.game.theater.TheaterRunTest": 9,
+    "emu.grasscutter.game.theater.TheaterSeasonsTest": 8,
+    "emu.grasscutter.game.theater.TheaterWavesTest": 4,
+    "emu.grasscutter.game.world.InvestigationCooldownTest": 2,
+    "emu.grasscutter.game.world.InvestigationKillStoreTest": 3,
+    "emu.grasscutter.scripts.RegionEventGroupIsolationTest": 3,
+    "emu.grasscutter.scripts.SceneScriptManagerSuiteAckContractTest": 4,
+    "emu.grasscutter.scripts.serializer.LuaSerializerBooleanFieldTest": 2,
+    "emu.grasscutter.server.game.TeamSwitchResponseProtocolTest": 5
+  },
+  "raw_log_sha256_not_published": {
+    "compile.log": "e7c8da69847ecd74e8b70f1b38a27ca4c2f407a1403649840f73f586a54d5a48",
+    "test-compile.log": "a9f6690112fe22e40598437e6408235b461e0a3b65b526101e51874eebd210e7",
+    "test-run.log": "320fd566a311fa576cc8cf2a114e5dc03260fcbf36fe82c43680bf12d4f5aae7"
+  },
+  "parent_verified_local_resource_files_only": [
+    {
+      "path": "Server/theater_fights.json",
+      "size": 82470,
+      "sha256": "2ef0916b4077ce8d3e84194b7e486e119cea59038d7556e1ccf06a217fd598bf"
+    },
+    {
+      "path": "Server/trial_avatar_builds.json",
+      "size": 12891,
+      "sha256": "cdaf50aec99f5d5afb2f890ba79c9f61171f58f766c3b092a209d751bd43441b"
+    },
+    {
+      "path": "Server/world_quest_starts.json",
+      "size": 59731,
+      "sha256": "fb673ef329079e3e75e14a568ab66bec96a69ff19d8ff7e70a137e0465842fde"
+    },
+    {
+      "path": "ExcelBinOutput/RoleCombatLevelExcelConfigData.json",
+      "size": 278351,
+      "sha256": "7d8fa9649f2c78f05f37a0eba36fc93a69480ee17d6555965945b1c06593fdce"
+    }
+  ]
+}

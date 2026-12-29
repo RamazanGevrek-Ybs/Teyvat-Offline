@@ -1,0 +1,28 @@
+Cloud Python 3.12.16
+Command: cd tools/qa && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_fixture_guard.py
+Cloud test fixture files were written in a separate scratch directory with identical content, no Mongo or game access.
+
+test_cli_denied_exit_and_no_output (test_fixture_guard.GuardTest.test_cli_denied_exit_and_no_output) ... ok
+test_cli_success_still_no_restore (test_fixture_guard.GuardTest.test_cli_success_still_no_restore) ... ok
+test_duplicate_json_key_denied (test_fixture_guard.GuardTest.test_duplicate_json_key_denied) ... ok
+test_extra_fields_denied (test_fixture_guard.GuardTest.test_extra_fields_denied) ... ok
+test_fifo_rejected_without_hang (test_fixture_guard.GuardTest.test_fifo_rejected_without_hang) ... ok
+test_grossly_oversized_payload_declaration (test_fixture_guard.GuardTest.test_grossly_oversized_payload_declaration) ... ok
+test_manifest_symlink_rejected (test_fixture_guard.GuardTest.test_manifest_symlink_rejected) ... ok
+test_nonloopback_host_rejected (test_fixture_guard.GuardTest.test_nonloopback_host_rejected) ... ok
+test_payload_same_size_tamper_denied (test_fixture_guard.GuardTest.test_payload_same_size_tamper_denied) ... ok
+test_payload_symlink_rejected (test_fixture_guard.GuardTest.test_payload_symlink_rejected) ... ok
+test_payload_wrong_size_denied (test_fixture_guard.GuardTest.test_payload_wrong_size_denied) ... ok
+test_production_destination_never_allowed (test_fixture_guard.GuardTest.test_production_destination_never_allowed) ... ok
+test_real_origin_rejected (test_fixture_guard.GuardTest.test_real_origin_rejected) ... ok
+test_relative_traversal_rejected (test_fixture_guard.GuardTest.test_relative_traversal_rejected) ... ok
+test_same_run_and_fixture_id_rejected (test_fixture_guard.GuardTest.test_same_run_and_fixture_id_rejected) ... ok
+test_shared_ports_rejected (test_fixture_guard.GuardTest.test_shared_ports_rejected) ... ok
+test_source_production_denied (test_fixture_guard.GuardTest.test_source_production_denied) ... ok
+test_valid_plan_is_not_restore (test_fixture_guard.GuardTest.test_valid_plan_is_not_restore) ... ok
+test_wrong_version_denied (test_fixture_guard.GuardTest.test_wrong_version_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.180s
+
+OK

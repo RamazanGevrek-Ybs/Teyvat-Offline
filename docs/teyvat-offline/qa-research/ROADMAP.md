@@ -7,19 +7,19 @@
 - Targeted 33/33 Java candidate tests passed; 5 prior targeted failures reproduced. Earlier stage-4: 2,224 Java green, 6 skipped, 74 Python green; not a proof of complete gameplay. 218 historical protocol-debt cases remain unverified, not necessarily gameplay defects.
 - Test restore 815 docs/0 failed into separate namespace; original Columbina archive preserved. No changes to the live instance in this research session.
 - Research-only oracle demo: 14/14 synthetic verdict cases matched expectation, **not** real game, protocol, or automated client coverage. See `oracle-demo.mjs` and `oracle-demo-result.json`.
-- Other research files cover Story Walk, headless, vision and cloud; review them before building new adapters.
+- Research completed and verified: see README.md, Story Walk/headless, vision and cloud files. Prototype branches are separate.
 
 ## Prioritized TODO / Öncelikli işler
 
 | ID | Priority | Work / İş | Current evidence and next gate / Durum |
 |---|---|---|---|
-| QA-00 | P0 | Research feasibility + prevent false success / fizibilite ve sahte PASS önleme | IN PROGRESS: complete research, integrate evidence; demo done. |
+| QA-00 | P0 | Research feasibility + prevent false success / fizibilite ve sahte PASS önleme | RESEARCH COMPLETE: bilingual findings and evidence index verified; 14/14 synthetic verdict demo; no gameplay automation yet. |
 | QA-01 | P0 | Safe fixture isolation, reproducible restore / güvenli test kaydı | existing restore verified by count; add clean synthetic fixture round-trip, data/index/semantic invariants, graceful-save barrier, no production connection. |
-| QA-02 | P0 | Observable loading/revival oracle / yükleme-ölüm izleği | two live cases proven; build event parser and verify fixtures, timeout, duplicate/out-of-order, distinct transition IDs and different client session. Never infer visible gameplay from server LOADED. |
+| QA-02 | P0 | Observable loading/revival oracle / yükleme-ölüm izleği | two live cases proven; standalone parser prototype underway on separate experiment branch; verify fixtures, timeout, duplicate/out-of-order, distinct transition IDs and different client session. Never infer visible gameplay from server LOADED. |
 | QA-03 | P0 | Story Walk accounting / gerçek ilerleme-simülasyon-atlama ayrımı | authorized source review; mark every mechanically driven, synthetic, skipped, unsupported, timed-out and verified step separately. No force-completion as PASS. |
 | QA-04 | P0 | Known loading/quest progression blockers / kritik ilerleme hataları | current baseline source only; reproduce before modifying; deferred actual combat/teleport tests grouped into one future live batch. |
 | QA-05 | P1 | Protocol integration harness / protokol test katmanı | use pinned known handlers/schema, no guessed opcodes, start in-process then loopback on synthetic DB only. Missing mappings blocked; real rendering not covered. |
-| QA-06 | P1 | Client telemetry + limited visual pilot / gözlem ve gerçek istemci | safe read-only telemetry, offline fake window first, no screenshot on studying desktop; separate permission for real client batch. |
+| QA-06 | P1 | Client telemetry + limited visual pilot / gözlem ve gerçek istemci | safe read-only telemetry, standalone synthetic visual-state prototype underway; offline fake window first, no screenshot on studying desktop; separate permission for real client batch. |
 | QA-07 | P1 | Quest regression library / görev ve dünya olayları | begin with single small mechanics fixtures: dialogue triggers, signed vars, inventory, interact, spawn/kill; actual client evidence separately. |
 | GAME-01 | P1 | Daily commissions and spawn | reproduce idempotency, reset and save behavior; no guessed resource contents. Test distinct day and restart. |
 | GAME-02 | P1 | Combat and Lunar reactions | pin data/version; equations and ledger tests where authorized; visual damage, timings and reactions need client validation. |

@@ -4,6 +4,7 @@ import emu.grasscutter.game.home.HomeWorld;
 import emu.grasscutter.game.player.Player.SceneLoadState;
 import emu.grasscutter.game.player.WidgetPetHelper;
 import emu.grasscutter.net.packet.*;
+import emu.grasscutter.utils.QaNativeSceneSequence;
 import emu.grasscutter.net.proto.SceneInitFinishReqOuterClass.SceneInitFinishReq;
 import emu.grasscutter.server.game.GameSession;
 import emu.grasscutter.server.packet.send.*;
@@ -20,7 +21,8 @@ public class HandlerSceneInitFinishReq extends PacketHandler {
         var player = session.getPlayer();
         // A delayed acknowledgement from the previous scene must not change the new scene.
         if (player == null || player.getScene() == null
-                || req.getEnterSceneToken() != player.getEnterSceneToken()) {
+                || (req.getEnterSceneToken() != player.getEnterSceneToken()
+                        && !QaNativeSceneSequence.admits(player, session, req.getEnterSceneToken(), QaNativeSceneSequence.Phase.INIT))) {
             // Numeric relation only, never the actual token or payload.
             int relation = req.getEnterSceneToken() == 0 ? 0 : 1;
             if (player != null && req.getEnterSceneToken() == player.getEnterSceneToken()) relation = 2;
@@ -98,5 +100,6 @@ public class HandlerSceneInitFinishReq extends PacketHandler {
         player.setSceneLoadState(SceneLoadState.INIT);
 
         player.getScene().playerSceneInitialized(player);
+        QaNativeSceneSequence.completed(player, session, req.getEnterSceneToken(), QaNativeSceneSequence.Phase.INIT);
     }
 }

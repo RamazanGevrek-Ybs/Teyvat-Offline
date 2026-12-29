@@ -95,7 +95,7 @@ class Monitor:
     def window(self,t):
         cutoff=t-dt.timedelta(seconds=60)
         return sorted((x for x in self.ring if cutoff<=parse_time(x["time"].encode())<=t),key=lambda x:x["time"])
-    def incident(self,reason,t=None,window_id=None):
+    def incident(self,reason,t=None,window_id=None,capture_game=False):
         if self.incidents>=MAX_INCIDENTS:return None
         self.incidents+=1
         t=t or now(); name="incident-"+t.strftime("%Y%m%dT%H%M%S")+"-"+uuid.uuid4().hex[:8]+".json"
@@ -104,8 +104,9 @@ class Monitor:
             scope="observation_not_confirmed_gameplay_defect",
             recent_events=window[-MAX_INCIDENT_EVENTS:],omitted_earlier_events=max(0,len(window)-MAX_INCIDENT_EVENTS),recent_start_candidates=[v for v in self.last.values() if v["kind"]=="quest_start"][-32:],
             note="recent starts are not an authoritative active-quest snapshot")
-        if window_id is not None and reason=="manual_marker":
-            result["screenshot"]=capture_window(self.out, name.removesuffix(".json")+".png",window_id)
+        if reason=="manual_marker" and (window_id is not None or capture_game):
+            selected=window_id if window_id is not None else active_game_window()
+            result["screenshot"]=capture_window(self.out, name.removesuffix(".json")+".png",selected) if selected else "skipped_unverified_game_window"
         safe_new(self.out/name,result);return name
     def check(self,t):
         if self.pending and not self.suspect_emitted and (t-parse_time(self.pending["time"].encode())).total_seconds()>=60:
@@ -132,7 +133,7 @@ def run(args):
                 next_sample=time.monotonic()+5
             try:
                 if marker.is_file() and not marker.is_symlink():
-                    marker.unlink();monitor.incident("manual_marker",t,args.window_id)
+                    marker.unlink();monitor.incident("manual_marker",t,args.window_id,getattr(args,"capture_game_window",False))
             except OSError:pass
             monitor.check(t)
             if args.once:break
@@ -143,6 +144,19 @@ def mark(path):
     try:
         fd=os.open(path/"marker",os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.close(fd)
     except FileExistsError:pass
+def active_game_window():
+    """Only a matching known game WM_CLASS, never a generic active window."""
+    try:
+        x=subprocess.run(["xprop","-root","_NET_ACTIVE_WINDOW"],capture_output=True,text=True,timeout=2,check=True)
+        m=re.search(r"0x[0-9a-fA-F]+",x.stdout)
+        if not m or int(m.group(),16)==0:return None
+        wid=int(m.group(),16)
+        info=subprocess.run(["xprop","-id",hex(wid),"WM_CLASS"],capture_output=True,text=True,timeout=2,check=True)
+        names=[v.casefold() for v in re.findall(r'"([^"]+)"',info.stdout)]
+        if any(v in ("genshinimpact.exe","genshin impact","yuanshen.exe") for v in names):return wid
+    except (OSError,subprocess.SubprocessError,ValueError):pass
+    return None
+
 def capture_window(out,name,window_id):
     """Manual mark only; never capture the desktop or another active window."""
     if not isinstance(window_id,int) or window_id<=0:return "unavailable"
@@ -212,7 +226,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest="cmd",required=True)
     q=sub.add_parser("run");q.add_argument("--quest-trace",type=pathlib.Path,required=True);q.add_argument("--event-trace",type=pathlib.Path,required=True)
     q.add_argument("--uid",type=int,required=True);q.add_argument("--session",required=True);q.add_argument("--out",type=pathlib.Path,required=True)
-    q.add_argument("--server-commit");q.add_argument("--overlay-sha256");q.add_argument("--window-id",type=lambda v:int(v,0),help="explicit local QA game window for manual-only screenshot");q.add_argument("--speed",choices=["1x","2x","3x","5x","10x"],default="1x");q.add_argument("--from-start",action="store_true");q.add_argument("--once",action="store_true")
+    q.add_argument("--server-commit");q.add_argument("--overlay-sha256");q.add_argument("--capture-game-window",action="store_true",help="manual marker only, verified known game WM_CLASS");q.add_argument("--window-id",type=lambda v:int(v,0),help="explicit local QA game window for manual-only screenshot");q.add_argument("--speed",choices=["1x","2x","3x","5x","10x"],default="1x");q.add_argument("--from-start",action="store_true");q.add_argument("--once",action="store_true")
     m=sub.add_parser("mark");m.add_argument("--out",type=pathlib.Path,required=True)
     h=sub.add_parser("hotkey");h.add_argument("--out",type=pathlib.Path,required=True);h.add_argument("--ctrl",action="store_true")
     a=p.parse_args()

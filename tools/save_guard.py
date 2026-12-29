@@ -196,7 +196,9 @@ def shutdown_scan(path):
     fd,s=file_fd(path);h=hashlib.sha256()
     markers=(b"database shutdown incomplete",b"not every player was logged out before shutdown",
              b"logic thread did not terminate",b"failed to save ",b"database writer is unavailable",
-             b"ordered database write capacity is full",b"database write admission is closed")
+             b"ordered database write capacity is full",b"database writers are shutting down",
+             b"database writers were forcibly stopped",b"database write maintenance barrier is active",
+             b"save failure",b"logout save failed.",b"world save failed.",b"logout failed.",b"game server shutdown failed.")
     with os.fdopen(fd,"rb") as f:
         require(0<s.st_size<=256*1024**2,"missing or oversized scoped shutdown log")
         while (line:=f.readline(1024*1024+1)):
@@ -280,7 +282,7 @@ def plan_restore(snapshot,root,restore_id,destination_port,forbidden_ports,sourc
     require(validate_runtime(mongo_runtime)==source["mongo_runtime"],"Mongo server/FCV/tools version mismatch")
     dest=valid_port(destination_port);require(dest!=source["port"] and all(dest!=valid_port(x) for x in forbidden_ports),"restore port aliases a protected process")
     dbpath=root/(restore_id+"-mongo-data");require(not dbpath.exists() and not dbpath.is_symlink(),"restore database path already exists")
-    folder=reserve(root,restore_id);dbpath.mkdir(mode=0o700,exist_ok=False);fsync_dir(root);mapping={db:f"teyvat_restore_{restore_id}_{i}" for i,db in enumerate(sorted(m["archives"]))}
+    folder=reserve(root,restore_id);dbpath.mkdir(mode=0o700,exist_ok=False);fsync_dir(root);mapping={db:f"teyvat_qa_natural_{restore_id}_{i}" for i,db in enumerate(sorted(m["archives"]))}
     require(not (set(mapping.values())&set(mapping)) and len(set(mapping.values()))==len(mapping),"restore namespace collision")
     rows={};commands=[]
     for db,row in m["archives"].items():
@@ -290,14 +292,14 @@ def plan_restore(snapshot,root,restore_id,destination_port,forbidden_ports,sourc
         commands.append(["mongorestore","--host","127.0.0.1","--port",str(dest),"--gzip",f"--archive={folder/name}",f"--nsInclude={db}.*",f"--nsFrom={db}.*",f"--nsTo={mapping[db]}.*","--stopOnError"])
     require(verify_snapshot(snapshot)["manifest_sha256"]==verified["manifest_sha256"],"source changed during restore preparation")
     plan={"schema":"teyvat-save-restore-plan/v1","restore_id":restore_id,"profile":m["profile"],"snapshot_id":m["snapshot_id"],"snapshot_manifest_sha256":verified["manifest_sha256"],"source_port":source["port"],"destination_port":dest,
-          "destination_roles":{role:mapping[db] for role,db in source["databases"].items()},"mapping":mapping,"archives":rows,"dbpath":str(dbpath),"argv_review_only":commands,"pins":source_pins,"mongo_runtime":mongo_runtime,"status":"BYTE_COPY_VERIFIED_MONGO_NOT_RUN"}
+          "destination_roles":{role:mapping[db] for role,db in source["databases"].items()},"mapping":mapping,"archives":rows,"dbpath":str(dbpath),"argv_review_only":commands,"pins":source_pins,"mongo_runtime":mongo_runtime,"natural_qa_environment_review_only":{"TEYVAT_NATURAL_QA":"1"},"status":"BYTE_COPY_VERIFIED_MONGO_NOT_RUN"}
     publish(folder,"plan.json",plan);return verify_plan(folder,snapshot)
 def verify_plan(folder,snapshot):
     folder,p,sha=validate_ready(folder,"plan.json");v=verify_snapshot(snapshot);m=v["manifest"]
-    require(set(p)=={"schema","restore_id","profile","snapshot_id","snapshot_manifest_sha256","source_port","destination_port","destination_roles","mapping","archives","dbpath","argv_review_only","pins","mongo_runtime","status"} and p["status"]=="BYTE_COPY_VERIFIED_MONGO_NOT_RUN","invalid restore plan schema")
+    require(set(p)=={"schema","restore_id","profile","snapshot_id","snapshot_manifest_sha256","source_port","destination_port","destination_roles","mapping","archives","dbpath","argv_review_only","pins","mongo_runtime","natural_qa_environment_review_only","status"} and p["status"]=="BYTE_COPY_VERIFIED_MONGO_NOT_RUN" and p["natural_qa_environment_review_only"]=={"TEYVAT_NATURAL_QA":"1"},"invalid restore plan schema")
     require(p["schema"]=="teyvat-save-restore-plan/v1" and p["restore_id"]==folder.name and RID.fullmatch(folder.name) and p["snapshot_manifest_sha256"]==v["manifest_sha256"] and p["snapshot_id"]==m["snapshot_id"] and p["profile"]==m["profile"] and p["pins"]==m["pins"] and p["mongo_runtime"]==m["source"]["mongo_runtime"],"restore plan provenance mismatch")
     require(p["source_port"]==m["source"]["port"] and valid_port(p["destination_port"])!=p["source_port"],"restore port alias")
-    mapping={db:f"teyvat_restore_{p['restore_id']}_{i}" for i,db in enumerate(sorted(m["archives"]))}
+    mapping={db:f"teyvat_qa_natural_{p['restore_id']}_{i}" for i,db in enumerate(sorted(m["archives"]))}
     require(p["mapping"]==mapping and p["destination_roles"]=={r:mapping[d] for r,d in m["source"]["databases"].items()} and not set(mapping)&set(mapping.values()),"restore namespace alias")
     require(p["dbpath"]==str(folder.parent/(folder.name+"-mongo-data")),"restore dbpath mismatch")
     dbpath=abs_path(p["dbpath"]);require(dbpath.is_dir() and dbpath.stat().st_mode&0o077==0,"isolated restore database directory missing or not private")

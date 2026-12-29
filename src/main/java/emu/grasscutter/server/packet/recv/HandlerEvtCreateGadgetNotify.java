@@ -1,5 +1,6 @@
 package emu.grasscutter.server.packet.recv;
 
+import emu.grasscutter.utils.QaRockSeedTrace;
 import emu.grasscutter.game.ability.EscoffierSkillCookHelper;
 import emu.grasscutter.game.ability.IneffaRelayHelper;
 import emu.grasscutter.game.ability.VentiSkillObjHelper;
@@ -40,5 +41,6 @@ public class HandlerEvtCreateGadgetNotify extends PacketHandler {
         // Escoffier's cooking pot: register the entity and clear the server-side shell.
         EscoffierSkillCookHelper.onCookGadgetCreated(
                 session.getPlayer(), gadget.getId(), gadget.getGadgetId());
+        QaRockSeedTrace.observe(session.getPlayer(),40,gadget,null,notify.getEntityId(),notify.getConfigId(),notify.getOwnerEntityId(),notify.getTargetEntityId(),0);
     }
 }

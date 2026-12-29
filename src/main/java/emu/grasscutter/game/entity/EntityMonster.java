@@ -460,6 +460,7 @@ public class EntityMonster extends GameEntity {
                 e.printStackTrace();
             }
         }
+        emu.grasscutter.game.guild.NaturalGuildMissions.enemyDefeated(this, killerId);
         // Commission progress lives with the world host, once per monster.
         var host = scene.getWorld().getHost();
         if (!commissionDeathReported && host != null && host.getDailyTaskManager() != null) {

@@ -136,6 +136,9 @@ public class CombineManger extends BaseGameSystem {
                         combineData.getResultItemId(),
                         resultCount);
 
+        if (material.stream().anyMatch(cost -> cost.getCount() > 0)) {
+            emu.grasscutter.game.guild.NaturalGuildMissions.crafted(player, cid);
+        }
         CombineResult result = new CombineResult();
         result.setMaterial(scaleItems(material, count));
         result.setResult(List.of(new ItemParamData(combineData.getResultItemId(), resultCount)));

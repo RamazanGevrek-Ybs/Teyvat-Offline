@@ -1,0 +1,60 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+02:10:41 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+02:10:41 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+02:10:41 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+02:10:41 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+02:10:41 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+
+Failures (7):
+  JUnit Jupiter:OfflineWelkinTest:reloadReceiptAndBalance()
+    MethodSource [className = 'emu.grasscutter.game.player.OfflineWelkinTest', methodName = 'reloadReceiptAndBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <102> but was: <12>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.player.OfflineWelkinTest.reloadReceiptAndBalance(OfflineWelkinTest.java:72)
+  JUnit Jupiter:OfflineWelkinTest:dayOneAndRepeat()
+    MethodSource [className = 'emu.grasscutter.game.player.OfflineWelkinTest', methodName = 'dayOneAndRepeat', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <102> but was: <12>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.player.OfflineWelkinTest.dayOneAndRepeat(OfflineWelkinTest.java:46)
+  JUnit Jupiter:OfflineWelkinTest:legacyPaidCardPreserved()
+    MethodSource [className = 'emu.grasscutter.game.player.OfflineWelkinTest', methodName = 'legacyPaidCardPreserved', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <102> but was: <12>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.player.OfflineWelkinTest.legacyPaidCardPreserved(OfflineWelkinTest.java:88)
+  JUnit Jupiter:OfflineWelkinTest:missedDaysNoBackfillAndFixedRenewal()
+    MethodSource [className = 'emu.grasscutter.game.player.OfflineWelkinTest', methodName = 'missedDaysNoBackfillAndFixedRenewal', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <192> but was: <12>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.player.OfflineWelkinTest.missedDaysNoBackfillAndFixedRenewal(OfflineWelkinTest.java:57)
+  JUnit Jupiter:OfflineWelkinTest:backwardsClockAndCorruptRecordFailClosed()
+    MethodSource [className = 'emu.grasscutter.game.player.OfflineWelkinTest', methodName = 'backwardsClockAndCorruptRecordFailClosed', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <102> but was: <12>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.player.OfflineWelkinTest.backwardsClockAndCorruptRecordFailClosed(OfflineWelkinTest.java:93)
+  JUnit Jupiter:OfflineWelkinTest:failedAckNoDuplicateAndNoSuccessPacket()
+    MethodSource [className = 'emu.grasscutter.game.player.OfflineWelkinTest', methodName = 'failedAckNoDuplicateAndNoSuccessPacket', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+       org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3234)
+       emu.grasscutter.game.player.OfflineWelkinTest.failedAckNoDuplicateAndNoSuccessPacket(OfflineWelkinTest.java:78)
+  JUnit Jupiter:OfflineWelkinTest:overflowNoPartialGrant()
+    MethodSource [className = 'emu.grasscutter.game.player.OfflineWelkinTest', methodName = 'overflowNoPartialGrant', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+       org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3234)
+       emu.grasscutter.game.player.OfflineWelkinTest.overflowNoPartialGrant(OfflineWelkinTest.java:99)
+
+Test run finished after 1781 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[        12 tests found           ]
+[         0 tests skipped         ]
+[        12 tests started         ]
+[         0 tests aborted         ]
+[         5 tests successful      ]
+[         7 tests failed          ]
+

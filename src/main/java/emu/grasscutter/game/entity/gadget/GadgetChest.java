@@ -449,6 +449,9 @@ public class GadgetChest extends GadgetContent {
         }
         try {
             journal.complete(receipt);
+            if (Configuration.GAME_OPTIONS.resinOptions.resinUsage) {
+                emu.grasscutter.game.guild.NaturalGuildMissions.worldBossPaid(player, receipt.operationId());
+            }
         } catch (RuntimeException e) {
             Grasscutter.getLogger()
                     .error(
@@ -662,3 +665,4 @@ public class GadgetChest extends GadgetContent {
         return fromGroup;
     }
 }
+

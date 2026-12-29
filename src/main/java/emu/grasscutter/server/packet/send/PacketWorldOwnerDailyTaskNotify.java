@@ -12,8 +12,8 @@ public class PacketWorldOwnerDailyTaskNotify extends BasePacket {
         var manager = player.getDailyTaskManager();
         this.setData(
                 DailyTaskProto.worldOwnerNotify(
-                        manager == null ? List.of() : List.copyOf(manager.getDailyTasks()),
-                        manager == null ? 0 : manager.getCityId(),
-                        manager == null ? 0 : manager.getFinishedCount()));
+                        (manager == null || !manager.hasPublishableBoard()) ? List.of() : List.copyOf(manager.getDailyTasks()),
+                        (manager == null || !manager.hasPublishableBoard()) ? 0 : manager.getCityId(),
+                        (manager == null || !manager.hasPublishableBoard()) ? 0 : manager.getFinishedCount()));
     }
 }

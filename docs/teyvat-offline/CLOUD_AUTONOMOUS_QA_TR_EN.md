@@ -68,3 +68,15 @@ Short interactive CPU notebook tests only. No game assets, remote-control servic
 Her notebook ücretsiz standart CPU (Hardware accelerator=None) doğrulandıktan sonra ilk hücredeki FREE_CPU_CONFIRM / CONFIRMED_FREE_CPU değerini True yap. 01 tam test için INSTALL_SMALL_GRAPHICS, INSTALL_OPTIONAL_WINE ve MOUNT_DRIVE_AND_TEST True; 03 Mongo eksikse ALLOW_OFFICIAL_BOOTSTRAP True. Kurulumlar ağ/izin/limit nedeniyle BLOCKED/SKIPPED olursa bunu sonuç olarak gönder; kısıt aşımı yok. 02 hiçbir paket indirmez. Sonuç JSON veya notebook çıktılarının tamamını paylaş. Notebooklar sıralı ve bağımsız çalışabilir, mevcut kullanıcı kaydına dokunmaz. 
 
 **Kısa sonuç:** bu araştırma için GO, tam gerçek istemci için henüz NO-GO. Kullanıcı PC ve interneti kullanılmadı; ücretli CU yok; gerçek Colab sonuçları bekleniyor. 
+
+## 7. İlk gerçek Colab CPU sonuçları (30 Aralık 00:50 TRT)
+[Ham rapor, byte-exact SHA doğrulaması](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/d0f9278cbf94baa95ffea93b967bc9e721d6d5d0/qa/cloud-environment/results/20261230_cpu01_report.json), SHA256 d987173a3d4ef84658ec1fd0c5886c8e5176f294bf617b55b6935b334337b89a; Drive metadata ve cloud readback eşleşti, kişisel kimlik/credential bulunmadı. Kullanıcı ücretsiz CPU seçtiğini bildiriyor; notebook billing otomatik ispatlamıyor. 2 görünen CPU, 12.67 GiB toplam RAM (11.57 GiB available), 225.73 GiB boş disk. Önceki Dot bulutundan farklı. Sistem Ubuntu Noble, Mesa install başarılı (19.1 MB indirme, 103 MB disk, 6 yeni paket, upgrade0). Xvfb geçici ekranı çalıştı, OpenGL Mesa25.2.8 llvmpipe LLVM20.1.2 OpenGL4.5/ES3.2; Vulkan1.4.318 fiziksel cihaz API, cihaz CPU llvmpipe, 20 kare demo PASS0.317s. GLXgears5s 1062.342 FPS: yalnız küçük sentetik demo, planlı timeout; gerçek oyun FPS'i değildir. Wine SKIP, apt planı 107MB download/688MB installed, 12 yeni, upgrade0; önceki512MiB diskte BLOCKED; kullanıcı 1GiB üst sınırı istedi, daha büyük/uncertain durumda yine durmalı.
+
+| Boyut | Yerel yaz / okuma doğrula MiB/sn | Drive yaz / okuma doğrula MiB/sn | SHA |
+|---|---:|---:|---|
+| 1MiB | 78.901 / 221.847 | 81.536 / 68.031 | eşleşti |
+| 10MiB | 261.655 / 278.476 | 267.955 / 149.683 | eşleşti |
+| 32MiB | 284.390 / 282.556 | 361.049 / 169.029 | eşleşti |
+| 16×4KiB | 0.638 / 91.879 | 0.339 / 2.478 | eşleşti |
+
+Mount cache ölçümüdür, bağımsız uzak depolama/network throughput kanıtı değildir. Küçük dosya gecikmesi daha büyük fark yaratır. 225.73GiB boş disk nominal olarak önceki yaklaşık162.2GB istemci + başlatma alanına yaklaşsa bile CPU2, RAM12.67GiB ve gerçek GPU yok: tam istemci için izin/donanım NO-GO kararı değişmez. Kullanıcı önceki oturumu bitirdi; ayrı 04 Wine ve 05 dokulu 3D notebookları sıfırdan standard CPU'da bağımlılıkları sınırlı kuracak. Oyun indirilmez.

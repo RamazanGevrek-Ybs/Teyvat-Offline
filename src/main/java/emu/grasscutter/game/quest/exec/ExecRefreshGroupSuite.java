@@ -35,6 +35,8 @@ public class ExecRefreshGroupSuite extends QuestExecHandler {
         if (scene == null) return false;
         var scripts = scene.getScriptManager();
         var dispatchedState = quest.getState();
+        boolean retryFailedQuestSuite = isSelfRollbackFailureRefresh(quest, condition)
+                && Arrays.equals(condition.getParam(), params);
 
         if (!scripts.isInit()) {
             scripts.whenInitialized(ready -> {
@@ -54,14 +56,41 @@ public class ExecRefreshGroupSuite extends QuestExecHandler {
                                             && quest.getOwner().getWorld() == world
                                             && world.getScenes().get(sceneId) == scene
                                             && !scripts.isDestroyed()) {
-                                        apply(quest, params, sceneId, scene);
+                                        // No retry-death reset after an unverified deferred scene
+                                        // transition: the quest may have restarted again meanwhile.
+                                        apply(quest, params, sceneId, scene, false);
                                     }
                                 },
                                 1);
             });
             return true;
         }
-        return apply(quest, params, sceneId, scene);
+        return apply(quest, params, sceneId, scene, retryFailedQuestSuite
+                && quest.getState() == emu.grasscutter.game.quest.enums.QuestState.QUEST_STATE_UNFINISHED);
+    }
+
+    // The action object is the exact entry supplied by GameQuest.executeActions. Do not treat
+    // merely equal begin/finish entries, login reload, or another quest's rollback as retry.
+    static boolean isSelfRollbackFailureRefresh(GameQuest quest, QuestData.QuestExecParam action) {
+        if (quest == null || action == null || quest.getQuestData() == null
+                || action.getType() != QuestExec.QUEST_EXEC_REFRESH_GROUP_SUITE) return false;
+        var fail = quest.getQuestData().getFailExec();
+        var begin = quest.getQuestData().getBeginExec();
+        if (fail == null || begin == null || action.getParam() == null) return false;
+        // Require exact same authored scene/group/suite refresh as begin, and the self-rollback
+        // must be earlier in the fail list (the actual quest executor runs these in order).
+        if (begin.stream().noneMatch(entry -> entry != null
+                && entry.getType() == QuestExec.QUEST_EXEC_REFRESH_GROUP_SUITE
+                && Arrays.equals(entry.getParam(), action.getParam()))) return false;
+        boolean rolledBackSelf = false;
+        for (var entry : fail) {
+            if (entry == action) return rolledBackSelf;
+            if (entry != null && entry.getType() == QuestExec.QUEST_EXEC_ROLLBACK_QUEST
+                    && entry.getParam() != null && entry.getParam().length > 0
+                    && Integer.toString(quest.getSubQuestId()).equals(entry.getParam()[0]))
+                rolledBackSelf = true;
+        }
+        return false;
     }
 
     /** Keep a group visible only while a successful quest suite override owns it. */
@@ -92,7 +121,8 @@ public class ExecRefreshGroupSuite extends QuestExecHandler {
     }
 
     private boolean apply(
-            GameQuest quest, String[] params, int sceneId, emu.grasscutter.game.world.Scene scene) {
+            GameQuest quest, String[] params, int sceneId, emu.grasscutter.game.world.Scene scene,
+            boolean retryFailedQuestSuite) {
         var scripts = scene.getScriptManager();
         if (!scripts.isInit() || scripts.isDestroyed()) return false;
         boolean complete = true;
@@ -136,7 +166,9 @@ public class ExecRefreshGroupSuite extends QuestExecHandler {
                     refreshWithVisibilityPin(
                             group,
                             suiteId,
-                            () -> scripts.refreshGroupSuite(groupId, suiteId, quest),
+                            () -> retryFailedQuestSuite
+                                    ? scripts.refreshQuestGroupSuite(groupId, suiteId, quest, true)
+                                    : scripts.refreshGroupSuite(groupId, suiteId, quest),
                             () ->
                                     quest
                                             .getOwner()

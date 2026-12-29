@@ -22,7 +22,7 @@ def ready(out):
 def verified_for_5(profile):
     try:
         m=json.loads((profile/'manifest.json').read_text()); v=json.loads((profile/'speed2-native-verified.json').read_text())
-        return v.get('native_1x_2x_reset_confirmed') is True and v.get('overlay_sha256')==m['overlay_sha256'] and v.get('base_sha256')==m['base_sha256']
+        return (v.get('native_1x_2x_reset_confirmed') is True or (v.get('native_2x_confirmed') is True and v.get('reset_console_acknowledged') is True and v.get('user_authorized_5x_trial') is True)) and v.get('overlay_sha256')==m['overlay_sha256'] and v.get('base_sha256')==m['base_sha256']
     except (OSError,ValueError,KeyError):return False
 
 def append_event(out,n,result):

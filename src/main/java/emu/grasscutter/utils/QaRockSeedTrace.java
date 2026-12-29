@@ -10,6 +10,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.nio.file.attribute.PosixFilePermissions;
 import java.time.Instant;
+import java.lang.ref.WeakReference;
+import java.util.LinkedHashSet;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
@@ -21,6 +23,7 @@ public final class QaRockSeedTrace {
     private static final ArrayBlockingQueue<String> QUEUE = new ArrayBlockingQueue<>(512);
     private static final AtomicLong SEQ = new AtomicLong(), DROPS = new AtomicLong();
     private static volatile boolean failed;
+    private static final KnownIds HISTORY = new KnownIds();
     static {
         if (ENABLED) {
             Thread writer = new Thread(QaRockSeedTrace::write, "qa-rock-seed-trace");
@@ -35,6 +38,34 @@ public final class QaRockSeedTrace {
     }
     static boolean eligible(int scene, int sourceType, int targetType) {
         return scene == 20121 && (known(sourceType) || known(targetType));
+    }
+    /** Passive provenance only: scoped to one actual scene identity, bounded and never used to route. */
+    static final class KnownIds {
+        static final int CAP = 256;
+        private WeakReference<Object> scene = new WeakReference<>(null);
+        private final LinkedHashSet<Integer> ids = new LinkedHashSet<>();
+        private void scope(Object current) {
+            if (scene.get() != current) { ids.clear(); scene = new WeakReference<>(current); }
+        }
+        synchronized void remember(Object current, int id, int type) {
+            scope(current);
+            if (current == null || id == 0 || !known(type)) return;
+            ids.remove(id); ids.add(id);
+            while (ids.size() > CAP) ids.remove(ids.iterator().next());
+        }
+        synchronized boolean contains(Object current, int id) {
+            scope(current);
+            return id != 0 && ids.contains(id);
+        }
+        synchronized int size() { return ids.size(); }
+    }
+    static boolean related(int scene, int sourceType, int targetType, int ability,
+            boolean remembered, boolean exactDirect, int createType) {
+        return scene == 20121 && (known(sourceType) || known(targetType)
+                || (ability >= 1 && ability <= 6) || remembered || exactDirect || known(createType));
+    }
+    static boolean exactMissingDirect(GameEntity entity, int a, int b, int c) {
+        return entity == null && a == 201 && b == 0 && c == 0;
     }
     private static int type(GameEntity e) {
         return e instanceof EntityBaseGadget gadget ? gadget.getGadgetId() : 0;
@@ -73,7 +104,7 @@ public final class QaRockSeedTrace {
             var p = ability == null ? null : ability.getPlayerOwner();
             if (p == null && source instanceof EntityClientGadget gadget) p = gadget.getOwner();
             if (p == null && source != null && source.getScene() != null) p = source.getScene().getHost();
-            observe(p, kind, source, target, abilityCode(ability), a, b, c, 0);
+            observeScoped(p, kind, source, target, abilityCode(ability), a, b, c, 0, abilityCode(ability), 0, 0, false, 0);
         } catch (RuntimeException ignored) {}
     }
     public static void invoke(Player p, int kind, GameEntity source, GameEntity resolvedTarget,
@@ -84,16 +115,43 @@ public final class QaRockSeedTrace {
             if (target == null && p != null && p.getScene() != null)
                 target = p.getScene().getEntities().get(rawTarget);
             // Missing-source and fallback conditions stay visible via the raw IDs.
-            observe(p, kind, source, target, rawSource, rawTarget, localId, abilityId, modifierId);
-            if (kind == 12) observe(p, 13, source, target, localId, actionType, rawTarget, abilityCode, 0);
+            observeScoped(p, kind, source, target, rawSource, rawTarget, localId, abilityId, modifierId, abilityCode, rawSource, rawTarget, false, 0);
+            if (kind == 12) observeScoped(p, 13, source, target, localId, actionType, rawTarget, abilityCode, 0, abilityCode, rawSource, rawTarget, false, 0);
         } catch (RuntimeException ignored) {}
+    }
+    public static void createAttempt(Player p, GameEntity existing, int rawId, int rawType,
+            int rawOwner, int rawTarget) {
+        observeScoped(p, 39, existing, null, rawId, rawType, rawOwner, rawTarget, 0,
+                0, rawId, rawTarget, false, rawType);
+    }
+    public static void direct(Player p, int kind, GameEntity entity, int rawId,
+            int a, int b, int c, int response) {
+        boolean missingSignature = exactMissingDirect(entity, a, b, c);
+        if (kind == 30)
+            observeScoped(p, kind, entity, null, a,b,c,rawId,0,0,rawId,0,missingSignature,0);
+        else
+            observeScoped(p, kind, entity, null, response,a,b,c,rawId,0,rawId,0,missingSignature,0);
+    }
+    public static void lifecycle(Player p, int kind, GameEntity s, int rawId) {
+        observeScoped(p, kind, s, null, rawId,0,0,0,0,0,rawId,0,false,0);
     }
     public static void observe(Player p, int kind, GameEntity s, GameEntity t,
             int a, int b, int c, int d, int e) {
+        observeScoped(p, kind, s, t, a,b,c,d,e,0,0,0,false,0);
+    }
+    private static void observeScoped(Player p, int kind, GameEntity s, GameEntity t,
+            int a, int b, int c, int d, int e, int ability, int rawSource, int rawTarget,
+            boolean exactDirect, int createType) {
         if (!ENABLED || failed) return;
         try {
-            if (!QaEventTrace.enabledFor(p) || p.getScene() == null
-                    || !eligible(p.getSceneId(), type(s), type(t))) return;
+            if (!QaEventTrace.enabledFor(p) || p.getScene() == null || p.getSceneId() != 20121) return;
+            var scene = p.getScene();
+            // Remember only actual observed known gadgets or an explicitly reported known create
+            // config. The latter is unverified client input and is logged as such (kind 39).
+            HISTORY.remember(scene,id(s),type(s)); HISTORY.remember(scene,id(t),type(t));
+            HISTORY.remember(scene,rawSource,createType);
+            boolean remembered = HISTORY.contains(scene,rawSource) || HISTORY.contains(scene,rawTarget);
+            if (!related(p.getSceneId(),type(s),type(t),ability,remembered,exactDirect,createType)) return;
             int seed = Integer.MIN_VALUE;
             var team = p.getTeamManager();
             if (team != null && team.getEntity() != null) {
@@ -104,7 +162,7 @@ public final class QaRockSeedTrace {
                     id(s), type(s), group(s), config(s), owner(s), target(s), state(s), live(p,s),
                     type(p.getScene().getEntities().get(owner(s))),
                     id(t), type(t), group(t), config(t), state(t), live(p,t),
-                    seed, a,b,c,d,e);
+                    seed, a,b,c,d,e, ability, remembered ? 1 : 0, exactDirect ? 1 : 0, createType);
             if (!QUEUE.offer(row)) DROPS.incrementAndGet();
         } catch (RuntimeException ignored) {}
     }

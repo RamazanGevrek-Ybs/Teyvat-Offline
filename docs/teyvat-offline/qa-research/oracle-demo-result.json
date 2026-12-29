@@ -1,0 +1,77 @@
+{
+  "scope": "synthetic oracle demonstration only",
+  "n": 14,
+  "passed": 14,
+  "cases": [
+    {
+      "id": "complete",
+      "expected": "PASS_SYNTHETIC",
+      "actual": "PASS_SYNTHETIC"
+    },
+    {
+      "id": "loading hang",
+      "expected": "FAIL",
+      "actual": "FAIL"
+    },
+    {
+      "id": "server only",
+      "expected": "NOT_VERIFIED",
+      "actual": "NOT_VERIFIED"
+    },
+    {
+      "id": "no persistence",
+      "expected": "NOT_VERIFIED",
+      "actual": "NOT_VERIFIED"
+    },
+    {
+      "id": "skip",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED"
+    },
+    {
+      "id": "forced completion",
+      "expected": "INVALID",
+      "actual": "INVALID"
+    },
+    {
+      "id": "production scope",
+      "expected": "INVALID",
+      "actual": "INVALID"
+    },
+    {
+      "id": "fixture mutation",
+      "expected": "INVALID",
+      "actual": "INVALID"
+    },
+    {
+      "id": "different scene correlation",
+      "expected": "NOT_VERIFIED",
+      "actual": "NOT_VERIFIED"
+    },
+    {
+      "id": "wrong event source",
+      "expected": "NOT_VERIFIED",
+      "actual": "NOT_VERIFIED"
+    },
+    {
+      "id": "out of order",
+      "expected": "FAIL",
+      "actual": "FAIL"
+    },
+    {
+      "id": "duplicate scene completion",
+      "expected": "PASS_SYNTHETIC",
+      "actual": "PASS_SYNTHETIC"
+    },
+    {
+      "id": "crash",
+      "expected": "FAIL",
+      "actual": "FAIL"
+    },
+    {
+      "id": "public network",
+      "expected": "INVALID",
+      "actual": "INVALID"
+    }
+  ]
+}

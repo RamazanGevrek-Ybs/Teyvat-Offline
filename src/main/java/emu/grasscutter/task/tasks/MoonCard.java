@@ -24,7 +24,7 @@ public final class MoonCard extends TaskHandler {
                 .getPlayers()
                 .forEach((uid, player) -> {
                     if (player.isOnline()) {
-                        if (player.inMoonCard()) {
+                        if (!emu.grasscutter.game.player.Player.offlineWelkinEnabled() && player.inMoonCard()) {
                             player.getTodayMoonCard();
                         }
                     }

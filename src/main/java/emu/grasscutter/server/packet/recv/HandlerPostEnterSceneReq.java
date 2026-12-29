@@ -10,6 +10,7 @@ import emu.grasscutter.game.player.Player.SceneLoadState;
 import emu.grasscutter.game.quest.enums.QuestContent;
 import emu.grasscutter.game.world.Scene;
 import emu.grasscutter.net.packet.*;
+import emu.grasscutter.utils.QaNativeSceneSequence;
 import emu.grasscutter.net.proto.PostEnterSceneReqOuterClass.PostEnterSceneReq;
 import emu.grasscutter.server.born.BornIntroGate;
 import emu.grasscutter.server.game.GameSession;
@@ -31,7 +32,9 @@ public class HandlerPostEnterSceneReq extends PacketHandler {
         // A delayed PostEnterSceneReq from the prior scene must not publish this scene's
         // room/presence events, unlock points, start intro or notify its dungeon. Match the
         // same loaded/current token authority used by Player.acknowledgePostEntry below.
-        if (!isCurrentLoadedEntry(player, scene, entryToken)) return;
+        boolean nativeSequence = !isCurrentLoadedEntry(player, scene, entryToken)
+                && QaNativeSceneSequence.admits(player, session, entryToken, QaNativeSceneSequence.Phase.POST);
+        if (!isCurrentLoadedEntry(player, scene, entryToken) && !nativeSequence) return;
 
         var entryRun = scene.getDungeonManager();
         var questManager = player.getQuestManager();
@@ -72,6 +75,9 @@ public class HandlerPostEnterSceneReq extends PacketHandler {
         // Fresh 7.1 starts the opening from AQ351/35104. Do not add the independent legacy
         // first-login cutscene on top of that bootstrap.
         if (!freshPlayerBootstrap) this.playOpeningCutscene(player);
+        QaNativeSceneSequence.completed(player, session, entryToken, QaNativeSceneSequence.Phase.POST);
+        if (nativeSequence) emu.grasscutter.utils.QaEventTrace.note(player,
+                emu.grasscutter.utils.QaEventTrace.Kind.SCENE_NATIVE_POST, scene.getId(), 0, 0);
         if (player.acknowledgePostEntry(scene, entryToken)) {
             if (entryRun != null) entryRun.notePostEntry(player, entryToken);
             emu.grasscutter.utils.QaEventTrace.note(player, emu.grasscutter.utils.QaEventTrace.Kind.SCENE_ACK, scene.getId(), 0, 0);
@@ -127,3 +133,4 @@ public class HandlerPostEnterSceneReq extends PacketHandler {
         player.sendPacket(new PacketCutsceneBeginNotify(cutscene));
     }
 }
+

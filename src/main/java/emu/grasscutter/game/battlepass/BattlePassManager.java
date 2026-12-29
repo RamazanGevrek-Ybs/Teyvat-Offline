@@ -3,6 +3,7 @@ package emu.grasscutter.game.battlepass;
 import dev.morphia.annotations.*;
 import emu.grasscutter.*;
 import emu.grasscutter.config.Configuration;
+import emu.grasscutter.config.NaturalProfilePolicy;
 import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.common.ItemParamData;
 import emu.grasscutter.data.excels.*;
@@ -34,6 +35,11 @@ public class BattlePassManager extends BasePlayerDataManager {
     /** Start of the season the progress belongs to; 0 before seasons were tracked. */
     @Getter private int seasonBegin;
 
+    // Persisted permanent-only anchor and completed window markers. Never infer a new anchor on update.
+    @Getter private int naturalSeasonAnchor;
+    private int naturalCycleBegin;
+    private int naturalDayKey;
+
     /** The chosen reward plan, 1 to 4; 0 before one was chosen. */
     private int selectedPlan;
 
@@ -61,6 +67,7 @@ public class BattlePassManager extends BasePlayerDataManager {
     }
 
     public boolean setLevel(int level) {
+        if (NaturalProfilePolicy.enabled()) return false;
         if (level >= 0 && level <= GameConstants.BATTLE_PASS_MAX_LEVEL) {
             this.level = level;
             this.point = 0;
@@ -71,6 +78,7 @@ public class BattlePassManager extends BasePlayerDataManager {
     }
 
     public void addPoints(int points) {
+        if (NaturalProfilePolicy.enabled()) return;
         this.addPointsDirectly(points, false);
 
         this.player.sendPacket(new PacketBattlePassCurScheduleUpdateNotify(player));
@@ -116,7 +124,7 @@ public class BattlePassManager extends BasePlayerDataManager {
     }
 
     public boolean isPaid() {
-        return this.paid || Configuration.GAME_OPTIONS.battlePassPaidForAll;
+        return NaturalProfilePolicy.enabled() || this.paid || Configuration.GAME_OPTIONS.battlePassPaidForAll;
     }
 
     public void setPaid(boolean paid) {
@@ -133,7 +141,8 @@ public class BattlePassManager extends BasePlayerDataManager {
     }
 
     /** Changes the reward plan of the levels not claimed yet. Returns whether the plan exists. */
-    public boolean setSelectedPlan(int plan) {
+    public synchronized boolean setSelectedPlan(int plan) {
+        if (NaturalProfilePolicy.enabled()) this.startSeason(java.time.Instant.now().getEpochSecond());
         if (plan < 1 || plan > SafeBattlePassSchedule.REWARD_PLANS) return false;
         this.selectedPlan = plan;
         return true;
@@ -157,7 +166,11 @@ public class BattlePassManager extends BasePlayerDataManager {
     }
 
     // Handlers
-    public void takeMissionPoint(List<Integer> missionIdList) {
+    public synchronized void takeMissionPoint(List<Integer> missionIdList) {
+        if (NaturalProfilePolicy.enabled() && this.startSeason(java.time.Instant.now().getEpochSecond())) {
+            if (this.player != null) this.player.sendPacket(new PacketBattlePassAllDataNotify(this.player));
+            return; // The request may belong to the old season. Do not apply it to the new one.
+        }
         // Obvious exploit check
         if (missionIdList.size() > GameData.getBattlePassMissionDataMap().size()) {
             return;
@@ -201,6 +214,11 @@ public class BattlePassManager extends BasePlayerDataManager {
 
     public synchronized void takeReward(List<BattlePassRewardTakeOption> takeOptions) {
         var player = getPlayer();
+        if (NaturalProfilePolicy.enabled() && this.startSeason(java.time.Instant.now().getEpochSecond())) {
+            player.sendPacket(new PacketBattlePassAllDataNotify(player));
+            player.sendPacket(new PacketTakeBattlePassRewardRsp(List.of(), List.of(), Retcode.RET_SUCC_VALUE));
+            return; // Stale old-season claim must never grant a new-season reward.
+        }
         var claimed = new ArrayList<BattlePassRewardTakeOption>();
         var granted = new ArrayList<GameItem>();
         int failure = Retcode.RET_SUCC_VALUE;
@@ -293,6 +311,7 @@ public class BattlePassManager extends BasePlayerDataManager {
      * cancelled primogem debit must not advance the BP level.
      */
     public synchronized int buyLevels(int requestedLevels) {
+        if (NaturalProfilePolicy.enabled()) return 0;
         LevelPurchase quote = quoteLevelPurchase(this.level, requestedLevels);
         if (quote.levels() == 0 || this.getPlayer() == null) return 0;
 
@@ -315,7 +334,12 @@ public class BattlePassManager extends BasePlayerDataManager {
         this.resetDailyMissions(java.time.Instant.now().getEpochSecond());
     }
 
-    void resetDailyMissions(long now) {
+    synchronized void resetDailyMissions(long now) {
+        if (NaturalProfilePolicy.enabled()) {
+            this.startSeason(now);
+            if (this.player != null) this.player.sendPacket(new PacketBattlePassAllDataNotify(this.player));
+            return;
+        }
         // A season ends at a daily reset. A player who is online then needs the whole pass again;
         // the updates below would leave the old weekly and season missions on the screen.
         if (this.startSeason(now)) {
@@ -339,7 +363,12 @@ public class BattlePassManager extends BasePlayerDataManager {
         this.getPlayer().sendPacket(new PacketBattlePassCurScheduleUpdateNotify(this.getPlayer()));
     }
 
-    public void resetWeeklyMissions() {
+    public synchronized void resetWeeklyMissions() {
+        if (NaturalProfilePolicy.enabled()) {
+            this.startSeason(java.time.Instant.now().getEpochSecond());
+            if (this.player != null) this.player.sendPacket(new PacketBattlePassAllDataNotify(this.player));
+            return; // Natural weekly windows are anchor-relative, not extra Monday resets.
+        }
         var resetMissions = resetWeeklyProgress();
         this.save();
 
@@ -378,7 +407,8 @@ public class BattlePassManager extends BasePlayerDataManager {
      * purchase, claimed rewards and missions belong to one season. Progress from before seasons
      * were tracked is kept. Returns whether a new season started.
      */
-    boolean startSeason(long now) {
+    synchronized boolean startSeason(long now) {
+        if (NaturalProfilePolicy.enabled()) return this.syncNaturalSeason(now, NaturalBattlePassSeason.configuredAnchor());
         int begin = SafeBattlePassSchedule.seasonBegin(now);
         if (this.seasonBegin == begin) return false;
         boolean reset = this.seasonBegin != 0;
@@ -396,6 +426,62 @@ public class BattlePassManager extends BasePlayerDataManager {
         // Without a reset the season is stored with the next change to the pass.
         if (reset && this.player != null) this.save();
         return reset;
+    }
+
+    /** Advance only an actual forward window, preserving same-season progress across updates. */
+    synchronized boolean syncNaturalSeason(long now, int anchor) {
+        var window = NaturalBattlePassSeason.window(now, anchor);
+        if (this.naturalSeasonAnchor != 0 && this.naturalSeasonAnchor != anchor)
+            throw new IllegalStateException("Permanent BP anchor mismatch; progress preserved");
+        if (this.naturalSeasonAnchor != 0 && (this.seasonBegin < anchor
+                || (this.seasonBegin - (long) anchor) % NaturalBattlePassSeason.SEASON != 0
+                || this.naturalCycleBegin < this.seasonBegin
+                || this.naturalCycleBegin >= this.seasonBegin + NaturalBattlePassSeason.SEASON
+                || (this.naturalCycleBegin - (long) this.seasonBegin) % NaturalBattlePassSeason.WEEK != 0
+                || this.naturalDayKey <= 0))
+            throw new IllegalStateException("Permanent BP persisted windows incomplete; progress preserved");
+        if (this.naturalSeasonAnchor == 0 && (this.seasonBegin != 0 || this.level != 0
+                || this.point != 0 || this.cyclePoints != 0 || this.paid
+                || !this.getTakenRewards().isEmpty() || !this.getMissions().isEmpty()))
+            throw new IllegalStateException("Existing BP progress cannot acquire a new anchor");
+        if (this.seasonBegin > window.begin() || this.naturalCycleBegin > window.cycleBegin()
+                || this.naturalDayKey > window.dayKey())
+            throw new IllegalStateException("Permanent BP clock moved backwards; progress preserved");
+        boolean fresh = this.naturalSeasonAnchor == 0;
+        boolean reset = !fresh && this.seasonBegin != window.begin();
+        boolean changed = fresh || reset || this.naturalCycleBegin != window.cycleBegin()
+                || this.naturalDayKey != window.dayKey();
+        if (!changed) return false;
+        if (reset) {
+            this.level = 0; this.point = 0; this.cyclePoints = 0; this.paid = false;
+            this.viewed = false;
+            if (!this.planNoRemind) this.selectedPlan = 0;
+            this.getTakenRewards().clear(); this.getMissions().clear();
+        } else if (!fresh) {
+            if (this.naturalCycleBegin != window.cycleBegin()) {
+                this.cyclePoints = 0;
+                this.resetNaturalMissions(BattlePassMissionRefreshType.BATTLE_PASS_MISSION_REFRESH_CYCLE_CROSS_SCHEDULE);
+            }
+            if (this.naturalDayKey != window.dayKey())
+                this.resetNaturalMissions(BattlePassMissionRefreshType.BATTLE_PASS_MISSION_REFRESH_DAILY);
+        }
+        this.naturalSeasonAnchor = anchor;
+        this.seasonBegin = window.begin();
+        this.naturalCycleBegin = window.cycleBegin();
+        this.naturalDayKey = window.dayKey();
+        if (this.player != null) this.save();
+        return reset;
+    }
+
+    private void resetNaturalMissions(BattlePassMissionRefreshType type) {
+        this.getMissions().values().removeIf(mission -> mission == null || mission.getData() == null);
+        for (var mission : this.getMissions().values()) {
+            var refresh = mission.getData().getRefreshType();
+            if (refresh == type || (refresh == null && type == BattlePassMissionRefreshType.BATTLE_PASS_MISSION_REFRESH_DAILY)) {
+                mission.setStatus(BattlePassMissionStatus.MISSION_STATUS_UNFINISHED);
+                mission.setProgress(0);
+            }
+        }
     }
 
     public void save() {

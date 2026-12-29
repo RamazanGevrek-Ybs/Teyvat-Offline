@@ -139,6 +139,7 @@ public final class BattlePassCompatHelper {
     }
 
     static int scaledCount(int n, int n2) {
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) return n2;
         if (n2 <= 0) {
             return n2;
         }
@@ -189,16 +190,19 @@ public final class BattlePassCompatHelper {
 
     /** Start of the current Battle Pass season. */
     public static int beginTime() {
-        return SafeBattlePassSchedule.seasonBegin(java.time.Instant.now().getEpochSecond());
+        long now=java.time.Instant.now().getEpochSecond();
+        return emu.grasscutter.config.NaturalProfilePolicy.enabled() ? NaturalBattlePassSeason.window(now).begin() : SafeBattlePassSchedule.seasonBegin(now);
     }
 
     /** End of the current Battle Pass season. */
     public static int endTime() {
-        return SafeBattlePassSchedule.seasonEnd(java.time.Instant.now().getEpochSecond());
+        long now=java.time.Instant.now().getEpochSecond();
+        return emu.grasscutter.config.NaturalProfilePolicy.enabled() ? NaturalBattlePassSeason.window(now).end() : SafeBattlePassSchedule.seasonEnd(now);
     }
 
     public static BattlePassScheduleOuterClass.BattlePassSchedule buildSchedule(
             BattlePassManager battlePassManager) {
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) return SafeBattlePassSchedule.build(battlePassManager);
         int n = BattlePassCompatHelper.beginTime();
         int n2 = n - 604800;
         int n3 = BattlePassCompatHelper.endTime();

@@ -31,6 +31,18 @@ public class HandlerGetBattlePassProductReq extends PacketHandler {
         } catch (Throwable throwable) {
             Grasscutter.getLogger().warn("GetBattlePassProductReq parse failed", throwable);
         }
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+            // The permanent local pass is already unlocked without a transaction. Never
+            // advertise a product or price tier to this profile, even on an explicit request.
+            var reply = new BasePacket(PacketOpcodes.GetBattlePassProductRsp);
+            reply.setData(emu.grasscutter.net.proto.GetBattlePassProductRspOuterClass.GetBattlePassProductRsp
+                    .newBuilder()
+                    .setRetcode(emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_BATTLE_PASS_HAS_BUYED_VALUE)
+                    .setBattlePassProductPlayType(n)
+                    .setCurScheduleId(emu.grasscutter.game.battlepass.SafeBattlePassSchedule.getScheduleId()));
+            gameSession.send(reply);
+            return;
+        }
         String productId = "10201";
         String string = "Tier_ugcbp_5";
         if (n == 2) {

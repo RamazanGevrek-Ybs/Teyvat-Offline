@@ -6,6 +6,7 @@ import emu.grasscutter.net.proto.BattlePassRewardPlanOption._BattlePassRewardPla
 import emu.grasscutter.net.proto.BattlePassScheduleOuterClass.BattlePassSchedule;
 import emu.grasscutter.net.proto.BattlePassUnlockStatusOuterClass.BattlePassUnlockStatus;
 import emu.grasscutter.utils.GameDay;
+import emu.grasscutter.config.NaturalProfilePolicy;
 import java.time.Instant;
 
 /** Builds the compatibility schedule with generated protobuf classes only. */
@@ -91,15 +92,18 @@ public final class SafeBattlePassSchedule {
     }
 
     static BattlePassSchedule build(BattlePassManager battlePassManager, long now) {
+        boolean natural = NaturalProfilePolicy.enabled();
+        var naturalWindow = natural ? NaturalBattlePassSeason.window(now) : null;
+        if (natural && battlePassManager != null) battlePassManager.startSeason(now);
         int level = battlePassManager != null ? battlePassManager.getLevel() : 0;
         int point = battlePassManager != null ? battlePassManager.getPoint() : 0;
         int cyclePoints = battlePassManager != null ? battlePassManager.getCyclePoints() : 0;
         boolean paid = battlePassManager != null && battlePassManager.isPaid();
-        int beginTime = seasonBegin(now);
-        int endTime = seasonEnd(now);
+        int beginTime = natural ? naturalWindow.begin() : seasonBegin(now);
+        int endTime = natural ? naturalWindow.end() : seasonEnd(now);
         long activeTime = Math.clamp(now, beginTime, endTime);
-        int cycleStart = (int) Math.max(beginTime, GameDay.weeklyResetTime(activeTime));
-        int cycleEnd = (int) Math.min(endTime, GameDay.nextWeeklyResetTime(activeTime) - 1);
+        int cycleStart = natural ? naturalWindow.cycleBegin() : (int) Math.max(beginTime, GameDay.weeklyResetTime(activeTime));
+        int cycleEnd = natural ? naturalWindow.cycleEnd() : (int) Math.min(endTime, GameDay.nextWeeklyResetTime(activeTime) - 1);
 
         BattlePassProduct product =
                 BattlePassProduct.newBuilder()
@@ -124,7 +128,7 @@ public final class SafeBattlePassSchedule {
                                 BattlePassCycle.newBuilder()
                                         .setBeginTime(cycleStart)
                                         .setEndTime(cycleEnd)
-                                        .setCycleIdx(1)
+                                        .setCycleIdx(natural ? 1 + (int)((cycleStart - (long) beginTime) / NaturalBattlePassSeason.WEEK) : 1)
                                         .build())
                         .setScheduleId(scheduleId)
                         .setBeginTime(beginTime)

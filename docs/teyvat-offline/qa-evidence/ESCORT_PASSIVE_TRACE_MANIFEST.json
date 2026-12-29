@@ -1,0 +1,28 @@
+{
+  "scope": "PASSIVE_QA_ONLY_NO_GAMEPLAY_CHANGE",
+  "base_commit": "277606a80aa9816413410ce2c2fc96864e98065c",
+  "source_commit": "0909f373584c41479fc7904debe0cb8b26b570f2",
+  "overlay_sha256": "6f8fbd8164b0ebacef9db361915a15318a8f3ae1cf60e271b9fcde4005c049ab",
+  "overlay_bytes": 75463,
+  "classes": {
+    "emu/grasscutter/scripts/QaEscortTrace$Snapshot.class": "09bbb999fdcbac6ffb2e6ef27abbd2da634062242bef44d6316ff31b6b4ae644",
+    "emu/grasscutter/scripts/QaEscortTrace.class": "e8ada7152e9487b791bc2cfbee222bb087b59fbc192b442a80c703a422fb27be",
+    "emu/grasscutter/scripts/SceneScriptManager$TimeAxisKey.class": "feacfac8f18b220dc16b4fc4b98df2e34df7236c58fe084891103c54ccd711df",
+    "emu/grasscutter/scripts/SceneScriptManager.class": "8005aad17570672452cad96599064f6014dac478e417bd9fd4a049528e01acdf",
+    "emu/grasscutter/scripts/ScriptLib$1.class": "dfb8a0cca0797c81a75468747885a72ec6469c5da4481939768f49a589eb4bc4",
+    "emu/grasscutter/scripts/ScriptLib$2.class": "86ff7b32bcef66fa92cdddebb3d07ede2f17894a9c6f4d570f2a6fe9080bbc9b",
+    "emu/grasscutter/scripts/ScriptLib.class": "3285928a81da47182fb1fcd87838f44d3545086e4142a66637ea03488f5008ae"
+  },
+  "sources": {
+    "QaEscortTrace.java": "9127e895a6536a70f4729bf7dc8d4a270a2ed9620fda818ffc717ae6f249869b",
+    "SceneScriptManager.java": "c8822899ae620a932ef88a8cb55e5cf197cb37e6be9b39b253a29dae6bf7d6b7",
+    "ScriptLib.java": "4e8ce812ea0ab169e68bc98d65898ebb2b7ea501d79426f44408dc19037f6d58"
+  },
+  "test_results": {
+    "original_8_pass": 8,
+    "trace_enabled_8_pass": 8,
+    "trace_disabled_8_pass": 8,
+    "enabled_trace_rows": 13,
+    "disabled_trace_rows": 0
+  }
+}

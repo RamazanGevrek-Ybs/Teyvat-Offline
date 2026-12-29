@@ -1,0 +1,67 @@
+{
+  "scope": "single-qa-session",
+  "coverage": "filtered-excerpt",
+  "provenance": "sanitized-live-excerpt",
+  "maxSeconds": 30,
+  "observationEnd": null,
+  "overall": "INCOMPLETE_EVIDENCE",
+  "parsedRevivalAttempts": 2,
+  "orphanScenePackets": 0,
+  "ignoredLines": 2,
+  "errors": [],
+  "sessions": [
+    {
+      "start": "2026-12-29T14:24:05Z",
+      "lastObserved": "2026-12-29T14:24:08Z",
+      "elapsedSeconds": 3,
+      "startLine": 6,
+      "status": "INCOMPLETE_EVIDENCE",
+      "observed": [
+        "WorldPlayerReviveReq",
+        "PlayerEnterSceneNotify",
+        "EnterSceneReadyReq",
+        "EnterSceneReadyRsp",
+        "EnterSceneDoneReq",
+        "EnterSceneDoneRsp",
+        "PostEnterSceneReq",
+        "PostEnterSceneRsp"
+      ],
+      "missing": [
+        "SceneInitFinishReq",
+        "SceneInitFinishRsp"
+      ],
+      "toleratedDoneRetries": 1,
+      "reasons": [
+        "FILTERED_EXCERPT"
+      ]
+    },
+    {
+      "start": "2026-12-29T14:27:23Z",
+      "lastObserved": "2026-12-29T14:27:25Z",
+      "elapsedSeconds": 2,
+      "startLine": 17,
+      "status": "INCOMPLETE_EVIDENCE",
+      "observed": [
+        "WorldPlayerReviveReq",
+        "PlayerEnterSceneNotify",
+        "EnterSceneReadyReq",
+        "EnterSceneReadyRsp",
+        "EnterSceneDoneReq",
+        "EnterSceneDoneRsp",
+        "PostEnterSceneReq",
+        "PostEnterSceneRsp"
+      ],
+      "missing": [
+        "SceneInitFinishReq",
+        "SceneInitFinishRsp"
+      ],
+      "toleratedDoneRetries": 1,
+      "reasons": [
+        "FILTERED_EXCERPT"
+      ]
+    }
+  ],
+  "actualGuiAcceptance": "NOT_INFERRED",
+  "actualPersistence": "NOT_INFERRED",
+  "note": "A complete server handshake is not proof of visual scene loading, control, death type, health or save persistence."
+}

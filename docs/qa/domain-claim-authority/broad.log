@@ -1,0 +1,170 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+02:52:01 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+02:52:02 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+02:52:02 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+02:52:02 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+02:52:02 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+02:52:02 <[34mINFO[0;39m:[1;30mDomainRewardStatueHelper[0;39m> Domain reward tree scene=998104 keysKilled=0 exitLit=0 dmFinished=true
+02:52:02 <[34mINFO[0;39m:[1;30mGadgetRewardStatue[0;39m> GadgetRewardStatue open UI uid=998107 finished=true resin=0
+02:52:03 <[34mINFO[0;39m:[1;30mDomainMonsterSpawnHelper[0;39m> Cleared domain spawn death records scene=991820 groups=0
+02:52:03 <[34mINFO[0;39m:[1;30mDomainSceneResetHelper[0;39m> Domain reset scene=991820 suites=0 forcedGadgets=0 gadgetEntities=0 players=1
+02:52:03 <[34mINFO[0;39m:[1;30mDomainMonsterSpawnHelper[0;39m> Cleared domain spawn death records scene=991820 groups=0
+02:52:03 <[34mINFO[0;39m:[1;30mDomainSceneResetHelper[0;39m> Domain reset scene=991820 suites=0 forcedGadgets=0 gadgetEntities=0 players=1
+02:52:03 <[34mINFO[0;39m:[1;30mDomainMonsterSpawnHelper[0;39m> Cleared domain spawn death records scene=991820 groups=0
+02:52:03 <[34mINFO[0;39m:[1;30mDomainSceneResetHelper[0;39m> Domain reset scene=991820 suites=0 forcedGadgets=0 gadgetEntities=0 players=1
+02:52:03 <[34mINFO[0;39m:[1;30mDomainMonsterSpawnHelper[0;39m> Cleared domain spawn death records scene=991820 groups=0
+02:52:03 <[34mINFO[0;39m:[1;30mDomainSceneResetHelper[0;39m> Domain reset scene=991820 suites=0 forcedGadgets=0 gadgetEntities=0 players=1
+02:52:04 <[34mINFO[0;39m:[1;30mWorldBossSpawnHelper[0;39m> WorldBossSpawnHelper trounce-flower patch v8 active — indexed 0 world bosses across 0 synthetic blocks
+Failed to read MATERIAL_WEAPON_SKIN items: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/MaterialExcelConfigData.json
+02:52:04 <[34mINFO[0;39m:[1;30mWeaponSkinData[0;39m> WeaponSkinData: 0 skin materials, 0 with an ADD_WEAPON_SKIN mapping, overrides=[]
+02:52:04 <[1;31mERROR[0;39m:[1;30mRewardClaimFlow[0;39m> Reward delivered; receipt needs reconciliation: emu.grasscutter.game.reward.RewardClaimFlowTest$Attempt@7781263c
+java.lang.IllegalStateException: receipt unavailable
+	at emu.grasscutter.game.reward.RewardClaimFlowTest$Attempt.complete(RewardClaimFlowTest.java:40)
+	at emu.grasscutter.game.reward.RewardClaimFlow.grant(RewardClaimFlow.java:94)
+	at emu.grasscutter.game.reward.RewardClaimFlowTest$Attempt.run(RewardClaimFlowTest.java:61)
+	at emu.grasscutter.game.reward.RewardClaimFlowTest.receiptCompletionFailureStillReportsDeliveredAndPreventsReplay(RewardClaimFlowTest.java:178)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:94)
+	at org.junit.platform.console.command.ConsoleTestExecutor.launchTests(ConsoleTestExecutor.java:165)
+	at org.junit.platform.console.command.ConsoleTestExecutor.executeTests(ConsoleTestExecutor.java:136)
+	at org.junit.platform.console.command.ConsoleTestExecutor.lambda$execute$0(ConsoleTestExecutor.java:96)
+	at org.junit.platform.console.command.CustomContextClassLoaderExecutor.invoke(CustomContextClassLoaderExecutor.java:40)
+	at org.junit.platform.console.command.ConsoleTestExecutor.execute(ConsoleTestExecutor.java:96)
+	at org.junit.platform.console.command.ExecuteTestsCommand.execute(ExecuteTestsCommand.java:57)
+	at org.junit.platform.console.command.ExecuteTestsCommand.execute(ExecuteTestsCommand.java:34)
+	at org.junit.platform.console.command.BaseCommand.call(BaseCommand.java:82)
+	at org.junit.platform.console.shadow.picocli.CommandLine.executeUserObject(CommandLine.java:2031)
+	at org.junit.platform.console.shadow.picocli.CommandLine.access$1500(CommandLine.java:148)
+	at org.junit.platform.console.shadow.picocli.CommandLine$RunLast.executeUserObjectOfLastSubcommandWithSameParent(CommandLine.java:2469)
+	at org.junit.platform.console.shadow.picocli.CommandLine$RunLast.handle(CommandLine.java:2461)
+	at org.junit.platform.console.shadow.picocli.CommandLine$RunLast.handle(CommandLine.java:2423)
+	at org.junit.platform.console.shadow.picocli.CommandLine$AbstractParseResultHandler.execute(CommandLine.java:2277)
+	at org.junit.platform.console.shadow.picocli.CommandLine$RunLast.execute(CommandLine.java:2425)
+	at org.junit.platform.console.shadow.picocli.CommandLine.execute(CommandLine.java:2174)
+	at org.junit.platform.console.command.MainCommand.runCommand(MainCommand.java:102)
+	at org.junit.platform.console.command.MainCommand.run(MainCommand.java:95)
+	at org.junit.platform.console.command.CommandFacade.run(CommandFacade.java:53)
+	at org.junit.platform.console.command.CommandFacade.run(CommandFacade.java:36)
+	at org.junit.platform.console.ConsoleLauncher.main(ConsoleLauncher.java:35)
+
+Failures (6):
+  JUnit Jupiter:DungeonRestartExecutionTest:responseUsesTheNativeFieldNumbers()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'responseUsesTheNativeFieldNumbers', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.responseUsesTheNativeFieldNumbers(DungeonRestartExecutionTest.java:182)
+  JUnit Jupiter:DungeonRestartExecutionTest:missingPlayerStillGetsTheCurrentErrorReply()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'missingPlayerStillGetsTheCurrentErrorReply', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.request(DungeonRestartExecutionTest.java:193)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.missingPlayerStillGetsTheCurrentErrorReply(DungeonRestartExecutionTest.java:164)
+  JUnit Jupiter:DungeonRestartExecutionTest:resourceFailureStillReturnsAnErrorAndKeepsTheOldRun()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'resourceFailureStillReturnsAnErrorAndKeepsTheOldRun', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.request(DungeonRestartExecutionTest.java:193)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.resourceFailureStillReturnsAnErrorAndKeepsTheOldRun(DungeonRestartExecutionTest.java:172)
+  JUnit Jupiter:DungeonRestartExecutionTest:unfinishedUnclaimedAndNonEmptyRequestsAlwaysGetAnError()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'unfinishedUnclaimedAndNonEmptyRequestsAlwaysGetAnError', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.request(DungeonRestartExecutionTest.java:193)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.unfinishedUnclaimedAndNonEmptyRequestsAlwaysGetAnError(DungeonRestartExecutionTest.java:152)
+  JUnit Jupiter:DungeonRestartExecutionTest:deniedTransferKeepsTheClaimAndSceneAndReturnsFailure()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'deniedTransferKeepsTheClaimAndSceneAndReturnsFailure', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.request(DungeonRestartExecutionTest.java:193)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.deniedTransferKeepsTheClaimAndSceneAndReturnsFailure(DungeonRestartExecutionTest.java:108)
+  JUnit Jupiter:DungeonRestartExecutionTest:successfulRestartReturnsOriginAndCreatesANewClaimRun()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'successfulRestartReturnsOriginAndCreatesANewClaimRun', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.request(DungeonRestartExecutionTest.java:193)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.successfulRestartReturnsOriginAndCreatesANewClaimRun(DungeonRestartExecutionTest.java:133)
+
+Test run finished after 3912 ms
+[        29 containers found      ]
+[         0 containers skipped    ]
+[        29 containers started    ]
+[         0 containers aborted    ]
+[        29 containers successful ]
+[         0 containers failed     ]
+[       144 tests found           ]
+[         0 tests skipped         ]
+[       144 tests started         ]
+[         0 tests aborted         ]
+[       138 tests successful      ]
+[         6 tests failed          ]
+

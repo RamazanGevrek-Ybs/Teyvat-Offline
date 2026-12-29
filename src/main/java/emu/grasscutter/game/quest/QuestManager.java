@@ -737,6 +737,7 @@ public final class QuestManager extends BasePlayerManager {
     }
 
     public void triggerQuestGlobalVarAction(int variable, int value) {
+        emu.grasscutter.utils.QaEventTrace.note(getPlayer(), emu.grasscutter.utils.QaEventTrace.Kind.GLOBAL_VAR, variable, value, 0);
         this.queueEvent(QuestContent.QUEST_CONTENT_QUEST_GLOBAL_VAR_EQUAL, variable);
         this.queueEvent(QuestContent.QUEST_CONTENT_QUEST_GLOBAL_VAR_NOT_EQUAL, variable);
         this.queueEvent(QuestContent.QUEST_CONTENT_QUEST_GLOBAL_VAR_GREATER, variable);
@@ -905,6 +906,21 @@ public final class QuestManager extends BasePlayerManager {
     }
 
     public void queueEvent(QuestContent condType, String paramStr, int... params) {
+        if (emu.grasscutter.utils.QaEventTrace.enabledFor(getPlayer()) && condType != null) {
+            switch (condType) {
+                case QUEST_CONTENT_COMPLETE_TALK, QUEST_CONTENT_COMPLETE_ANY_TALK,
+                        QUEST_CONTENT_FINISH_PLOT, QUEST_CONTENT_LUA_NOTIFY,
+                        QUEST_CONTENT_ADD_QUEST_PROGRESS, QUEST_CONTENT_CLEAR_GROUP_MONSTER,
+                        QUEST_CONTENT_GADGET_STATE_CHANGE, QUEST_CONTENT_ENTER_DUNGEON,
+                        QUEST_CONTENT_ENTER_ROOM, QUEST_CONTENT_LEAVE_SCENE,
+                        QUEST_CONTENT_PRESENT_AT_SPECIFIC_SCENE ->
+                        emu.grasscutter.utils.QaEventTrace.note(getPlayer(), emu.grasscutter.utils.QaEventTrace.Kind.QUEST_QUEUED,
+                                condType.getValue(),
+                                params != null && params.length > 0 ? params[0] : 0,
+                                params != null && params.length > 1 ? params[1] : 0);
+                default -> {}
+            }
+        }
         submitEvent(condType, () -> triggerEvent(condType, paramStr, params));
     }
 
@@ -918,6 +934,7 @@ public final class QuestManager extends BasePlayerManager {
             try {
                 event.run();
             } catch (RuntimeException exception) {
+                emu.grasscutter.utils.QaEventTrace.note(getPlayer(), emu.grasscutter.utils.QaEventTrace.Kind.QUEST_EVENT_ERROR, type instanceof QuestContent c ? c.getValue() : 0, 0, 0);
                 Grasscutter.getLogger().error("Quest event {} failed", type, exception);
             }
         });

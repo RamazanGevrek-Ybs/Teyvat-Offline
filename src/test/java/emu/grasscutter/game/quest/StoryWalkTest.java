@@ -102,11 +102,13 @@ final class StoryWalkTest {
         var server = TestPlayers.server();
         var questSystem = GameServer.class.getDeclaredField("questSystem");
         questSystem.setAccessible(true);
-        questSystem.set(server, new QuestSystem(server));
+        var walkQuestSystem = new QuestSystem(server);
+        questSystem.set(server, walkQuestSystem);
         var inventorySystem = GameServer.class.getDeclaredField("inventorySystem");
         inventorySystem.setAccessible(true);
         inventorySystem.set(server, new InventorySystem(server));
         var player = new StoryPlayer(server, 990_000_001);
+        var fixtureActions = StoryWalkFixtureTrialGrantHook.install(walkQuestSystem, player);
         var world = TestWorld.create(player);
         world.transferResult = true; // Teleports are recorded; there is no client to load scenes.
         // The test world is built without a server; give it the real scene registry so quests can
@@ -297,6 +299,8 @@ final class StoryWalkTest {
             if (finished.add(step.getSubQuestId())) finishedOrder.add(step.getSubQuestId());
         }
 
+        drain();
+        var blockedFixtureActions = fixtureActions.evidence();
         for (var step : waitingSteps(quests)) stuck.put(step.getSubQuestId(), describe(step));
 
         var report = new StringBuilder();
@@ -337,6 +341,8 @@ final class StoryWalkTest {
         stuck.forEach(
                 (id, why) -> report.append("  ").append(id).append(' ').append(why).append('\n'));
         report.append("Walk ended: ").append(endReason).append('\n');
+        report.append("Blocked fixture actions: ").append(blockedFixtureActions.size()).append('\n');
+        blockedFixtureActions.forEach(action -> report.append("  ").append(action).append('\n'));
         report.append("Errors: ").append(errors.size()).append('\n');
         errors.forEach(e -> report.append("  ").append(e).append('\n'));
         var file = Path.of("build", "story-walk.txt").toAbsolutePath();

@@ -1,0 +1,30 @@
+{
+  "05_Colab_CPU_Textured_3D_Benchmark.ipynb": {
+    "bytes": 30121,
+    "sha256": "8d31374d9a93f049b5b3b580933918f61e373ff7e6dbe90f87599185af409395"
+  },
+  "textured_3d_cpu_benchmark.py": {
+    "bytes": 16497,
+    "sha256": "24f31b6cb70f3ac5f94ae5601b2e2b588ecda8f8007e74e17bf6c6c4c9866987"
+  },
+  "CPU_TEXTURED_3D_BENCHMARK_TR.md": {
+    "bytes": 6600,
+    "sha256": "21c5d9384be61643ac3af4d603aa9d733b3d5a9f105e6c5a6191861ea52c307f"
+  },
+  "CLOUD_CLI_RESULTS.json": {
+    "bytes": 19748,
+    "sha256": "7b0331322e2a4bc71bafbf9ce618bcd327b08cb8277b973c7860c4bf27b4f48b"
+  },
+  "CLOUD_NOTEBOOK_RESULTS.json": {
+    "bytes": 19725,
+    "sha256": "025d2776ca97069cd0eeec7ce2d32501de88a849709cc57dd937a9339d37d733"
+  },
+  "notebook-execution.log": {
+    "bytes": 1553,
+    "sha256": "1ce4f44471a3de5ac630a8745dba53a67117ca3d43ba24cf01ba2fac535b76af"
+  },
+  "cloud-run.log": {
+    "bytes": 19749,
+    "sha256": "fc16421dd68378e70bba3f272ceab7ba663f560a01abc4a5ef22521e65bac7b6"
+  }
+}

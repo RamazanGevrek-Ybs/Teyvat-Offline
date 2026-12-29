@@ -1,0 +1,2 @@
+positive_cli_exit=0
+missing_report_cli_exit=2

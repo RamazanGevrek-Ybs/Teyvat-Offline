@@ -4,10 +4,12 @@ import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.excels.quest.QuestData;
 import emu.grasscutter.game.entity.EntityGadget;
 import emu.grasscutter.game.entity.gadget.GadgetWorktop;
+import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.quest.enums.ParentQuestState;
 import emu.grasscutter.game.quest.enums.QuestCond;
 import emu.grasscutter.game.quest.enums.QuestContent;
 import emu.grasscutter.game.quest.enums.QuestState;
+import emu.grasscutter.game.world.Scene;
 import emu.grasscutter.scripts.SceneScriptIndex;
 import emu.grasscutter.scripts.SceneScriptManager;
 import emu.grasscutter.scripts.constants.EventType;
@@ -115,6 +117,60 @@ public final class SumeruWorktopProgressCompatibility {
         return scripts.getScene().getEntityByConfigId(config, GROUP) == null;
     }
 
+    /** Ephemeral native packet admission; it cannot cross an explicit quest-attempt reset. */
+    public record Admission(GameMainQuest parent, long attempt, int owner, int config) {}
+
+    static boolean ownsStep(GameQuest quest) {
+        return quest != null && quest.getMainQuestId() == MAIN
+                && (quest.getSubQuestId() == FIRST || quest.getSubQuestId() == SECOND);
+    }
+
+    static int actionBit(int config) {
+        return config == 2017 ? 1 : config == 2018 ? 2 : 0;
+    }
+
+    static boolean ownEffects(int flag, boolean option, boolean gadget, boolean extra, int progress) {
+        return flag == 1 && option && gadget && extra && progress >= 1;
+    }
+
+    private static boolean recordingPhase(GameMainQuest main) {
+        if (main == null || main.getParentQuestId() != MAIN || main.isFinished()
+                || main.getState() != ParentQuestState.PARENT_QUEST_STATE_NONE) return false;
+        var first = main.getChildQuestById(FIRST);
+        var second = main.getChildQuestById(SECOND);
+        if (first == null || second == null
+                || !matchesFinish(first.getQuestData(), FIRST, OLD)
+                || !matchesSecondSchema(second.getQuestData())) return false;
+        return (first.getState() == QuestState.QUEST_STATE_UNFINISHED
+                        && second.getState() == QuestState.QUEST_STATE_UNSTARTED)
+                || (first.getState() == QuestState.QUEST_STATE_FINISHED
+                        && (second.getState() == QuestState.QUEST_STATE_UNSTARTED
+                                || second.getState() == QuestState.QUEST_STATE_UNFINISHED));
+    }
+
+    private static boolean ownScene(Player player, Scene scene) {
+        return player != null && scene != null && scene.getWorld() != null
+                && scene.getWorld().getHost() == player && player.getScene() == scene
+                && player.getWorld() == scene.getWorld() && scene.getPlayers().contains(player);
+    }
+
+    /** Called by the real worktop handler only after its normal option membership check. */
+    public static Admission captureAdmission(Player player, EntityGadget gadget, int option) {
+        if (gadget == null || gadget.getScene() == null
+                || !matchesEvent(OLD, gadget.getScene().getId(), gadget.getGroupId(),
+                        gadget.getGroupId(), EventType.EVENT_SELECT_OPTION, gadget.getConfigId(),
+                        option)
+                || !QuestManager.isQuestingActive() || !ownScene(player, gadget.getScene())
+                || !matchingSource()) return null;
+        var main = player.getQuestManager().getMainQuestById(MAIN);
+        if (main == null || main.getOwner() != player) return null;
+        synchronized (main) {
+            if (!recordingPhase(main) || main.sumeruWorktopAttempt() < 0) return null;
+            return new Admission(main, main.sumeruWorktopAttempt(), player.getUid(),
+                    gadget.getConfigId());
+        }
+    }
+
     /** Called only after the original AddQuestProgress path has retained its normal counter. */
     public static void onNativeProgress(
             SceneScriptManager scripts, SceneGroup group, ScriptArgs args, String key) {
@@ -122,45 +178,73 @@ public final class SumeruWorktopProgressCompatibility {
         var scene = scripts.getScene();
         if (scene == null || !matchesEvent(key, scene.getId(), group.id, args.getGroupId(),
                 args.type, args.param1, args.param2)) return;
-        if (!QuestManager.isQuestingActive() || !matchingSource()) return;
+        var admission = args.getSumeruWorktopAdmission();
+        if (admission == null || !QuestManager.isQuestingActive() || !matchingSource()) return;
         var world = scene.getWorld();
         var player = world == null ? null : world.getHost();
-        if (player == null || player.getScene() != scene || player.getWorld() != world
-                || !scene.getPlayers().contains(player) || args.uid == null
-                || args.uid != player.getUid()) return;
+        if (!ownScene(player, scene) || args.uid == null || args.uid != player.getUid()
+                || admission.owner() != player.getUid() || admission.config() != args.param1) return;
 
-        var manager = player.getQuestManager();
-        var main = manager.getMainQuestById(MAIN);
-        if (main == null || main.getOwner() != player || main.isFinished()
-                || main.getState() != ParentQuestState.PARENT_QUEST_STATE_NONE) return;
-        var first = main.getChildQuestById(FIRST);
-        var second = main.getChildQuestById(SECOND);
-        if (first == null || second == null
-                || first.getState() != QuestState.QUEST_STATE_FINISHED
-                || second.getState() != QuestState.QUEST_STATE_UNFINISHED
-                || !matchesFinish(first.getQuestData(), FIRST, OLD)
-                || !matchesSecondSchema(second.getQuestData())) return;
+        var main = player.getQuestManager().getMainQuestById(MAIN);
+        if (main == null || main != admission.parent() || main.getOwner() != player) return;
         var instance = scripts.getGroupInstanceById(GROUP);
         if (instance == null || instance.getLuaGroup() != group || instance.isDead()) return;
         var vars = scripts.getVariables(GROUP);
         if (vars == null) return;
 
-        var progress = player.getPlayerProgress();
-        synchronized (progress) {
-            if (second.getState() != QuestState.QUEST_STATE_UNFINISHED
-                    || first.getState() != QuestState.QUEST_STATE_FINISHED
-                    || !effectsComplete(
-                            vars.getOrDefault("Var_3", 0), vars.getOrDefault("Var_4", 0),
-                            optionConsumed(scripts, 2017), optionConsumed(scripts, 2018),
-                            removed(scripts, 2016), removed(scripts, 2021),
-                            removed(scripts, 2025), removed(scripts, 2026),
-                            progress.getCurrentProgress(OLD), progress.getCurrentProgress(NEW))) {
-                return;
-            }
-            progress.addToCurrentProgress(NEW, 1);
-            player.save();
+        boolean firstAction = args.param1 == 2017;
+        synchronized (main) {
+            if (!recordingPhase(main) || main.sumeruWorktopAttempt() != admission.attempt()
+                    || !ownEffects(vars.getOrDefault(firstAction ? "Var_3" : "Var_4", 0),
+                            optionConsumed(scripts, args.param1),
+                            removed(scripts, firstAction ? 2016 : 2021),
+                            removed(scripts, firstAction ? 2025 : 2026),
+                            player.getPlayerProgress().getCurrentProgress(OLD))) return;
+            if (main.recordSumeruWorktopProof(admission.attempt(), actionBit(args.param1)))
+                main.save();
+            if (main.sumeruWorktopProofMask() == 3) scheduleReplay(main, admission.attempt());
         }
-        manager.queueEvent(QuestCond.QUEST_COND_LUA_NOTIFY, NEW, 0);
-        manager.queueEvent(QuestContent.QUEST_CONTENT_LUA_NOTIFY, NEW, 0);
+    }
+
+    /** Recheck only the successor's own normal acceptance, never start or finish it here. */
+    static void onQuestStarted(GameQuest quest) {
+        if (quest == null || quest.getSubQuestId() != SECOND || !matchesSecondSchema(quest.getQuestData()))
+            return;
+        var main = quest.getMainQuest();
+        if (main == null) return;
+        synchronized (main) {
+            if (main.sumeruWorktopProofMask() == 3)
+                scheduleReplay(main, main.sumeruWorktopAttempt());
+        }
+    }
+
+    private static void scheduleReplay(GameMainQuest main, long attempt) {
+        QuestManager.eventExecutor.submit(() -> replay(main, attempt));
+    }
+
+    private static void replay(GameMainQuest main, long attempt) {
+        synchronized (main) {
+            if (!QuestManager.isQuestingActive() || !matchingSource() || !recordingPhase(main)
+                    || main.sumeruWorktopAttempt() != attempt || main.sumeruWorktopProofMask() != 3)
+                return;
+            var first = main.getChildQuestById(FIRST);
+            var second = main.getChildQuestById(SECOND);
+            if (first.getState() != QuestState.QUEST_STATE_FINISHED
+                    || second.getState() != QuestState.QUEST_STATE_UNFINISHED) return;
+            var player = main.getOwner();
+            if (player == null || player.getQuestManager().getMainQuestById(MAIN) != main) return;
+            var progress = player.getPlayerProgress();
+            synchronized (progress) {
+                if (progress.getCurrentProgress(NEW) < 1) {
+                    progress.addToCurrentProgress(NEW, 1);
+                    player.save();
+                }
+                if (progress.getCurrentProgress(NEW) < 1 || !main.claimSumeruWorktopReplay(attempt))
+                    return;
+            }
+            var manager = player.getQuestManager();
+            manager.queueEvent(QuestCond.QUEST_COND_LUA_NOTIFY, NEW, 0);
+            manager.queueEvent(QuestContent.QUEST_CONTENT_LUA_NOTIFY, NEW, 0);
+        }
     }
 }

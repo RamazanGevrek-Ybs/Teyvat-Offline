@@ -2,7 +2,6 @@ package emu.grasscutter.game.quest;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.mongodb.client.MongoClients;
 import emu.grasscutter.GameConstants;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.ServerResourceFixture;
@@ -65,13 +64,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
  * the start after every change. {@code GRASSCUTTER_STORY_SAVE=<name>} saves the player at the end
  * of the walk as snapshot {@code <name>} (see {@link StoryWalkSnapshot}); {@code
  * GRASSCUTTER_STORY_FROM=snapshot:<name>} loads it, as a login would, and goes on from there.
- * Resuming and saving under the same name moves the snapshot forward. {@code
+ * Resuming requires a new save name; earlier snapshots are immutable. {@code
  * GRASSCUTTER_STORY_FROM=prologue} walks from a new account, like {@link StoryWalkTest}, which is
  * how a first snapshot is made:
  *
  * <pre>
  * GRASSCUTTER_STORY_FROM=prologue GRASSCUTTER_STORY_SAVE=story ./gradlew test ...
- * GRASSCUTTER_STORY_FROM=snapshot:story GRASSCUTTER_STORY_SAVE=story ./gradlew test ...
+ * GRASSCUTTER_STORY_FROM=snapshot:story GRASSCUTTER_STORY_SAVE=story-next ./gradlew test ...
  * </pre>
  */
 @Tag("integration")
@@ -84,12 +83,15 @@ final class StoryWalkFromChapterTest {
     private static final int UID = 990_000_001;
 
     private static String database;
+    private static String reservation;
     private static StoryWalkSnapshot.Meta resumed;
     private static StoryWalkStrictPolicy strictPolicy;
 
     @BeforeAll
     static void setUp() {
-        // Validate strict evidence configuration before creating/restoring a database.
+        reservation = null;
+        resumed = null;
+        // Validate strict evidence configuration before any database preflight or reservation.
         strictPolicy = StoryWalkStrictPolicy.configure(
                 System.getenv("GRASSCUTTER_STORY_STRICT"),
                 System.getenv("GRASSCUTTER_STORY_FROM"),
@@ -99,11 +101,21 @@ final class StoryWalkFromChapterTest {
                 System.getenv("GRASSCUTTER_STORY_STRICT_DB_PORT"),
                 Configuration.DATABASE.game.connectionUri,
                 Configuration.DATABASE.server.connectionUri);
+        var saveName = System.getenv("GRASSCUTTER_STORY_SAVE");
+        if (saveName != null && !saveName.isBlank()) {
+            StoryWalkSnapshot.requireNewSnapshotName(saveName.trim());
+        }
         database = "grasscutter_storywalk_" + UUID.randomUUID().toString().replace("-", "");
         Configuration.DATABASE.game.collection = database;
         Configuration.DATABASE.server.collection = database;
         var snapshot = snapshotName(System.getenv("GRASSCUTTER_STORY_FROM"));
-        if (snapshot != null) resumed = StoryWalkSnapshot.restore(snapshot, database);
+        if (snapshot != null) {
+            var restored = StoryWalkSnapshot.restore(snapshot, database);
+            resumed = restored.meta();
+            reservation = restored.reservation();
+        } else {
+            reservation = StoryWalkSnapshot.reserveWalkDatabase(database);
+        }
         Grasscutter.getConfig().server.game.enableScriptInBigWorld = true;
         Grasscutter.getConfig().server.game.gameOptions.questing.enabled = true;
         DatabaseManager.initialize();
@@ -114,10 +126,7 @@ final class StoryWalkFromChapterTest {
 
     @AfterAll
     static void dropDatabase() {
-        if (database == null) return;
-        try (var client = MongoClients.create(Configuration.DATABASE.game.connectionUri)) {
-            client.getDatabase(database).drop();
-        }
+        if (reservation != null) StoryWalkSnapshot.dropOwnedWalkDatabase(database, reservation);
     }
 
     @Test

@@ -1,0 +1,9 @@
+# Nod-Krai — first actual server fixtures / İlk gerçek sunucu testleri
+29 Dec 18:18 TRT. Stage5e source candidate, unmodified user game and separate databases. No region-level native coverage or natural story claim.
+
+- Primary chapter cluster 1600–1608: 28 parent maps,719 child metadata rows, previous prologue discovery journal has no entries; missing/natural coverage unknown. Adjacent 1609/1611 not assigned based on number. Upstream own reported later story walk is different, explicitly contains skipped actions, not our proof.
+- Actual seeded 600014 (first quest only), restored native REGISTER_DYNAMIC_GROUP scene3 group133606104; actual group spawned exact 3 monsters. Local Lua source SHA db9088d5fd4429922a9b6f79b0de760c127633147fd702f20279d20b2909bf6d. First two actual Scene.killEntity fixture deaths progress−1/UNFINISHED, final native Lua callback progress1/FINISHED. Real post-auth scene flow; no manually forced quest, no native combat/client claim. Exit0.
+- Early precise source scan of 52,573 Lua files for 19 exact quoted AddQuestProgress keys found 600014,600023,600213,600236 only. A prior loose substring query incorrectly matched Q7600013/1600207; corrected. 600013 group133607157 has no observed exact sender; do not invent. Native gadget state600023 source exists but initiating client mechanism unresolved, no forced state.
+- Two actual worktop steps600213/600236 in scene20276 group220276006 source authored options10032003/10032004 (Stage5e generic support). Test prepared, result pending. 600110/600138 actual dungeon entry metadata1256/1632,1257/1622; scenes have blocks, not yet verified.
+
+TR: Nod-Krai'de ilk üç düşmanlı gerçek sunucu görevi test edildi. İlk iki ölüm görevi bitirmedi, son ölüm doğru Lua olayını gönderdi. Bu bölgenin tamamlandığı anlamına gelmez. Eksik kaynak/istemci tetikleyicileri ayrıca işaretlendi; hikâye spoilerı yok.

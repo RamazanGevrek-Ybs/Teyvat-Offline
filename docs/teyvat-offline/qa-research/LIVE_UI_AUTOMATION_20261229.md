@@ -1,0 +1,19 @@
+# Live UI automation session / Gerçek istemci otomasyon oturumu
+29 Dec 2026 14:50–15:02 TRT · client 7.3.0, stage4 base e55c950 and playtest overlay 1769edf7afa7d7f7c9186ca7edb74d50d737c4579ab8574ba58ce963b1713a54 · isolated `teyvat_live_qa`, loopback only. Original post-Columbina archive SHA and gzip checks passed before and after. Actual game window only; no story screenshots or private save uploaded. User explicitly authorized controls; no manual key or click needed for observed successful scenarios. A brief remote connection loss recovered; user reported gameplay smooth and accidentally moved mouse once during map screen (not a test action). No other personal project modifications.
+
+| Scenario / Senaryo | Evidence / Kanıt | Outcome / Sonuç |
+|---|---|---|
+| Launch + login | Ordinary launcher action, actual doorway screen, actual gameplay HUD; loopback playerCount 1; PlayerEnterSceneNotify to PostEnterSceneRsp at 14:52:00–10 | ACTUAL_CLIENT_PASS for this path |
+| Movement | Window/PID/focus guard; W held 1.4s, finally release; read-only `position` server command before and after, displacement 5.504 game units, same scene 3; screenshots show water movement | ACTUAL_CLIENT_PASS |
+| Portal teleport | M + map selection + UI action; real new portal rendered; scene handshake 14:54:33–34, normal coordinates changed | ACTUAL_CLIENT_PASS |
+| Statue teleport | M + choose unlocked statue, mouse action did not trigger; normal F UI shortcut did, full scene handshake 14:57:32–34 and visible statue | ACTUAL_CLIENT_PASS, evidence of keyboard fallback |
+| Drowning | Actual movement, swim sprint and alternating directional inputs; actual Turkish drowning screen; death animation end + WorldPlayerDieNotify + response at 14:58:32 | ACTUAL_CLIENT_PASS for **drowning death**, not automated revival |
+| Revival | Repeated bounded normal X11 click, F/Enter did not produce WorldPlayerReviveReq; game remained death screen, no proof of server refusing actual request. Earlier manual drowning/fall revival success remains independent. | BLOCKED_UI_INPUT, **not** new respawn bug proof |
+| Exit | Normal Alt+F4, client process/window exited, server client disconnected 15:00:48, playerCount 0 | ACTUAL_CLIENT_PASS for exit |
+| Save backup | Private isolated QA Mongo archive 51 KiB, SHA256/gzip/dry-run verified while playerCount 0. Original archive still valid. | VERIFIED_ARCHIVE_ONLY; durable gameplay state and re-login not verified |
+| Reconnect | launcher restart click in this session did not lead to second window, prioritized story instead; existing earlier initial login after manual session not this restart proof | DEFERRED |
+| Falling / combat death / gacha | no new automated actual tests in this session; falling previously manual passed, combat/gacha pending | DEFERRED |
+
+All inputs were ordinary X11 xdotool commands, GUI and read-only console probes with exact PID/window and focus guard (not using game memory, no forced completion, no fabricated requests). XWD window capture worked for launcher/initial warning, then failed with BadColor on real rendered game. FFmpeg x11grab with window ID and active-window verification produced game-only captures; scaled 640×360 JPEG reduced transfer from 0.5 MB PNG to about 29 KB. Captures remain private. Actual measured GPU 15→1141 MiB VRAM, peak observed 82°C; available system memory reached ~640 MiB, swap ~4.2–4.5 GiB. No FPS measured; **user reported no stutter**, not benchmark. Browser closed at user request normally, no forced processes killed. Game and server stopped; original QA backups preserved. No long local GUI loop in response to later story-first change.
+
+[Sanitized packet-name trace](LIVE_UI_AUTOMATION_20261229_TRACE.txt) includes genuine scene-init pair on login and both teleports. No revive request after automated death means revival cannot be marked as automated pass. Next real client checks only targeted Story Walk gaps/acceptance. 

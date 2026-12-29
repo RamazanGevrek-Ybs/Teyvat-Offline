@@ -1,0 +1,59 @@
+Dot cloud actual Java 21 compiler source contract. Explicit dependency doubles; no game assets, DB, real protobuf wire or client.
+
+BASELINE
+ExecSetWeatherGadget.java SHA256=3c6af6c5ce1e6fafd0c8fe369ff48499664c29d09b438310dbd8e531e734ffb9
+QuestWeatherRestore.java SHA256=d317560c19927b5dfc885b4ce68235566569618c756fee3b5b0cdecebd680420
+PacketSceneAreaWeatherNotify.java SHA256=a98e0ab77077a0986e66318b1d8bcb592f57df28134f2ece08dd9b682d3aeb29
+Actual exec, restore and packet source compiled with isolated dependency doubles
+FAIL actual_finish_pair_area_only java.lang.AssertionError: finish pair returned false/false
+FAIL area_only_late_cleanup java.lang.AssertionError: cleanup refused
+PASS area_only_wrong_scene_activation
+PASS unknown_area_rejected
+PASS incomplete_area_42
+PASS incomplete_area_43
+PASS incomplete_area_44
+PASS incomplete_area_45
+PASS incomplete_area_46
+PASS existing_gadget_activation
+PASS existing_gadget_late_cleanup
+FAIL paired_area_only_recovery java.lang.AssertionError: recovery actual=0 expected=2009
+PASS finish_only_not_replayed
+FAIL competing_area_only_and_gadget java.lang.AssertionError: ambiguous actual=3001 expected=0
+PASS incomplete_area_only_not_restored
+PASS valid_gadget_restore
+PASS foreign_area_packet_has_no_leak
+PASS=13 FAIL=4 TOTAL=17
+BASELINE_EXIT=1
+CANDIDATE
+
+real	0m2.462s
+user	0m4.800s
+sys	0m0.860s
+ExecSetWeatherGadget.java SHA256=9d56920ee5af73fda79a9c71012653fdbdc9533ac1070aa5ba9458bd187b84b4
+QuestWeatherRestore.java SHA256=1aba1050e96e3486b6401889a94b7759a6de43edce56447f3f8c5fb78577807e
+PacketSceneAreaWeatherNotify.java SHA256=a98e0ab77077a0986e66318b1d8bcb592f57df28134f2ece08dd9b682d3aeb29
+QuestWeatherAreaSupport.java SHA256=390b16644557fce80064fcd133bee1d01e21b8e022da7c10fd0342d405545e0f
+Actual exec, restore and packet source compiled with isolated dependency doubles
+PASS actual_finish_pair_area_only
+PASS area_only_late_cleanup
+PASS area_only_wrong_scene_activation
+PASS unknown_area_rejected
+PASS incomplete_area_42
+PASS incomplete_area_43
+PASS incomplete_area_44
+PASS incomplete_area_45
+PASS incomplete_area_46
+PASS existing_gadget_activation
+PASS existing_gadget_late_cleanup
+PASS paired_area_only_recovery
+PASS finish_only_not_replayed
+PASS competing_area_only_and_gadget
+PASS incomplete_area_only_not_restored
+PASS valid_gadget_restore
+PASS foreign_area_packet_has_no_leak
+PASS=17 FAIL=0 TOTAL=17
+
+real	0m1.252s
+user	0m2.937s
+sys	0m0.197s
+CANDIDATE_EXIT=0

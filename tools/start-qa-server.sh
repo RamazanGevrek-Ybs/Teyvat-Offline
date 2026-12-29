@@ -43,13 +43,13 @@ trap cleanup EXIT; trap 'exit 130' INT TERM
 mkfifo -m 600 "$run/console.fifo"; exec 8<>"$run/console.fifo"
 manifest="$profile/manifest.json"
 read -r commit hash < <(python3 -c 'import json,sys;m=json.load(open(sys.argv[1]));print(m["server_commit"],m["overlay_sha256"])' "$manifest")
-args=(run --quest-trace "$profile/server/logs/quest-trace.log" --event-trace "$profile/server/logs/qa-event-trace.log" --uid 701 --session "$session" --out "$run/diagnostics" --speed 1x --server-commit "$commit" --overlay-sha256 "$hash" --from-start)
+args=(run --quest-trace "$profile/server/logs/quest-trace.log" --event-trace "$profile/server/logs/qa-event-trace.log" --uid 701 --session "$session" --out "$run/diagnostics" --speed 1x --server-commit "$commit" --overlay-sha256 "$hash" --from-start --capture-game-window)
 [[ -z "${QA_WINDOW_ID:-}" ]] || args+=(--window-id "$QA_WINDOW_ID")
 python3 "$profile/tools/teyvat_qa_monitor.py" "${args[@]}" > "$run/monitor.log" 2>&1 & monitor=$!
 cd "$profile/server"
 taskset -c 0,2,4 java -XX:ActiveProcessorCount=3 -Xms256m -Xmx2048m -cp "$profile/qa-overlay.jar:$runtime/teyvat-playtest-fixes-overlay.jar:$runtime/server-candidate/grasscutter-7.3.0.jar" emu.grasscutter.Grasscutter <&8 >"$run/server.log" 2>&1 & spid=$!
 printf "%s\n" "$spid" > "$run/server.pid"
-ready() { curl --noproxy "*" -fsS --max-time 2 http://127.0.0.1:8089/status/server | grep -q '"version":"7.3.0"'; }
+ready() { curl --noproxy "*" -fsS --max-time 2 http://127.0.0.1:8089/status/server 2>/dev/null | grep -q '"version":"7.3.0"'; }
 for i in $(seq 1 150); do ready && break; kill -0 "$spid" 2>/dev/null || exit 1; sleep 1; done
 ready || { echo "QA server did not start; stopped safely."; exit 1; }
 account_state() {

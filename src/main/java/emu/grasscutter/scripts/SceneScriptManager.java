@@ -355,6 +355,12 @@ public class SceneScriptManager {
             int suiteIndex,
             boolean excludePrevSuite,
             List<GameEntity> entitiesAdded) {
+        return refreshGroup(groupInstance, suiteIndex, excludePrevSuite, entitiesAdded, false);
+    }
+
+    private int refreshGroup(
+            SceneGroupInstance groupInstance, int suiteIndex, boolean excludePrevSuite,
+            List<GameEntity> entitiesAdded, boolean retryFailedQuestSuite) {
         SceneGroup group = groupInstance.getLuaGroup();
         if (LiyueCloudDungeonSupport.isTimerGroup(getScene(), group.id))
             liyueDungeonTimers.cancelGroup(group.id);
@@ -411,7 +417,23 @@ public class SceneScriptManager {
         dropExtraSuiteTriggers(group, suiteData);
         if (groupInstance.forgetScriptCreatedGadgets()) groupInstance.save();
 
-        this.addGroupSuite(groupInstance, suiteData, entitiesAdded);
+        // Only a configured same-quest rollback refresh may restart defeated monsters in the
+        // same ban_refresh battle suite. Preserve ordinary dead markers on login/other suites,
+        // gadget markers, and all unrelated group state.
+        var retryMonsters = new HashSet<Integer>();
+        if (retryFailedQuestSuite && suiteIndex == prevSuiteIndex && suiteData.ban_refresh) {
+            for (var monster : suiteData.sceneMonsters) {
+                int id = monster.config_id;
+                if ((group.gadgets == null || !group.gadgets.containsKey(id))
+                        && groupInstance.getDeadEntities().remove(id)) retryMonsters.add(id);
+            }
+        }
+        try {
+            this.addGroupSuite(groupInstance, suiteData, entitiesAdded);
+        } catch (RuntimeException | Error ex) {
+            groupInstance.getDeadEntities().addAll(retryMonsters);
+            throw ex;
+        }
 
         // refreshGroup may be called by a trigger.
         // If that trigger has been refreshed, ensure it does not get
@@ -426,6 +448,7 @@ public class SceneScriptManager {
         });
 
         groupInstance.setActiveSuiteId(suiteIndex);
+        if (!retryMonsters.isEmpty()) groupInstance.save();
         emu.grasscutter.game.quest.LiyueSceneGroupRecovery.onSuiteChanged(
                 getScene(), groupInstance);
         groupInstance.setLastTimeRefreshed(getScene().getWorld().getGameTime());
@@ -510,6 +533,10 @@ public class SceneScriptManager {
     }
 
     public boolean refreshGroupSuite(int groupId, int suiteId) {
+        return refreshGroupSuiteInternal(groupId, suiteId, false);
+    }
+
+    private boolean refreshGroupSuiteInternal(int groupId, int suiteId, boolean retryFailedQuestSuite) {
         var targetGroupInstance = getGroupInstanceById(groupId);
         if (targetGroupInstance == null) {
             getGroupById(groupId); // Load the group, this ensures an instance is created and the if
@@ -525,11 +552,9 @@ public class SceneScriptManager {
             if (targetGroupInstance == null) return false;
         }
         Grasscutter.getLogger().debug("Refreshing group {} suite {}", groupId, suiteId);
-        suiteId =
-                refreshGroup(
-                        targetGroupInstance,
-                        suiteId,
-                        false); // If suiteId is zero, the value of suiteId changes
+        suiteId = retryFailedQuestSuite && suiteId > 0
+                ? refreshGroup(targetGroupInstance, suiteId, false, null, true)
+                : refreshGroup(targetGroupInstance, suiteId, false);
         scene.broadcastPacket(new PacketGroupSuiteNotify(groupId, suiteId));
 
         return true;
@@ -564,7 +589,14 @@ public class SceneScriptManager {
     }
 
     public boolean refreshGroupSuite(int groupId, int suiteId, GameQuest quest) {
-        var result = refreshGroupSuite(groupId, suiteId);
+        return refreshQuestGroupSuite(groupId, suiteId, quest, false);
+    }
+
+    public boolean refreshQuestGroupSuite(
+            int groupId, int suiteId, GameQuest quest, boolean retryFailedQuestSuite) {
+        var result = retryFailedQuestSuite
+                ? refreshGroupSuiteInternal(groupId, suiteId, true)
+                : refreshGroupSuite(groupId, suiteId);
         if (result && quest != null) {
             boolean changed =
                     rememberQuestGroupSuite(

@@ -13,6 +13,11 @@ there later
 with `GRASSCUTTER_STORY_SAVE` and `GRASSCUTTER_STORY_FROM=snapshot:<name>`), so a fix in a late
 chapter is checked in minutes instead of a full walk from the prologue.
 
+Snapshots are immutable: resume `snapshot:story-1` and save to a different unused name such as
+`story-2` (never `story-1`). An interrupted reservation also occupies its name and is not
+resumable before its completion metadata is written; keep it for investigation and retry under
+a fresh name. Never reuse a production MongoDB process for these integration tests.
+
 Every main quest with every step id, in the order the walk played them and marked by how each step
 went, is in the wiki:
 

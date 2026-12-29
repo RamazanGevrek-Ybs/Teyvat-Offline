@@ -72,4 +72,5 @@ class Tests(unittest.TestCase):
             log=(out/"events.jsonl").read_text()
             self.assertEqual(log.count("quest_start"),1);self.assertIn("scene_ack",log);self.assertIn("telemetry",log);self.assertNotIn("9876",log);self.assertNotIn('"uid"',log)
             self.assertEqual(out.stat().st_mode&0o777,0o700)
+            summary=json.loads((out/"session-summary.json").read_text());self.assertEqual(summary["event_counts"]["quest_start"],1);self.assertEqual(summary["speed"],"1x")
 if __name__=="__main__":unittest.main()

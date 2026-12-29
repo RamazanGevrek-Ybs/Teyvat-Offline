@@ -18,6 +18,11 @@ public class HandlerSceneInitFinishReq extends PacketHandler {
         SceneInitFinishReq req = SceneInitFinishReq.parseFrom(payload);
 
         var player = session.getPlayer();
+        // A delayed acknowledgement from the previous scene must not change the new scene.
+        if (player == null || player.getScene() == null
+                || req.getEnterSceneToken() != player.getEnterSceneToken()) {
+            return;
+        }
         var world = player.getWorld();
 
         // Preload follower-pet embryos before team AbilityControlBlock is sent

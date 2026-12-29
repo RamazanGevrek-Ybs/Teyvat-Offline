@@ -62,6 +62,16 @@ final class MondstadtMultiMonsterRealFixtureTest {
             assertNotNull(scripts.getGroupById(group));
             assertTrue(new emu.grasscutter.game.quest.exec.ExecRefreshGroupMonster().execute(predecessor,action,action.getParam()),"loaded group control");
         }
+        var original=GroupClearServerFixtureProbe.observe(scene,group);
+        var refresh=new emu.grasscutter.game.quest.exec.ExecRefreshGroupMonster();
+        assertTrue(refresh.execute(predecessor,action,action.getParam()),"loaded repeat control");
+        assertEquals(original.livingMonsterEntities(),GroupClearServerFixtureProbe.observe(scene,group).livingMonsterEntities(),"repeat does not duplicate monsters");
+        assertFalse(refresh.execute(predecessor,action,"-1"));
+        assertFalse(refresh.execute(predecessor,action,"invalid"));
+        assertFalse(refresh.execute(predecessor,action));
+        assertFalse(refresh.execute(null,action,action.getParam()));
+        assertEquals(original.livingMonsterEntities(),GroupClearServerFixtureProbe.observe(scene,group).livingMonsterEntities(),"invalid actions unchanged");
+        System.out.println("REFRESH_CONTROLS repeat_unchanged invalid_unchanged");
         var quest=player.getQuestManager().addQuest(38802);
         assertNotNull(quest);
         player.getQuestManager().flushPendingEvents();

@@ -11,7 +11,7 @@ MAX_INCIDENT_EVENTS=512
 UTC=dt.timezone.utc
 QUEST=re.compile(rb"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z) uid=(\d{1,10}) (start|finish|fail) main=(\d{1,10}) sub=(\d{1,10})")
 EVENT=re.compile(rb"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z) session=([a-f0-9]{32}) seq=(\d{1,12}) kind=([a-z_]{1,32}) scene=(-?\d{1,10}) load=(-?\d{1,3}) a=(-?\d{1,10}) b=(-?\d{1,10}) c=(-?\d{1,10})")
-KINDS=frozenset(("packet_in","packet_out","scene_begin","quest_queued","global_var","local_var","scene_ack","dungeon_result","npc_talk","cutscene_finish","quest_event_error","trace_dropped"))
+KINDS=frozenset(("packet_in","packet_out","scene_begin","quest_queued","global_var","local_var","scene_ack","dungeon_result","npc_talk","cutscene_finish","quest_event_error","scene_token_reject","trace_dropped"))
 def now(): return dt.datetime.now(UTC)
 def iso(t=None): return (t or now()).isoformat(timespec="milliseconds").replace("+00:00","Z")
 def parse_time(token):
@@ -88,7 +88,7 @@ class Monitor:
         x=dict(x,session=self.session);self.ring.append(x);append(self.out/"events.jsonl",x)
         self.counts[x["kind"]]+=1
         if x["kind"]=="trace_dropped":self.dropped+=max(0,x.get("a",0))
-        if x["kind"] in ("quest_event_error","quest_fail") or x["kind"]=="dungeon_result" and x.get("c")==0:self.last_errors.append(x)
+        if x["kind"] in ("quest_event_error","quest_fail","scene_token_reject") or x["kind"]=="dungeon_result" and x.get("c")==0:self.last_errors.append(x)
         if x["kind"]=="telemetry":
             if "cpu_temp_c" in x:self.max_temp=max(self.max_temp or x["cpu_temp_c"],x["cpu_temp_c"])
             if "MemAvailable_MiB" in x:self.min_ram=min(self.min_ram or x["MemAvailable_MiB"],x["MemAvailable_MiB"])
@@ -126,6 +126,17 @@ class Monitor:
           recent_failure_or_denial_observations=list(self.last_errors),max_observed_cpu_temp_c=self.max_temp,
           min_observed_available_ram_mib=self.min_ram,server_trace_dropped=self.dropped,
           reader_truncation_events=quest.dropped+event.dropped,fps="unavailable")
+        requests=[]
+        try:
+            with (self.out/"speed-requests.jsonl").open() as src:
+                for line in src:
+                    try: requests.append(json.loads(line))
+                    except ValueError: pass
+        except OSError:pass
+        if requests:
+            report["speed_requests"]=requests
+            if any(q.get("result")=="console_queued_not_native_confirmation" for q in requests):
+                report["speed"]="mixed_requested_native_unverified"
         safe_new(self.out/"session-summary.json",report)
 
 def run(args):
@@ -262,3 +273,4 @@ def main():
     if a.quest_trace.name!="quest-trace.log" or a.event_trace.name!="qa-event-trace.log":p.error("expected QA trace filenames")
     run(a)
 if __name__=="__main__":main()
+

@@ -42,6 +42,19 @@ public class SceneScriptManager {
 
     /** Group metadata from the blocks, looked up by the quest area filter without loading. */
     private final Map<Integer, SceneGroup> groupMetaCache = new ConcurrentHashMap<>();
+    // Only a group obtained from the database by THIS scene manager; warm range reloads do not set it.
+    private final java.util.concurrent.atomic.AtomicReference<SceneGroupInstance> coldEscortRestore =
+            new java.util.concurrent.atomic.AtomicReference<>();
+
+    void rememberColdEscortRestore(SceneGroupInstance instance) {
+        if (instance != null && instance.getGroupId() == InazumaEscortRetrySupport.GROUP)
+            coldEscortRestore.set(instance);
+    }
+
+    void persistRecoveredEscortAttempt(SceneGroupInstance instance) {
+        instance.save();
+    }
+
 
     private final SealBattleManager sealBattleManager;
     private final Map<String, Integer> variables;
@@ -295,6 +308,8 @@ public class SceneScriptManager {
     public int restoreGroup(SceneGroupInstance instance, int overrideSuite) {
         var group = instance.getLuaGroup();
         int savedSuite = instance.getActiveSuiteId();
+        boolean coldEscort = instance.getGroupId() == InazumaEscortRetrySupport.GROUP
+                && coldEscortRestore.compareAndSet(instance, null);
         if (getScene() != null
                 && getScene().getSceneType() == SceneType.SCENE_WORLD
                 && overrideSuite == 0
@@ -304,6 +319,8 @@ public class SceneScriptManager {
             // The previous scene's entities/triggers are gone. Recreate the saved suite,
             // without resetting variables or refresh timestamps. Keep the loader's
             // existing refresh notification so scripts can initialize their runtime hooks.
+            if (coldEscort && InazumaEscortRetrySupport.prepare(scene, instance))
+                persistRecoveredEscortAttempt(instance);
             addGroupSuite(instance, group.getSuiteByIndex(savedSuite));
             restoreScriptCreatedGadgets(instance);
             callEvent(new ScriptArgs(instance.getGroupId(), EventType.EVENT_GROUP_REFRESH));
@@ -775,6 +792,7 @@ public class SceneScriptManager {
                 cachedSceneGroupsInstances.put(groupId, instance);
                 this.cachedSceneGroupsInstances.get(groupId).setCached(false);
                 this.cachedSceneGroupsInstances.get(groupId).setLuaGroup(findGroupById(groupId));
+                rememberColdEscortRestore(instance);
             }
         }
 

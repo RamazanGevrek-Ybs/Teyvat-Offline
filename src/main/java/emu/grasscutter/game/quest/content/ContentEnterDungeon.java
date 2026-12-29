@@ -14,6 +14,16 @@ public class ContentEnterDungeon extends BaseContent {
             QuestData.QuestContentCondition condition,
             String paramStr,
             int... params) {
-        return condition.getParam()[0] == params[0]; // missing params[1]
+        return matches(condition.getParam(), params);
+    }
+
+    /** Missing/zero actual point is legacy/internal unknown evidence, not a verified point. */
+    static boolean matches(int[] expected, int[] actual) {
+        if (expected == null || expected.length == 0 || actual == null || actual.length == 0
+                || expected[0] <= 0 || expected[0] != actual[0]) return false;
+        if (expected.length > 1 && expected[1] < 0) return false;
+        if (actual.length > 1 && actual[1] < 0) return false;
+        return expected.length < 2 || expected[1] == 0
+                || actual.length < 2 || actual[1] == 0 || expected[1] == actual[1];
     }
 }

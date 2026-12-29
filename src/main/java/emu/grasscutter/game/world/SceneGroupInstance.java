@@ -113,6 +113,36 @@ public final class SceneGroupInstance {
         return scriptDestroyedGadgets.add(configId);
     }
 
+    boolean ownerMatches(int uid) { return uid > 0 && ownerUid == uid; }
+
+    /** Only called after the reviewed cold escort guard. Unknown persisted state fails closed. */
+    synchronized boolean resetReviewedInazumaEscortAttempt() {
+        if (groupId != InazumaEscortRetrySupport.GROUP || activeSuiteId != 1 || targetSuiteId != 0
+                || dead || dailyTaskSnapshot != null || luaGroup == null
+                || scriptDestroyedGadgets == null
+                || !scriptDestroyedGadgets.contains(InazumaEscortRetrySupport.WORKTOP)
+                || deadEntities == null || cachedGadgetStates == null || cachedVariables == null
+                || !cachedVariables.keySet().equals(InazumaEscortRetrySupport.VARS)
+                || cachedVariables.values().stream().anyMatch(v -> v == null || (v != 0 && v != 1))
+                || (scriptCreatedGadgets != null && !scriptCreatedGadgets.isEmpty())) return false;
+        // Do not erase another explicit Lua destruction, unknown in-group death, or state change.
+        for (int id : scriptDestroyedGadgets) {
+            if (id != InazumaEscortRetrySupport.WORKTOP && luaGroup.gadgets.containsKey(id)) return false;
+        }
+        for (int id : deadEntities) {
+            if (!InazumaEscortRetrySupport.RESET_DEAD.contains(id)
+                    && (luaGroup.gadgets.containsKey(id) || luaGroup.monsters.containsKey(id))) return false;
+        }
+        for (var e : cachedGadgetStates.entrySet()) {
+            var gadget = luaGroup.gadgets.get(e.getKey());
+            if (gadget != null && !Objects.equals(e.getValue(), gadget.state)) return false;
+        }
+        scriptDestroyedGadgets.remove(InazumaEscortRetrySupport.WORKTOP);
+        deadEntities.removeAll(InazumaEscortRetrySupport.RESET_DEAD);
+        InazumaEscortRetrySupport.VARS.forEach(name -> cachedVariables.put(name, 1));
+        return true;
+    }
+
     /** Remember a persistent gadget Lua created, so the next group load brings it back. */
     public synchronized boolean markScriptGadgetCreated(int configId) {
         if (configId <= 0) return false;

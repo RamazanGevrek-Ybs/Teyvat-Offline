@@ -1,0 +1,12 @@
+test_actual_loopback_http_contract_with_synthetic_server (test_native_account_qa.Tests.test_actual_loopback_http_contract_with_synthetic_server) ... ok
+test_duplicate_port_block (test_native_account_qa.Tests.test_duplicate_port_block) ... ok
+test_env_no_inherited_permanent_or_provision (test_native_account_qa.Tests.test_env_no_inherited_permanent_or_provision) ... ok
+test_new_file_refuses_overwrite (test_native_account_qa.Tests.test_new_file_refuses_overwrite) ... ok
+test_owned_listeners (test_native_account_qa.Tests.test_owned_listeners) ... ok
+test_resource_reject_symlink_and_size (test_native_account_qa.Tests.test_resource_reject_symlink_and_size) ... ok
+test_shutdown_gate (test_native_account_qa.Tests.test_shutdown_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.515s
+
+OK

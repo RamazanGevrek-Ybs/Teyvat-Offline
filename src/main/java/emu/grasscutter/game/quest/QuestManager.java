@@ -1229,6 +1229,7 @@ public final class QuestManager extends BasePlayerManager {
                 .distinct()
                 .forEach(type -> queueEvent(type));
         if (isQuestingActive()) LiyueRescuePlotRecovery.replayReportedCompletion(quest);
+        if (isQuestingActive()) SumeruWorktopProgressCompatibility.onQuestStarted(quest);
         // Keep replay checks on the quest event queue, after any queued begin actions.
         eventExecutor.submit(() -> {
             conditions.forEach(c -> recheckWithEventParams(quest, c));

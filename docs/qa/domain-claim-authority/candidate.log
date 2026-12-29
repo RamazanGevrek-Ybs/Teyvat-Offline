@@ -1,0 +1,25 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+02:51:28 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+02:51:29 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+02:51:29 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+02:51:29 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+02:51:29 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+02:51:30 <[34mINFO[0;39m:[1;30mDomainRewardStatueHelper[0;39m> Domain reward tree scene=998104 keysKilled=0 exitLit=0 dmFinished=true
+02:51:30 <[34mINFO[0;39m:[1;30mGadgetRewardStatue[0;39m> GadgetRewardStatue open UI uid=998107 finished=true resin=0
+
+Test run finished after 2962 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         5 tests found           ]
+[         0 tests skipped         ]
+[         5 tests started         ]
+[         0 tests aborted         ]
+[         5 tests successful      ]
+[         0 tests failed          ]
+

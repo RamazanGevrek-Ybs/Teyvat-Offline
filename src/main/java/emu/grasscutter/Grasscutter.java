@@ -127,6 +127,8 @@ public final class Grasscutter {
 
         // Get the server run mode.
         var runMode = Grasscutter.getRunMode();
+        // Refuse an unsafe permanent profile before database initialization or socket startup.
+        emu.grasscutter.config.NaturalProfilePolicy.requireValid(config, runMode);
 
         // Create command map.
         commandMap = new CommandMap(true);

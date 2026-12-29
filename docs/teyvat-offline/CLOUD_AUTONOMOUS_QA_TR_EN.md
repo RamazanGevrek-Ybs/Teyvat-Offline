@@ -49,3 +49,22 @@ Drive bir arşiv/rapor/checkpoint deposu olarak kullanılmalı, MongoDB'nin canl
 
 ## English summary
 Short interactive CPU notebook tests only. No game assets, remote-control service, protection bypass, paid compute, or user's machine. Current Dot cloud runtime has 9 visible logical CPUs, 9.7 GiB RAM and 19 GiB free disk, no GPU render device; not a Colab measurement. Full client remains out of scope pending rights, platform permission, and adequate compatible hardware/storage. Synthetic QA is not native gameplay proof.
+
+## 6. İlk laboratuvar sonuçları ve teslimat
+
+**Gerçek Dot bulutu, Colab değil:**
+- Drive connector üzerinden rastgele, özgün 1 MiB dosya 5,021 sn (0,199 MiB/sn), 10 MiB 7,115 sn (1,405 MiB/sn) uçtan uca upload çağrısı. Google metadata boyutu ve SHA256 2/2 eşleşti; bu ağ linki veya Colab mount hızı değildir. 11 MiB dışında oyun yüklenmedi. 01 yerel I/O: 1, 10, 32 MiB ve 16×4 KiB sentetik dosyaların tümü SHA doğrulandı; cache nedeniyle ham hızlar disk donanımı benchmarkı olarak yorumlanmamalı.
+- 01 notebook 6 kod hücresi cloud Python'da çalıştırıldı, Colab varlık işareti testte simüle edildi; ücretsiz CPU onayı/accelerator kontrolleri dahil 8/8. Grafik/Vulkan/Wine araçları olmadığı için SKIP, Colab'da gerçek kurulum/Drive mount henüz yok. İsteğe bağlı apt planı 64 MiB grafik, 128 MiB Wine ve 512 MiB Wine disk üst sınırı; plan belirsiz/uyumsuzsa durur. Builtin Wine cmd ve custom PE ayrı probes.
+- 02 sentetik bot: 9/9 bağımsız test, 16/16 beklenen senaryo (8 tamamlanma + 8 güvenli duruş). İki ayrı gözlem kanalı (özgün RGB görüntü / yapılandırılmış olaylar), deterministik rota ve davranışlar, beklenmeyen/eskimiş gözlem, tıkanma, hedef yoksa fail-closed. Dört notebook hücresi gerçek cloud Python'da çalıştırıldı; GPU/TPU olumsuz kontroller ve doğrulama kapısı geçti. 56 dosya ZIP CRC/SHA doğrulandı; gerçek oyunla etkileşim yok.
+- 03 Java/Mongo: 7/7 birim testi; Java 21 gerçek source-file compile/run PASS (JDK compiler module), Mongo SKIPPED: mongod+pymongo yok. Debian'da opsiyonel bootstrap güvenli biçimde ağdan önce durdu, 0 bayt. Colab Ubuntu jammy/noble x86_64 için opsiyonel resmi imzalı paket ve hash kontrolleri, en fazla 48 MiB/100 sn; Mongo gerçek CRUD/restart/restore henüz çalıştırılmadı.
+
+| Notebook | SHA256 (Drive metadata ve kaynak eşleşti) | GitHub sabit kaynak |
+|---|---|---|
+| 01 CPU/Graphics/Drive | 6f31d83b4604d30db7cdc98cbc81d5e9b348350bc34e75fd673d3983ce538db4 | [Notebook](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/ab8caca9b220298e284e4a180aab421ab2bf7b73/qa/cloud-environment/01_Colab_CPU_Graphics_Drive_QA.ipynb) · [rapor](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/ab8caca9b220298e284e4a180aab421ab2bf7b73/qa/cloud-environment/README_TR_EN.md) |
+| 02 Sentetik bot | f231426e894b2e765b766b4711755f164c6067cf68e73c2c3ce622e3cc5ae53b | [Notebook/kod/test](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/tree/a715b7af356d1db307eb2dcce5b66eb674a508e1/tools/qa/cloud-synthetic) · [mimari](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/a715b7af356d1db307eb2dcce5b66eb674a508e1/docs/teyvat-offline/SYNTHETIC_AUTONOMOUS_QA_TR.md) |
+| 03 Java/Mongo | f466e7a817333055f9d751720ba2fb71f75d66231a46f162cb01f7391831d04d | [Notebook/kod/test/ölçüm](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/tree/3a53dafdd20c662ad15a6ff8a950689fa5402380/qa/cloud_qa_java_mongo) |
+
+### Kullanıcı çalıştırma
+Her notebook ücretsiz standart CPU (Hardware accelerator=None) doğrulandıktan sonra ilk hücredeki FREE_CPU_CONFIRM / CONFIRMED_FREE_CPU değerini True yap. 01 tam test için INSTALL_SMALL_GRAPHICS, INSTALL_OPTIONAL_WINE ve MOUNT_DRIVE_AND_TEST True; 03 Mongo eksikse ALLOW_OFFICIAL_BOOTSTRAP True. Kurulumlar ağ/izin/limit nedeniyle BLOCKED/SKIPPED olursa bunu sonuç olarak gönder; kısıt aşımı yok. 02 hiçbir paket indirmez. Sonuç JSON veya notebook çıktılarının tamamını paylaş. Notebooklar sıralı ve bağımsız çalışabilir, mevcut kullanıcı kaydına dokunmaz. 
+
+**Kısa sonuç:** bu araştırma için GO, tam gerçek istemci için henüz NO-GO. Kullanıcı PC ve interneti kullanılmadı; ücretli CU yok; gerçek Colab sonuçları bekleniyor. 

@@ -1,0 +1,12 @@
+<cloud-workspace>/pristine-v16-reference/src/test/java/emu/grasscutter/game/systems/TestPlayers.java:13: warning: Unsafe is internal proprietary API and may be removed in a future release
+import sun.misc.Unsafe;
+               ^
+<cloud-workspace>/pristine-v16-reference/src/test/java/emu/grasscutter/game/systems/TestPlayers.java:61: warning: Unsafe is internal proprietary API and may be removed in a future release
+            var unsafeField = Unsafe.class.getDeclaredField("theUnsafe");
+                              ^
+<cloud-workspace>/pristine-v16-reference/src/test/java/emu/grasscutter/game/systems/TestPlayers.java:65: warning: Unsafe is internal proprietary API and may be removed in a future release
+                            ((Unsafe) unsafeField.get(null)).allocateInstance(GameServer.class);
+                              ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings

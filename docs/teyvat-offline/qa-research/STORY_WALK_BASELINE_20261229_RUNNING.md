@@ -1,5 +1,5 @@
 # Story Walk baseline — 29 Dec 2026, running checkpoint / Çalışan başlangıç deneyi
-**Status:** RUNNING at 15:13 TRT. **Not final**. The user moved project strategy to [Game Loop](GAME_LOOP_ROADMAP.md), phase 1 story. This is the first actual full prologue discovery attempt with installed resources, not real graphical gameplay.
+**Status:** historical running log; completed at 15:37 TRT. See [final report](STORY_WALK_BASELINE_20261229_FINAL.md). The user moved project strategy to [Game Loop](GAME_LOOP_ROADMAP.md), phase 1 story. This is the first actual full prologue discovery attempt with installed resources, not real graphical gameplay.
 
 ## Resource authorization / Kaynak koşulları
 Existing user-local `resource-pack-6adf030/resources` from pinned [Grasscutter-Resource 6adf030](https://github.com/propanisen/Grasscutter-Resource/tree/6adf030), README and license checked locally and via GitHub: [MIT license](https://github.com/propanisen/Grasscutter-Resource/blob/6adf030/LICENSE), [AGPL-3.0 subset Open-Shen scripts](https://github.com/propanisen/Grasscutter-Resource/blob/6adf030/docs/open-shen-scripts.md). The pack publisher's license is not a blanket right to redistribute proprietary game assets; used only existing provided local test resources, no new game data fetch, asset upload or narrative export. Archive previously SHA-verified, existing resource directory left intact; test workspace uses resource symlink, private copied data/rewards/cache. No paid service/Colab, no game client update.
@@ -28,3 +28,6 @@ Actual monitored synthetic DB sample: 273 main docs / 1934 child states, FINISHE
 
 ## 15:33 TRT monitor / Ara kontrol
 RUNNING (26 min); isolated persisted synthetic sample: 699 main docs, 5,418 child states, FINISHED 4,309, UNSTARTED 959, FAILED 27, UNFINISHED 123. Log 62,381 bytes; `Unable to add trial avatar` occurrences 29 (known fixture limitation, not 29 verified live bugs). Java RSS ~1.49GiB, Mongo ~0.17GiB, 2.5GiB available RAM, Tctl 55.2°C. No final journal/report yet, no verified real-play percentage. Healthy; existing run and private saves untouched. Continue discovery and audit final evidence, next monitor ~16:03 TRT.
+
+## Final check 16:09 TRT
+Exit 0, JUnit 1/1; journal auditor BLOCKED_OR_SKIPPED. 5841 simulated done, 50 forced, 76 unplayable, 75 waiting. Verified isolated physical-copy snapshot journal read-back and archive SHA, gzip and restore dry-run. See final report above. No natural gameplay completion claim.

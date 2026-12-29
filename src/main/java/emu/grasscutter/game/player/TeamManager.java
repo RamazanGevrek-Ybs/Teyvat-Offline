@@ -15,6 +15,7 @@ import emu.grasscutter.game.entity.*;
 import emu.grasscutter.game.props.*;
 import emu.grasscutter.game.tps.TpsAvatarSystem;
 import emu.grasscutter.game.world.*;
+import emu.grasscutter.game.world.data.TeleportProperties;
 import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.*;
 import emu.grasscutter.net.proto.EnterTypeOuterClass.EnterType;
@@ -1312,36 +1313,23 @@ public final class TeamManager extends BasePlayerDataManager {
             this.getPlayer().sendPacket(new PacketAvatarLifeStateChangeNotify(entity.getAvatar()));
         }
 
-        try {
-            Position reviveAt = this.getRespawnPosition();
-            this.getPlayer()
-                    .sendPacket(
-                            new PacketPlayerEnterSceneNotify(
-                                    this.getPlayer(),
-                                    EnterType.EnterType_ENTER_SELF,
-                                    EnterReason.Revival,
-                                    this.getPlayer().getSceneId(),
-                                    reviveAt));
-            this.getPlayer().sendPacket(new PacketEnterScenePeerNotify(this.getPlayer()));
-            this.getPlayer().getPosition().set(reviveAt);
-        } catch (Exception e) {
-            // Stay near the death position - never dump the player on the world-start beach.
-            Grasscutter.getLogger()
-                    .warn(
-                            "respawnTeam notify failed uid={}: {}",
-                            this.getPlayer().getUid(),
-                            e.toString());
-            Position fallback = this.getPlayer().getPosition().clone();
-            this.getPlayer()
-                    .sendPacket(
-                            new PacketPlayerEnterSceneNotify(
-                                    this.getPlayer(),
-                                    EnterType.EnterType_ENTER_SELF,
-                                    EnterReason.Revival,
-                                    this.getPlayer().getSceneId(),
-                                    fallback));
-            this.getPlayer().sendPacket(new PacketEnterScenePeerNotify(this.getPlayer()));
-            this.getPlayer().getPosition().set(fallback);
+        // Use the same scene-reentry lifecycle as Scene.respawnPlayer(). ENTER_SELF is for
+        // initial world entry; sending it directly after death leaves the old scene membership
+        // and avatar attachment in place and can replay the intro loading presentation.
+        var player = this.getPlayer();
+        var reviveAt = this.getRespawnPosition();
+        var teleport = TeleportProperties.builder()
+                .sceneId(player.getSceneId())
+                .prevSceneId(player.getSceneId())
+                .prevPos(player.getPosition().clone())
+                .teleportTo(reviveAt)
+                .teleportType(PlayerTeleportEvent.TeleportType.INTERNAL)
+                .enterType(EnterType.EnterType_ENTER_GOTO)
+                .enterReason(EnterReason.Revival)
+                .build();
+        if (player.getWorld() == null || !player.getWorld().transferPlayerToScene(player, teleport)) {
+            // Do not manufacture a LOADING state or send a fake login transition if refused.
+            Grasscutter.getLogger().warn("Revival scene transfer refused for uid={}", player.getUid());
         }
         // HandlerWorldPlayerReviveReq sends the one WorldPlayerReviveRsp after this returns.
     }

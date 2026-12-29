@@ -1,0 +1,51 @@
+javac 21.0.13.1
+PASS: simulated targets reached
+PASS: actual client never verified
+PASS: stop on explicit targets
+PASS: continue toward missing target
+PASS: specific missing target
+PASS: empty journal not accepted
+PASS: target forced never counts as simulated done
+PASS: target forced remains missing
+PASS: stop on target forced
+PASS: non-target forced still taints run
+PASS: target unplayable never counts as simulated done
+PASS: target unplayable remains missing
+PASS: stop on target unplayable
+PASS: non-target unplayable still taints run
+PASS: target seeded never counts as simulated done
+PASS: target seeded remains missing
+PASS: stop on target seeded
+PASS: non-target seeded still taints run
+PASS: action exception fails even when targets reached
+PASS: stop on action exception
+PASS: unknown provenance fails
+PASS: null ID invalid, no fabricated ID
+PASS: null ID fails
+PASS: null origin fails
+PASS: zero ID fails
+PASS: all categories counted separately
+PASS: default remains discovery, never strict pass
+PASS: default discovery still walks
+PASS: strict refuses snapshot starts
+PASS: strict refuses seeded chapters
+PASS: strict refuses snapshot writes
+PASS: strict requires explicit targets
+PASS: strict rejects duplicate targets
+PASS: strict rejects blank target
+PASS: strict rejects negative target
+PASS: strict rejects integer overflow target
+PASS: targets without strict mode cannot be silently ignored
+PASS: invalid mode refused
+PASS: negative action-error count invalid
+PASS: explicit matching test-only Mongo port accepted
+PASS: missing dedicated port refused
+PASS: default Mongo port refused
+PASS: remote game datastore refused
+PASS: mismatched server datastore refused
+PASS: extra URI routing refused
+PASSED 45 policy assertions (not live-game tests)
+dc1586040110ef760371b1238c00d23fa2bfc3b4ee93995e1514b193ceb16fcd  StoryWalkFromChapterTest.java
+fe6b0925f7bc395578c7dbbf004d3a7e35f38a7fa97cb582c488905203894845  StoryWalkStrictPolicy.java
+7d703c1b91c24a3759a3962b0f03db5f71030fb1938fcc04724cc87d399b34f9  StoryWalkStrictPolicyChecks.java
+40a5c8f6ef9288d3b4d3a6dd4dc3cb9adc1d23a6f4c48003bf2225f570ed28e2  StoryWalkStrictPolicyTest.java

@@ -1,0 +1,7 @@
+# Current quest variable finish / Güncel görev değişkeniyle bitiş (minimal v16)
+
+Cloud official pristine-v16 JAR exact SHA 63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5. Only GameMainQuest variable progress hunk and QuestManager saved-var recheck ported; no global persistence, inventory acceptance, raw token/point gate or other changes. Original v16 source unrelated code preserved. Prior four tests remain exact in behavior; added ordinary talk-only positive/negative control.
+
+Original 1/5 passed, 4 failed (stale variable historical condition, talk incorrectly retaining stale value, foreign parent scope/current recomputation, saved value not rechecked). Candidate 5/5 passed, 0 failed or skipped; ordinary talk-only control passes in both. Cloud CPU Java 21 real server code, synthetic fixture and no game resources or server boot, 3417ms baseline, 2926ms candidate. Test source SHA256 2fd1ef59b81e2d7fcb12e28e41a468dbaf9c5e52a725548573b224f99a56ab74. Production source SHA256 GameMainQuest d204d18406c30e7f71b3a880b9fb47d220d0adcd00e0880341baa4836a3a3a57, QuestManager d639a02170729b1c768bfd320bd7e228d00b9a001f4822f4b78c27d9565b45df.
+
+TR: Saf v16 gerçek sınıflarında hata yeniden üretildi: eski koşul sonucu ikinci konuşmada yanlış kalıyor; güncel durumla birlikte kontrol edilmeli. Yeni aday yalnız bu iki ilişkili kod parçasını içeriyor. Normal konuşma kontrolü her iki sürümde çalıştı. Gerçek istemci, Mongo ve doğal hikâye kabulü henüz değil. Ayrı aday, eski dallar/save/istemci değişmedi.

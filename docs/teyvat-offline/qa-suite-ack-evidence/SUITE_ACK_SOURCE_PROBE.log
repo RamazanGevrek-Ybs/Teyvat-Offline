@@ -1,0 +1,16 @@
+javac 21.0.13.1
+BASELINE exact method body, stub collaborators
+FAIL: missing positive after attempted reload result=true packets=1 suite=0
+PASS: valid positive deliberately delayed result=true packets=1 suite=0
+PASS: zero reset resolves actual initial suite result=true packets=1 suite=1
+PASS: zero reset unresolved preserved (not verified) result=true packets=1 suite=0
+PASS: positive applied result=true packets=1 suite=2
+CANDIDATE proposed method body, same stubs
+PASS: missing positive after attempted reload result=false packets=0 suite=-1
+PASS: valid positive deliberately delayed result=true packets=1 suite=0
+PASS: zero reset resolves actual initial suite result=true packets=1 suite=1
+PASS: zero reset unresolved preserved (not verified) result=true packets=1 suite=0
+PASS: positive applied result=true packets=1 suite=2
+BASELINE 4/5 CANDIDATE 5/5
+882447e988e6d3977a97ba914d48eee8218ff413c1df41636be98baf511140b4  SceneScriptManagerSuiteAckContractTest.java
+1d2d150e42f1dede692b9fc6e387b738b94dea59cdf2dc3c079eb43393eaff36  SuiteAckSourceProbe.java

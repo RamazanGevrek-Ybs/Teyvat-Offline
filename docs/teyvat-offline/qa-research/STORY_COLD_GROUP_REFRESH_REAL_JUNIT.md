@@ -13,3 +13,6 @@ Exact same real test fixture, new physical QA Mongo loopback27035, only compiled
 - Remaining controls repeat refresh and malformed arguments; real-client plot/scene transition and actual quest progress acceptance deferred. No deployment.
 
 **TR:** 38801 biterken çalışması gereken düşman oluşturma eylemi, grup önceden yüklenmemişse boşa dönüyordu. Gerçek sunucu ve yerel kaynakla hatayı yeniden ürettim; dar düzeltmeden sonra üç düşman gerçek sahnede oluştu. İlk ikisini öldürmek görevi bitirmedi, üçüncü ölünce gerçek sunucu olay zinciri doğru biçimde görevi tamamladı. Aynı test 0/1→1/1. Gerçek oyuncu hesabı değil, başlangıcı hazırlanmış sentetik fixture; doğal oynanış ve istemci kontrolü henüz yok. 
+
+## Additional real regression / Ek gerçek regresyon (16:26 TRT)
+New fresh physical test DB, candidate unchanged. Repeat refresh while all three alive preserves exact existing entity/config IDs (no duplicate). Four invalid controls (negative, nonnumeric, empty params, null quest) return false and preserve existing entities. Wrong target still blocked, 2 partial deaths UNFINISHED and final death FINISHED. Explicit cold refresh succeeds. Expanded JUnit 1/1, exit 0; source 863339e. No claim covering unknown valid ID, concurrent refresh, save/relogin or real client. No production deployment.

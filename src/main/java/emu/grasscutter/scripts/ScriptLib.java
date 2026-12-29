@@ -259,6 +259,25 @@ public class ScriptLib {
             int groupId,
             int objectiveKills,
             int param5) {
+        int traceResult = -1;
+        try {
+            traceResult = qaEscortOriginalActiveChallenge(challengeId, challengeIndex, timeLimitOrGroupId, groupId, objectiveKills, param5);
+            return traceResult;
+        } finally {
+            if (challengeId == 666 && challengeIndex == 15) {
+                var traceGroup = currentGroup.getIfExists();
+                QaEscortTrace.note(sceneScriptManager.getIfExists(), traceGroup == null ? 0 : traceGroup.id, 7, challengeId, challengeIndex, timeLimitOrGroupId, traceResult);
+            }
+        }
+    }
+
+    private int qaEscortOriginalActiveChallenge(
+            int challengeId,
+            int challengeIndex,
+            int timeLimitOrGroupId,
+            int groupId,
+            int objectiveKills,
+            int param5) {
         logger.debug(
                 "[LUA] Call ActiveChallenge with {},{},{},{},{},{}",
                 challengeId,
@@ -2189,6 +2208,19 @@ public class ScriptLib {
     }
 
     public int StartPlatform(int configId) {
+        int traceResult = -1;
+        try {
+            traceResult = qaEscortOriginalStartPlatform(configId);
+            return traceResult;
+        } finally {
+            if (configId == 24004) {
+                var traceGroup = currentGroup.getIfExists();
+                QaEscortTrace.note(sceneScriptManager.getIfExists(), traceGroup == null ? 0 : traceGroup.id, 8, configId, 0, 0, traceResult);
+            }
+        }
+    }
+
+    private int qaEscortOriginalStartPlatform(int configId) {
         logger.debug("[LUA] Call StartPlatform {} ", configId);
         val entity =
                 sceneScriptManager
@@ -2244,6 +2276,19 @@ public class ScriptLib {
     }
 
     public int StopPlatform(int configId) {
+        int traceResult = -1;
+        try {
+            traceResult = qaEscortOriginalStopPlatform(configId);
+            return traceResult;
+        } finally {
+            if (configId == 24004) {
+                var traceGroup = currentGroup.getIfExists();
+                QaEscortTrace.note(sceneScriptManager.getIfExists(), traceGroup == null ? 0 : traceGroup.id, 9, configId, 0, 0, traceResult);
+            }
+        }
+    }
+
+    private int qaEscortOriginalStopPlatform(int configId) {
         logger.debug("[LUA] Call StopPlatform {} ", configId);
         val entity =
                 sceneScriptManager

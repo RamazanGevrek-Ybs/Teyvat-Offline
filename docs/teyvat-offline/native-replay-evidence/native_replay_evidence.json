@@ -1,0 +1,181 @@
+{
+  "schema": "teyvat-native-replay-evidence/v1",
+  "base": "5c6b92a",
+  "pristine": "277606a80aa9816413410ce2c2fc96864e98065c",
+  "sources": {
+    "roadmap": "https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/de31b364edff866b92b061e698ad05b7591dfc0d/docs/teyvat-offline/qa-research/GAME_LOOP_ROADMAP.md",
+    "oldAggregate": "https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/b1c5f0841b96a9eee1f39455c314ee076c5ac58f/docs/teyvat-offline/qa-human-session-aggregate/HUMAN_QA_AGGREGATE.json",
+    "revival": "https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/experiment/qa-revival-trace-parser-20261229/tools/qa/revival-trace/evidence/FILTERED_LIVE_RESULTS.json",
+    "walkJournals": "https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/f51317f2fe8a64d221dc6cde327001deff5f5147/docs/teyvat-offline/qa-human-session-aggregate/STORYWALK_SANITIZED_JOURNALS.json"
+  },
+  "sessions": [
+    {
+      "alias": "earlier_human_10",
+      "source": "oldAggregate",
+      "scope": "SANITIZED_NATIVE_SUMMARY",
+      "finish_events": 168,
+      "unique_finish": 167,
+      "scene_begins": 29,
+      "scene_posts": 27,
+      "full_ordered_scene_epochs": 27,
+      "complete_id_list_available": true,
+      "assisted": true,
+      "speed_context": "mixed",
+      "raw_packet_order_available": false
+    },
+    {
+      "alias": "new_inazuma_seeded",
+      "source": "roadmap",
+      "scope": "SANITIZED_NATIVE_SUMMARY",
+      "finish_events": 98,
+      "unique_finish": 91,
+      "scene_begins": 10,
+      "scene_posts": 10,
+      "full_ordered_scene_epochs": null,
+      "complete_id_list_available": false,
+      "assisted": true,
+      "speed_context": "mixed",
+      "raw_packet_order_available": false,
+      "summary_time": "00:21 TRT",
+      "observed_minutes": 66.05
+    }
+  ],
+  "cross_session_unique_union": null,
+  "latest_storywalk_crosswalk": null,
+  "latest_storywalk_reason": "Newer 91-ID roster not published; no inferred overlap or reconstructed packet order.",
+  "cases": [
+    {
+      "id": "gift201210",
+      "observed": "NATIVE_FINISH_EVENT",
+      "quest": 201210,
+      "giving": 201201,
+      "group": 20120101,
+      "required_count": 1,
+      "qa_grant_item": 100024,
+      "qa_grant_count": 1,
+      "natural_acquisition_proven": false,
+      "grant_is_completion": false,
+      "raw_request_payload": null,
+      "fixture": "actual ItemGivingReq handler, minimal group and finish/save boundaries"
+    },
+    {
+      "id": "gift201216",
+      "observed": "NATIVE_FINISH_EVENT",
+      "quest": 201216,
+      "giving": 201202,
+      "group": 20120201,
+      "required_count": 1,
+      "qa_grant_item": 100027,
+      "qa_grant_count": 1,
+      "natural_acquisition_proven": false,
+      "grant_is_completion": false,
+      "raw_request_payload": null,
+      "fixture": "actual ItemGivingReq handler, minimal group and finish/save boundaries"
+    },
+    {
+      "id": "retry201207",
+      "observed": "NATIVE_FINISH_AFTER_RETRIES",
+      "quest": 201207,
+      "observed_retry_loops": 3,
+      "prior_speed_context": "mixed",
+      "last_1x_console": "00:05:14 TRT",
+      "fresh_start": "00:05:25 TRT",
+      "finish": "00:07:03 TRT",
+      "raw_request_payload": null,
+      "raw_plot_token": null,
+      "cause": "UNKNOWN",
+      "fixture": "generic synthetic plot predicate controls; actual 201207 token absent"
+    },
+    {
+      "id": "clock201306",
+      "observed": "NATIVE_FIXTURE_CORRECTION",
+      "quest": 201306,
+      "property": 10008,
+      "prior_value": 1,
+      "revised_value": 0,
+      "authority": "EXPLICIT_QA_ONLY",
+      "from_hour": 18,
+      "to_hour_exclusive": 24,
+      "accepted_previous_minutes": 550,
+      "accepted_new_minutes": 1132,
+      "native_finish": true,
+      "production_bug_proven": false,
+      "raw_request_payload": null,
+      "fixture": "actual World constructor, handler Retcode and quest content via fixture"
+    },
+    {
+      "id": "speed1x5x",
+      "observed": "USER_CONFIRMED_AND_CONSOLE_ACK",
+      "user_confirmed_5x_gameplay": true,
+      "one_x_control_recorded": true,
+      "cinematic_acceleration_universal": false,
+      "measured_speed_factor": null,
+      "effect_on_server_time": null,
+      "clean_unassisted_run": false,
+      "raw_request_payload": null,
+      "fixture": "existing scene time controls, not client speed simulation"
+    },
+    {
+      "id": "respawn",
+      "observed": "USER_CONFIRMED_AND_FILTERED_SERVER_TRACE",
+      "drowning": true,
+      "fall": true,
+      "enemy_death_mixed_speed_user_confirmed": true,
+      "filtered_attempts": 2,
+      "filtered_coverage": "INCOMPLETE_EVIDENCE",
+      "missing": [
+        "SceneInitFinishReq",
+        "SceneInitFinishRsp"
+      ],
+      "full_handshake_proven_from_excerpt": false,
+      "persistence_proven": false,
+      "raw_request_payload": null,
+      "fixture": "actual respawn helper/TeamManager reentry and prior parser; no native action replay"
+    },
+    {
+      "id": "fence201309",
+      "observed": "USER_CONFIRMED_MECHANISM_ONLY",
+      "quest": 201309,
+      "fence_visibly_broke": true,
+      "death_callback_present_in_filtered_trace": null,
+      "whole_quest_completion": null,
+      "raw_request_payload": null,
+      "fixture": "scope separate fence experiment; no full escort proof"
+    },
+    {
+      "id": "escort201309",
+      "observed": "USER_REPORTED_BLOCKER",
+      "quest": 201309,
+      "stationary_after_relogin": true,
+      "exact_live_db_state": null,
+      "cause": "UNKNOWN",
+      "whole_quest_completion": null,
+      "raw_request_payload": null,
+      "fixture": "separate cold retry investigation; not part of this test"
+    }
+  ],
+  "selected_java_tests": {
+    "pristine": {
+      "found": 43,
+      "passed": 41,
+      "failed": 2,
+      "skipped": 0,
+      "known_failed": [
+        "teamRespawnUsesExistingWorldReentryLifecycle",
+        "unlockedObfuscatedStatueIsSafeRespawnDestination"
+      ]
+    },
+    "current": {
+      "found": 43,
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0
+    },
+    "new_gift_clock": {
+      "pristine_passed": 9,
+      "current_passed": 9
+    }
+  },
+  "production_files_modified": 0,
+  "no_native_runtime_this_turn": true
+}

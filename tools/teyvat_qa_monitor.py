@@ -11,7 +11,7 @@ MAX_INCIDENT_EVENTS=512
 UTC=dt.timezone.utc
 QUEST=re.compile(rb"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z) uid=(\d{1,10}) (start|finish|fail) main=(\d{1,10}) sub=(\d{1,10})")
 EVENT=re.compile(rb"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z) session=([a-f0-9]{32}) seq=(\d{1,12}) kind=([a-z_]{1,32}) scene=(-?\d{1,10}) load=(-?\d{1,3}) a=(-?\d{1,10}) b=(-?\d{1,10}) c=(-?\d{1,10})")
-KINDS=frozenset(("packet_in","packet_out","scene_begin","quest_queued","global_var","local_var","scene_ack","dungeon_result","npc_talk","cutscene_finish","quest_event_error","scene_token_reject","trace_dropped"))
+KINDS=frozenset(("packet_in","packet_out","scene_begin","quest_queued","global_var","local_var","scene_ack","dungeon_result","npc_talk","cutscene_finish","quest_event_error","scene_token_reject","scene_native_wire","scene_native_post","trace_dropped"))
 def now(): return dt.datetime.now(UTC)
 def iso(t=None): return (t or now()).isoformat(timespec="milliseconds").replace("+00:00","Z")
 def parse_time(token):
@@ -97,7 +97,7 @@ class Monitor:
             if len(self.last)>MAX_EVENTS:self.last.pop(next(iter(self.last)))
         if x["kind"]=="scene_begin":
             self.pending=x;self.suspect_emitted=False
-        elif x["kind"]=="scene_ack":self.pending=None;self.suspect_emitted=False
+        elif x["kind"] in ("scene_ack","scene_native_post"):self.pending=None;self.suspect_emitted=False
     def window(self,t):
         cutoff=t-dt.timedelta(seconds=60)
         return sorted((x for x in self.ring if cutoff<=parse_time(x["time"].encode())<=t),key=lambda x:x["time"])

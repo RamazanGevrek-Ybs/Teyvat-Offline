@@ -396,9 +396,11 @@ public class SceneScriptManager {
             }
         }
 
+        // A second request for the same pending destination releases the one-refresh delay.
+        // Comparing the previous active suite would defer a different destination forever.
         if (waitForOne
                 && (groupInstance.getTargetSuiteId() == 0
-                        || prevSuiteIndex != groupInstance.getTargetSuiteId())) {
+                        || suiteIndex != groupInstance.getTargetSuiteId())) {
             groupInstance.setTargetSuiteId(suiteIndex);
             Grasscutter.getLogger()
                     .debug("Group {} suite {} wating one more refresh", group.id, suiteIndex);

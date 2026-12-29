@@ -122,6 +122,10 @@ public final class SceneGroupInstance {
                 || scriptDestroyedGadgets == null
                 || !scriptDestroyedGadgets.contains(InazumaEscortRetrySupport.WORKTOP)
                 || deadEntities == null || cachedGadgetStates == null || cachedVariables == null
+                || !(scriptDestroyedGadgets instanceof HashSet<?>)
+                || !(deadEntities instanceof HashSet<?>)
+                || !(cachedVariables instanceof HashMap<?,?> || cachedVariables instanceof ConcurrentHashMap<?,?>)
+                || scriptDestroyedGadgets.contains(null) || deadEntities.contains(null)
                 || !cachedVariables.keySet().equals(InazumaEscortRetrySupport.VARS)
                 || cachedVariables.values().stream().anyMatch(v -> v == null || (v != 0 && v != 1))
                 || (scriptCreatedGadgets != null && !scriptCreatedGadgets.isEmpty())) return false;
@@ -134,6 +138,7 @@ public final class SceneGroupInstance {
                     && (luaGroup.gadgets.containsKey(id) || luaGroup.monsters.containsKey(id))) return false;
         }
         for (var e : cachedGadgetStates.entrySet()) {
+            if (e.getKey() == null || e.getValue() == null) return false;
             var gadget = luaGroup.gadgets.get(e.getKey());
             if (gadget != null && !Objects.equals(e.getValue(), gadget.state)) return false;
         }

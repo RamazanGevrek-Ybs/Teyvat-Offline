@@ -14,6 +14,7 @@ final class StoryWalkStrictPolicy {
         DISCOVERY_ONLY,
         PASS_SIMULATED_TARGETS,
         FAIL_ACTION_ERRORS,
+        BLOCKED_FIXTURE,
         FAIL_INVALID_EVIDENCE,
         FAIL_TAINTED_JOURNAL,
         FAIL_UNREACHED_TARGETS
@@ -27,7 +28,8 @@ final class StoryWalkStrictPolicy {
             Map<Integer, String> tainted,
             List<Integer> invalid,
             Map<String, Integer> counts,
-            int actionErrors) {
+            int actionErrors,
+            int blockedFixtureActions) {
         boolean passed() {
             return status == Status.PASS_SIMULATED_TARGETS;
         }
@@ -43,6 +45,7 @@ final class StoryWalkStrictPolicy {
             result.put("invalid", invalid);
             result.put("counts", counts);
             result.put("actionErrors", actionErrors);
+            result.put("blockedFixtureActions", blockedFixtureActions);
             result.put("actualClientVerified", false);
             return result;
         }
@@ -117,8 +120,13 @@ final class StoryWalkStrictPolicy {
     }
 
     Result evaluate(Map<Integer, String> journal, int actionErrors) {
+        return evaluate(journal, actionErrors, 0);
+    }
+
+    Result evaluate(Map<Integer, String> journal, int actionErrors, int blockedFixtureActions) {
         Objects.requireNonNull(journal);
-        if (actionErrors < 0) throw new IllegalArgumentException("negative error count");
+        if (actionErrors < 0 || blockedFixtureActions < 0)
+            throw new IllegalArgumentException("negative error or blocker count");
         var counts = new TreeMap<String, Integer>();
         KNOWN.forEach(kind -> counts.put(kind, 0));
         counts.put("invalid", 0);
@@ -143,6 +151,7 @@ final class StoryWalkStrictPolicy {
         Status status;
         if (!enabled) status = Status.DISCOVERY_ONLY;
         else if (actionErrors > 0) status = Status.FAIL_ACTION_ERRORS;
+        else if (blockedFixtureActions > 0) status = Status.BLOCKED_FIXTURE;
         else if (counts.get("invalid") > 0) status = Status.FAIL_INVALID_EVIDENCE;
         else if (!tainted.isEmpty()) status = Status.FAIL_TAINTED_JOURNAL;
         else if (!missing.isEmpty()) status = Status.FAIL_UNREACHED_TARGETS;
@@ -155,12 +164,17 @@ final class StoryWalkStrictPolicy {
                 Collections.unmodifiableMap(tainted),
                 List.copyOf(invalid),
                 Collections.unmodifiableMap(counts),
-                actionErrors);
+                actionErrors,
+                blockedFixtureActions);
     }
 
     /** Stop on success or an already observed blocker, never advance to obtain a false PASS. */
     boolean shouldStop(Map<Integer, String> journal, int actionErrors) {
+        return shouldStop(journal, actionErrors, 0);
+    }
+
+    boolean shouldStop(Map<Integer, String> journal, int actionErrors, int blockedFixtureActions) {
         if (!enabled) return false;
-        return evaluate(journal, actionErrors).status() != Status.FAIL_UNREACHED_TARGETS;
+        return evaluate(journal, actionErrors, blockedFixtureActions).status() != Status.FAIL_UNREACHED_TARGETS;
     }
 }

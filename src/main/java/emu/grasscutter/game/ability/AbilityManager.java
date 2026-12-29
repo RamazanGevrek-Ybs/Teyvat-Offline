@@ -1,5 +1,6 @@
 package emu.grasscutter.game.ability;
 
+import emu.grasscutter.utils.QaRockSeedTrace;
 import com.google.protobuf.*;
 import emu.grasscutter.*;
 import emu.grasscutter.data.GameData;
@@ -718,6 +719,7 @@ public final class AbilityManager extends BasePlayerManager {
 
         var entity = this.player.getScene().getEntityById(invoke.getEntityId());
         if (entity == null) {
+            QaRockSeedTrace.invoke(player,10,null,null,invoke.getEntityId(),head.getTargetId(),head.getLocalId(),head.getInstancedAbilityId(),head.getInstancedModifierId(),-1,0);
             Grasscutter.getLogger()
                     .trace(
                             "handleServerInvoke: entity not found: entityId={} localId={} type={}",
@@ -746,6 +748,7 @@ public final class AbilityManager extends BasePlayerManager {
         }
 
         if (ability == null) {
+            QaRockSeedTrace.invoke(player,11,entity,target,invoke.getEntityId(),head.getTargetId(),head.getLocalId(),head.getInstancedAbilityId(),head.getInstancedModifierId(),-1,0);
             Grasscutter.getLogger()
                     .trace(
                             "[InvokeMiss] ability not found: entity={} abilId={} modId={} listSize={}",
@@ -776,11 +779,13 @@ public final class AbilityManager extends BasePlayerManager {
                 emu.grasscutter.game.player.SnezhnayaFrigid.loseHpAction(
                         ability.getData(), head.getLocalId());
         if (action == null) action = ability.getData().localIdToAction.get(head.getLocalId());
+        QaRockSeedTrace.invoke(player,12,entity,target,invoke.getEntityId(),head.getTargetId(),head.getLocalId(),head.getInstancedAbilityId(),head.getInstancedModifierId(),action == null || action.type == null ? -1 : action.type.ordinal(),QaRockSeedTrace.abilityCode(ability));
         if (action != null
                 && action.type
                         == emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction.Type
                                 .ChangeGadgetState) {
             emu.grasscutter.game.ability.actions.GadgetStateChange.apply(ability, action, target);
+            QaRockSeedTrace.invoke(player,14,entity,target,invoke.getEntityId(),head.getTargetId(),head.getLocalId(),head.getInstancedAbilityId(),head.getInstancedModifierId(),action.type.ordinal(),QaRockSeedTrace.abilityCode(ability));
             return;
         }
         if (action != null
@@ -788,10 +793,12 @@ public final class AbilityManager extends BasePlayerManager {
                         == emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction.Type
                                 .ServerLuaTriggerEvent) {
             emu.grasscutter.game.ability.actions.GroupScriptNotice.send(ability, action, target);
+            QaRockSeedTrace.invoke(player,14,entity,target,invoke.getEntityId(),head.getTargetId(),head.getLocalId(),head.getInstancedAbilityId(),head.getInstancedModifierId(),action.type.ordinal(),QaRockSeedTrace.abilityCode(ability));
             return;
         }
         if (action != null) {
             this.executeAction(ability, action, invoke.getAbilityData(), target);
+            QaRockSeedTrace.invoke(player,14,entity,target,invoke.getEntityId(),head.getTargetId(),head.getLocalId(),head.getInstancedAbilityId(),head.getInstancedModifierId(),action.type.ordinal(),QaRockSeedTrace.abilityCode(ability));
             return;
         } else {
             var mixin = ability.getData().localIdToMixin.get(head.getLocalId());

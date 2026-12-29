@@ -1,5 +1,6 @@
 package emu.grasscutter.server.packet.recv;
 
+import emu.grasscutter.utils.QaRockSeedTrace;
 import emu.grasscutter.game.entity.*;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.net.packet.*;
@@ -17,6 +18,7 @@ public class HandlerExecuteGadgetLuaReq extends PacketHandler {
         Player player = session.getPlayer();
         GameEntity entity = player.getScene().getEntities().get(req.getSourceEntityId());
 
+        QaRockSeedTrace.direct(player,30,entity,req.getSourceEntityId(),req.getParam1(),req.getParam2(),req.getParam3(),-1);
         int result = 1;
         if (entity instanceof EntityGadget gadget) {
             if (gadget.getContent()
@@ -29,5 +31,6 @@ public class HandlerExecuteGadgetLuaReq extends PacketHandler {
         }
 
         player.sendPacket(new PacketExecuteGadgetLuaRsp(result));
+        QaRockSeedTrace.direct(player,31,entity,req.getSourceEntityId(),req.getParam1(),req.getParam2(),req.getParam3(),result);
     }
 }

@@ -41,6 +41,13 @@ class CrosswalkTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare({"sessions":[{"finish_ids":[],"speed_context":"guessed"}]})
 
+    def test_native_aggregate_provenance(self):
+        r = compare({"schema":"teyvat-human-qa-aggregate/v1","sessions":[
+            {"quest_ids":{"finish":[3]},"speed_provenance":"mixed_requested_native_unverified","artificial_grant_observed":True},
+            {"quest_ids":{"finish":[4]},"speed_provenance":"summary_absent","artificial_grant_observed":False}]})
+        self.assertEqual(r["native_input_mode"],"unique_ids_per_session")
+        self.assertEqual(r["native_by_provenance"],{"mixed:assisted":[3],"unknown:unknown":[4]})
+
     def test_empty_observed_and_walk_available(self):
         r = compare({"sessions":[]},{"steps":[]})
         self.assertTrue(r["walk_available"])

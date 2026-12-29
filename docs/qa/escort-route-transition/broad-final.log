@@ -1,0 +1,45 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+02:46:52 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+02:46:53 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+02:46:53 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+02:46:53 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+02:46:53 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+02:46:53 <[34mINFO[0;39m:[1;30mRespawnPositionHelper[0;39m> No unlocked scene points for uid=991541 sceneId=3, stay put
+02:46:53 <[1;31mERROR[0;39m:[1;30mBaseConditionQuestVar[0;39m> questVar out of bounds for 99184901 index 100
+02:46:53 <[1;31mERROR[0;39m:[1;30mBaseConditionQuestVar[0;39m> questVar out of bounds for 99184901 index -1
+02:46:54 <[31mWARN[0;39m:[1;30mDomainDungeonHelper[0;39m> Blocked dungeon enter uid=0 point=5 dungeon=990111: player at (1000.0, 0.0, 1000.0), entry at (10.0, 0.0, 10.0)
+02:46:54 <[34mINFO[0;39m:[1;30mDomainDungeonHelper[0;39m> Quest dungeon enter uid=0 dungeon=990112 point=1797 from scene 50103
+02:46:54 <[31mWARN[0;39m:[1;30mDomainDungeonHelper[0;39m> Blocked dungeon enter uid=0 unknown point 1798 in scene 50103
+02:46:54 <[31mWARN[0;39m:[1;30mScriptLib[0;39m> [LUA] scene 3 gadget 174002 has no position for point array 41
+02:46:54 <[31mWARN[0;39m:[1;30mScriptLib[0;39m> [LUA] scene 3 has no point array 42
+02:46:54 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:54 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:54 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:54 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:54 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:54 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:54 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:54 <[34mINFO[0;39m:[1;30mHandlerClientSetGameTimeReq[0;39m> Client game time updated for uid 991920: 550 -> 1132 total minutes.
+02:46:55 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:55 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:55 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:55 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:55 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+02:46:55 <[31mWARN[0;39m:[1;30mEntityGadget[0;39m> Cannot start ordinary platform group=133003174 config=174002 route=300300282: invalid distance/velocity duration
+
+Test run finished after 4154 ms
+[        62 containers found      ]
+[         0 containers skipped    ]
+[        62 containers started    ]
+[         0 containers aborted    ]
+[        62 containers successful ]
+[         0 containers failed     ]
+[       263 tests found           ]
+[         0 tests skipped         ]
+[       263 tests started         ]
+[         0 tests aborted         ]
+[       263 tests successful      ]
+[         0 tests failed          ]
+

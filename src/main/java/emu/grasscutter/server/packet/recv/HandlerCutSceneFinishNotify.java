@@ -15,6 +15,7 @@ public class HandlerCutSceneFinishNotify extends PacketHandler {
         int cutsceneId = req.getCutsceneId();
         var player = session.getPlayer();
         if (player == null) return;
+        emu.grasscutter.utils.QaEventTrace.note(player, emu.grasscutter.utils.QaEventTrace.Kind.CUTSCENE_FINISH, cutsceneId, 0, 0);
 
         // Ack so the client dismisses the cutscene overlay.
         session.send(new PacketCutSceneEndNotify(cutsceneId));

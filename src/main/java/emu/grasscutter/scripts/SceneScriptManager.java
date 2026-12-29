@@ -295,6 +295,7 @@ public class SceneScriptManager {
     public int restoreGroup(SceneGroupInstance instance, int overrideSuite) {
         var group = instance.getLuaGroup();
         int savedSuite = instance.getActiveSuiteId();
+        QaEscortTrace.note(this, instance.getGroupId(), 1, overrideSuite, savedSuite, 0, -1);
         if (getScene() != null
                 && getScene().getSceneType() == SceneType.SCENE_WORLD
                 && overrideSuite == 0
@@ -307,9 +308,12 @@ public class SceneScriptManager {
             addGroupSuite(instance, group.getSuiteByIndex(savedSuite));
             restoreScriptCreatedGadgets(instance);
             callEvent(new ScriptArgs(instance.getGroupId(), EventType.EVENT_GROUP_REFRESH));
+            QaEscortTrace.note(this, instance.getGroupId(), 2, overrideSuite, savedSuite, 0, savedSuite);
             return savedSuite;
         }
-        return refreshGroup(instance, overrideSuite, false);
+        int restored = refreshGroup(instance, overrideSuite, false);
+        QaEscortTrace.note(this, instance.getGroupId(), 2, overrideSuite, savedSuite, 0, restored);
+        return restored;
     }
 
     /** Bring back the persistent gadgets Lua created before the group was unloaded. */
@@ -357,6 +361,7 @@ public class SceneScriptManager {
             boolean excludePrevSuite,
             List<GameEntity> entitiesAdded) {
         SceneGroup group = groupInstance.getLuaGroup();
+        QaEscortTrace.note(this, groupInstance.getGroupId(), 3, suiteIndex, groupInstance.getActiveSuiteId(), 0, -1);
         if (LiyueCloudDungeonSupport.isTimerGroup(getScene(), group.id))
             liyueDungeonTimers.cancelGroup(group.id);
         if (suiteIndex == 0) {
@@ -434,6 +439,7 @@ public class SceneScriptManager {
         // Call EVENT_GROUP_REFRESH for any action trigger waiting for it
         callEvent(new ScriptArgs(groupInstance.getGroupId(), EventType.EVENT_GROUP_REFRESH));
 
+        QaEscortTrace.note(this, groupInstance.getGroupId(), 4, suiteIndex, prevSuiteIndex, 0, suiteIndex);
         return suiteIndex;
     }
 
@@ -1444,7 +1450,11 @@ public class SceneScriptManager {
         // the SetGroupVariableValueByGroup in tower need the param to record the first stage time
         ongoingTriggers.add(trigger);
         try {
+            if (trigger.currentGroup != null && trigger.currentGroup.id == QaEscortTrace.GROUP && params != null)
+                QaEscortTrace.note(this, QaEscortTrace.GROUP, 5, trigger.getEvent(), params.param1, params.param2, params.param3);
             var ret = this.callScriptFunc(trigger.getAction(), trigger.currentGroup, params);
+            if (trigger.currentGroup != null && trigger.currentGroup.id == QaEscortTrace.GROUP && params != null)
+                QaEscortTrace.note(this, QaEscortTrace.GROUP, 6, trigger.getEvent(), params.param1, params.param2, ret.isboolean() ? (ret.toboolean() ? 0 : 1) : ret.isint() ? ret.toint() : -1);
             // A trigger registered before this manager saw it has no counter yet
             var invocationsCounter =
                     triggerInvocations.computeIfAbsent(

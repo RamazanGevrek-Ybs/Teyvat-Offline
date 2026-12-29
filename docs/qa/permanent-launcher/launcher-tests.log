@@ -1,0 +1,31 @@
+test_backup_failure_never_success (test_permanent_launcher.TestLauncher.test_backup_failure_never_success) ... Yerel sunucu hazır. Normal launcher açılıyor; oyunu kendin başlat.
+Oyun ve launcher kapalı. Güvenli yedek tamamlanana kadar bekleniyor.
+ok
+test_binary_change_refused_before_launch (test_permanent_launcher.TestLauncher.test_binary_change_refused_before_launch) ... ok
+test_config_no_mods (test_permanent_launcher.TestLauncher.test_config_no_mods) ... ok
+test_env_scoped (test_permanent_launcher.TestLauncher.test_env_scoped) ... ok
+test_existing_normal_launcher_is_ambiguous (test_permanent_launcher.TestLauncher.test_existing_normal_launcher_is_ambiguous) ... ok
+test_game_mutated_during_session_keeps_backup_but_blocks_acceptance (test_permanent_launcher.TestLauncher.test_game_mutated_during_session_keeps_backup_but_blocks_acceptance) ... Yerel sunucu hazır. Normal launcher açılıyor; oyunu kendin başlat.
+Oyun ve launcher kapalı. Güvenli yedek tamamlanana kadar bekleniyor.
+ok
+test_launch_failure_safe_stop (test_permanent_launcher.TestLauncher.test_launch_failure_safe_stop) ... Yerel sunucu hazır. Normal launcher açılıyor; oyunu kendin başlat.
+ok
+test_never_launch_without_ready (test_permanent_launcher.TestLauncher.test_never_launch_without_ready) ... ok
+test_no_overwrite (test_permanent_launcher.TestLauncher.test_no_overwrite) ... ok
+test_no_shared_port (test_permanent_launcher.TestLauncher.test_no_shared_port) ... ok
+test_prepare_only_dedicated_files_and_no_secret_copy (test_permanent_launcher.TestLauncher.test_prepare_only_dedicated_files_and_no_secret_copy) ... ok
+test_process_monitor_ignores_unrelated_and_zombies (test_permanent_launcher.TestLauncher.test_process_monitor_ignores_unrelated_and_zombies) ... ok
+test_process_monitor_owned_detached_and_ambiguous (test_permanent_launcher.TestLauncher.test_process_monitor_owned_detached_and_ambiguous) ... ok
+test_ready_then_game_exit_backup (test_permanent_launcher.TestLauncher.test_ready_then_game_exit_backup) ... Yerel sunucu hazır. Normal launcher açılıyor; oyunu kendin başlat.
+Oyun ve launcher kapalı. Güvenli yedek tamamlanana kadar bekleniyor.
+ok
+test_refuse_existing_or_ambiguous_game (test_permanent_launcher.TestLauncher.test_refuse_existing_or_ambiguous_game) ... ok
+test_refuse_original_guard_change (test_permanent_launcher.TestLauncher.test_refuse_original_guard_change) ... ok
+test_refuse_wrong_guard_path (test_permanent_launcher.TestLauncher.test_refuse_wrong_guard_path) ... ok
+test_semantic_config_reformat_allowed (test_permanent_launcher.TestLauncher.test_semantic_config_reformat_allowed) ... ok
+test_tampered_permanent_server_refused (test_permanent_launcher.TestLauncher.test_tampered_permanent_server_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.106s
+
+OK

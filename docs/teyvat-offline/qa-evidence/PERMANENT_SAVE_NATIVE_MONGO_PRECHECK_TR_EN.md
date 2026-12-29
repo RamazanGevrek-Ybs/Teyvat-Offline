@@ -1,0 +1,24 @@
+# Permanent save P0 — native Mongo host preflight and logging diagnostic / Yerel Mongo ön kontrolü
+Date: 2026-12-30. Base save-safety report: [SAVE_SAFETY_TR_EN.md](../SAVE_SAFETY_TR_EN.md) (e88848b). No player/production records, passwords, actual port numbers, or local personal paths are included.
+
+## TR
+**İlk gerçek Mongo deneyi: BLOCKED.** Onaylanan, tek kısa ve tamamen bağımsız sentetik host çalışması. Ön kontrol 7.1 GiB RAM toplam / 3.5 GiB kullanılabilir, 66 GiB boş disk; MongoDB 8.0.40, Database Tools 100.20.1 kurulu. Standart kısıtlı ortam socket açmayı PermissionError (Errno 1) ile reddetti. Ardından normal yetki onayıyla tek özel geçici dizin, dinamik loopback port ve 256 MiB WiredTiger cache ile kendi Mongo süreci başlatıldı. Resmî upstream JAR SHA256 63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5 doğrulandı. Java fixture derlendi. Java seed/export süreci 25 saniye sonunda TimeoutExpired ile durdu. Dump, restore, gerçek BSON belge/index karşılaştırması yapılmadı. Yalnızca kendi Mongo PID'si finally ile kapatıldı, çıkış kodu kontrolü geçti; özel geçici dizin temizlendi. Mevcut kayıtlar veya oyun kullanılmadı.
+
+**Neden araştırması, bulutta gerçek tekrar:** Aynı JAR içindeki `logback.xml` varsayılan olarak JLineLogbackAppender (Grasscutter.getConsole()) ve ServerLogEventAppender (oyun event akışı) çağırıyor. Grasscutter statik başlangıcı Reflections taraması ve yapılandırma/oyun yapısı yükleme gibi bağımsız Mongo testinde gereksiz işler yapıyor. Sunucu başlatmayan, ağsız basit Java probe:
+```java
+System.out.println("BEFORE_LOG");
+org.slf4j.LoggerFactory.getLogger("org.mongodb.driver.client").info("SYNTHETIC_PROBE");
+System.out.println("AFTER_LOG");
+```
+- Orijinal JAR varsayılan log ayarı: timeout 12 s, exit 124, yalnız BEFORE_LOG.
+- Aynı JAR, aynı probe, özel sade WARN ConsoleAppender logback ayarı: exit 0, 1 s, BEFORE_LOG ve AFTER_LOG.
+- Bu gerçek fark host timeout için güçlü aday neden; host Java stack/log içeriği toplanmadığından birebir ispat değil. Üretim log ayarına dokunulmadı.
+
+**Sonraki sınırlı deney hazırlığı** [tools/test_save_guard_native_mongo.py](../../../tools/test_save_guard_native_mongo.py) (bf83ce7; Python sözdizimi doğrulandı). Varsayılan kapalı; kullanıcı ayrıca izin verdiğinde, açık sentetik onay bayrağı, mevcut kurulu araçların yolları, tam SHA doğrulaması, yalnız özel geçici dizin, RAM eşiği 2.5 GiB, 256 MiB cache, oyun/Java/Mongo süreçleri görünüyorsa fail closed. Bağımsız log ayarı, directConnection ve kısa socket timeout, yalnız izinli aşama etiketleri; iki farklı süreç PID ve FCV doğrulaması; ilkinde sentetik belge/indeksler, tam dump, save_guard capture/fingerprint, ayrı QA alias'a no-drop restore, ikinci gerçek metadata+belge envanterinin eşleşmesi. Üretim artifact pinleri kullanılmaz; test pinleri sentetiktir. Henüz bu revize fixture ile native restore çalıştırılmadı. Permanent hesap açılması/yayınlama için bu rapor tek başına yeterli değildir.
+
+## EN
+**First native Mongo attempt: BLOCKED.** Local read-only inventory observed MongoDB 8.0.40, Tools 100.20.1, 3.5 GiB available RAM and 66 GiB free disk. Restricted socket creation failed with PermissionError (Errno 1). One separately approved host operation used only a fresh private temporary directory, dynamic loopback port and owned Mongo process with 256 MiB WiredTiger cache. The official upstream JAR hash matched, and the standalone Java fixture compiled. Its seed/export subprocess exceeded 25 s before dump/restore/comparison. Finally stopped only its owned Mongo process (clean exit check passed; no cleanup exception); temporary directory cleanup ran. No existing DB/save/client was used or modified.
+
+**Network-free cloud differential:** the bundled default logback configuration routes ordinary driver logs into Grasscutter console/events; source shows static reflection/config/startup initialization instead of a small standalone test. The exact probe above with original logging reached BEFORE_LOG only and timed out at 12 s (exit 124). With the separate minimalist WARN console logger it emitted BEFORE_LOG and AFTER_LOG, exit 0 in 1 s. This strongly motivates a fixture-only logging isolation correction, but is not a host thread-dump proof. No production logging source changed.
+
+The separately prepared synthetic-only test is not a deployment or account provisioning tool. It refuses existing visible game/Java/Mongo processes, keeps a 2.5 GiB RAM floor, only uses existing pinned artifacts/tools, validates exact child PID and FCV, and starts isolated source then isolated restore on separate dynamic loopback ports. The test calls the real save guard, real mongodump and reviewed no-drop namespace remap, then compares independently enumerated canonical EJSON documents/index/options; synthetic pins prevent any production claim. Revised fixture not yet run; native restore gate remains closed at this report.

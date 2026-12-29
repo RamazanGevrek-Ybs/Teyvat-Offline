@@ -1,0 +1,35 @@
+javac 21.0.13.1
+PASS: loaded authored living group ready for fixture only
+PASS: absent scene cannot clear
+PASS: pending script init is distinct
+PASS: missing script init is distinct
+PASS: unloaded group cannot pass even raw predicate true
+PASS: missing authored metadata blocks
+PASS: default/no active suite cannot pass
+PASS: empty authored group raw true not death proof
+PASS: unspawned group with authored monsters not death proof
+PASS: unmatched living configs block fixture
+PASS: unknown clear predicate blocks
+PASS: living monster contradicts clear predicate
+PASS: wrong group not admitted
+PASS: wrong entity not admitted
+PASS: not active quest cannot pass
+PASS: no event barrier cannot pass
+PASS: changed scene not same objective context
+PASS: unloading after kill cannot pass
+PASS: target never died cannot pass
+PASS: partial kill with objective still active
+PASS: partial wave must not finish objective
+PASS: raw clear with remaining living target fails
+PASS: empty interim wave not terminal success
+PASS: terminal predicate unknown
+PASS: terminal clear path predicate false
+PASS: last death without actual quest transition fails
+PASS: only terminal observed death and quest transition pass server policy
+PASS: invented target never passes
+PASSED 28 synthetic group evidence assertions (not engine/game tests)
+4afbb88f1b6a499591c2c93315d323f6f2858e2717fc70d2314eff746aa9f659  ClearGroupMonsterEventBoundaryTest.java
+0cd37fa32565af02eb47476f3a0186636a5d874b896f0584c027fe8c2d8f2f4b  GroupClearProbePolicy.java
+3c6832b1c8d91140d8e7b6ff75ae84bc309a2b2845a3c069f8bedacebd063db5  GroupClearProbePolicyChecks.java
+f8e8b449f8aa3de2cc839267a0af60487e99005522cf9b32664c5b2074ab6ba9  GroupClearProbePolicyTest.java
+97d7a0e8f74e6dc64f815904072ee412c4a05ec892621a57705041757a5c4348  GroupClearServerFixtureProbe.java

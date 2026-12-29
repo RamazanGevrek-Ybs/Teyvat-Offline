@@ -19,7 +19,10 @@ public final class ExecSetGameTimeLocked extends QuestExecHandler {
                     && subQuestId != 1010116) return false;
             locked = false;
         } else {
-            if (paramStr.length != 1 || !("0".equals(paramStr[0]) || "1".equals(paramStr[0])))
+            // Restored 7.3-compatible actions carry an authored trailing literal zero.
+            boolean supportedArity = paramStr.length == 1
+                    || paramStr.length == 2 && "0".equals(paramStr[1]);
+            if (!supportedArity || !("0".equals(paramStr[0]) || "1".equals(paramStr[0])))
                 return false;
             locked = "1".equals(paramStr[0]);
         }

@@ -55,6 +55,12 @@ class Tests(unittest.TestCase):
                 run.return_value.stdout="_NET_ACTIVE_WINDOW(WINDOW): window id # 0x123"
                 self.assertEqual(m.capture_window(pathlib.Path(d),"a.png",0x456),"skipped_window_not_active")
                 self.assertEqual(run.call_count,1)
+    def test_active_game_window_filters_class(self):
+        with patch("subprocess.run") as run:
+            run.side_effect=[type("R",(),{"stdout":"window id # 0x123"})(),type("R",(),{"stdout":'WM_CLASS = "terminal", "Terminal"'})()]
+            self.assertIsNone(m.active_game_window())
+            run.side_effect=[type("R",(),{"stdout":"window id # 0x123"})(),type("R",(),{"stdout":'WM_CLASS = "genshinimpact.exe", "GenshinImpact.exe"'})()]
+            self.assertEqual(m.active_game_window(),0x123)
     def test_marker_idempotent(self):
         with tempfile.TemporaryDirectory() as d:
             out=pathlib.Path(d);(out/"session.json").write_text("{}")

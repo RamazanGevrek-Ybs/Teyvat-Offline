@@ -137,6 +137,7 @@ public final class DungeonSystem extends BaseGameSystem {
             player.setPrevSceneForDungeon(origin.getId());
             player.setPrevPosForDungeon(originPos);
         }
+        DungeonManager entryRun;
         synchronized (scene) {
             var currentRun = scene.getDungeonManager();
             boolean joinsExistingRun =
@@ -157,7 +158,11 @@ public final class DungeonSystem extends BaseGameSystem {
                 MissingDomainFallbackManager.install(scene, data);
                 scene.addDungeonSettleObserver(basicDungeonSettleObserver);
             }
+            entryRun = scene.getDungeonManager();
         }
+        // Do not use the scene's inherited return anchor for an internal pass-jump.
+        // The explicit positive entry request belongs to this player and this scene token.
+        entryRun.rememberEntryPoint(player, savePrevious ? pointId : 0);
         if (DomainDungeonHelper.isDomainScene(scene)) {
             DomainDungeonHelper.onPlayerEnterDomain(player);
         }
@@ -450,6 +455,12 @@ public final class DungeonSystem extends BaseGameSystem {
             var participants = List.copyOf(scene.getPlayers());
             var prevScene = scene.getPrevScene();
             var pointId = scene.getPrevScenePoint();
+            // Capture before detach/transfer invalidates each old token; keep participant-specific
+            // entry provenance separate from the shared return anchor.
+            var entryPoints = new LinkedHashMap<Integer, Integer>();
+            for (var participant : participants) {
+                entryPoints.put(participant.getUid(), dungeonManager.knownEntryPoint(participant));
+            }
 
             if (isTower || TowerAbyssFix.isInTowerDungeon(player)) {
                 TowerAbyssFix.endChallengeUi(player);
@@ -500,6 +511,8 @@ public final class DungeonSystem extends BaseGameSystem {
                         restartedScene.addDungeonSettleObserver(basicDungeonSettleObserver);
                     }
                 }
+                joinedScene.getDungeonManager().rememberEntryPoint(
+                        participant, entryPoints.getOrDefault(participant.getUid(), 0));
                 if (isTower) {
                     TowerAbyssFix.prepareFirstChamber(participant);
                     participant.getTowerManager().notifyCurLevelRecordChange();

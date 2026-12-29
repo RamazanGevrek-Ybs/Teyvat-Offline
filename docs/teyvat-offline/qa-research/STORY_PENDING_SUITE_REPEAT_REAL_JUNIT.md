@@ -1,7 +1,7 @@
 # Pending suite repeat bug / Bekleyen suite geçişi tekrar hatası
 29 Dec 2026 16:48 TRT, Liyue sub100314 group133104424. Stage5 candidate (already has scoped retry and cold group fixes). Authorized local metadata + existing pinned server source restored_execs_6_5.json entries (100312/100313 set suite1, 100314 explicitly sets suite2); actual runtime QuestData merged begin confirms exact action. No invented activation, no user data/assets uploaded.
 
-Five actual isolated fixture attempts:
+Four actual isolated fixture attempts:
 1. Initial diagnostic assumed raw resource default emptiness. Actual runtime suite2 and live config424001 disproved that assumption; assertion failed. Existing restored source, not a new fix.
 2. Seed target, actual begin exec, actual death, state FINISHED. Configured finish refresh suite3 remains active2 after 10 sec. JUnit 0/1 (23,511ms) on assumed immediate transition; now source shows intentionally delayed ban_refresh true→false.
 3. Same actual fixture, first finish refresh observed active2,pending3; explicitly repeat exact documented finish action (fixture second invocation, not claim native client repeats it). Baseline still active2,pending3; JUnit **0/1,14,539ms**.

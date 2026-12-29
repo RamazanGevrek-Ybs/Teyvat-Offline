@@ -32,6 +32,15 @@ final class NaturalProfilePolicyTest {
         assertTrue(validate(c).contains("permanent database alias"));
         c=profile();assertTrue(NaturalProfilePolicy.violations(c,ServerRunMode.HYBRID,false,false,SHA).contains("explicit permanent launch flag"));
     }
+    @Test void naturalQaAliasCannotBeUsedAsPermanentOrViceVersa(){
+        var qa=NaturalProfilePolicy.createQa(27042,18082,22122,true,"teyvat_qa_natural_restore_abc");
+        assertTrue(NaturalProfilePolicy.applies(qa,false));
+        assertEquals(List.of(),NaturalProfilePolicy.violations(qa,ServerRunMode.HYBRID,false,true,true,SHA));
+        assertTrue(NaturalProfilePolicy.violations(qa,ServerRunMode.HYBRID,true,false,true,SHA).contains("permanent database alias"));
+        assertTrue(NaturalProfilePolicy.violations(profile(),ServerRunMode.HYBRID,false,true,false,SHA).contains("permanent database alias"));
+        assertTrue(NaturalProfilePolicy.violations(qa,ServerRunMode.HYBRID,true,true,true,SHA).contains("explicit permanent launch flag"));
+        assertThrows(IllegalArgumentException.class,()->NaturalProfilePolicy.createQa(27042,18082,22122,false,NaturalProfilePolicy.DB));
+    }
     @Test void rejectsExternalBindExternalMongoAndNonHybrid(){
         var c=profile();c.server.http.bindAddress="0.0.0.0";c.databaseInfo.game.connectionUri="mongodb://example.invalid:27017";
         var e=NaturalProfilePolicy.violations(c,ServerRunMode.GAME_ONLY,true,false,SHA);

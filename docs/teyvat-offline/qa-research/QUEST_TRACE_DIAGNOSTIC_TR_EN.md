@@ -1,0 +1,13 @@
+# Spoiler-free quest-trace diagnostic / Spoilersız görev teşhis kaydı
+
+29 Dec 2026 ~19:05 TRT. Separate optional diagnostic branch based Stage5f ec0f53e; no gameplay behavior or live deployment changes. Original diagnosis tool accepted a purpose-built .txt only; the quest engine already emits a strict quest-trace.log with timestamp, account, start/finish/fail and main/sub IDs. Added an explicit local-only path for that exact file format, not a general server log reader.
+
+## Run
+`python3 tools/teyvat-diagnostic.py --event quest --outcome blocked --server-release v7.3.0-15 --server-commit <actual full build SHA> --quest-trace /path/to/logs/quest-trace.log --trace-uid <local account ID> --output new-private-diagnostic.json`
+
+The account ID is an input filter, not exported; report does not contain source path or raw lines. Only the last bounded 8192-byte/40-line window and at most12 selected transitions are emitted, with timestamps and numeric main/sub IDs. A partial final line is ignored. Symlinks, wrong filenames, FIFOs and nonregular files are rejected. Existing private output never overwritten. One exact "start" without later terminal event in that tail is a recent observation only, not proof of active/current/persisted/blocked quest or native validation. No automatic upload or external contact.
+
+## Evidence
+18/18 Python tests passed (12 pre-existing +6 new), source blob d494083fbd36e48a2246e98bb5155e58ba05c628 and test blob1072149edf60fe404f0fce2bea542f8e48a61c1e. Actual **synthetic isolated QA** Stage5f run's trace (never a user save): selected first account had zero records in bounded final window; second account 12 records, target700905 finish present, truncation true, no uid field. This is correct bounded behavior, not a claim the first account never progressed. No raw log, UID, asset, private file or quest title published. Source/test remote readback exact.
+
+TR: Eve dönüp gerçek oynanışta takılma/karanlık ekran yaşanırsa son görev geçişlerini kişisel bilgi veya hikâye metni paylaşmadan teknik olarak incelemeye yardımcı olacak. Yerel hesap filtresi zorunlu, hesap kimliği JSON'a yazılmaz. Son 12 geçiş ve son pencerede karşılığı görülmeyen başlangıçlar ayrı; "başladı fakat bitmedi" ifadesi kesin güncel durum değildir. Şu an yalnız sentetik QA dosyasıyla doğrulandı; gerçek kullanıcı kaydına dokunulmadı. Kullanıcı olayı gözlemler, kayıt salt okunur; otomatik görev tamamlama veya save değişikliği yok.

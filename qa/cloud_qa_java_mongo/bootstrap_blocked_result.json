@@ -1,0 +1,92 @@
+{
+  "scope": "SYNTHETIC_QA_ONLY",
+  "downloads": 0,
+  "game_data": false,
+  "runtime_indicators": {
+    "colab_release_tag_present": false
+  },
+  "billing_verified": false,
+  "inventory": {
+    "cpu_arch": "x86_64",
+    "python": "3.12.16",
+    "tools": {
+      "java": {
+        "available": true,
+        "version": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+        "version_exit": 0
+      },
+      "javac": {
+        "available": false
+      },
+      "mongod": {
+        "available": false
+      },
+      "mongosh": {
+        "available": false
+      },
+      "mongodump": {
+        "available": false
+      },
+      "mongorestore": {
+        "available": false
+      }
+    },
+    "pymongo_available": false
+  },
+  "java": {
+    "status": "PASS",
+    "mode": "java_source_file_compile_and_run",
+    "execution": {
+      "returncode": 0,
+      "stdout": "JAVA_SYNTHETIC_OK\n",
+      "stderr": ""
+    },
+    "source_sha256": "26511b6e578b6db0189e65cda65758b09c0687afd3bb452b3b2cf3e95118fcaa"
+  },
+  "official_bootstrap": {
+    "status": "BLOCKED",
+    "download_cap_bytes": 50331648,
+    "download_timeout_seconds": 100,
+    "reason": "BOOTSTRAP_REQUIRES_UBUNTU_JAMMY_OR_NOBLE_AMD64",
+    "downloaded_bytes": 0
+  },
+  "inventory_after_bootstrap": {
+    "cpu_arch": "x86_64",
+    "python": "3.12.16",
+    "tools": {
+      "java": {
+        "available": true,
+        "version": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+        "version_exit": 0
+      },
+      "javac": {
+        "available": false
+      },
+      "mongod": {
+        "available": false
+      },
+      "mongosh": {
+        "available": false
+      },
+      "mongodump": {
+        "available": false
+      },
+      "mongorestore": {
+        "available": false
+      }
+    },
+    "pymongo_available": false
+  },
+  "mongo": {
+    "status": "SKIPPED",
+    "reason": "MISSING_EXISTING_DEPENDENCIES",
+    "missing": [
+      "mongod",
+      "pymongo"
+    ],
+    "note": "No default download; optional official bootstrap may fail closed under caps."
+  },
+  "temporary_directory_removed": true,
+  "status": "PARTIAL",
+  "elapsed_seconds": 1.339
+}

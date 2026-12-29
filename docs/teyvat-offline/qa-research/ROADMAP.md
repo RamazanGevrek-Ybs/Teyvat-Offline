@@ -14,7 +14,7 @@
 | ID | Priority | Work / İş | Current evidence and next gate / Durum |
 |---|---|---|---|
 | QA-00 | P0 | Research feasibility + prevent false success / fizibilite ve sahte PASS önleme | RESEARCH COMPLETE: bilingual findings and evidence index verified; 14/14 synthetic verdict demo; no gameplay automation yet. |
-| QA-01 | P0 | Safe fixture isolation, reproducible restore / güvenli test kaydı | existing restore verified by count; add clean synthetic fixture round-trip, data/index/semantic invariants, graceful-save barrier, no production connection. |
+| QA-01 | P0 | Safe fixture isolation, reproducible restore / güvenli test kaydı | 19/19 synthetic guard tests passed; source audit found destination drop risk. Actual Mongo restore not run (tools absent). Next: disposable fixture round-trip, data/index/semantic invariants, graceful-save barrier, no production connection. |
 | QA-02 | P0 | Observable loading/revival oracle / yükleme-ölüm izleği | two live cases proven; standalone parser prototype 29/29 actual cloud Node PASS (see checkpoint). Filtered live excerpts correctly INCOMPLETE; full trace, independent session correlation and client/persistence pending. Never infer visible gameplay from server LOADED. |
 | QA-03 | P0 | Story Walk accounting / gerçek ilerleme-simülasyon-atlama ayrımı | Prototype read-only journal auditor 19/19 Python tests; separates done/simulated, forced/unplayable/seeded, waiting, inconsistencies. Real Story Walk and action-level provenance pending. No force-completion as PASS. |
 | QA-04 | P0 | Known loading/quest progression blockers / kritik ilerleme hataları | current baseline source only; reproduce before modifying; deferred actual combat/teleport tests grouped into one future live batch. |

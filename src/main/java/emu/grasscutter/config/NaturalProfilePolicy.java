@@ -13,25 +13,34 @@ public final class NaturalProfilePolicy {
     public static final String DB = "teyvat_permanent_f2p";
     private static final String LOOPBACK = "127.0.0.1";
     private static final String ENABLE = "TEYVAT_PERMANENT_F2P";
+    private static final String QA_ENABLE = "TEYVAT_NATURAL_QA";
     private static final String PROVISION = "TEYVAT_PERMANENT_PROVISION";
     private static final String BANNER_SHA = "TEYVAT_PRIVATE_BANNER_SHA256";
     private NaturalProfilePolicy() {}
 
     public static boolean enabled() {
-        return applies(Grasscutter.getConfig(), "1".equals(System.getenv(ENABLE)));
+        return applies(Grasscutter.getConfig(), flag(ENABLE) || flag(QA_ENABLE));
     }
     public static boolean applies(ConfigContainer config, boolean requested) {
         if (requested) return true;
         if (config == null || config.databaseInfo == null) return false;
         var d = config.databaseInfo;
-        return d.game != null && DB.equals(d.game.collection)
-                || d.server != null && DB.equals(d.server.collection);
+        return d.game != null && reserved(d.game.collection)
+                || d.server != null && reserved(d.server.collection);
     }
+    private static boolean naturalQaAlias(String alias) {
+        return alias != null && alias.matches("teyvat_qa_natural_[a-z0-9_]{1,32}");
+    }
+    private static boolean reserved(String alias) {
+        return DB.equals(alias) || naturalQaAlias(alias);
+    }
+    private static boolean flag(String name) { return "1".equals(System.getenv(name)); }
+
     public static void requireValid(ConfigContainer config, ServerRunMode runMode) {
-        boolean requested = "1".equals(System.getenv(ENABLE));
-        if (!applies(config, requested)) return;
-        var errors = violations(config, runMode, requested,
-                "1".equals(System.getenv(PROVISION)), System.getenv(BANNER_SHA));
+        boolean permanent = flag(ENABLE), qa = flag(QA_ENABLE);
+        if (!applies(config, permanent || qa)) return;
+        var errors = violations(config, runMode, permanent, qa,
+                flag(PROVISION), System.getenv(BANNER_SHA));
         if (!errors.isEmpty())
             throw new IllegalStateException("Permanent F2P profile rejected: " + String.join(", ", errors));
     }
@@ -39,12 +48,21 @@ public final class NaturalProfilePolicy {
     /** Only field labels are returned. Never include credentials, URIs, or future banner data. */
     public static List<String> violations(ConfigContainer c, ServerRunMode runMode,
             boolean requested, boolean provisioning, String privateBannerSha) {
-        if (!applies(c, requested)) return List.of();
+        return violations(c, runMode, requested, false, provisioning, privateBannerSha);
+    }
+
+    public static List<String> violations(ConfigContainer c, ServerRunMode runMode,
+            boolean permanent, boolean qa, boolean provisioning, String privateBannerSha) {
+        if (!applies(c, permanent || qa)) return List.of();
         var errors = new ArrayList<String>();
         try {
-            require(errors, requested, "explicit permanent launch flag");
+            require(errors, permanent ^ qa, "explicit permanent launch flag");
             require(errors, runMode == ServerRunMode.HYBRID, "hybrid local server");
-            require(errors, DB.equals(c.databaseInfo.game.collection) && DB.equals(c.databaseInfo.server.collection), "permanent database alias");
+            String gameAlias = c.databaseInfo.game.collection;
+            String serverAlias = c.databaseInfo.server.collection;
+            require(errors, gameAlias != null && gameAlias.equals(serverAlias)
+                    && (permanent && !qa && DB.equals(gameAlias)
+                        || qa && !permanent && naturalQaAlias(gameAlias)), "permanent database alias");
             require(errors, localMongo(c.databaseInfo.game.connectionUri) && localMongo(c.databaseInfo.server.connectionUri)
                     && c.databaseInfo.game.connectionUri.equals(c.databaseInfo.server.connectionUri), "local dedicated database endpoint");
             var s = c.server;
@@ -102,13 +120,24 @@ public final class NaturalProfilePolicy {
 
     /** New profile only; it never reads or rewrites existing config, save or password. */
     public static ConfigContainer create(int mongoPort, int httpPort, int gamePort, boolean provisioning) {
+        return createWithAlias(mongoPort,httpPort,gamePort,provisioning,DB);
+    }
+
+    public static ConfigContainer createQa(int mongoPort, int httpPort, int gamePort,
+            boolean provisioning, String alias) {
+        if (!naturalQaAlias(alias)) throw new IllegalArgumentException("invalid natural QA alias");
+        return createWithAlias(mongoPort,httpPort,gamePort,provisioning,alias);
+    }
+
+    private static ConfigContainer createWithAlias(int mongoPort, int httpPort, int gamePort,
+            boolean provisioning,String alias) {
         for (int p : new int[] {mongoPort,httpPort,gamePort})
             if (p < 1 || p > 65535) throw new IllegalArgumentException("invalid port");
         if (mongoPort == httpPort || mongoPort == gamePort || httpPort == gamePort)
             throw new IllegalArgumentException("use distinct ports");
         var c = new ConfigContainer();
-        c.databaseInfo.game.collection = DB;
-        c.databaseInfo.server.collection = DB;
+        c.databaseInfo.game.collection = alias;
+        c.databaseInfo.server.collection = alias;
         c.databaseInfo.game.connectionUri = "mongodb://" + LOOPBACK + ":" + mongoPort;
         c.databaseInfo.server.connectionUri = c.databaseInfo.game.connectionUri;
         var s = c.server;
@@ -156,10 +185,18 @@ public final class NaturalProfilePolicy {
 
     /** Print a new configuration; caller must save it in a new, isolated runtime directory. */
     public static void main(String[] args) {
-        if (args.length < 3 || args.length > 4 || (args.length == 4 && !"--provision".equals(args[3])))
-            throw new IllegalArgumentException("usage: mongoPort httpPort gamePort [--provision]");
-        var config = create(Integer.parseInt(args[0]),Integer.parseInt(args[1]),
-                Integer.parseInt(args[2]),args.length==4);
+        if (args.length < 3 || args.length > 6)
+            throw new IllegalArgumentException("usage: mongoPort httpPort gamePort [--provision] [--qa alias]");
+        boolean provision = false;
+        String qaAlias = null;
+        for (int i=3;i<args.length;i++) {
+            if ("--provision".equals(args[i]) && !provision) provision = true;
+            else if ("--qa".equals(args[i]) && qaAlias == null && i+1<args.length) qaAlias=args[++i];
+            else throw new IllegalArgumentException("invalid profile arguments");
+        }
+        int mongoPort=Integer.parseInt(args[0]),httpPort=Integer.parseInt(args[1]),gamePort=Integer.parseInt(args[2]);
+        var config = qaAlias == null ? create(mongoPort,httpPort,gamePort,provision)
+                : createQa(mongoPort,httpPort,gamePort,provision,qaAlias);
         System.out.println(JsonUtils.encode(config));
     }
 }

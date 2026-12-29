@@ -144,6 +144,7 @@ public final class OpenWorldSpawnHelper {
                     return OpenWorldSpawnHelper.normalizeGatherRefreshId(gatherData.getRefreshId());
                 }
                 int n2 = entityGadget.getGadgetId();
+                int fallbackItemRefreshId = 0;
                 for (GatherData gatherData2 : GameData.getGatherDataMap().values()) {
                     if (gatherData2 != null
                             && gatherData2.getGadgetId() == n2
@@ -155,9 +156,13 @@ public final class OpenWorldSpawnHelper {
                             || n <= 0
                             || gatherData2.getItemId() != n
                             || gatherData2.getRefreshId() <= 0) continue;
-                    return OpenWorldSpawnHelper.normalizeGatherRefreshId(
-                            gatherData2.getRefreshId());
+                    // Item ID is a less specific fallback. Its map order must not mask a
+                    // subsequent exact gadget match. Keep the original first item fallback.
+                    if (fallbackItemRefreshId == 0)
+                        fallbackItemRefreshId = gatherData2.getRefreshId();
                 }
+                if (fallbackItemRefreshId > 0)
+                    return OpenWorldSpawnHelper.normalizeGatherRefreshId(fallbackItemRefreshId);
             }
         } catch (Throwable throwable) {
             // empty catch block

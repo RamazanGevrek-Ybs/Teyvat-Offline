@@ -217,6 +217,7 @@ public class GameMainQuest {
     }
 
     public void triggerQuestVarAction(int index, int value) {
+        emu.grasscutter.utils.QaEventTrace.note(getOwner(), emu.grasscutter.utils.QaEventTrace.Kind.LOCAL_VAR, parentQuestId, index, value);
         var questManager = this.getOwner().getQuestManager();
         questManager.queueEvent(QuestCond.QUEST_COND_QUEST_VAR_EQUAL, index, value);
         questManager.queueEvent(QuestCond.QUEST_COND_QUEST_VAR_GREATER, index, value);

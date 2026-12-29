@@ -2,7 +2,6 @@ package emu.grasscutter.game.quest;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.mongodb.client.MongoClients;
 import emu.grasscutter.GameConstants;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.ServerResourceFixture;
@@ -65,13 +64,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
  * the start after every change. {@code GRASSCUTTER_STORY_SAVE=<name>} saves the player at the end
  * of the walk as snapshot {@code <name>} (see {@link StoryWalkSnapshot}); {@code
  * GRASSCUTTER_STORY_FROM=snapshot:<name>} loads it, as a login would, and goes on from there.
- * Resuming and saving under the same name moves the snapshot forward. {@code
+ * Resuming requires a new save name; earlier snapshots are immutable. {@code
  * GRASSCUTTER_STORY_FROM=prologue} walks from a new account, like {@link StoryWalkTest}, which is
  * how a first snapshot is made:
  *
  * <pre>
  * GRASSCUTTER_STORY_FROM=prologue GRASSCUTTER_STORY_SAVE=story ./gradlew test ...
- * GRASSCUTTER_STORY_FROM=snapshot:story GRASSCUTTER_STORY_SAVE=story ./gradlew test ...
+ * GRASSCUTTER_STORY_FROM=snapshot:story GRASSCUTTER_STORY_SAVE=story-next ./gradlew test ...
  * </pre>
  */
 @Tag("integration")
@@ -84,15 +83,39 @@ final class StoryWalkFromChapterTest {
     private static final int UID = 990_000_001;
 
     private static String database;
+    private static String reservation;
     private static StoryWalkSnapshot.Meta resumed;
+    private static StoryWalkStrictPolicy strictPolicy;
 
     @BeforeAll
     static void setUp() {
+        reservation = null;
+        resumed = null;
+        // Validate strict evidence configuration before any database preflight or reservation.
+        strictPolicy = StoryWalkStrictPolicy.configure(
+                System.getenv("GRASSCUTTER_STORY_STRICT"),
+                System.getenv("GRASSCUTTER_STORY_FROM"),
+                System.getenv("GRASSCUTTER_STORY_STRICT_TARGETS"),
+                System.getenv("GRASSCUTTER_STORY_SAVE"));
+        strictPolicy.requireDedicatedDatabase(
+                System.getenv("GRASSCUTTER_STORY_STRICT_DB_PORT"),
+                Configuration.DATABASE.game.connectionUri,
+                Configuration.DATABASE.server.connectionUri);
+        var saveName = System.getenv("GRASSCUTTER_STORY_SAVE");
+        if (saveName != null && !saveName.isBlank()) {
+            StoryWalkSnapshot.requireNewSnapshotName(saveName.trim());
+        }
         database = "grasscutter_storywalk_" + UUID.randomUUID().toString().replace("-", "");
         Configuration.DATABASE.game.collection = database;
         Configuration.DATABASE.server.collection = database;
         var snapshot = snapshotName(System.getenv("GRASSCUTTER_STORY_FROM"));
-        if (snapshot != null) resumed = StoryWalkSnapshot.restore(snapshot, database);
+        if (snapshot != null) {
+            var restored = StoryWalkSnapshot.restore(snapshot, database);
+            resumed = restored.meta();
+            reservation = restored.reservation();
+        } else {
+            reservation = StoryWalkSnapshot.reserveWalkDatabase(database);
+        }
         Grasscutter.getConfig().server.game.enableScriptInBigWorld = true;
         Grasscutter.getConfig().server.game.gameOptions.questing.enabled = true;
         DatabaseManager.initialize();
@@ -103,10 +126,7 @@ final class StoryWalkFromChapterTest {
 
     @AfterAll
     static void dropDatabase() {
-        if (database == null) return;
-        try (var client = MongoClients.create(Configuration.DATABASE.game.connectionUri)) {
-            client.getDatabase(database).drop();
-        }
+        if (reservation != null) StoryWalkSnapshot.dropOwnedWalkDatabase(database, reservation);
     }
 
     @Test
@@ -114,11 +134,13 @@ final class StoryWalkFromChapterTest {
         var server = TestPlayers.server();
         var questSystem = GameServer.class.getDeclaredField("questSystem");
         questSystem.setAccessible(true);
-        questSystem.set(server, new QuestSystem(server));
+        var walkQuestSystem = new QuestSystem(server);
+        questSystem.set(server, walkQuestSystem);
         var inventorySystem = GameServer.class.getDeclaredField("inventorySystem");
         inventorySystem.setAccessible(true);
         inventorySystem.set(server, new InventorySystem(server));
         var player = new StoryPlayer(server, UID);
+        var fixtureActions = StoryWalkFixtureTrialGrantHook.install(walkQuestSystem, player);
         var world = TestWorld.create(player);
         world.transferResult = true; // Teleports are recorded; there is no client to load scenes.
         // The test world is built without a server; give it the real scene registry so quests can
@@ -203,6 +225,11 @@ final class StoryWalkFromChapterTest {
         String endReason = "the walk ran out of rounds";
         for (int round = 0; round < MAX_ROUNDS; round++) {
             record(quests, journal, skipped, "done");
+            if (strictPolicy.shouldStop(journal, errors.size(), fixtureActions.count())) {
+                endReason = "strict target gate: "
+                        + strictPolicy.evaluate(journal, errors.size(), fixtureActions.count()).status();
+                break;
+            }
             var waiting = waitingSteps(quests);
             // Some steps are started with a delay; give them time before skipping or stopping.
             for (int wait = 0;
@@ -341,6 +368,10 @@ final class StoryWalkFromChapterTest {
                 break;
             }
             var step = forced.get();
+            if (strictPolicy.enabled()) {
+                endReason = "strict walk stopped before force-finishing subquest " + step.getSubQuestId();
+                break;
+            }
             skipped.put(step.getSubQuestId(), describe(step));
             step.finish();
             drain();
@@ -354,9 +385,14 @@ final class StoryWalkFromChapterTest {
             if (finished.add(step.getSubQuestId())) finishedOrder.add(step.getSubQuestId());
         }
 
+        drain();
         record(quests, journal, skipped, "done");
+        var blockedFixtureActions = fixtureActions.evidence();
         for (var step : waitingSteps(quests)) stuck.put(step.getSubQuestId(), describe(step));
-        writeJournal(quests, journal, stuck, unfinishable, startedFrom, player.getLevel());
+        var strictResult = strictPolicy.evaluate(journal, errors.size(), blockedFixtureActions.size());
+        writeJournal(
+                quests, journal, stuck, unfinishable, startedFrom, player.getLevel(),
+                strictResult, endReason, blockedFixtureActions);
 
         var report = new StringBuilder();
         report.append("Walk started from ").append(startedFrom).append('\n');
@@ -397,6 +433,9 @@ final class StoryWalkFromChapterTest {
         stuck.forEach(
                 (id, why) -> report.append("  ").append(id).append(' ').append(why).append('\n'));
         report.append("Walk ended: ").append(endReason).append('\n');
+        report.append("Blocked fixture actions: ").append(blockedFixtureActions.size()).append('\n');
+        blockedFixtureActions.forEach(action -> report.append("  ").append(action).append('\n'));
+        report.append("Acceptance (simulated only): ").append(strictResult.asMap()).append('\n');
         report.append("Errors: ").append(errors.size()).append('\n');
         errors.forEach(e -> report.append("  ").append(e).append('\n'));
         var file = Path.of("build", "story-walk-from.txt").toAbsolutePath();
@@ -427,6 +466,9 @@ final class StoryWalkFromChapterTest {
         assertTrue(
                 errors.isEmpty(),
                 "reporting a player action failed, see build/story-walk-from.txt");
+        if (strictPolicy.enabled()) {
+            assertTrue(strictResult.passed(), "strict simulated target acceptance failed: " + strictResult.asMap());
+        }
     }
 
     /**
@@ -472,7 +514,10 @@ final class StoryWalkFromChapterTest {
             Map<Integer, String> waiting,
             Map<Integer, String> unfinishable,
             String startedFrom,
-            int rank)
+            int rank,
+            StoryWalkStrictPolicy.Result strictResult,
+            String endReason,
+            List<Map<String, Object>> blockedFixtureActions)
             throws java.io.IOException {
         var steps = new ArrayList<Map<String, Object>>();
         journal.forEach((id, how) -> steps.add(Map.of("sub", id, "how", how)));
@@ -499,6 +544,9 @@ final class StoryWalkFromChapterTest {
                         .toList());
         out.put("waiting", waiting);
         out.put("unfinishable", unfinishable);
+        out.put("acceptance", strictResult.asMap());
+        out.put("endReason", endReason);
+        out.put("blockedFixtureActions", blockedFixtureActions);
         var file = Path.of("build", "story-walk-from.json").toAbsolutePath();
         Files.writeString(file, emu.grasscutter.utils.JsonUtils.encode(out));
     }

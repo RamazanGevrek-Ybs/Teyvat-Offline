@@ -1,0 +1,127 @@
+{
+  "scope": "synthetic_wine_graphics_only",
+  "started_utc": "2026-12-29T21:56:05.262905+00:00",
+  "billing": "manual_confirmation_only",
+  "core_sha256": "e67008b206381c5e9f39654edfe128f9ff9f329a39bca8dad54bb0aee7598abc",
+  "preflight": {
+    "status": "PASS",
+    "accelerator_signals": [],
+    "cpu_affinity": 2,
+    "cpu_quota": "max 100000",
+    "memory": {
+      "MemTotal_bytes": 13605818368,
+      "MemAvailable_bytes": 12525944832
+    },
+    "disk_free_bytes": 242377945088,
+    "disk_total_bytes": 242486079488,
+    "billing": "UNVERIFIABLE: manually confirm free CPU session"
+  },
+  "refresh-indexes": {
+    "status": "SKIP",
+    "reason": "explicit opt-in absent"
+  },
+  "install": {
+    "status": "ATTEMPTED",
+    "planned_download_bytes": 19059088,
+    "planned_disk_bytes": null,
+    "missing": [
+      "mesa-utils",
+      "mesa-vulkan-drivers",
+      "vulkan-tools"
+    ],
+    "result": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 12.774,
+      "output": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nThe following additional packages will be installed:\n  libxcb-xkb1 libxkbcommon-x11-0 mesa-utils-bin\nThe following NEW packages will be installed:\n  libxcb-xkb1 libxkbcommon-x11-0 mesa-utils mesa-utils-bin mesa-vulkan-drivers\n  vulkan-tools\n0 upgraded, 6 newly installed, 0 to remove and 12 not upgraded.\nNeed to get 19.1 MB of archives.\nAfter this operation, 103 MB of additional disk space will be used.\nGet:1 http://archive.ubuntu.com/ubuntu noble/main amd64 libxcb-xkb1 amd64 1.15-1ubuntu2 [32.3 kB]\nGet:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libxkbcommon-x11-0 amd64 1.6.0-1build1 [14.5 kB]\nGet:3 http://archive.ubuntu.com/ubuntu noble/universe amd64 mesa-utils-bin amd64 9.0.0-2 [164 kB]\nGet:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 mesa-vulkan-drivers amd64 25.2.8-0ubuntu0.24.04.5 [17.5 MB]\nGet:5 http://archive.ubuntu.com/ubuntu noble/universe amd64 vulkan-tools amd64 1.3.275.0+dfsg1-1 [298 kB]\nGet:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 mesa-utils amd64 9.0.0-2 [1051 kB]\nFetched 19.1 MB in 1s (35.7 MB/s)\nSelecting previously unselected package libxcb-xkb1:amd64.\r\n(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 88290 files and directories currently installed.)\r\nPreparing to unpack .../0-libxcb-xkb1_1.15-1ubuntu2_amd64.deb ...\r\nUnpacking libxcb-xkb1:amd64 (1.15-1ubuntu2) ...\r\nSelecting previously unselected package libxkbcommon-x11-0:amd64.\r\nPreparing to unpack .../1-libxkbcommon-x11-0_1.6.0-1build1_amd64.deb ...\r\nUnpacking libxkbcommon-x11-0:amd64 (1.6.0-1build1) ...\r\nSelecting previously unselected package mesa-utils-bin:amd64.\r\nPreparing to unpack .../2-mesa-utils-bin_9.0.0-2_amd64.deb ...\r\nUnpacking mesa-utils-bin:amd64 (9.0.0-2) ...\r\nSelecting previously unselected package mesa-vulkan-drivers:amd64.\r\nPreparing to unpack .../3-mesa-vulkan-drivers_25.2.8-0ubuntu0.24.04.5_amd64.deb ...\r\nUnpacking mesa-vulkan-drivers:amd64 (25.2.8-0ubuntu0.24.04.5) ...\r\nSelecting previously unselected package vulkan-tools.\r\nPreparing to unpack .../4-vulkan-tools_1.3.275.0+dfsg1-1_amd64.deb ...\r\nUnpacking vulkan-tools (1.3.275.0+dfsg1-1) ...\r\nSelecting previously unselected package mesa-utils.\r\nPreparing to unpack .../5-mesa-utils_9.0.0-2_amd64.deb ...\r\nUnpacking mesa-utils (9.0.0-2) ...\r\nSetting up mesa-vulkan-drivers:amd64 (25.2.8-0ubuntu0.24.04.5) ...\r\nSetting up vulkan-tools (1.3.275.0+dfsg1-1) ...\r\nSetting up libxcb-xkb1:amd64 (1.15-1ubuntu2) ...\r\nSetting up libxkbcommon-x11-0:amd64 (1.6.0-1build1) ...\r\nSetting up mesa-utils-bin:amd64 (9.0.0-2) ...\r\nSetting up mesa-utils (9.0.0-2) ...\r\nProcessing triggers for man-db (2.12.0-4build2) ...\r\nProcessing triggers for libc-bin (2.39-0ubuntu8.13) ...\r\n/sbin/ldconfig.real: /usr/local/lib/libur_adapter_opencl.so.0 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_0.so.3 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero_v2.so.0 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtcm.so.1 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libumf.so.1 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbbbind.so.3 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbb.so.12 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc_proxy.so.2 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libur_loader.so.0 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc.so.2 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtcm_debug.so.1 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_5.so.3 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero.so.0 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link\r\n\r\n"
+    }
+  },
+  "install-wine": {
+    "status": "ATTEMPTED",
+    "planned_download_bytes": 107398822,
+    "planned_disk_bytes": 688000000.0,
+    "missing": [
+      "wine64",
+      "wine"
+    ],
+    "result": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 19.619,
+      "output": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nThe following additional packages will be installed:\n  libcapi20-3t64 libexif12 libgphoto2-6t64 libgphoto2-port12t64\n  libgstreamer-plugins-base1.0-0 liborc-0.4-0t64 libpcap0.8t64 libwine\n  libxkbregistry0 libz-mingw-w64\nSuggested packages:\n  gphoto2 libvisual-0.4-plugins cups-bsd gstreamer1.0-libav\n  gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly ttf-mscorefonts-installer\n  q4wine winbind winetricks playonlinux wine-binfmt dosbox exe-thumbnailer\n  | kio-extras wine64-preloader\nRecommended packages:\n  libgphoto2-l10n gstreamer1.0-plugins-base libcups2t64 libodbc2 libosmesa6\n  libv4l-0t64 libxcomposite1 libxinerama1 libasound2-plugins fonts-wine\n  gstreamer1.0-plugins-good wine32\nThe following NEW packages will be installed:\n  libcapi20-3t64 libexif12 libgphoto2-6t64 libgphoto2-port12t64\n  libgstreamer-plugins-base1.0-0 liborc-0.4-0t64 libpcap0.8t64 libwine\n  libxkbregistry0 libz-mingw-w64 wine wine64\n0 upgraded, 12 newly installed, 0 to remove and 12 not upgraded.\nNeed to get 107 MB of archives.\nAfter this operation, 688 MB of additional disk space will be used.\nGet:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpcap0.8t64 amd64 1.10.4-4.1ubuntu3.2 [154 kB]\nGet:2 http://archive.ubuntu.com/ubuntu noble/universe amd64 libcapi20-3t64 amd64 1:3.27-3.1build1 [30.8 kB]\nGet:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexif12 amd64 0.6.24-1ubuntu0.24.04.1 [88.3 kB]\nGet:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgphoto2-port12t64 amd64 2.5.31-2.1ubuntu1.3 [59.5 kB]\nGet:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgphoto2-6t64 amd64 2.5.31-2.1ubuntu1.3 [735 kB]\nGet:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 liborc-0.4-0t64 amd64 1:0.4.38-1ubuntu0.1 [207 kB]\nGet:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgstreamer-plugins-base1.0-0 amd64 1.24.2-1ubuntu0.9 [864 kB]\nGet:8 http://archive.ubuntu.com/ubuntu noble/main amd64 libxkbregistry0 amd64 1.6.0-1build1 [14.2 kB]\nGet:9 http://archive.ubuntu.com/ubuntu noble/universe amd64 libz-mingw-w64 all 1.3.1+dfsg-1 [132 kB]\nGet:10 http://archive.ubuntu.com/ubuntu noble/universe amd64 libwine amd64 9.0~repack-4build3 [105 MB]\nGet:11 http://archive.ubuntu.com/ubuntu noble/universe amd64 wine64 amd64 9.0~repack-4build3 [256 kB]\nGet:12 http://archive.ubuntu.com/ubuntu noble/universe amd64 wine all 9.0~repack-4build3 [52.0 kB]\nFetched 107 MB in 2s (69.2 MB/s)\nSelecting previously unselected package libpcap0.8t64:amd64.\r\n(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 88404 files and directories currently installed.)\r\nPreparing to unpack .../00-libpcap0.8t64_1.10.4-4.1ubuntu3.2_amd64.deb ...\r\nUnpacking libpcap0.8t64:amd64 (1.10.4-4.1ubuntu3.2) ...\r\nSelecting previously unselected package libcapi20-3t64:amd64.\r\nPreparing to unpack .../01-libcapi20-3t64_1%3a3.27-3.1build1_amd64.deb ...\r\nUnpacking libcapi20-3t64:amd64 (1:3.27-3.1build1) ...\r\nSelecting previously unselected package libexif12:amd64.\r\nPreparing to unpack .../02-libexif12_0.6.24-1ubuntu0.24.04.1_amd64.deb ...\r\nUnpacking libexif12:amd64 (0.6.24-1ubuntu0.24.04.1) ...\r\nSelecting previously unselected package libgphoto2-port12t64:amd64.\r\nPreparing to unpack .../03-libgphoto2-port12t64_2.5.31-2.1ubuntu1.3_amd64.deb ...\r\nUnpacking libgphoto2-port12t64:amd64 (2.5.31-2.1ubuntu1.3) ...\r\nSelecting previously unselected package libgphoto2-6t64:amd64.\r\nPreparing to unpack .../04-libgphoto2-6t64_2.5.31-2.1ubuntu1.3_amd64.deb ...\r\nUnpacking libgphoto2-6t64:amd64 (2.5.31-2.1ubuntu1.3) ...\r\nSelecting previously unselected package liborc-0.4-0t64:amd64.\r\nPreparing to unpack .../05-liborc-0.4-0t64_1%3a0.4.38-1ubuntu0.1_amd64.deb ...\r\nUnpacking liborc-0.4-0t64:amd64 (1:0.4.38-1ubuntu0.1) ...\r\nSelecting previously unselected package libgstreamer-plugins-base1.0-0:amd64.\r\nPreparing to unpack .../06-libgstreamer-plugins-base1.0-0_1.24.2-1ubuntu0.9_amd64.deb ...\r\nUnpacking libgstreamer-plugins-base1.0-0:amd64 (1.24.2-1ubuntu0.9) ...\r\nSelecting previously unselected package libxkbregistry0:amd64.\r\nPreparing to unpack .../07-libxkbregistry0_1.6.0-1build1_amd64.deb ...\r\nUnpacking libxkbregistry0:amd64 (1.6.0-1build1) ...\r\nSelecting previously unselected package libz-mingw-w64.\r\nPreparing to unpack .../08-libz-mingw-w64_1.3.1+dfsg-1_all.deb ...\r\nUnpacking libz-mingw-w64 (1.3.1+dfsg-1) ...\r\nSelecting previously unselected package libwine:amd64.\r\nPreparing to unpack .../09-libwine_9.0~repack-4build3_amd64.deb ...\r\nUnpacking libwine:amd64 (9.0~repack-4build3) ...\r\nSelecting previously unselected package wine64.\r\nPreparing to unpack .../10-wine64_9.0~repack-4build3_amd64.deb ...\r\nUnpacking wine64 (9.0~repack-4build3) ...\r\nSelecting previously unselected package wine.\r\nPreparing to unpack .../11-wine_9.0~repack-4build3_all.deb ...\r\nUnpacking wine (9.0~repack-4build3) ...\r\nSetting up libz-mingw-w64 (1.3.1+dfsg-1) ...\r\nSetting up liborc-0.4-0t64:amd64 (1:0.4.38-1ubuntu0.1) ...\r\nSetting up libxkbregistry0:amd64 (1.6.0-1build1) ...\r\nSetting up libexif12:amd64 (0.6.24-1ubuntu0.24.04.1) ...\r\nSetting up libcapi20-3t64:amd64 (1:3.27-3.1build1) ...\r\nSetting up libpcap0.8t64:amd64 (1.10.4-4.1ubuntu3.2) ...\r\nSetting up libgphoto2-port12t64:amd64 (2.5.31-2.1ubuntu1.3) ...\r\nSetting up libgstreamer-plugins-base1.0-0:amd64 (1.24.2-1ubuntu0.9) ...\r\nSetting up libgphoto2-6t64:amd64 (2.5.31-2.1ubuntu1.3) ...\r\nNo diversion 'diversion of /lib/udev/hwdb.d/20-libgphoto2-6.hwdb to /lib/udev/hwdb.d/20-libgphoto2-6.hwdb.usr-is-merged by usr-is-merged', none removed.\r\nNo diversion 'diversion of /lib/udev/rules.d/60-libgphoto2-6.rules to /lib/udev/rules.d/60-libgphoto2-6.rules.usr-is-merged by usr-is-merged', none removed.\r\nSetting up libwine:amd64 (9.0~repack-4build3) ...\r\nSetting up wine64 (9.0~repack-4build3) ...\r\nSetting up wine (9.0~repack-4build3) ...\r\nProcessing triggers for man-db (2.12.0-4build2) ...\r\nProcessing triggers for libc-bin (2.39-0ubuntu8.13) ...\r\n/sbin/ldconfig.real: /usr/local/lib/libur_adapter_opencl.so.0 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_0.so.3 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero_v2.so.0 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtcm.so.1 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libumf.so.1 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbbbind.so.3 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbb.so.12 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc_proxy.so.2 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libur_loader.so.0 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc.so.2 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtcm_debug.so.1 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_5.so.3 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero.so.0 is not a symbolic link\r\n\r\n/sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link\r\n\r\nProcessing triggers for wine (9.0~repack-4build3) ...\r\n"
+    }
+  },
+  "install-compiler": {
+    "status": "ATTEMPTED",
+    "planned_download_bytes": 65046196,
+    "planned_disk_bytes": 401000000.0,
+    "missing": [
+      "gcc-mingw-w64-x86-64-posix"
+    ],
+    "result": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 15.701,
+      "output": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nThe following additional packages will be installed:\n  binutils-mingw-w64-x86-64 gcc-mingw-w64-base\n  gcc-mingw-w64-x86-64-posix-runtime mingw-w64-common mingw-w64-x86-64-dev\nSuggested packages:\n  gcc-13-locales\nThe following NEW packages will be installed:\n  binutils-mingw-w64-x86-64 gcc-mingw-w64-base gcc-mingw-w64-x86-64-posix\n  gcc-mingw-w64-x86-64-posix-runtime mingw-w64-common mingw-w64-x86-64-dev\n0 upgraded, 6 newly installed, 0 to remove and 12 not upgraded.\nNeed to get 65.0 MB of archives.\nAfter this operation, 401 MB of additional disk space will be used.\nGet:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 binutils-mingw-w64-x86-64 amd64 2.41.90.20240122-1ubuntu1+11.4 [6053 kB]\nGet:2 http://archive.ubuntu.com/ubuntu noble/universe amd64 mingw-w64-common all 11.0.1-3build1 [5580 kB]\nGet:3 http://archive.ubuntu.com/ubuntu noble/universe amd64 mingw-w64-x86-64-dev all 11.0.1-3build1 [3786 kB]\nGet:4 http://archive.ubuntu.com/ubuntu noble/universe amd64 gcc-mingw-w64-base amd64 13.2.0-6ubuntu1+26.1 [188 kB]\nGet:5 http://archive.ubuntu.com/ubuntu noble/universe amd64 gcc-mingw-w64-x86-64-posix-runtime amd64 13.2.0-6ubuntu1+26.1 [14.0 MB]\nGet:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 gcc-mingw-w64-x86-64-posix amd64 13.2.0-6ubuntu1+26.1 [35.4 MB]\nFetched 65.0 MB in 4s (17.7 MB/s)\nSelecting previously unselected package binutils-mingw-w64-x86-64.\r\n(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 89499 files and directories currently installed.)\r\nPreparing to unpack .../0-binutils-mingw-w64-x86-64_2.41.90.20240122-1ubuntu1+11.4_amd64.deb ...\r\nUnpacking binutils-mingw-w64-x86-64 (2.41.90.20240122-1ubuntu1+11.4) ...\r\nSelecting previously unselected package mingw-w64-common.\r\nPreparing to unpack .../1-mingw-w64-common_11.0.1-3build1_all.deb ...\r\nUnpacking mingw-w64-common (11.0.1-3build1) ...\r\nSelecting previously unselected package mingw-w64-x86-64-dev.\r\nPreparing to unpack .../2-mingw-w64-x86-64-dev_11.0.1-3build1_all.deb ...\r\nUnpacking mingw-w64-x86-64-dev (11.0.1-3build1) ...\r\nSelecting previously unselected package gcc-mingw-w64-base:amd64.\r\nPreparing to unpack .../3-gcc-mingw-w64-base_13.2.0-6ubuntu1+26.1_amd64.deb ...\r\nUnpacking gcc-mingw-w64-base:amd64 (13.2.0-6ubuntu1+26.1) ...\r\nSelecting previously unselected package gcc-mingw-w64-x86-64-posix-runtime.\r\nPreparing to unpack .../4-gcc-mingw-w64-x86-64-posix-runtime_13.2.0-6ubuntu1+26.1_amd64.deb ...\r\nUnpacking gcc-mingw-w64-x86-64-posix-runtime (13.2.0-6ubuntu1+26.1) ...\r\nSelecting previously unselected package gcc-mingw-w64-x86-64-posix.\r\nPreparing to unpack .../5-gcc-mingw-w64-x86-64-posix_13.2.0-6ubuntu1+26.1_amd64.deb ...\r\nUnpacking gcc-mingw-w64-x86-64-posix (13.2.0-6ubuntu1+26.1) ...\r\nSetting up binutils-mingw-w64-x86-64 (2.41.90.20240122-1ubuntu1+11.4) ...\r\nSetting up gcc-mingw-w64-base:amd64 (13.2.0-6ubuntu1+26.1) ...\r\nSetting up mingw-w64-common (11.0.1-3build1) ...\r\nSetting up mingw-w64-x86-64-dev (11.0.1-3build1) ...\r\nSetting up gcc-mingw-w64-x86-64-posix-runtime (13.2.0-6ubuntu1+26.1) ...\r\nSetting up gcc-mingw-w64-x86-64-posix (13.2.0-6ubuntu1+26.1) ...\r\nupdate-alternatives: using /usr/bin/x86_64-w64-mingw32-gcc-posix to provide /usr/bin/x86_64-w64-mingw32-gcc (x86_64-w64-mingw32-gcc) in auto mode\r\nProcessing triggers for man-db (2.12.0-4build2) ...\r\nProcessing triggers for libwine:amd64 (9.0~repack-4build3) ...\r\n"
+    }
+  },
+  "graphics": {
+    "opengl": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.275,
+      "output": "name of display: :99\ndisplay: :99  screen: 0\ndirect rendering: Yes\nExtended renderer info (GLX_MESA_query_renderer):\n    Vendor: Mesa (0xffffffff)\n    Device: llvmpipe (LLVM 20.1.2, 256 bits) (0xffffffff)\n    Version: 25.2.8\n    Accelerated: no\n    Video memory: 12975MB\n    Unified memory: yes\n    Preferred profile: core (0x1)\n    Max core profile version: 4.5\n    Max compat profile version: 4.5\n    Max GLES1 profile version: 1.1\n    Max GLES[23] profile version: 3.2\nMemory info (GL_ATI_meminfo):\n    VBO free memory - total: 0 MB, largest block: 0 MB\n    VBO free aux. memory - total: 11858 MB, largest block: 11858 MB\n    Texture free memory - total: 0 MB, largest block: 0 MB\n    Texture free aux. memory - total: 11858 MB, largest block: 11858 MB\n    Renderbuffer free memory - total: 0 MB, largest block: 0 MB\n    Renderbuffer free aux. memory - total: 11858 MB, largest block: 11858 MB\nMemory info (GL_NVX_gpu_memory_info):\n    Dedicated video memory: 0 MB\n    Total available memory: 12975 MB\n    Currently available dedicated video memory: 0 MB\nOpenGL vendor string: Mesa\nOpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)\nOpenGL core profile version string: 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5\nOpenGL core profile shading language version string: 4.50\nOpenGL core profile context flags: (none)\nOpenGL core profile profile mask: core profile\n\nOpenGL version string: 4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5\nOpenGL shading language version string: 4.50\nOpenGL context flags: (none)\nOpenGL profile mask: compatibility profile\n\nOpenGL ES profile version string: OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.5\nOpenGL ES profile shading language version string: OpenGL ES GLSL ES 3.20\n\n",
+      "software_seen": true
+    },
+    "opengl_demo": {
+      "status": "TIMEOUT",
+      "code": null,
+      "seconds": 7.005,
+      "output": "8670 frames in 5.0 seconds = 1733.863 FPS\n",
+      "note": "bounded synthetic demo; timeout expected, not game FPS"
+    },
+    "vulkan": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.124,
+      "output": "'DISPLAY' environment variable not set... skipping surface info\nerror: XDG_RUNTIME_DIR is invalid or not set in the environment.\n==========\nVULKANINFO\n==========\n\nVulkan Instance Version: 1.3.275\n\n\nInstance Extensions: count = 18\n-------------------------------\nVK_EXT_debug_report                    : extension revision 10\nVK_EXT_debug_utils                     : extension revision 2\nVK_EXT_headless_surface                : extension revision 1\nVK_EXT_surface_maintenance1            : extension revision 1\nVK_EXT_swapchain_colorspace            : extension revision 5\nVK_KHR_device_group_creation           : extension revision 1\nVK_KHR_external_fence_capabilities     : extension revision 1\nVK_KHR_external_memory_capabilities    : extension revision 1\nVK_KHR_external_semaphore_capabilities : extension revision 1\nVK_KHR_get_physical_device_properties2 : extension revision 2\nVK_KHR_get_surface_capabilities2       : extension revision 1\nVK_KHR_portability_enumeration         : extension revision 1\nVK_KHR_surface                         : extension revision 25\nVK_KHR_surface_protected_capabilities  : extension revision 1\nVK_KHR_wayland_surface                 : extension revision 6\nVK_KHR_xcb_surface                     : extension revision 6\nVK_KHR_xlib_surface                    : extension revision 6\nVK_LUNARG_direct_driver_loading        : extension revision 1\n\nInstance Layers: count = 3\n--------------------------\nVK_LAYER_INTEL_nullhw       INTEL NULL HW                1.1.73   version 1\nVK_LAYER_MESA_device_select Linux device selection layer 1.4.303  version 1\nVK_LAYER_MESA_overlay       Mesa Overlay layer           1.4.303  version 1\n\nDevices:\n========\nGPU0:\n\tapiVersion         = 1.4.318\n\tdriverVersion      = 25.2.8\n\tvendorID           = 0x10005\n\tdeviceID           = 0x0000\n\tdeviceType         = PHYSICAL_DEVICE_TYPE_CPU\n\tdeviceName         = llvmpipe (LLVM 20.1.2, 256 bits)\n\tdriverID           = DRIVER_ID_MESA_LLVMPIPE\n\tdriverName         = llvmpipe\n\tdriverInfo         = Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)\n\tconformanceVersion = 1.3.1.1\n\tdeviceUUID         = 6d657361-3235-2e32-2e38-2d3075627500\n\tdriverUUID         = 6c6c766d-7069-7065-5555-494400000000\n"
+    },
+    "vulkan_demo": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.421,
+      "output": "Selected GPU 0: llvmpipe (LLVM 20.1.2, 256 bits), type: Cpu\n"
+    },
+    "wine_builtin": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 6.602,
+      "output": "wine: created the configuration directory '/tmp/qa-wine-builtin-zayd8llx/prefix'\nwine: failed to open L\"C:\\\\windows\\\\syswow64\\\\rundll32.exe\": c0000135\nwine: configuration in L\"/tmp/qa-wine-builtin-zayd8llx/prefix\" has been updated.\nTEYVAT_WINE_OK\r\nX connection to :100 broken (explicit kill or server shutdown).\r\n"
+    },
+    "wine_compile": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.068,
+      "output": ""
+    },
+    "wine": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 8.203,
+      "output": "wine: created the configuration directory '/tmp/qa-wine-hti5rkf2/prefix'\nwine: failed to open L\"C:\\\\windows\\\\syswow64\\\\rundll32.exe\": c0000135\nwine: configuration in L\"/tmp/qa-wine-hti5rkf2/prefix\" has been updated.\nMEM_PIXEL=13194001 WINDOW_PIXEL=13194001 EXPECTED=13194001\r\nTEYVAT_WIN32_GDI_OK\r\nX connection to :100 broken (explicit kill or server shutdown).\r\n"
+    },
+    "d3d11_compile": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.622,
+      "output": ""
+    },
+    "d3d11_warp": {
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.118,
+      "output": "WARP HRESULT=0x00000000\r\nTEYVAT_D3D11_WARP_DEVICE_OK\r\nX connection to :100 broken (explicit kill or server shutdown).\r\n"
+    }
+  },
+  "finished_utc": "2026-12-29T21:57:34.840201+00:00"
+}

@@ -34,7 +34,7 @@ mpid="$(cat "$run/mongo.pid")"; spid=""; monitor=""; hotkey=""
 cleanup() {
   if [[ -n "$spid" ]] && kill -0 "$spid" 2>/dev/null; then kill -TERM "$spid" 2>/dev/null || true; wait "$spid" 2>/dev/null || true; fi
   [[ -z "$hotkey" ]] || kill "$hotkey" 2>/dev/null || true
-  [[ -z "$monitor" ]] || kill "$monitor" 2>/dev/null || true
+  if [[ -n "$monitor" ]]; then kill -TERM "$monitor" 2>/dev/null || true; wait "$monitor" 2>/dev/null || true; fi
   kill -TERM "$mpid" 2>/dev/null || true
   if [[ -f "$profile/current-session" ]] && [[ "$(cat "$profile/current-session")" == "$session" ]]; then rm -f "$profile/current-session"; fi
   rm -f "$run/console.fifo"
@@ -64,9 +64,26 @@ if [[ "$state" == empty ]]; then
   for i in $(seq 1 30); do state=$(account_state); [[ "$state" == valid ]] && break; [[ "$state" != invalid ]] || break; sleep 1; done
 fi
 [[ "$state" == valid ]] || { echo "QA account ownership check failed; no existing account changed."; exit 1; }
+if [[ "${1:-}" == --reset-password-only ]]; then
+  password="$(cat "$profile/account-password")"
+  printf 'account resetpassword storyqa@701 %s\n' "$password" >&8
+  unset password
+  verified() {
+    "$runtime/db-tools/bin/mongoexport" --quiet --uri mongodb://127.0.0.1:27113/teyvat_human_story_qa --collection accounts --fields username,reservedPlayerId,password --jsonArray 2>/dev/null |
+    python3 -W ignore::DeprecationWarning -c 'import crypt,json,pathlib,sys
+a=json.load(sys.stdin); expected=pathlib.Path(sys.argv[1]).read_text().strip()
+assert len(a)==1 and a[0]["username"]=="storyqa" and a[0]["reservedPlayerId"]==701
+h=a[0].get("password") or ""
+sys.exit(0 if h and crypt.crypt(expected,h)==h else 1)' "$profile/account-password"
+  }
+  ok=0; for i in $(seq 1 30); do if verified; then ok=1; break; fi; sleep 1; done
+  [[ $ok == 1 ]] || { echo "QA password verification failed."; exit 1; }
+  echo "QA password hash verified for storyqa only."
+  exit 0
+fi
 echo "READY: separate storyqa UID 701, no GM grants."
 printf '%s\n' "$session" > "$profile/current-session"
 if [[ "${1:-}" == --prepare-only ]]; then exit 0; fi
-if [[ -n "${DISPLAY:-}" ]]; then python3 "$profile/tools/teyvat_qa_monitor.py" hotkey --out "$run/diagnostics" > "$run/hotkey.log" 2>&1 & hotkey=$!; fi
-echo "F10: local diagnostic mark. Ctrl+C: stop QA only."
+if [[ "${TEYVAT_QA_HOTKEY:-0}" == 1 && -n "${DISPLAY:-}" ]]; then python3 "$profile/tools/teyvat_qa_monitor.py" hotkey --out "$run/diagnostics" > "$run/hotkey.log" 2>&1 & hotkey=$!; fi
+echo "Automatic diagnostics active. Ctrl+C: stop QA only."
 wait "$spid"

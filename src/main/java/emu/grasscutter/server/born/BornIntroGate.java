@@ -7,6 +7,9 @@ import emu.grasscutter.server.packet.send.PacketEnterScenePeerNotify;
 import emu.grasscutter.server.packet.send.PacketEnterSceneReadyRsp;
 import emu.grasscutter.server.packet.send.PacketPlayerEnterSceneNotify;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.Set;
+import emu.grasscutter.server.packet.send.PacketGetActivityInfoRsp;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** Coordinates fresh-player handoff from birth data to the first playable quest scene. */
@@ -36,6 +39,7 @@ public final class BornIntroGate {
         private boolean questStarted;
         private boolean sceneReadyDeferred;
         private GameSession deferredSceneReadySession;
+        private final ArrayList<Set<Integer>> deferredActivityQueries = new ArrayList<>();
 
         private State(Mode mode, GameSession originSession) {
             this.mode = mode;
@@ -91,8 +95,12 @@ public final class BornIntroGate {
         if (state == null) return;
 
         GameSession deferredReadySession = null;
+        java.util.List<Set<Integer>> activityQueries;
         synchronized (state) {
             state.worldLoginComplete = true;
+            activityQueries = state.originSession == session
+                    ? java.util.List.copyOf(state.deferredActivityQueries) : java.util.List.of();
+            state.deferredActivityQueries.clear();
             if (state.sceneReadyDeferred) {
                 deferredReadySession = state.deferredSceneReadySession;
                 state.sceneReadyDeferred = false;
@@ -100,7 +108,23 @@ public final class BornIntroGate {
             }
         }
 
+        if (session.isConnected() && session.getPlayer() != null) {
+            for (var ids : activityQueries) {
+                session.send(new PacketGetActivityInfoRsp(ids, session.getPlayer().getActivityManager()));
+            }
+        }
         if (deferredReadySession != null) resumeSceneReady(deferredReadySession);
+    }
+
+    /** Retain a bounded number of genuine early activity requests during native intro login. */
+    public static boolean deferActivityInfoUntilLoginComplete(GameSession session, Set<Integer> ids) {
+        State state = stateFor(session);
+        if (state == null || state.originSession != session || ids.size() > 512) return false;
+        synchronized (state) {
+            if (state.worldLoginComplete || state.deferredActivityQueries.size() >= 16) return false;
+            state.deferredActivityQueries.add(Set.copyOf(ids));
+            return true;
+        }
     }
 
     /** True while either fresh-player path owns the first-scene quest bootstrap. */

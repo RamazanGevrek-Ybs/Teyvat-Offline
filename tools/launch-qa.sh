@@ -11,7 +11,7 @@ ready() {
   pid="$(cat "$profile/sessions/$session/server.pid")"
   [[ "$pid" =~ ^[0-9]+$ ]] || return 1
   [[ "$(readlink -f "/proc/$pid/cwd" 2>/dev/null)" == "$profile/server" ]] || return 1
-  curl --noproxy "*" -fsS --max-time 2 http://127.0.0.1:8089/status/server | grep -q '"version":"7.3.0"'
+  curl --noproxy "*" -fsS --max-time 2 http://127.0.0.1:8089/status/server 2>/dev/null | grep -q '"version":"7.3.0"'
 }
 if ! ready; then
   x-terminal-emulator --title="Teyvat Story QA Server" -- bash -c 'cd "$1"; ./start-qa-server.sh; echo "QA sunucu durdu."; read -r -p "Kapatmak için Enter"' bash "$profile" &

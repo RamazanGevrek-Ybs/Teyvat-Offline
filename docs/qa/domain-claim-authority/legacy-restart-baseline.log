@@ -1,0 +1,60 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+02:52:27 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+02:52:27 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+02:52:27 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+02:52:27 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+02:52:27 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+
+Failures (6):
+  JUnit Jupiter:DungeonRestartExecutionTest:responseUsesTheNativeFieldNumbers()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'responseUsesTheNativeFieldNumbers', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.responseUsesTheNativeFieldNumbers(DungeonRestartExecutionTest.java:182)
+  JUnit Jupiter:DungeonRestartExecutionTest:missingPlayerStillGetsTheCurrentErrorReply()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'missingPlayerStillGetsTheCurrentErrorReply', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.request(DungeonRestartExecutionTest.java:193)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.missingPlayerStillGetsTheCurrentErrorReply(DungeonRestartExecutionTest.java:164)
+  JUnit Jupiter:DungeonRestartExecutionTest:resourceFailureStillReturnsAnErrorAndKeepsTheOldRun()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'resourceFailureStillReturnsAnErrorAndKeepsTheOldRun', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.request(DungeonRestartExecutionTest.java:193)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.resourceFailureStillReturnsAnErrorAndKeepsTheOldRun(DungeonRestartExecutionTest.java:172)
+  JUnit Jupiter:DungeonRestartExecutionTest:unfinishedUnclaimedAndNonEmptyRequestsAlwaysGetAnError()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'unfinishedUnclaimedAndNonEmptyRequestsAlwaysGetAnError', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.request(DungeonRestartExecutionTest.java:193)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.unfinishedUnclaimedAndNonEmptyRequestsAlwaysGetAnError(DungeonRestartExecutionTest.java:152)
+  JUnit Jupiter:DungeonRestartExecutionTest:deniedTransferKeepsTheClaimAndSceneAndReturnsFailure()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'deniedTransferKeepsTheClaimAndSceneAndReturnsFailure', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.request(DungeonRestartExecutionTest.java:193)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.deniedTransferKeepsTheClaimAndSceneAndReturnsFailure(DungeonRestartExecutionTest.java:108)
+  JUnit Jupiter:DungeonRestartExecutionTest:successfulRestartReturnsOriginAndCreatesANewClaimRun()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DungeonRestartExecutionTest', methodName = 'successfulRestartReturnsOriginAndCreatesANewClaimRun', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.request(DungeonRestartExecutionTest.java:193)
+       emu.grasscutter.game.dungeons.DungeonRestartExecutionTest.successfulRestartReturnsOriginAndCreatesANewClaimRun(DungeonRestartExecutionTest.java:133)
+
+Test run finished after 1934 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         6 tests found           ]
+[         0 tests skipped         ]
+[         6 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         6 tests failed          ]
+

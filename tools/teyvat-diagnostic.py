@@ -124,6 +124,79 @@ def read_excerpt(path: Path) -> dict:
     }
 
 
+# Exact QuestTraceLog.line output; account identifier is a local filter, never exported.
+QUEST_TRACE_RECORD = re.compile(
+    rb"([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)"
+    rb" uid=([0-9]{1,10}) (start|finish|fail) main=([0-9]{1,10}) sub=([0-9]{1,10})"
+)
+
+
+def read_quest_trace(path: Path, uid: int) -> dict:
+    """Read the exact, bounded quest transition trace for one explicitly selected account.
+
+    A recent start without a later finish/fail is only a trace-window observation,
+    never a claim that the quest is currently active, persisted, or blocked.
+    """
+    if path.name != "quest-trace.log":
+        raise ValueError("only the exact quest-trace.log filename is accepted")
+    flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
+    try:
+        fd = os.open(path, flags)
+        with os.fdopen(fd, "rb") as source:
+            metadata = os.fstat(source.fileno())
+            if not stat.S_ISREG(metadata.st_mode):
+                raise ValueError("quest trace must be a regular file")
+            start = max(0, metadata.st_size - MAX_INPUT_BYTES)
+            source.seek(start)
+            tail = source.read(MAX_INPUT_BYTES)
+    except OSError as exc:
+        raise ValueError("cannot safely open the quest transition trace") from exc
+    if start:
+        _, sep, tail = tail.partition(b"\n")
+        if not sep:
+            tail = b""
+    # The real writer appends each line with LF. Do not parse an in-flight partial record.
+    ends_complete = not tail or tail.endswith(b"\n")
+    lines = tail.split(b"\n")[:-1]
+    window = lines[-MAX_INPUT_LINES:]
+    records = []
+    last = {}
+    for line in window:
+        match = QUEST_TRACE_RECORD.fullmatch(line.removesuffix(b"\r"))
+        if match is None:
+            continue
+        time, owner, event, main, sub = match.groups()
+        try:
+            if identifier(owner.decode("ascii")) != uid:
+                continue
+            record = {
+                "observed_at_utc": utc_timestamp(time.decode("ascii")),
+                "transition": event.decode("ascii"),
+                "main_quest_id": identifier(main.decode("ascii")),
+                "sub_quest_id": identifier(sub.decode("ascii")),
+            }
+        except (ValueError, UnicodeError):
+            continue
+        records.append(record)
+        key = (record["main_quest_id"], record["sub_quest_id"])
+        # Preserve the most recent append order, including same-second transitions.
+        last.pop(key, None)
+        last[key] = record
+    candidates = [r for r in last.values() if r["transition"] == "start"]
+    return {
+        "scope": "bounded_selected_account_trace_not_current_state",
+        "input_bytes_limit": MAX_INPUT_BYTES,
+        "input_line_limit": MAX_INPUT_LINES,
+        "records_limit": MAX_OUTPUT_RECORDS,
+        "tail_window_truncated": bool(start or len(lines) > MAX_INPUT_LINES),
+        "partial_final_record_ignored": not ends_complete,
+        "omitted_selected_records": max(0, len(records) - MAX_OUTPUT_RECORDS),
+        "records": records[-MAX_OUTPUT_RECORDS:],
+        "recent_starts_without_later_terminal_in_window": candidates[-MAX_OUTPUT_RECORDS:],
+        "omitted_recent_start_candidates": max(0, len(candidates) - MAX_OUTPUT_RECORDS),
+    }
+
+
 def commit_id(value: str) -> str:
     if not re.fullmatch(r"[0-9a-fA-F]{40}", value):
         raise ValueError("server commit must be a full 40-character Git SHA-1")
@@ -163,6 +236,11 @@ def build_report(args: argparse.Namespace) -> dict:
         report["observation"]["quest_id"] = identifier(args.quest_id)
     if args.diagnostic_file is not None:
         report["sanitized_excerpt"] = read_excerpt(Path(args.diagnostic_file))
+    if (args.quest_trace is None) != (args.trace_uid is None):
+        raise ValueError("quest trace requires both --quest-trace and --trace-uid")
+    if args.quest_trace is not None:
+        report["quest_transition_trace"] = read_quest_trace(
+            Path(args.quest_trace), identifier(args.trace_uid))
     return report
 
 
@@ -201,6 +279,8 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--server-release", required=True, help="actual numbered 7.3.0 release")
     p.add_argument("--server-commit", required=True, help="actual 40-character Git SHA-1")
     p.add_argument("--diagnostic-file", help="purpose-built allowlisted diagnostic text, not a server log")
+    p.add_argument("--quest-trace", help="explicit local quest-trace.log (requires --trace-uid)")
+    p.add_argument("--trace-uid", help="local account filter; not exported (requires --quest-trace)")
     p.add_argument("--output", help="new private JSON file; omit to print locally")
     return p
 

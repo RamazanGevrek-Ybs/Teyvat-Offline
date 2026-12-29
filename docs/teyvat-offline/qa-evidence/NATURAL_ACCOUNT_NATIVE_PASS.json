@@ -1,0 +1,101 @@
+{
+  "schema": "teyvat-natural-account-qa/v1",
+  "status": "PASS",
+  "scope": "isolated_auth_http_no_native_client",
+  "artifact_pins": {
+    "official_sha256": "63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5",
+    "overlay_sha256": "0ecea1ea8272ec07135d7147203f50530e9581e577e95a8ff230153a16f08bd9",
+    "helper_sha256": "b29754db8553220e0bb8eb32cf4922d52821c227d17685bfce5eabcb21f30696",
+    "script_sha256": "180757a456909093e0a804f1412c2196fc3562dd2f5a8b848afcf8864f1a6732"
+  },
+  "resource_clone": {
+    "files": 80804,
+    "bytes": 2711091031
+  },
+  "calendar": {
+    "table_sha256": "c28adf66f9a86d107b1f591627a9c53a13bf711206a428d3b2c62fe6716f56ca",
+    "active_character_count": 2,
+    "active_weapon_count": 1,
+    "anchor_kind": "QA_ONLY"
+  },
+  "provisioned": {
+    "registration": "OK",
+    "duplicate_signup_rejected": true,
+    "wrong_password_rejected": true,
+    "bare_username_rejected": true,
+    "unknown_account_rejected": true,
+    "right_password_ok": true,
+    "active_banner_detail_count": 3,
+    "database": {
+      "pass": true,
+      "isolated": true,
+      "accounts": 1,
+      "uid_match": true,
+      "bcrypt12": true,
+      "no_permissions": true,
+      "session_present": true,
+      "no_reserved_uid": true,
+      "players": 0,
+      "items": 0,
+      "mail": 0,
+      "gacha": 0,
+      "battlepass": 0
+    },
+    "shutdown": {
+      "exit": 143,
+      "forced": false,
+      "markers": [
+        "game_bind",
+        "http_bind",
+        "ready",
+        "shutdown_completed"
+      ]
+    }
+  },
+  "closed_restart": {
+    "registration": "DISABLED",
+    "duplicate_signup_rejected": false,
+    "wrong_password_rejected": true,
+    "bare_username_rejected": true,
+    "unknown_account_rejected": true,
+    "right_password_ok": true,
+    "active_banner_detail_count": 3,
+    "database": {
+      "pass": true,
+      "isolated": true,
+      "accounts": 1,
+      "uid_match": true,
+      "bcrypt12": true,
+      "no_permissions": true,
+      "session_present": true,
+      "no_reserved_uid": true,
+      "players": 0,
+      "items": 0,
+      "mail": 0,
+      "gacha": 0,
+      "battlepass": 0
+    },
+    "shutdown": {
+      "exit": 143,
+      "forced": false,
+      "markers": [
+        "game_bind",
+        "http_bind",
+        "ready",
+        "shutdown_completed"
+      ]
+    }
+  },
+  "cleanup_mongo": {
+    "exit": 0,
+    "forced": false,
+    "markers": []
+  },
+  "local_python_tests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "permanent_account_created": false,
+  "client_play_tested": false,
+  "next": "Owner authorized cloud-only after this QA; no additional local operations. Preserve both QA DBs and installed original. Native first player/relog, actual earned gacha and BP, Welkin/Guild, four Mondstadt tasks and launcher session backup remain grouped native acceptance."
+}

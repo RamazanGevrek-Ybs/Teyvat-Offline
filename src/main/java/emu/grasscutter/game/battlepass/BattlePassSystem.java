@@ -1,12 +1,14 @@
 package emu.grasscutter.game.battlepass;
 
 import emu.grasscutter.data.GameData;
+import emu.grasscutter.config.NaturalProfilePolicy;
 import emu.grasscutter.data.excels.BattlePassMissionData;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.props.*;
 import emu.grasscutter.server.event.player.PlayerFinishBattlePassMission;
 import emu.grasscutter.server.game.*;
 import emu.grasscutter.server.packet.send.PacketBattlePassMissionUpdateNotify;
+import emu.grasscutter.server.packet.send.PacketBattlePassAllDataNotify;
 import emu.grasscutter.server.packet.send.PacketBeyondBattlePassMissionUpdateNotify;
 import emu.grasscutter.utils.logging.SilentErrors;
 import java.util.*;
@@ -52,6 +54,17 @@ public class BattlePassSystem extends BaseGameSystem {
 
     public void triggerMission(
             Player player, WatcherTriggerType triggerType, int param, int progress) {
+        if (NaturalProfilePolicy.enabled()) {
+            var manager = player.getBattlePassManager();
+            synchronized (manager) {
+                if (manager.startSeason(java.time.Instant.now().getEpochSecond()))
+                    player.sendPacket(new PacketBattlePassAllDataNotify(player));
+                triggerMissionInternal(player, triggerType, param, progress);
+            }
+        } else triggerMissionInternal(player, triggerType, param, progress);
+    }
+
+    private void triggerMissionInternal(Player player, WatcherTriggerType triggerType, int param, int progress) {
         List<BattlePassMissionData> triggerList = getTriggers().get(triggerType);
 
         if (triggerList == null || triggerList.isEmpty()) return;

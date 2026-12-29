@@ -142,6 +142,9 @@ public final class QuestAreaMonsterFilter {
             for (var cond : data.getFinishCond()) {
                 if (cond == null || cond.getParam() == null) continue;
                 if (cond.getType() == QuestContent.QUEST_CONTENT_TRIGGER_FIRE) {
+                    // A malformed trigger row has no group evidence. Skip only this row,
+                    // rather than losing every other valid quest group via the caller's catch.
+                    if (cond.getParam().length == 0) continue;
                     var trigger = GameData.getTriggerExcelConfigDataMap().get(cond.getParam()[0]);
                     if (trigger != null && trigger.getSceneId() == sceneId)
                         ids.add(trigger.getGroupId());

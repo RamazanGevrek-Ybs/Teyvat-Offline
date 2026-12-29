@@ -58,6 +58,10 @@ public class HandlerSelectWorktopOptionReq extends PacketHandler {
                             && scene.getBlossomManager()
                                     .isAuthoredWorktop(gadget.getGroupId(), gadget.getGadgetId())
                             && req.getOptionId() == 187);
+            var admission = notifyLua
+                    ? emu.grasscutter.game.quest.SumeruWorktopProgressCompatibility.captureAdmission(
+                            player, gadget, req.getOptionId())
+                    : null;
             scene.selectWorktopOptionWith(req);
             if (notifyLua) {
                 scene.getScriptManager()
@@ -67,7 +71,8 @@ public class HandlerSelectWorktopOptionReq extends PacketHandler {
                                                 EventType.EVENT_SELECT_OPTION,
                                                 entity.getConfigId(),
                                                 req.getOptionId())
-                                        .setPlayer(session.getPlayer()));
+                                        .setPlayer(session.getPlayer())
+                                        .setSumeruWorktopAdmission(admission));
             }
             session.getPlayer()
                     .getQuestManager()

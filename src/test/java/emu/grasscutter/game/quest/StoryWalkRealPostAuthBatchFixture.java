@@ -32,6 +32,8 @@ import org.bson.Document;
  */
 public final class StoryWalkRealPostAuthBatchFixture {
     private static final String SCOPE = "POST_AUTH_SERVER_BATCH_SIMULATED_SCENE";
+    private static final java.util.concurrent.atomic.AtomicBoolean BOOT_ATTEMPTED =
+            new java.util.concurrent.atomic.AtomicBoolean();
     private static final List<String> LOGIN_ORDER = List.of(
             "PacketPlayerDataNotify", "PacketStoreWeightLimitNotify", "PacketPlayerStoreNotify",
             "PacketAvatarDataNotify", "PacketQuestListNotify", "PacketPlayerEnterSceneNotify",
@@ -53,7 +55,7 @@ public final class StoryWalkRealPostAuthBatchFixture {
         private final String reservation;
         private final StoryWalkBatchOwnershipPolicy ledger = new StoryWalkBatchOwnershipPolicy();
 
-        Batch(GameServer server, String database, String reservation) {
+        private Batch(GameServer server, String database, String reservation) {
             this.server = server;
             this.database = database;
             this.reservation = reservation;
@@ -310,13 +312,21 @@ public final class StoryWalkRealPostAuthBatchFixture {
         return name;
     }
 
+    /** Only creation path: fresh physical namespace reservation before a single real startup. */
+    static Batch bootFresh() throws Exception {
+        String database = preflight();
+        if (Grasscutter.getGameServer() != null || !BOOT_ATTEMPTED.compareAndSet(false, true)) {
+            throw new IllegalStateException("batch refuses an already bootstrapped JVM or repeated boot");
+        }
+        String reservation = StoryWalkSnapshot.reserveWalkDatabase(database);
+        Grasscutter.main(new String[0]);
+        return new Batch(Grasscutter.getGameServer(), database, reservation);
+    }
+
     public static void main(String[] args) {
         int exit = 1;
         try {
-            String database = preflight();
-            String reservation = StoryWalkSnapshot.reserveWalkDatabase(database);
-            Grasscutter.main(new String[0]);
-            var batch = new Batch(Grasscutter.getGameServer(), database, reservation);
+            var batch = bootFresh();
             batch.runScenario("fresh_a", ScenarioScope.FRESH_LOGIN_SCENE, (player, session) -> {});
             batch.runScenario("fresh_b", ScenarioScope.FRESH_LOGIN_SCENE, (player, session) -> {});
             System.out.println(SCOPE + " TWO_SEQUENTIAL_SCENARIOS_PASS auth=false nativeClient=false");

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Opt-in local QA monitor: bounded numeric event traces, telemetry, manual incident snapshots."""
 from __future__ import annotations
-import argparse, collections, ctypes, ctypes.util, datetime as dt, json, os, pathlib, re, shutil, stat, subprocess, time, uuid
+import argparse, collections, ctypes, ctypes.util, datetime as dt, json, os, pathlib, re, shutil, signal, stat, subprocess, time, uuid
 MAX_READ=65536
 MAX_LINE=512
 MAX_EVENTS=4096
@@ -83,9 +83,15 @@ def telemetry(previous):
     return data,previous
 class Monitor:
     def __init__(self,session,out):
-        self.session=session;self.out=out;self.ring=collections.deque(maxlen=MAX_EVENTS);self.last={};self.pending=None;self.suspect_emitted=False;self.incidents=0
+        self.session=session;self.out=out;self.ring=collections.deque(maxlen=MAX_EVENTS);self.last={};self.pending=None;self.suspect_emitted=False;self.incidents=0;self.counts=collections.Counter();self.max_temp=None;self.min_ram=None;self.suspects=[];self.dropped=0;self.last_errors=collections.deque(maxlen=32)
     def add(self,x):
         x=dict(x,session=self.session);self.ring.append(x);append(self.out/"events.jsonl",x)
+        self.counts[x["kind"]]+=1
+        if x["kind"]=="trace_dropped":self.dropped+=max(0,x.get("a",0))
+        if x["kind"] in ("quest_event_error","quest_fail") or x["kind"]=="dungeon_result" and x.get("c")==0:self.last_errors.append(x)
+        if x["kind"]=="telemetry":
+            if "cpu_temp_c" in x:self.max_temp=max(self.max_temp or x["cpu_temp_c"],x["cpu_temp_c"])
+            if "MemAvailable_MiB" in x:self.min_ram=min(self.min_ram or x["MemAvailable_MiB"],x["MemAvailable_MiB"])
         if x["kind"].startswith("quest_") and x["kind"] in ("quest_start","quest_finish","quest_fail"):
             self.last[(x["main"],x["sub"])]=x
             if len(self.last)>MAX_EVENTS:self.last.pop(next(iter(self.last)))
@@ -110,7 +116,18 @@ class Monitor:
         safe_new(self.out/name,result);return name
     def check(self,t):
         if self.pending and not self.suspect_emitted and (t-parse_time(self.pending["time"].encode())).total_seconds()>=60:
-            self.suspect_emitted=True;return self.incident("scene_entry_no_ack_observed_60s",t)
+            self.suspect_emitted=True;name=self.incident("scene_entry_no_ack_observed_60s",t)
+            if name:self.suspects.append(name)
+            return name
+    def finish(self,quest,event,speed):
+        report=dict(schema="teyvat-qa-session-summary/v1",session=self.session,ended_at=iso(),speed=speed,
+          scope="server_observations_not_native_completion_or_confirmed_defects",event_counts=dict(self.counts),
+          observed_quest_last_states=list(self.last.values())[-128:],automatic_suspect_reports=self.suspects,
+          recent_failure_or_denial_observations=list(self.last_errors),max_observed_cpu_temp_c=self.max_temp,
+          min_observed_available_ram_mib=self.min_ram,server_trace_dropped=self.dropped,
+          reader_truncation_events=quest.dropped+event.dropped,fps="unavailable")
+        safe_new(self.out/"session-summary.json",report)
+
 def run(args):
     out=args.out
     out.mkdir(mode=0o700,parents=True,exist_ok=False)
@@ -118,15 +135,21 @@ def run(args):
     safe_new(out/"session.json",dict(schema="teyvat-qa-session/v1",session=args.session,speed=args.speed,
               started_at=iso(),scope="local_qa_observation",fps="unavailable",trace_source_scope="server_only",
               server_commit=getattr(args,"server_commit",None),overlay_sha256=getattr(args,"overlay_sha256",None)))
-    old=None;next_sample=0;marker=out/"marker"
+    old=None;next_sample=0;marker=out/"marker";stopping=False
+    def request_stop(*_): 
+        nonlocal stopping
+        stopping=True
+    signal.signal(signal.SIGTERM,request_stop);signal.signal(signal.SIGINT,request_stop)
+    def drain():
+        for line in quest.read():
+            x=parse_quest(line,args.uid)
+            if x:monitor.add(x)
+        for line in event.read():
+            x=parse_event(line,args.session)
+            if x:monitor.add(x)
     try:
-        while True:
-            for line in quest.read():
-                x=parse_quest(line,args.uid)
-                if x:monitor.add(x)
-            for line in event.read():
-                x=parse_event(line,args.session)
-                if x:monitor.add(x)
+        while not stopping:
+            drain()
             t=now()
             if time.monotonic()>=next_sample:
                 sample,old=telemetry(old);monitor.add(dict(time=iso(t),kind="telemetry",**sample))
@@ -138,7 +161,8 @@ def run(args):
             monitor.check(t)
             if args.once:break
             time.sleep(0.5)
-    finally:pass
+    finally:
+        drain();monitor.finish(quest,event,args.speed)
 def mark(path):
     if not (path/"session.json").is_file():raise ValueError("not an active QA output folder")
     try:

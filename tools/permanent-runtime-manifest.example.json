@@ -1,0 +1,42 @@
+{
+  "schema": "teyvat-permanent-runtime/v1",
+  "profile": "permanent",
+  "kind": "clean",
+  "version": "7.3.0",
+  "commit": "REPLACE_WITH_REVIEWED_40_HEX_COMMIT",
+  "config": {
+    "path": "config.json",
+    "sha256": "REPLACE_WITH_ACTUAL_SHA256"
+  },
+  "base": {
+    "path": "package/upstream-7.3.0-16.jar",
+    "sha256": "63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5"
+  },
+  "overlay": {
+    "path": "package/Teyvat-v16-natural-release-qa-overlay.jar",
+    "sha256": "REPLACE_WITH_REVIEWED_OVERLAY_SHA256"
+  },
+  "resource_manifest": {
+    "path": "resource-manifest.json",
+    "sha256": "REPLACE_WITH_ACTUAL_SHA256"
+  },
+  "banner": {
+    "path": "data/Banners.private.json",
+    "sha256": "REPLACE_WITH_PRIVATE_CALENDAR_SHA256"
+  },
+  "resource_root": "REPLACE_WITH_ABSOLUTE_SIBLING_RESOURCE_PACK_PATH",
+  "anchor": 0,
+  "ports": {
+    "mongo": 27041,
+    "http": 18081,
+    "game": 22121
+  },
+  "mongo_runtime": {
+    "server_version": "8.0.40",
+    "fcv": "8.0",
+    "tools_version": "100.20.1"
+  },
+  "java": "REPLACE_WITH_ABSOLUTE_JAVA_PATH",
+  "mongod": "REPLACE_WITH_ABSOLUTE_MONGOD_PATH",
+  "tools_dir": "REPLACE_WITH_ABSOLUTE_DB_TOOLS_BIN_DIR"
+}

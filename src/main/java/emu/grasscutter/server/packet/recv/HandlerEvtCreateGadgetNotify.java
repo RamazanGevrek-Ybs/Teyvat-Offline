@@ -18,7 +18,10 @@ public class HandlerEvtCreateGadgetNotify extends PacketHandler {
 
         var scene = session.getPlayer().getScene();
 
-        if (scene.getEntityById(notify.getEntityId()) != null) {
+        var existing = scene.getEntityById(notify.getEntityId());
+        QaRockSeedTrace.createAttempt(session.getPlayer(), existing, notify.getEntityId(),
+                notify.getConfigId(), notify.getOwnerEntityId(), notify.getTargetEntityId());
+        if (existing != null) {
             return;
         }
 

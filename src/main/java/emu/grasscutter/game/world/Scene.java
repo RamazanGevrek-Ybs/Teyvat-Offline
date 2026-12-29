@@ -1292,8 +1292,10 @@ public class Scene {
 
         Position playerPosition = player.getPosition();
         Set<Integer> activeGroups = new HashSet<>();
-        for (int i = 0; i < 4; i++) {
-            Grid grid = getScriptManager().getGroupGrids().get(i);
+        var grids = getScriptManager().getGroupGrids();
+        int levels = Math.min(grids.size(), Grasscutter.getConfig().server.game.visionOptions.length);
+        for (int i = 0; i < levels; i++) {
+            Grid grid = grids.get(i);
 
             activeGroups.addAll(grid.getNearbyGroups(i, playerPosition));
         }

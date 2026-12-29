@@ -1,0 +1,32 @@
+test_ambiguous_exact_match (test_x11_guarded_driver.DriverTests.test_ambiguous_exact_match) ... ok
+test_capture_stub_not_classified (test_x11_guarded_driver.DriverTests.test_capture_stub_not_classified) ... ok
+test_capture_wrong_geometry_blocked (test_x11_guarded_driver.DriverTests.test_capture_wrong_geometry_blocked) ... ok
+test_cli_subprocess_stubs (test_x11_guarded_driver.DriverTests.test_cli_subprocess_stubs) ... ok
+test_discovery_contract (test_x11_guarded_driver.DriverTests.test_discovery_contract) ... ok
+test_down_failure_release (test_x11_guarded_driver.DriverTests.test_down_failure_release) ... ok
+test_dry_run_has_no_input (test_x11_guarded_driver.DriverTests.test_dry_run_has_no_input) ... ok
+test_focus_loss_release (test_x11_guarded_driver.DriverTests.test_focus_loss_release) ... ok
+test_key_and_hold_limits (test_x11_guarded_driver.DriverTests.test_key_and_hold_limits) ... ok
+test_keyboard_interrupt_release (test_x11_guarded_driver.DriverTests.test_keyboard_interrupt_release) ... ok
+test_no_display (test_x11_guarded_driver.DriverTests.test_no_display) ... ok
+test_no_press_before_focus_identity (test_x11_guarded_driver.DriverTests.test_no_press_before_focus_identity) ... ok
+test_ordinary_bounded_tap_stub (test_x11_guarded_driver.DriverTests.test_ordinary_bounded_tap_stub) ... ok
+test_oversized (test_x11_guarded_driver.DriverTests.test_oversized) ... ok
+test_real_proc_identity_only (test_x11_guarded_driver.DriverTests.test_real_proc_identity_only) ... ok
+test_unfocused (test_x11_guarded_driver.DriverTests.test_unfocused) ... ok
+test_up_failure_release_only_retry (test_x11_guarded_driver.DriverTests.test_up_failure_release_only_retry) ... ok
+test_wrong_pid (test_x11_guarded_driver.DriverTests.test_wrong_pid) ... ok
+test_wrong_title (test_x11_guarded_driver.DriverTests.test_wrong_title) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.934s
+
+OK
+
+Capabilities:
+DISPLAY=
+MISSING:xdotool
+MISSING:Xvfb
+/usr/bin/import
+637a91142c986e3abc7dcbda7395749e29ba3c030bf54a51a1670b0439f9f545  x11_guarded_driver.py
+b261f85e9f5a6669a35c2ff6b9b7f1269f91985f0b2c8ce6f4dd68440905f824  test_x11_guarded_driver.py

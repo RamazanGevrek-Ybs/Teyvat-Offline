@@ -6,6 +6,7 @@ import dev.morphia.annotations.IndexOptions;
 import dev.morphia.annotations.Indexed;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.GameData;
+import emu.grasscutter.config.NaturalProfilePolicy;
 import emu.grasscutter.data.common.ItemParamData;
 import emu.grasscutter.data.excels.DailyTaskData;
 import emu.grasscutter.data.excels.DailyTaskLevelData;
@@ -34,6 +35,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -218,7 +221,8 @@ public class DailyTaskManager {
         // A failed generation leaves the previous day's tasks in place; do not advertise them.
         if (this.isUnlocked()
                 && this.lastGenerationDate == getCurrentDateKey()
-                && this.dailyTasks.size() == DAILY_TASK_COUNT) {
+                && this.dailyTasks.size() == DAILY_TASK_COUNT
+                && this.hasPublishableBoard()) {
             this.player.sendPacket(new PacketWorldOwnerDailyTaskNotify(this.player));
         }
     }
@@ -250,6 +254,7 @@ public class DailyTaskManager {
          * restarting/relogging may generate another one.
          */
         if (this.lastGenerationDate == today) {
+            if (naturalCommissionMode() && !isCertifiedMondstadtBoard()) return 0;
             Grasscutter.getLogger()
                     .debug(
                             "[DailyTask] UID {} already has today's commission quota "
@@ -268,6 +273,7 @@ public class DailyTaskManager {
          * rerolling them once just because this new field defaults to zero.
          */
         if (this.lastGenerationDate == 0 && this.dailyTasks.size() == DAILY_TASK_COUNT) {
+            if (naturalCommissionMode() && !isCertifiedMondstadtBoard()) return 0;
             this.lastGenerationDate = today;
 
             Grasscutter.getLogger()
@@ -301,6 +307,7 @@ public class DailyTaskManager {
      * <p>/dt reset is intentionally allowed to replace today's existing set.
      */
     public synchronized int resetDailyTasks() {
+        if (naturalCommissionMode()) return 0; // No same-day administrative reroll.
         return this.generateDailyTasks(true, getCurrentDateKey());
     }
 
@@ -308,6 +315,8 @@ public class DailyTaskManager {
         if (this.player == null) {
             return 0;
         }
+
+        if (naturalCommissionMode()) return generateCertifiedMondstadtBoard(syncClient, generationDate);
 
         Set<Integer> previousGroupIds = this.collectTaskGroupIds(false);
 
@@ -383,6 +392,7 @@ public class DailyTaskManager {
     }
 
     public synchronized boolean setCityIdAndReset(int newCityId) {
+        if (naturalCommissionMode()) return false;
         /*
          * 0 explicitly means Random.
          */
@@ -515,6 +525,10 @@ public class DailyTaskManager {
     }
 
     public List<Integer> getSupportedCityIds() {
+        if (naturalCommissionMode()) {
+            return this.certifiedSelections().size() == DAILY_TASK_COUNT
+                    ? List.of(MONDSTADT_CITY_ID) : List.of();
+        }
         return GameData.getDailyTaskDataMap().values().stream()
                 .filter(DailyTaskManager::isSupportedTask)
                 .map(DailyTaskData::getCityId)
@@ -631,7 +645,130 @@ public class DailyTaskManager {
     }
 
     public boolean hasCurrentBoard() {
-        return this.lastGenerationDate == this.getCurrentDateKey();
+        return this.lastGenerationDate == this.getCurrentDateKey()
+                && (!naturalCommissionMode() || (this.isUnlocked() && isCertifiedMondstadtBoard()));
+    }
+
+    /** Permanent-profile-only gate; does not alter UI state in the ordinary QA profile. */
+    public boolean hasPublishableBoard() {
+        return !naturalCommissionMode() || this.hasCurrentBoard();
+    }
+
+    boolean naturalCommissionMode() {
+        return NaturalProfilePolicy.enabled();
+    }
+
+    Set<Integer> certifiedNaturalCommissionIds() {
+        // A source-qualified group is not native completion proof.
+        // Populate only in a separate reviewed change with distinct successful native playtests.
+        return Set.of();
+    }
+
+    private boolean isCertifiedMondstadtBoard() {
+        if (dailyTasks == null || dailyTasks.size() != DAILY_TASK_COUNT) return false;
+        var ids = new HashSet<Integer>();
+        var groups = new HashSet<Integer>();
+        var certified = certifiedNaturalCommissionIds();
+        for (var task : dailyTasks) {
+            if (task == null || !certified.contains(task.getTaskId()) || !ids.add(task.getTaskId()))
+                return false;
+            var row = GameData.getDailyTaskDataMap().get(task.getTaskId());
+            if (!isBaseSupportedTask(row) || row.getCityId() != MONDSTADT_CITY_ID
+                    || row.getId() != task.getTaskId()) return false;
+            for (Integer group : row.getNewGroupVec())
+                if (group == null || group <= 0 || !groups.add(group)) return false;
+        }
+        return true;
+    }
+
+    private static boolean hasPayablePreview(int rewardId) {
+        var reward = GameData.getRewardPreviewDataMap().get(rewardId);
+        if (reward == null || reward.getPreviewItems() == null) return false;
+        boolean payable = false;
+        for (var item : reward.getPreviewItems()) {
+            if (item == null || item.getCount() < 0) return false;
+            if (item.getCount() == 0) continue;
+            var definition = GameData.getItemDataMap().get(item.getId());
+            if (item.getId() <= 0 || definition == null || definition.getItemType() == null)
+                return false;
+            payable = true;
+        }
+        return payable;
+    }
+
+    private List<DailyTaskData> certifiedSelections() {
+        var level = getCurrentLevelData();
+        if (!isUnlocked() || level == null || !hasPayablePreview(level.getScorePreviewRewardId()))
+            return List.of();
+        var certified = certifiedNaturalCommissionIds();
+        if (certified.size() < DAILY_TASK_COUNT || certified.size() > 32) return List.of();
+        var options = certified.stream().filter(id -> id > 0)
+                .map(id -> {
+                    var row = GameData.getDailyTaskDataMap().get(id);
+                    return row != null && row.getId() == id ? row : null;
+                })
+                .filter(DailyTaskManager::isBaseSupportedTask)
+                .filter(row -> row.getCityId() == MONDSTADT_CITY_ID)
+                .filter(row -> row.getNewGroupVec().stream().allMatch(group -> group != null && group > 0))
+                .filter(DailyTaskManager::isSupportedTask)
+                .filter(this::hasPayableTaskReward)
+                .sorted(Comparator.comparingInt(DailyTaskData::getId)).toList();
+        var selected = new ArrayList<DailyTaskData>();
+        return selectDisjoint(options, 0, selected, new HashSet<>())
+                ? List.copyOf(selected) : List.of();
+    }
+
+    private boolean hasPayableTaskReward(DailyTaskData row) {
+        try {
+            return hasPayablePreview(getRewardId(row.getTaskRewardId()));
+        } catch (RuntimeException invalidMetadata) {
+            return false;
+        }
+    }
+
+    /** Four independent tasks: the same group death cannot count toward two commissions. */
+    private static boolean selectDisjoint(List<DailyTaskData> options, int from,
+            List<DailyTaskData> chosen, Set<Integer> used) {
+        if (chosen.size() == DAILY_TASK_COUNT) return true;
+        for (int i = from; i < options.size(); i++) {
+            var row = options.get(i);
+            var groups = new HashSet<>(row.getNewGroupVec());
+            if (groups.size() != row.getNewGroupVec().size() || !Collections.disjoint(groups, used))
+                continue;
+            chosen.add(row); used.addAll(groups);
+            if (selectDisjoint(options, i + 1, chosen, used)) return true;
+            chosen.remove(chosen.size() - 1); used.removeAll(groups);
+        }
+        return false;
+    }
+
+    private int generateCertifiedMondstadtBoard(boolean syncClient, int generationDate) {
+        var picked = certifiedSelections();
+        if (picked.size() != DAILY_TASK_COUNT) {
+            Grasscutter.getLogger().warn("[DailyTask] Permanent Mondstadt board unavailable: fewer than four certified, payable, separate tasks.");
+            return 0;
+        }
+        var replacement = new ArrayList<DailyTask>();
+        for (var row : picked) {
+            var task = DailyTask.create(player, row.getId());
+            if (task == null || task.getRewardId() <= 0) return 0;
+            replacement.add(task);
+        }
+        // No board, claim flag, persisted quota or scene group changes before full validation.
+        var previousGroups = collectTaskGroupIds(false);
+        dailyTasks.clear(); dailyTasks.addAll(replacement);
+        cityId = MONDSTADT_CITY_ID;
+        scoreRewardTaken = false; claimedScoreRewardId = 0;
+        lastGenerationDate = generationDate; generationSerial++;
+        this.save();
+        if (syncClient) {
+            if (player.isOnline() && player.getScene() != null) {
+                unloadGroups(player.getScene(), previousGroups);
+                loadActiveGroups(player.getScene());
+            }
+            syncAll();
+        }
+        return DAILY_TASK_COUNT;
     }
 
     private boolean isGroupLoaded(Scene scene, int groupId) {
@@ -1012,6 +1149,7 @@ public class DailyTaskManager {
     }
 
     public synchronized boolean finishDailyTask(int taskId) {
+        if (naturalCommissionMode()) return false;
         if (!this.hasCurrentBoard()) return false;
         DailyTask task = this.getDailyTask(taskId);
 

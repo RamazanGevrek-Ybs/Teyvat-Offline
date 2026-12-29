@@ -177,6 +177,9 @@ public final class WorldChestLootHelper {
                             key.storageId());
             return false;
         }
+        if ("normal".equals(chestType) && emu.grasscutter.game.guild.NaturalGuildMissions.enabled()) {
+            emu.grasscutter.game.guild.NaturalGuildMissions.chestOpened(player, entityGadget, journal, key);
+        }
         Grasscutter.getLogger()
                 .info(
                         "World chest rewards uid={} gadget={} type={} itemTypes={}",
@@ -275,3 +278,4 @@ public final class WorldChestLootHelper {
         LUXURIOUS
     }
 }
+

@@ -61,6 +61,7 @@ public final class GadgetGatherPoint extends GadgetContent implements CreditsOwn
         }
 
         harvested = true;
+        emu.grasscutter.game.guild.NaturalGuildMissions.gathered(player, getGadget());
         player.onGadgetInteracted(getGadget().getGadgetId());
         return true;
     }

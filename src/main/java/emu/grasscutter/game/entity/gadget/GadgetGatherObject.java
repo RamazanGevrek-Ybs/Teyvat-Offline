@@ -85,6 +85,7 @@ public final class GadgetGatherObject extends GadgetContent implements CreditsOw
             return false;
         }
         this.minedRewardGiven = true;
+        emu.grasscutter.game.guild.NaturalGuildMissions.gathered(player, this.getGadget());
         ScriptArgs scriptArgs =
                 new ScriptArgs(this.getGadget().getGroupId(), 20, this.getGadget().getConfigId());
         if (this.getGadget().getMetaGadget() != null) {

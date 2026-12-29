@@ -319,6 +319,10 @@ public final class DomainStatueDropService {
         // A CONFIRMED receipt remains available for manual recovery.
         try {
             journal.complete(receiptKey);
+            if (emu.grasscutter.config.Configuration.GAME_OPTIONS.resinOptions.resinUsage
+                    && !debits.isEmpty()) {
+                emu.grasscutter.game.guild.NaturalGuildMissions.domainPaid(player, receiptKey.operationId());
+            }
         } catch (RuntimeException failure) {
             Grasscutter.getLogger()
                     .error(

@@ -10,7 +10,7 @@ public class PacketDailyTaskDataNotify extends BasePacket {
 
         var manager = player.getDailyTaskManager();
         this.setData(
-                manager == null
+                (manager == null || !manager.hasPublishableBoard())
                         ? DailyTaskProto.dataNotify(0, 0, false)
                         : DailyTaskProto.dataNotify(
                                 manager.getFinishedCount(),

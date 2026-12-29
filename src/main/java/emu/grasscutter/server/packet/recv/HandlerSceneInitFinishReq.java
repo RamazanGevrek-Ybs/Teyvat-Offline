@@ -87,5 +87,6 @@ public class HandlerSceneInitFinishReq extends PacketHandler {
         player.setSceneLoadState(SceneLoadState.INIT);
 
         player.getScene().playerSceneInitialized(player);
+        emu.grasscutter.utils.QaEventTrace.phase(player, 0, req.getEnterSceneToken());
     }
 }

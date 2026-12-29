@@ -419,14 +419,10 @@ public final class DomainDungeonHelper {
         // from dungeon 1170 into 1171 through point 16 of scene 1075, and the client asks for it
         // while still inside 1170. Allow it only for the dungeon and point a running step waits
         // for.
-        // Rooms are the same: Durin's quest goes from the library of the Knights of Favonius (scene
-        // 1004) into dungeon 1280 through point 1797, which lies in Mondstadt (scene 3).
-        if ((scene.getSceneType() == SceneType.SCENE_DUNGEON
-                        || scene.getSceneType() == SceneType.SCENE_ROOM)
-                && questEntersDungeon(player, n, n2)) {
+        if (scene.getSceneType() == SceneType.SCENE_DUNGEON && questEntersDungeon(player, n, n2)) {
             Grasscutter.getLogger()
                     .info(
-                            "Quest dungeon enter uid={} dungeon={} point={} from scene {}",
+                            "Quest dungeon enter uid={} dungeon={} point={} from dungeon scene {}",
                             new Object[] {player.getUid(), n2, n, scene.getId()});
             return true;
         }

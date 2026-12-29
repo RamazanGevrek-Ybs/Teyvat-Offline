@@ -1,0 +1,40 @@
+[0.000s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/33 because it is locked by another process (errno = 11)
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+01:10:59 <INFO:Grasscutter> config.json could not be found. Generating a default configuration ...
+01:10:59 <INFO:Grasscutter> Loading Grasscutter...
+01:10:59 <WARN:Language> Failed to load language file: en-.json, falling back to: en-US.json
+01:10:59 <INFO:Utils> To fully use questing, it is recommended to add the 'Server' folder.
+01:10:59 <INFO:Utils> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+01:10:59 <INFO:Utils> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+01:11:00 <INFO:HandlerClientSetGameTimeReq> Client game time updated for uid 991920: 550 -> 1132 total minutes.
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  └─ NativeGiftClockReplayContractTest ✔
+│     ├─ wildcardGroupAuthoredStyleStillAcceptsKnownGiving() ✔
+│     ├─ observedGift201216MatchesItsGroupAndPaysOnlyOnce() ✔
+│     ├─ wrongGivingIdAndUnstartedQuestDoNotCharge() ✔
+│     ├─ plotRetryGenericControlsDoNotClaimUnknown201207PacketToken() ✔
+│     ├─ persistedLockBlocksClockAndLeavesQuestUnchanged() ✔
+│     ├─ observedGift201210MatchesItsGroupAndPaysOnlyOnce() ✔
+│     ├─ fixtureUnlockRequiresNewWorldThenRecordedClockRequestAdvancesPredicate() ✔
+│     ├─ invalidAmountWrongGroupAndMissingItemCannotAdvanceGift() ✔
+│     └─ authored18To24BoundariesUseExclusiveEnd() ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 1862 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         9 tests found           ]
+[         0 tests skipped         ]
+[         9 tests started         ]
+[         0 tests aborted         ]
+[         9 tests successful      ]
+[         0 tests failed          ]
+

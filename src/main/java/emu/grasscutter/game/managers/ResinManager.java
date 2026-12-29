@@ -15,6 +15,11 @@ public class ResinManager extends BasePlayerManager {
     /** Official client UI hardcodes a daily max of 6; clamp notify so the button stays usable. */
     public static final int CLIENT_RESIN_BUY_CAP = 6;
 
+    private static int dailyPurchaseLimit() {
+        return emu.grasscutter.config.NaturalProfilePolicy.enabled()
+                ? CLIENT_RESIN_BUY_CAP : MAX_RESIN_BUYING_COUNT;
+    }
+
     public static final int AMOUNT_TO_ADD = 60;
     public static final int[] HCOIN_NUM_TO_BUY_RESIN =
             new int[] {50, 100, 100, 150, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200};
@@ -200,7 +205,7 @@ public class ResinManager extends BasePlayerManager {
             return RetcodeOuterClass.Retcode.RET_RESIN_OPENSTATE_OFF_VALUE;
         }
 
-        if (this.player.getResinBuyCount() >= MAX_RESIN_BUYING_COUNT) {
+        if (this.player.getResinBuyCount() >= dailyPurchaseLimit()) {
             return RetcodeOuterClass.Retcode.RET_RESIN_BOUGHT_COUNT_EXCEEDED_VALUE;
         }
 
@@ -231,7 +236,7 @@ public class ResinManager extends BasePlayerManager {
             return true;
         }
         int used = this.player.getResinBuyCount();
-        if (used >= MAX_RESIN_BUYING_COUNT) {
+        if (used >= dailyPurchaseLimit()) {
             return false;
         }
         int cost = HCOIN_NUM_TO_BUY_RESIN[used];
@@ -250,7 +255,7 @@ public class ResinManager extends BasePlayerManager {
      */
     public int getClientResinBuyCount() {
         int actual = this.player.getResinBuyCount();
-        if (actual >= MAX_RESIN_BUYING_COUNT) {
+        if (actual >= dailyPurchaseLimit()) {
             return CLIENT_RESIN_BUY_CAP;
         }
         return Math.min(actual, CLIENT_RESIN_BUY_CAP - 1);

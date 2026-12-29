@@ -33,6 +33,8 @@ public class HandlerPlayerEnterDungeonReq extends PacketHandler {
                                         req.getPointId(),
                                         req.getDungeonId(),
                                         true);
+        emu.grasscutter.utils.QaEventTrace.note(session.getPlayer(), emu.grasscutter.utils.QaEventTrace.Kind.DUNGEON_RESULT,
+                req.getDungeonId(), req.getPointId(), success ? 1 : 0);
         session.getPlayer()
                 .sendPacket(
                         new PacketPlayerEnterDungeonRsp(

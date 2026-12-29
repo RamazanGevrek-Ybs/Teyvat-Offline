@@ -1,6 +1,8 @@
 package emu.grasscutter.game.quest;
 
+import com.mongodb.WriteConcern;
 import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoDatabase;
 import emu.grasscutter.config.Configuration;
 import emu.grasscutter.database.*;
 import emu.grasscutter.game.player.Player;
@@ -21,9 +23,13 @@ final class StoryWalkSnapshot {
     static final String PREFIX = "grasscutter_storywalk_snapshot_";
     private static final String META = "storywalk_snapshot";
     private static final String JOURNAL = "storywalk_journal";
+    private static final String RESERVATION = "storywalk_reservation";
+    private static final String WALK_PREFIX = "grasscutter_storywalk_";
 
     /** What a snapshot says about the walks it comes from. */
     record Meta(String name, String savedAt, String startedFrom, int steps, int rank) {}
+
+    record Restored(Meta meta, String reservation) {}
 
     private StoryWalkSnapshot() {}
 
@@ -49,12 +55,49 @@ final class StoryWalkSnapshot {
         }
     }
 
-    /** Copies the snapshot into the walk's database; call before the player is loaded. */
-    static Meta restore(String name, String walkDatabase) {
+    /** Copies the immutable snapshot into a fresh walk database. */
+    static Restored restore(String name, String walkDatabase) {
+        String sourceName = database(name);
+        validateCopy(sourceName, walkDatabase);
         var meta = meta(name);
-        if (meta == null) throw new IllegalStateException("no story walk snapshot named " + name);
-        copy(database(name), walkDatabase);
-        return meta;
+        if (meta == null) {
+            throw new IllegalStateException("no complete story walk snapshot named " + name);
+        }
+        try (var client = MongoClients.create(Configuration.DATABASE.game.connectionUri)) {
+            var source = client.getDatabase(sourceName);
+            var target =
+                    client.getDatabase(walkDatabase).withWriteConcern(WriteConcern.ACKNOWLEDGED);
+            String reservation = reserveEmpty(target);
+            copyCollections(source, target);
+            return new Restored(meta, reservation);
+        }
+    }
+
+    static String reserveWalkDatabase(String walkDatabase) {
+        requireWalkName(walkDatabase);
+        try (var client = MongoClients.create(Configuration.DATABASE.game.connectionUri)) {
+            return reserveEmpty(
+                    client.getDatabase(walkDatabase).withWriteConcern(WriteConcern.ACKNOWLEDGED));
+        }
+    }
+
+    /** Only an owned, throwaway walk database can be cleaned up. Never a snapshot. */
+    static void dropOwnedWalkDatabase(String walkDatabase, String reservation) {
+        requireWalkName(walkDatabase);
+        if (reservation == null) return;
+        try (var client = MongoClients.create(Configuration.DATABASE.game.connectionUri)) {
+            var db = client.getDatabase(walkDatabase).withWriteConcern(WriteConcern.ACKNOWLEDGED);
+            var marker =
+                    db.getCollection(RESERVATION).find(new Document("_id", "reserved")).first();
+            if (marker != null && reservation.equals(marker.getString("owner"))) db.drop();
+        }
+    }
+
+    /** Early read-only preflight; save still reserves atomically immediately before writing. */
+    static void requireNewSnapshotName(String name) {
+        try (var client = MongoClients.create(Configuration.DATABASE.game.connectionUri)) {
+            requireEmpty(client.getDatabase(database(name)));
+        }
     }
 
     /**
@@ -77,34 +120,36 @@ final class StoryWalkSnapshot {
     }
 
     /**
-     * Writes the player's current state to the walk's database and copies that database into the
-     * snapshot, replacing an older snapshot of the same name.
+     * Writes the player's current state to the walk's database, then creates a new immutable
+     * snapshot. Publish its metadata only after the data and journal have been copied.
      */
     static void save(Player player, String walkDatabase, Meta meta, Map<Integer, String> journal)
             throws Exception {
-        awaitDatabaseWrites();
+        String targetName = database(meta.name());
+        validateCopy(walkDatabase, targetName);
         var store = DatabaseManager.getGameDatastore();
-        // The walk's player is a subclass the database does not map; save a plain copy of it.
-        var plain = newPlainPlayer();
-        copyPersistedFields(player, plain);
-        store.save(plain);
-        for (var main : player.getQuestManager().getMainQuests().values()) store.save(main);
-        for (var avatar : player.getAvatars()) {
-            if (!avatar.isTrialAvatar()) store.save(avatar);
+        if (store == null || !walkDatabase.equals(store.getDatabase().getName())) {
+            throw new IllegalStateException("story walk datastore does not match the source database");
         }
-        for (var item : player.getInventory()) store.save(item);
-        awaitDatabaseWrites();
-
-        var target = database(meta.name());
-        copy(walkDatabase, target);
         try (var client = MongoClients.create(Configuration.DATABASE.game.connectionUri)) {
-            client.getDatabase(target)
-                    .getCollection(META)
-                    .insertOne(
-                            new Document("savedAt", meta.savedAt())
-                                    .append("startedFrom", meta.startedFrom())
-                                    .append("steps", meta.steps())
-                                    .append("rank", meta.rank()));
+            var source = client.getDatabase(walkDatabase);
+            var target =
+                    client.getDatabase(targetName).withWriteConcern(WriteConcern.ACKNOWLEDGED);
+            reserveEmpty(target);
+
+            awaitDatabaseWrites();
+            // The walk's player is a subclass the database does not map; save a plain copy of it.
+            var plain = newPlainPlayer();
+            copyPersistedFields(player, plain);
+            store.save(plain);
+            for (var main : player.getQuestManager().getMainQuests().values()) store.save(main);
+            for (var avatar : player.getAvatars()) {
+                if (!avatar.isTrialAvatar()) store.save(avatar);
+            }
+            for (var item : player.getInventory()) store.save(item);
+            awaitDatabaseWrites();
+
+            copyCollections(source, target);
             var steps = new ArrayList<Document>();
             int index = 0;
             for (var entry : journal.entrySet()) {
@@ -113,8 +158,16 @@ final class StoryWalkSnapshot {
                                 .append("sub", entry.getKey())
                                 .append("how", entry.getValue()));
             }
-            if (!steps.isEmpty())
-                client.getDatabase(target).getCollection(JOURNAL).insertMany(steps);
+            if (!steps.isEmpty()) target.getCollection(JOURNAL).insertMany(steps);
+
+            // The completion marker is last. An interrupted reserved snapshot is not resumable
+            // and cannot be overwritten by a later run; choose a new name instead.
+            target.getCollection(META)
+                    .insertOne(
+                            new Document("savedAt", meta.savedAt())
+                                    .append("startedFrom", meta.startedFrom())
+                                    .append("steps", meta.steps())
+                                    .append("rank", meta.rank()));
         }
     }
 
@@ -165,25 +218,73 @@ final class StoryWalkSnapshot {
         }
     }
 
-    /** Replaces database {@code to} with a copy of database {@code from}. */
-    private static void copy(String from, String to) {
-        try (var client = MongoClients.create(Configuration.DATABASE.game.connectionUri)) {
-            var source = client.getDatabase(from);
-            var target = client.getDatabase(to);
-            target.drop();
-            for (var name : source.listCollectionNames()) {
-                if (name.equals(META) || name.equals(JOURNAL)) continue;
-                var batch = new ArrayList<Document>();
-                var out = target.getCollection(name);
-                for (var doc : source.getCollection(name).find()) {
-                    batch.add(doc);
-                    if (batch.size() == 1000) {
-                        out.insertMany(batch);
-                        batch.clear();
-                    }
-                }
-                if (!batch.isEmpty()) out.insertMany(batch);
+    private static boolean walkName(String name) {
+        return name != null && name.matches(WALK_PREFIX + "[0-9a-f]{32}");
+    }
+
+    private static boolean snapshotName(String name) {
+        return name != null && name.matches(PREFIX + "[A-Za-z0-9_-]{1,40}");
+    }
+
+    private static void requireWalkName(String name) {
+        if (!walkName(name)) throw new IllegalArgumentException("not a throwaway story walk database");
+    }
+
+    static void validateCopy(String from, String to) {
+        // Copy only between a named snapshot and a randomized walk DB, in either direction.
+        if (Objects.equals(from, to)
+                || !(walkName(from) && snapshotName(to) || snapshotName(from) && walkName(to))) {
+            throw new IllegalArgumentException(
+                    "story walk copy requires distinct snapshot and walk databases");
+        }
+    }
+
+    private static void requireEmpty(MongoDatabase target) {
+        try (var names = target.listCollectionNames().iterator()) {
+            if (names.hasNext()) {
+                throw new IllegalStateException(
+                        "story walk destination already exists: " + target.getName());
             }
+        }
+    }
+
+    /**
+     * Reserve a fresh namespace for cooperating walks. Mongo's createCollection alone is
+     * idempotent: use a fixed unique _id insert with acknowledged writes so exactly one
+     * concurrent reservation succeeds. Never drop or silently reuse an interrupted destination.
+     */
+    private static String reserveEmpty(MongoDatabase target) {
+        requireEmpty(target);
+        String owner = UUID.randomUUID().toString();
+        target.getCollection(RESERVATION)
+                .insertOne(new Document("_id", "reserved").append("owner", owner));
+        // A noncooperating writer must not have populated another collection in the meantime.
+        // This is not a substitute for an isolated test-only Mongo process.
+        try (var names = target.listCollectionNames().iterator()) {
+            while (names.hasNext()) {
+                if (!RESERVATION.equals(names.next())) {
+                    throw new IllegalStateException(
+                            "story walk destination is no longer empty: " + target.getName());
+                }
+            }
+        }
+        return owner;
+    }
+
+    /** Copy into our already reserved destination, never delete target data. */
+    private static void copyCollections(MongoDatabase source, MongoDatabase target) {
+        for (var name : source.listCollectionNames()) {
+            if (name.equals(META) || name.equals(JOURNAL) || name.equals(RESERVATION)) continue;
+            var batch = new ArrayList<Document>();
+            var out = target.getCollection(name);
+            for (var doc : source.getCollection(name).find()) {
+                batch.add(doc);
+                if (batch.size() == 1000) {
+                    out.insertMany(batch);
+                    batch.clear();
+                }
+            }
+            if (!batch.isEmpty()) out.insertMany(batch);
         }
     }
 }

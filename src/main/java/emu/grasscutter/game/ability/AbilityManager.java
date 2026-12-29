@@ -785,6 +785,7 @@ public final class AbilityManager extends BasePlayerManager {
                         == emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction.Type
                                 .ChangeGadgetState) {
             emu.grasscutter.game.ability.actions.GadgetStateChange.apply(ability, action, target);
+            QaRockSeedTrace.invoke(player,14,entity,target,invoke.getEntityId(),head.getTargetId(),head.getLocalId(),head.getInstancedAbilityId(),head.getInstancedModifierId(),action.type.ordinal(),QaRockSeedTrace.abilityCode(ability));
             return;
         }
         if (action != null
@@ -792,10 +793,12 @@ public final class AbilityManager extends BasePlayerManager {
                         == emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction.Type
                                 .ServerLuaTriggerEvent) {
             emu.grasscutter.game.ability.actions.GroupScriptNotice.send(ability, action, target);
+            QaRockSeedTrace.invoke(player,14,entity,target,invoke.getEntityId(),head.getTargetId(),head.getLocalId(),head.getInstancedAbilityId(),head.getInstancedModifierId(),action.type.ordinal(),QaRockSeedTrace.abilityCode(ability));
             return;
         }
         if (action != null) {
             this.executeAction(ability, action, invoke.getAbilityData(), target);
+            QaRockSeedTrace.invoke(player,14,entity,target,invoke.getEntityId(),head.getTargetId(),head.getLocalId(),head.getInstancedAbilityId(),head.getInstancedModifierId(),action.type.ordinal(),QaRockSeedTrace.abilityCode(ability));
             return;
         } else {
             var mixin = ability.getData().localIdToMixin.get(head.getLocalId());

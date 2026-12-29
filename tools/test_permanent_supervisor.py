@@ -56,6 +56,19 @@ class Test(unittest.TestCase):
         self.m=m;self.mf=self.r/"runtime-manifest.json";self.mf.write_text(json.dumps(m))
         self.patch=patch.object(s,"BASE_SHA",m["base"]["sha256"]);self.patch.start();self.addCleanup(self.patch.stop)
         self.p=s.preflight(self.r)
+        # Synthetic positive bootstrap receipt/archive; actual child processes never launched.
+        boot=s.directory(self.r,"bootstrap");back=s.directory(self.r,"backups");stage=s.directory(self.r,"bootstrap-stage")
+        arc=stage/"archive.gz";arc.write_bytes(gzip.compress(b"synthetic initial account-only archive"))
+        log=stage/"drain.log";log.write_text(s.MARK+"\n")
+        v=g.capture(back,"bootstrap-initial","permanent",self.p["files"]["config"],{g.PERMANENT_DB:arc},self.p["pins"],"manual",True,self.p["m"]["mongo_runtime"],log)
+        s.write(boot/"RESULT.json",{"status":"BOOTSTRAP_ACCOUNT_ONLY_ARCHIVE_VERIFIED","manifest_sha256":self.p["manifest_sha"],"approval_sha256":"b"*64,"snapshot_id":"bootstrap-initial","snapshot_manifest_sha256":v["manifest_sha256"],"players":0,"registration_closed":True,"active_banner_details":3})
+    def rebind_synthetic_bootstrap(self,p):
+        boot=self.r/"bootstrap/RESULT.json";boot.unlink()
+        # Fixture only: previous archive removed to create fresh synthetic setup. Never used by production.
+        import shutil
+        shutil.rmtree(self.r/"backups/bootstrap-initial")
+        v=g.capture(self.r/"backups","bootstrap-initial","permanent",p["files"]["config"],{g.PERMANENT_DB:self.r/"bootstrap-stage/archive.gz"},p["pins"],"manual",True,p["m"]["mongo_runtime"],self.r/"bootstrap-stage/drain.log")
+        s.write(boot,{"status":"BOOTSTRAP_ACCOUNT_ONLY_ARCHIVE_VERIFIED","manifest_sha256":p["manifest_sha"],"approval_sha256":"b"*64,"snapshot_id":"bootstrap-initial","snapshot_manifest_sha256":v["manifest_sha256"],"players":0,"registration_closed":True,"active_banner_details":3})
     def change(self,k,v):
         self.m[k]=v;self.mf.write_text(json.dumps(self.m))
     def test_end_capture(self):
@@ -147,14 +160,22 @@ class Test(unittest.TestCase):
         from make_resource_proof import archive_tree
         base=Path(self.m["resource_root"]);archive=self.r/"fixture.tar.xz"
         with tarfile.open(archive,"w:xz") as f:f.add(base,arcname="resources")
-        sha=g.file_hash(archive)["sha256"];proof=self.r/"resources.json";p=json.loads(proof.read_text());p["setup"]={"kind":"verified_archive_sha256","sha256":sha};p["files"]={};proof.write_text(json.dumps(p));self.m["resource_manifest"]["sha256"]=g.file_hash(proof)["sha256"];self.mf.write_text(json.dumps(self.m));v=s.preflight(self.r)
+        sha=g.file_hash(archive)["sha256"];proof=self.r/"resources.json";p=json.loads(proof.read_text());p["setup"]={"kind":"verified_archive_sha256","sha256":sha};p["files"]={};proof.write_text(json.dumps(p));self.m["resource_manifest"]["sha256"]=g.file_hash(proof)["sha256"];self.mf.write_text(json.dumps(self.m));v=s.preflight(self.r);self.rebind_synthetic_bootstrap(v)
         s.run(v,"one",Fake(reason="pre-update"));full=archive_tree(base,archive,sha,"resources");(self.r/"supplement.json").write_text(json.dumps(full))
         with patch.object(s,"free"):result=s.restore_review(v,"one","123456abcdef7890",27042,"supplement.json")
         self.assertEqual(result["status"],"BYTE_COPY_VERIFIED_MONGO_NOT_RUN");self.assertTrue((self.r/"restore-review/123456abcdef7890-resource-proof.json").is_file())
     def test_archive_only_no_update(self):
-        r=self.r/"resources.json";m=json.loads(r.read_text());m["setup"]={"kind":"verified_archive_sha256","sha256":"f"*64};m["files"]={};r.write_text(json.dumps(m));self.m["resource_manifest"]["sha256"]=g.file_hash(r)["sha256"];self.mf.write_text(json.dumps(self.m));p=s.preflight(self.r)
+        r=self.r/"resources.json";m=json.loads(r.read_text());m["setup"]={"kind":"verified_archive_sha256","sha256":"f"*64};m["files"]={};r.write_text(json.dumps(m));self.m["resource_manifest"]["sha256"]=g.file_hash(r)["sha256"];self.mf.write_text(json.dumps(self.m));p=s.preflight(self.r);self.rebind_synthetic_bootstrap(p)
         s.run(p,"one",Fake(reason="pre-update"))
         with self.assertRaises(s.Blocked):s.restore_review(p,"one","123456abcdef7890",27042)
+    def test_bootstrap_receipt_required(self):
+        (self.r/"bootstrap/RESULT.json").unlink();h=Fake()
+        with self.assertRaises(OSError):s.run(self.p,"one",h)
+        self.assertNotIn("mongo",h.calls)
+    def test_bootstrap_archive_hash_required(self):
+        (self.r/"backups/bootstrap-initial/db-00.archive.gz").write_bytes(b"tampered");h=Fake()
+        with self.assertRaises(g.GuardError):s.run(self.p,"one",h)
+        self.assertNotIn("mongo",h.calls)
     def test_plugin_refused(self):
         (self.r/"plugins").mkdir();(self.r/"plugins/x.jar").write_text("not allowed")
         with self.assertRaises(s.Blocked):s.preflight(self.r)

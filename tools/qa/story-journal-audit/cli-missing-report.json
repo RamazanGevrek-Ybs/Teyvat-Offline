@@ -1,0 +1,22 @@
+{
+  "scope": "story_walk_journal_accounting_only",
+  "verdict": "NOT_VERIFIED_ERROR_COUNT",
+  "simulated_done": 1,
+  "forced": 0,
+  "unplayable": 0,
+  "seeded": 0,
+  "actual_client_verified": 0,
+  "actual_client_status": "NOT_TESTED_BY_THIS_TOOL",
+  "finished_state_count": 1,
+  "main_count": 1,
+  "finished_main_count_reported": 1,
+  "waiting_ids": [],
+  "unfinishable_ids": [],
+  "missing_state_ids": [],
+  "journal_state_mismatch_ids": [],
+  "finished_without_journal_ids": [],
+  "finished_main_without_state_ids": [],
+  "reported_action_error_count": null,
+  "companion_report_binding": "ABSENT",
+  "full_story_verified": false
+}

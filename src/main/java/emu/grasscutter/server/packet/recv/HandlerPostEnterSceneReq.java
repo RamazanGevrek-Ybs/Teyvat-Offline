@@ -67,6 +67,8 @@ public class HandlerPostEnterSceneReq extends PacketHandler {
         // first-login cutscene on top of that bootstrap.
         if (!freshPlayerBootstrap) this.playOpeningCutscene(player);
         if (player.acknowledgePostEntry(scene, entryToken) && entryRun != null) entryRun.notePostEntry(player, entryToken);
+        emu.grasscutter.utils.QaEventTrace.phase(player, 2, entryToken);
+        if (player.getSceneLoadState() == SceneLoadState.LOADED) emu.grasscutter.utils.QaEventTrace.note(player, emu.grasscutter.utils.QaEventTrace.Kind.SCENE_NATIVE_POST, scene.getId(), 0, 0);
     }
 
     static void queueOwnWorldSceneEntryQuestEvent(Player player, Scene scene) {

@@ -1,6 +1,11 @@
 import math
 import os
 import struct
+import json
+import tempfile
+import subprocess
+import sys
+import textwrap
 import unittest
 from unittest.mock import patch
 from x11_guarded_driver import *
@@ -156,6 +161,52 @@ class DriverTests(unittest.TestCase):
         with patch.dict(os.environ,{"DISPLAY":""},clear=True):
             with self.assertRaisesRegex(Blocked,"NO_X11_DISPLAY"):
                 X11Backend().require_x11()
+
+    def test_cli_subprocess_stubs(self):
+        # Actual subprocess/CLI boundary. Never opens a real X display.
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            event_log=d/"events"
+            script=d/"xdotool"
+            script.write_text(f"""#!{sys.executable}
+import os,sys
+a=sys.argv[1:]
+event=os.environ['QA_FAKE_EVENT_LOG']
+pid=os.environ['QA_FAKE_PID']
+if a[0]=='search': print(456)
+elif a[0]=='getwindowname': print('Synthetic QA')
+elif a[0]=='getwindowpid': print(pid)
+elif a[0]=='getactivewindow': print(os.environ.get('QA_FAKE_ACTIVE','456'))
+elif a[0]=='getwindowgeometry': print('WINDOW=456\\nWIDTH=320\\nHEIGHT=200')
+elif a[0] in ('keydown','keyup'):
+ with open(event,'a') as f:f.write(' '.join(a)+'\\n')
+else:sys.exit(2)
+""")
+            script.chmod(0o700)
+            env={**os.environ,"PATH":str(d)+":"+os.environ.get("PATH",""),"DISPLAY":":QA_STUB",
+                 "XDG_SESSION_TYPE":"x11","QA_FAKE_EVENT_LOG":str(event_log),"QA_FAKE_PID":str(os.getpid())}
+            command=[sys.executable,str(Path(__file__).with_name("x11_guarded_driver.py")),
+                     "--pid",str(os.getpid()),"--title","Synthetic QA"]
+            def run(*args):
+                return subprocess.run(command+list(args),env=env,capture_output=True,text=True,timeout=10)
+            inspected=run("inspect")
+            self.assertEqual(inspected.returncode,0,inspected.stdout)
+            obj=json.loads(inspected.stdout)
+            pin=["--window-id",str(obj["xid"]),"--start-ticks",str(obj["start_ticks"])]
+            dry=run(*pin,"tap","--key","w")
+            self.assertEqual(dry.returncode,0)
+            self.assertFalse(event_log.exists())
+            actuated=run(*pin,"tap","--key","w","--execute")
+            self.assertEqual(actuated.returncode,0,actuated.stdout)
+            self.assertEqual(event_log.read_text().splitlines(),["keydown w","keyup w"])
+            env["QA_FAKE_ACTIVE"]="789"
+            rejected=run(*pin,"tap","--key","w","--execute")
+            self.assertEqual(rejected.returncode,3)
+            self.assertEqual(event_log.read_text().splitlines(),["keydown w","keyup w"])
+            env["QA_FAKE_ACTIVE"]="456"
+            wrong_pin=run("--window-id","777","--start-ticks",str(obj["start_ticks"]),"tap","--key","w","--execute")
+            self.assertEqual(wrong_pin.returncode,3)
+            self.assertEqual(event_log.read_text().splitlines(),["keydown w","keyup w"])
 
     def test_real_proc_identity_only(self):
         value=X11Backend().process_start(os.getpid())

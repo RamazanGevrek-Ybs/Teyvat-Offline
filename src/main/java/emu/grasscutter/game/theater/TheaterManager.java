@@ -256,10 +256,17 @@ public final class TheaterManager extends BasePlayerManager {
 
     /** Tells the client about the run, or that there is none. */
     public void onLogin() {
-        // Toy Medals were mistaken for the phlogiston limit, so older accounts hold 10000 of them.
-        if (!this.player.getTheaterRecord().isMedalsReset()) {
+        // The old 10053 property was a phlogiston limit; never erase a balance on ordinary login.
+        // Even an explicitly reviewed UID must have exactly the old value and no Theater history.
+        if (TheaterMedalMigration.shouldReset(
+                GAME_OPTIONS.theater.legacyToyMedalResetUids,
+                this.player.getUid(),
+                this.player.getToyMedals(),
+                this.player.getTheaterRecord(),
+                this.player.getTheaterRun())
+                && this.player.setToyMedals(0)) {
             this.player.getTheaterRecord().setMedalsReset(true);
-            this.player.setToyMedals(0);
+            this.player.save();
         }
         var run = this.run();
         if (run != null) {

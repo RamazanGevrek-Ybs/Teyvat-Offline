@@ -709,6 +709,12 @@ public class ConfigContainer {
 
             /** Change the season on the first of the month instead of every Monday. */
             public boolean monthly = false;
+
+            /**
+             * Opt-in only: UIDs whose old, unearned 10000 Toy Medal balance was separately
+             * reviewed for migration. Empty preserves every existing balance.
+             */
+            public List<Integer> legacyToyMedalResetUids = List.of();
         }
 
         public static class TowerOptions {

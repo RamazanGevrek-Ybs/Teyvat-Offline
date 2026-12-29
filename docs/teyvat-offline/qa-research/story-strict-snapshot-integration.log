@@ -1,0 +1,103 @@
+Dot cloud OpenJDK21. Policy 62 dependency-free assertions; snapshot 13 isolated in-memory contract cases. No real Mongo or game.
+
+/workspace/scratch/8c77e54794c7
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+SHA256
+19ba05085b4df2d9441edd5b0ca326d660d46fbfcdfb19ee4a3840590bdecf19  StoryWalkStrictPolicy.java
+3187bd746bbe54919e3a62a8255d7dcc4424b54249b1e21b2abade1f4da34aab  StoryWalkStrictPolicyChecks.java
+7c6b21bcddfa75e760fbe25f60f3ce05b530d39417bf9335c633bee85bbcb730  StoryWalkFixtureActions.java
+282b590832f676723c3a644ba729da08194304eee1b3874e92baf38c193d6060  StoryWalkSnapshot.java
+17f46020e88dc33a64ef3f19ab45a95bf7f9ef8c457746d375f7457dbef94c32  snapshot_immutability_contract.py
+STRICT
+
+real	0m1.475s
+user	0m3.892s
+sys	0m0.335s
+PASS: simulated targets reached
+PASS: actual client never verified
+PASS: stop on explicit targets
+PASS: continue toward missing target
+PASS: specific missing target
+PASS: empty journal not accepted
+PASS: target forced never counts as simulated done
+PASS: target forced remains missing
+PASS: stop on target forced
+PASS: non-target forced still taints run
+PASS: target unplayable never counts as simulated done
+PASS: target unplayable remains missing
+PASS: stop on target unplayable
+PASS: non-target unplayable still taints run
+PASS: target seeded never counts as simulated done
+PASS: target seeded remains missing
+PASS: stop on target seeded
+PASS: non-target seeded still taints run
+PASS: action exception fails even when targets reached
+PASS: stop on action exception
+PASS: unknown provenance fails
+PASS: null ID invalid, no fabricated ID
+PASS: null ID fails
+PASS: null origin fails
+PASS: zero ID fails
+PASS: all categories counted separately
+PASS: default remains discovery, never strict pass
+PASS: default discovery still walks
+PASS: strict refuses snapshot starts
+PASS: strict refuses seeded chapters
+PASS: strict refuses snapshot writes
+PASS: strict requires explicit targets
+PASS: strict rejects duplicate targets
+PASS: strict rejects blank target
+PASS: strict rejects negative target
+PASS: strict rejects integer overflow target
+PASS: targets without strict mode cannot be silently ignored
+PASS: invalid mode refused
+PASS: negative action-error count invalid
+PASS: explicit matching test-only Mongo port accepted
+PASS: missing dedicated port refused
+PASS: default Mongo port refused
+PASS: remote game datastore refused
+PASS: mismatched server datastore refused
+PASS: extra URI routing refused
+PASS: unready fixture trial grant returns false
+PASS: blocked grant never delegates to mutating handler
+PASS: one blocked action recorded
+PASS: exact main/sub identifiers recorded from action boundary
+PASS: fixture blocker provenance
+PASS: blocked action prevents otherwise green strict acceptance
+PASS: fixture blocker never passes
+PASS: stop strict walk on fixture blocker
+PASS: discovery stays distinct despite blocker
+PASS: discovery includes blocker count
+PASS: non-fixture action delegates even if unready
+PASS: ready fixture preserves original handler false result
+PASS: delegate paths do not fake blocker records
+PASS: immutable evidence snapshot preserves earlier view
+PASS: repeated attempts preserved, not collapsed to one quest
+PASS: block reason explicit without payload
+PASS: negative blocker count invalid
+PASSED 62 policy assertions (not live-game tests)
+STRICT_EXIT=0
+SNAPSHOT
+source SHA256=282b590832f676723c3a644ba729da08194304eee1b3874e92baf38c193d6060
+Actual snapshot class compiled against isolated in-memory driver doubles
+PASS existing_restore_target_preserved
+PASS same_source_target_preserved
+PASS legacy_snapshot_into_fresh_walk
+PASS existing_snapshot_save_preserved
+PASS fresh_snapshot_saved
+PASS journal_interruption_not_published
+PASS marker_only_interrupted_target_not_reused
+PASS competing_restore_only_one_wins
+PASS separate_next_snapshot_preserves_prior
+PASS production_named_target_rejected
+PASS cleanup_token_ownership
+PASS datastore_mismatch_no_write
+PASS copy_interruption_not_published
+PASS=13 FAIL=0 TOTAL=13
+
+real	0m2.349s
+user	0m3.856s
+sys	0m0.575s
+SNAPSHOT_EXIT=0

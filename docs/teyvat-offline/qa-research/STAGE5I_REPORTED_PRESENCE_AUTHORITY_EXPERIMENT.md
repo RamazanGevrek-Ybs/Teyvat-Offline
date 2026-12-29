@@ -1,0 +1,11 @@
+# Scene presence report authority, Stage5i (TR/EN)
+
+TR: Stage5h'de gerçek single ve batch ilerleme işleyicileri, oyuncu yeni sahneye atanmış fakat yükleme ve son onay tamamlanmamışken iki ayrı görevde (303103/302903) erken FINISHED durumuna geçebiliyordu. Yanlış sahne ID'si ilerletmedi. Bir gerçek önceki token tahmin edilmedi; mevcut 7.3 protobuf türü, yalnız ayrı yerel kayıt sunucusunda kullanıldı. Aynı testte her iki erken bildirim reddedildi, doğru sahne yükleme/post bildirimi her iki görevi bitirdi. Önceki exit1, aday exit0; her iki ayrı hesap için logout sahipliği 1/1/0 ve 2/2/0. Mevcut durum ve token ile onaylanmış LOADED sahneye özel dar kontrol, diğer bildirim türlerini ve gerçek post-entry olayını değiştirmiyor. Native istemci testi yok.
+
+EN: Both single and batch reports share queueReportedProgress; the baseline reproduced a real server-handler premature finish with no post acknowledgement. The guard requires the currently acknowledged, loaded scene with the matching ID; ordinary post-entry still completes both seeded quests. Regression panel: 134/134. Source8a34c39 blob aea338810be30034f34a42e1c777ea21d15cbe30; exact test df37013. Packed overlay SHA e0f85ceb50a5fecd5a784f99983f3ddeef2e165d78c14630e3834aa9e8e7fa41; ZIP integrity OK.
+
+## New dungeon controls (blocked, not a success)
+- 701519, point2165→dungeon1342/scene20375: actual handler refused because no block scripts. Root script exists, block20375 absent. Negative test exit1. No synthetic fallback or bypass.
+- 703101, point2325→dungeon1344/scene20378: independent retry after first failure exposed a genuine null metadata exception in DungeonData.getStartPosition → World.transferPlayerToScene. The local resource pack has blocks/group files but no scene20378 root script. Exit1; no valid entry or quest completion. Fix safety separately, do not invent absent content.
+- Nearby scene20376 group-only/no root or block, scene20396 no scene-script directory. The point metadata alone is not enough to claim playability. No downloaded or uploaded assets, no changes to user's game or saves.
+- Packed new dungeon acceptance blocked by those resource issues; earlier valid native server paths should be checked before promotion. Fixture preserved with both runs (second run omitted first callback; no altered logic).

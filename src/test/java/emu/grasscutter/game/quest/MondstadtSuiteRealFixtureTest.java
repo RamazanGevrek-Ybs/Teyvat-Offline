@@ -69,7 +69,24 @@ final class MondstadtSuiteRealFixtureTest {
         var wrong=GroupClearServerFixtureProbe.killOneInIsolatedFixture(scene,player,quest,group,Integer.MAX_VALUE,()->false);
         assertEquals(GroupClearProbePolicy.Outcome.REJECT_WRONG_GROUP_OR_TARGET,wrong.outcome());
         assertEquals(QuestState.QUEST_STATE_UNFINISHED,quest.getState());
-        var ids=new java.util.ArrayList<>(before.livingMonsterEntities().keySet());
+        // Inject failure as a fixture action, not proof of client team-death delivery.
+        var first=GroupClearServerFixtureProbe.killOneInIsolatedFixture(scene,player,quest,group,entity,()->false);
+        assertEquals(GroupClearProbePolicy.Outcome.PARTIAL_WAVE_OBSERVED,first.outcome());
+        assertEquals(2,first.after().livingMonsterEntities().size());
+        quest.fail();
+        player.getQuestManager().flushPendingEvents();
+        for(int i=0;i<100;i++){
+            if(GroupClearServerFixtureProbe.observe(scene,group).livingMonsterEntities().size()==3)break;
+            Thread.sleep(100);
+        }
+        var retry=GroupClearServerFixtureProbe.observe(scene,group);
+        System.out.println("RETRY_AFTER_FAILURE state="+quest.getState()+" "+retry);
+        assertEquals(QuestState.QUEST_STATE_UNFINISHED,quest.getState(),"configured fail rollback restarts same step");
+        assertEquals(2,retry.activeSuiteId());
+        assertEquals(java.util.Set.of(870,871,872),new java.util.HashSet<>(retry.livingMonsterEntities().values()));
+        assertEquals(3,retry.livingMonsterEntities().size(),"no duplicate enemies after retry");
+        assertFalse(retry.clearPredicate());
+        var ids=new java.util.ArrayList<>(retry.livingMonsterEntities().keySet());
         for (int n=0;n<ids.size();n++) {
             int id=ids.get(n);
             var result=GroupClearServerFixtureProbe.killOneInIsolatedFixture(scene,player,quest,group,id,()->{

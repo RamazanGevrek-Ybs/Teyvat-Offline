@@ -126,7 +126,7 @@ public final class StoryWalkRealPostAuthBatchFixture {
             try {
                 awaitWrites();
                 ledger.begin(scenarioName, inventory());
-                if (server.getWorlds().stream().anyMatch(world -> world.getPlayerCount() != 0)) {
+                if (worldSnapshot().stream().anyMatch(world -> world.getPlayerCount() != 0)) {
                     throw new IllegalStateException("batch found a non-empty world");
                 }
                 session = new StoryWalkPostAuthLoginProbe.RecordingSession(server);
@@ -209,10 +209,15 @@ public final class StoryWalkRealPostAuthBatchFixture {
                     + " expectedPlayers=" + ledger.completedCount() + " activePlayers=0");
         }
 
+        private List<emu.grasscutter.game.world.World> worldSnapshot() {
+            var worlds = server.getWorlds();
+            synchronized (worlds) { return List.copyOf(worlds); }
+        }
+
         private void awaitWorldRelease(Player player) throws InterruptedException {
             long deadline = System.nanoTime() + 10_000_000_000L;
             do {
-                if (server.getWorlds().stream().noneMatch(
+                if (worldSnapshot().stream().noneMatch(
                         world -> world.getHost() == player || world.getPlayers().contains(player))) return;
                 Thread.sleep(100);
             } while (System.nanoTime() < deadline);
@@ -245,7 +250,8 @@ public final class StoryWalkRealPostAuthBatchFixture {
 
     /** Bounded idle observations, not a crash-durability certificate. Fail closed on timeout. */
     private static void awaitWrites() throws InterruptedException {
-        var pools = List.of(DatabaseHelper.getEventExecutor(), DatabaseHelper.getEventExecutorItem(),
+        var pools = List.of(DatabaseHelper.getEventExecutor(), DatabaseHelper.getEventExecutorAccount(),
+                DatabaseHelper.getEventExecutorItem(),
                 DatabaseHelper.getEventExecutorGroup());
         long deadline = System.nanoTime() + 15_000_000_000L;
         int idleSamples = 0;

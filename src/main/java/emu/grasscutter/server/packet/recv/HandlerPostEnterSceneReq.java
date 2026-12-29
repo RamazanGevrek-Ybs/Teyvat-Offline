@@ -25,8 +25,14 @@ public class HandlerPostEnterSceneReq extends PacketHandler {
         PostEnterSceneReq req = PostEnterSceneReq.parseFrom(payload);
 
         var player = session.getPlayer();
-        var scene = player.getScene();
+        var scene = player == null ? null : player.getScene();
         int entryToken = req.getEnterSceneToken();
+
+        // A delayed PostEnterSceneReq from the prior scene must not publish this scene's
+        // room/presence events, unlock points, start intro or notify its dungeon. Match the
+        // same loaded/current token authority used by Player.acknowledgePostEntry below.
+        if (!isCurrentLoadedEntry(player, scene, entryToken)) return;
+
         var entryRun = scene.getDungeonManager();
         var questManager = player.getQuestManager();
         boolean freshPlayerBootstrap = BornIntroGate.isFreshPlayerBootstrap(session);
@@ -67,6 +73,14 @@ public class HandlerPostEnterSceneReq extends PacketHandler {
         // first-login cutscene on top of that bootstrap.
         if (!freshPlayerBootstrap) this.playOpeningCutscene(player);
         if (player.acknowledgePostEntry(scene, entryToken) && entryRun != null) entryRun.notePostEntry(player, entryToken);
+    }
+
+    static boolean isCurrentLoadedEntry(Player player, Scene scene, int token) {
+        return player != null
+                && scene != null
+                && scene == player.getScene()
+                && token == player.getEnterSceneToken()
+                && player.getSceneLoadState() == SceneLoadState.LOADED;
     }
 
     static void queueOwnWorldSceneEntryQuestEvent(Player player, Scene scene) {

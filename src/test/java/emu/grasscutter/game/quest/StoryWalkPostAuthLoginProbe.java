@@ -2,6 +2,7 @@ package emu.grasscutter.game.quest;
 
 import static emu.grasscutter.config.Configuration.DATABASE;
 import static emu.grasscutter.config.Configuration.GAME_OPTIONS;
+import static emu.grasscutter.config.Configuration.GAME_INFO;
 
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.database.DatabaseHelper;
@@ -155,6 +156,9 @@ final class StoryWalkPostAuthLoginProbe {
                 || !server.getPlayers().isEmpty()) {
             throw new IllegalStateException("real isolated bootstrap singleton required");
         }
+        if (GAME_INFO.isShowPacketPayload) {
+            throw new IllegalStateException("probe refuses payload logging");
+        }
         if (GAME_OPTIONS.newAccountIntro.enabled) {
             throw new IllegalStateException("auto-born profile required; native intro excluded");
         }
@@ -178,10 +182,13 @@ final class StoryWalkPostAuthLoginProbe {
         // Explicit setup of the POST_AUTH boundary, not pretending GetPlayerTokenReq ran.
         session.setState(GameSession.SessionState.WAITING_FOR_LOGIN);
         // An empty protobuf default payload contains no fabricated native character/handoff data.
-        new HandlerPlayerLoginReq().handle(session, new byte[0], new byte[0]);
+        try {
+            new HandlerPlayerLoginReq().handle(session, new byte[0], new byte[0]);
+        } finally {
+            // Include partial writes if the handler throws; still no packet payloads.
+            System.out.println(SCOPE + " writes=" + session.writes());
+        }
         var evidence = session.writes();
-        // Persist this metadata in the test report, including failures (no payloads).
-        System.out.println(SCOPE + " writes=" + evidence);
         if (!player.hasSentLoginPackets()
                 || session.getState() != GameSession.SessionState.ACTIVE
                 || session.sinkClosed() || session.unattributedWrites() != 0

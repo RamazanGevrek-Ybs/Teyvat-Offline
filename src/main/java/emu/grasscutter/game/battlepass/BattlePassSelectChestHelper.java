@@ -85,16 +85,18 @@ public final class BattlePassSelectChestHelper {
             Grasscutter.getLogger().warn("TakeBP select: chest {} empty useParam[0]", chestId);
             return -1;
         }
-        String[] parts = raw.split(",");
+        boolean natural = emu.grasscutter.config.NaturalProfilePolicy.enabled();
+        String[] parts = natural ? raw.split(",", -1) : raw.split(",");
         List<Integer> choices = new ArrayList<>(parts.length + 16);
         for (String p : parts) {
             try {
                 int v = Integer.parseInt(p.trim());
                 if (v > 0) {
                     choices.add(v);
-                }
+                } else if (natural) return -1;
             } catch (Exception ignored) {
                 SilentErrors.note(ignored);
+                if (natural) return -1; // Do not shift a player's authored option index.
                 // skip malformed
             }
         }
@@ -102,6 +104,10 @@ public final class BattlePassSelectChestHelper {
             Grasscutter.getLogger().warn("TakeBP select: chest {} no parseable choices", chestId);
             return -1;
         }
+
+        // Permanent offline progress accepts only explicit authored selection slots. Never use
+        // a guessed adjacent item/reward ID as a weapon or selectable reward.
+        if (natural) return optionIdx <= choices.size() ? choices.get(optionIdx - 1) : -1;
 
         // Auto-extend consecutive reward ids when MaterialExcel list is truncated vs client UI.
         if (use.getUseOp() == ItemUseOp.ITEM_USE_GRANT_SELECT_REWARD) {

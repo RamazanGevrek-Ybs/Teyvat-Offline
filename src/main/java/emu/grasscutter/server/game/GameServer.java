@@ -512,14 +512,18 @@ public final class GameServer extends KcpServer implements Iterable<Player> {
     }
 
     /** Saves every player and world before the transport stops. Leaves any interrupt set. */
-    public void onServerShutdown() {
+    public void onServerShutdown() { onServerShutdownChecked(); }
+
+    /** Observable cleanup result only; not database durability proof. */
+    public boolean onServerShutdownChecked() {
+        var check = new emu.grasscutter.database.SaveShutdownTracker();
         GameSessionManager.closeAdmission();
         if (gameLoop != null) {
             gameLoop.cancel();
             synchronized (this) {
             } // Waits for a running tick; onTick is synchronized.
         }
-        Utils.runAll(
+        check.run(
                 "Server stop event",
                 () -> new ServerStopEvent(ServerEvent.Type.GAME, OffsetDateTime.now()).call());
 
@@ -534,27 +538,33 @@ public final class GameServer extends KcpServer implements Iterable<Player> {
                                         .map(Player::getSession)
                                         .filter(Objects::nonNull)
                                         .toList();
+                        if (sessions.size() != this.getPlayers().size()) check.fail();
                         sessions.forEach(session ->
-                                Utils.runAll("Logout", session::close, session::handleClose));
+                                check.run("Logout", session::close, session::handleClose));
                     })
                     .get(5, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             interrupted = true;
+            check.fail();
         } catch (ExecutionException | TimeoutException e) {
+            check.fail();
             Grasscutter.getLogger().error("Not every player was logged out before shutdown.", e);
         }
-        this.getWorlds().forEach(world -> Utils.runAll("World save", world::save));
+        this.getWorlds().forEach(world -> check.run("World save", world::save));
 
         this.stop(); // Stop the server.
         logicThread.shutdownGracefully();
         try {
             if (!logicThread.awaitTermination(5, TimeUnit.SECONDS)) {
+                check.fail();
                 Grasscutter.getLogger().error("Logic thread did not terminate!");
             }
         } catch (InterruptedException e) {
             interrupted = true;
+            check.fail();
         }
         if (interrupted) Thread.currentThread().interrupt();
+        return check.completed();
     }
 
     @NotNull @Override

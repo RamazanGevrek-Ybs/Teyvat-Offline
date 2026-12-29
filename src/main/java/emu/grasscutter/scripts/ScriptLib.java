@@ -1986,25 +1986,45 @@ public class ScriptLib {
         }
 
         synchronized (entityGadget) {
-            var routeConfig = entityGadget.getRouteConfig();
-            if (!(routeConfig instanceof ConfigRoute)) {
-                routeConfig = new ConfigRoute(entityGadget.getMetaGadget());
-                entityGadget.setRouteConfig(routeConfig);
-            }
-
-            val configRoute = (ConfigRoute) routeConfig;
-            if (configRoute.getRouteId() == routeId) {
+            var previous = entityGadget.getRouteConfig();
+            // Only an already-configured route with the same ID is a no-op. A point-array
+            // (or other route type) switching back to the authored ID still needs a packet.
+            if (previous instanceof ConfigRoute current && current.getRouteId() == routeId) {
                 return 0;
             }
 
+            final ConfigRoute configRoute;
+            if (previous instanceof ConfigRoute current) {
+                configRoute = current;
+            } else {
+                var meta = entityGadget.getMetaGadget();
+                if (meta == null) return 2;
+                configRoute = new ConfigRoute(meta);
+            }
+            var scene = getSceneScriptManager().getScene();
             entityGadget.invalidatePlatformRouteRun();
+            if (previous instanceof PointArrayRoute && previous.isStarted()) {
+                // Use the existing authoritative interpolation, not a guessed route position.
+                entityGadget.getPosition().set(entityGadget.currentPlatformPosition());
+            }
+            if (previous != null) previous.stopRoute(scene);
+            if (previous instanceof ConfigRoute old) {
+                for (var task : old.getScheduledIndexes()) {
+                    scene.getScheduler().cancelTask(task);
+                }
+                old.getScheduledIndexes().clear();
+            }
+
+            // Route change is not route start. Close the old timeline before publication;
+            // the next native StartPlatform call alone arms the new route.
+            int changedAt = scene.getSceneTime();
             configRoute.setRouteId(routeId);
             configRoute.setStartIndex(0);
             configRoute.setStarted(false);
-            for (var task : configRoute.getScheduledIndexes()) {
-                sceneScriptManager.get().getScene().getScheduler().cancelTask(task);
-            }
-            configRoute.getScheduledIndexes().clear();
+            configRoute.setActive(false);
+            configRoute.setStartSceneTime(changedAt);
+            configRoute.setStopSceneTime(changedAt);
+            entityGadget.setRouteConfig(configRoute);
 
             if (emu.grasscutter.net.packet.PacketOpcodes.PlatformChangeRouteNotify > 0) {
                 sceneScriptManager
@@ -2012,7 +2032,6 @@ public class ScriptLib {
                         .getScene()
                         .broadcastPacket(new PacketPlatformChangeRouteNotify(entityGadget));
             } else {
-                var scene = sceneScriptManager.get().getScene();
                 scene.broadcastPacket(
                         new PacketSceneEntityDisappearNotify(
                                 entityGadget, VisionType.VisionType_VISION_REFRESH));

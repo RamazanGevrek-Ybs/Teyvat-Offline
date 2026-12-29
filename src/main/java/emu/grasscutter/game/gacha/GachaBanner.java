@@ -248,6 +248,15 @@ public class GachaBanner {
         return !hasEpitomized();
     }
 
+    /** Five-star alternatives on the selected Chronicle path, confined to offered item type. */
+    int[] chronicleAlternativeItems(int selected) {
+        boolean weapon = selected >= 10000; // same MaterialExcel card/weapon convention as isValidEpitomizedWish
+        return java.util.Arrays.stream(resolveEpitomizedPathItems())
+                .filter(id -> id > 0 && id != selected && (id >= 10000) == weapon)
+                .distinct()
+                .toArray();
+    }
+
     private int[] resolveEpitomizedPathItems() {
         int[] items;
         if (epitomizedItems5 != null && epitomizedItems5.length > 0) items = epitomizedItems5;

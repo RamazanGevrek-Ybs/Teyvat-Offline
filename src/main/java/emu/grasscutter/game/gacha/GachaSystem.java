@@ -258,6 +258,19 @@ public class GachaSystem extends BaseGameSystem {
         boolean pityEpitomized =
                 (gachaInfo.getFailedChosenItemPulls()
                         >= banner.getWishMaxProgress()); // Maximum fate points reached
+        if (epitomized && rarity == 5 && banner.getBannerType() == GachaBanner.BannerType.CHRONICLE
+                && !banner.isChronicleLinkedBanner()) {
+            // Chronicle path: a won coinflip awards the exact target, a lost one stays within
+            // the offered five-star items of the same category. Fate Points remain independent
+            // of the generic featured-item guarantee used by ordinary event banners.
+            int[] alternatives = banner.chronicleAlternativeItems(wishItemId);
+            boolean won = pityEpitomized || alternatives.length == 0
+                    || this.randomRange(1, 100) <= banner.getEventChance(rarity);
+            int chosen = won ? wishItemId : getRandom(alternatives);
+            gachaInfo.setFailedChosenItemPulls(won ? 0 : 1);
+            gachaInfo.setFailedFeaturedItemPulls(rarity, 0);
+            return new PullResult(chosen, false);
+        }
         boolean pityFeatured =
                 (gachaInfo.getFailedFeaturedItemPulls(rarity) >= 1); // Lost previous coinflip
         boolean rollFeatured =

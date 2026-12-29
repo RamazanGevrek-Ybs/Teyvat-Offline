@@ -12,6 +12,7 @@ public class HandlerNpcTalkReq extends PacketHandler {
         var req = NpcTalkReq.parseFrom(payload);
 
         int npcEntityId = req.getNpcEntityId() != 0 ? req.getNpcEntityId() : req.getEntityId();
+        emu.grasscutter.utils.QaEventTrace.note(session.getPlayer(), emu.grasscutter.utils.QaEventTrace.Kind.NPC_TALK, req.getTalkId(), npcEntityId, 0);
         session.getPlayer().getTalkManager().triggerTalkAction(req.getTalkId(), npcEntityId);
         session.send(
                 new PacketNpcTalkRsp(req.getNpcEntityId(), req.getTalkId(), req.getEntityId()));

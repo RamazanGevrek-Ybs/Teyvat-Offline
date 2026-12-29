@@ -6,6 +6,7 @@ import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.binout.ScenePointEntry;
 import emu.grasscutter.data.common.PointData;
 import emu.grasscutter.game.world.Position;
+import emu.grasscutter.game.managers.StatueTalkQuests;
 import emu.grasscutter.utils.Utils;
 import emu.grasscutter.utils.logging.SilentErrors;
 import java.util.Set;
@@ -49,7 +50,7 @@ public final class RespawnPositionHelper {
             }
             if (entry == null || entry.getPointData() == null) continue;
             PointData pd = entry.getPointData();
-            if (!isTeleportWaypoint(pd.getType())) continue;
+            if (!isTeleportWaypoint(pd.getType()) && !StatueTalkQuests.isStatuePoint(pd)) continue;
             Position pos = pd.getTranPos();
             if (pos == null) pos = pd.getPos();
             if (pos == null) continue;

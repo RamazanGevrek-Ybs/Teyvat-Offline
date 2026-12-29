@@ -39,6 +39,7 @@ public final class DatabaseWriterManager {
     private final LinkedHashSet<WriteTask> outstanding = new LinkedHashSet<>();
     private final Map<Object, ArrayDeque<WriteTask>> ordered = new HashMap<>();
     private final int orderedCapacity;
+    private final java.util.concurrent.atomic.AtomicLong failedAsyncWrites = new java.util.concurrent.atomic.AtomicLong();
     private final ThreadLocal<Integer> writeDepth = ThreadLocal.withInitial(() -> 0);
     private final ThreadLocal<ArrayDeque<WriteTask>> callerRunQueue = new ThreadLocal<>();
 
@@ -176,6 +177,9 @@ public final class DatabaseWriterManager {
             return null;
         });
     }
+
+    /** Sticky session count of admitted async operations that actually threw. */
+    long failedAsyncWrites() { return failedAsyncWrites.get(); }
 
     /** Freezes external admission and drains accepted writes against one deadline. */
     Barrier acquireBarrier(Duration timeout) {
@@ -349,6 +353,7 @@ public final class DatabaseWriterManager {
             try {
                 operation.run();
             } catch (RuntimeException | Error taskFailure) {
+                failedAsyncWrites.incrementAndGet();
                 failure = taskFailure;
             } finally {
                 restoreWriteDepth(previousDepth);

@@ -615,6 +615,13 @@ public final class CommandMap {
     }
 
     public void invoke(Player player, Player targetPlayer, String rawMessage) {
+        // The normal profile is not a QA console: block even permissionless /gm and aliases
+        // before any command event, target selection, logging or execution.
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+            if (player == null) LOGGER.info("Commands are disabled in the permanent F2P profile.");
+            else player.dropMessage("Commands are disabled in the permanent F2P profile.");
+            return;
+        }
         var event = new ExecuteCommandEvent(player, targetPlayer, rawMessage);
         if (!event.call()) return;
 

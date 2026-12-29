@@ -1,0 +1,32 @@
+{
+  "scope": "PASSIVE_ESCORT_TRACE_PLUS_PROVEN_PENDING_SUITE_COMPARATOR",
+  "base_commit": "277606a80aa9816413410ce2c2fc96864e98065c",
+  "source_commit": "f733eb45b8dc21f9e20d95521d06574e65bfaafe",
+  "overlay_sha256": "47a0aced8eb626b7bef49e9171b13daf52eb6dc4f818afec73d6c856600f9b16",
+  "overlay_bytes": 75466,
+  "classes": {
+    "emu/grasscutter/scripts/QaEscortTrace$Snapshot.class": "09bbb999fdcbac6ffb2e6ef27abbd2da634062242bef44d6316ff31b6b4ae644",
+    "emu/grasscutter/scripts/QaEscortTrace.class": "e8ada7152e9487b791bc2cfbee222bb087b59fbc192b442a80c703a422fb27be",
+    "emu/grasscutter/scripts/SceneScriptManager$TimeAxisKey.class": "feacfac8f18b220dc16b4fc4b98df2e34df7236c58fe084891103c54ccd711df",
+    "emu/grasscutter/scripts/SceneScriptManager.class": "f8d5f46c42bac26927add333c146948277e8ec5e5d181486a0185432a5fad6d7",
+    "emu/grasscutter/scripts/ScriptLib$1.class": "dfb8a0cca0797c81a75468747885a72ec6469c5da4481939768f49a589eb4bc4",
+    "emu/grasscutter/scripts/ScriptLib$2.class": "86ff7b32bcef66fa92cdddebb3d07ede2f17894a9c6f4d570f2a6fe9080bbc9b",
+    "emu/grasscutter/scripts/ScriptLib.class": "3285928a81da47182fb1fcd87838f44d3545086e4142a66637ea03488f5008ae"
+  },
+  "changed_classes_vs_passive": [
+    "emu/grasscutter/scripts/SceneScriptManager.class"
+  ],
+  "sources": {
+    "QaEscortTrace.java": "9127e895a6536a70f4729bf7dc8d4a270a2ed9620fda818ffc717ae6f249869b",
+    "SceneScriptManager.java": "64be99937103401c4f8cd3fbe3cb74df5e671cda87d89b855a93cda2ec030d39",
+    "ScriptLib.java": "4e8ce812ea0ab169e68bc98d65898ebb2b7ea501d79426f44408dc19037f6d58"
+  },
+  "tests": {
+    "focused_found": 145,
+    "focused_passed": 145,
+    "failed": 0,
+    "skipped": 0,
+    "trace_rows": 13,
+    "engine_ms": 2843
+  }
+}

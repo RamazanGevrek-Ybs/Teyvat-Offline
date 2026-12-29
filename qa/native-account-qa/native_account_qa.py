@@ -221,7 +221,7 @@ def calendar_generate(jar,gen,run,anchor):
     (run/"data").mkdir(mode=0o700);new_file(run/"data"/"Banners.private.json",data)
     return pin,[x["scheduleId"] for x in active],sum(x["bannerType"]!="WEAPON" for x in active),sum(x["bannerType"]=="WEAPON" for x in active)
 def audit(java,cp,helper,port,alias,username,uid,run):
-    p=subprocess.run([java,"-Xmx128m","-Duser.home="+str(run),"-cp",str(helper)+os.pathsep+cp,"QaAccountDbAudit",str(port),alias,username,uid],cwd=run,env=clean_env(False,run=run),stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=12)
+    p=subprocess.run([java,"-XX:ActiveProcessorCount=2","-Xmx128m","-Duser.home="+str(run),"-Dlogback.configurationFile="+str(run/"logback-qa.xml"),"-cp",str(helper)+os.pathsep+cp,"QaAccountDbAudit",str(port),alias,username,uid],cwd=run,env=clean_env(False,run=run),stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=45)
     line=[x for x in p.stdout.splitlines() if x.startswith(b"QA_DB_AUDIT ")]
     check(len(line)==1,"DB readback marker absent");result=json.loads(line[0][len(b"QA_DB_AUDIT "):])
     check(p.returncode==0 and result.get("pass") is True,"QA DB readback guard failed")
@@ -233,7 +233,7 @@ def main():
     check(a.execute_qa,"explicit QA opt-in required")
     os.umask(0o077);run=a.out.absolute();check(not run.exists() and not run.is_symlink(),"QA output must not exist");run.mkdir(mode=0o700,parents=False,exist_ok=False);(run/"tmp").mkdir(mode=0o700)
     report={"schema":"teyvat-natural-account-qa/v1","status":"BLOCKED","scope":"isolated_auth_http_no_native_client","stages":{}}
-    server=mongo=None
+    step="preflight";server=mongo=None
     monitor_stop=threading.Event();active={};monitor=None
     try:
         official=a.official.resolve(strict=True);overlay=a.overlay.resolve(strict=True);helper=a.helper.resolve(strict=True);generator=a.generator.resolve(strict=True)
@@ -267,6 +267,7 @@ def main():
         uid=None
         for provisioning in (True,False):
             resource_check()
+            step="config_generation"
             c=config_generate(java,cp,run,ports,alias,provisioning)
             cfg=run/"config.json"
             if cfg.exists():
@@ -275,32 +276,45 @@ def main():
             else:new_file(cfg,json_bytes(c))
             server=Owned([java,"-XX:ActiveProcessorCount=2","-Xms256m","-Xmx2g","-Duser.home="+str(run),"-Djava.io.tmpdir="+str(run/"tmp"),"-Dlogback.configurationFile="+str(run/"logback-qa.xml"),"-cp",cp,"emu.grasscutter.Grasscutter"],run,clean_env(True,anchor,pin,provisioning,run=run))
             active["server"]=server
+            step="server_readiness"
             wait_ready(server,[(ports[1],"tcp"),(ports[2],"udp")],300,game=True);OWNED_HTTP[ports[1]]=server.proc.pid
+            phase="provisioned" if provisioning else "closed_restart"
+            evidence=report["stages"].setdefault(phase,{})
+            step="account_page"
             check(request(ports[1],"GET","/account",json_result=False)==200,"account page unavailable")
+            step="registration"
             if provisioning:
                 check(register(ports[1],username,password)=="OK","QA registration failed")
                 check(register(ports[1],username,password)=="NAME_TAKEN","duplicate signup not rejected")
             else:
                 check(register(ports[1],"qa_"+secrets.token_hex(8),secrets.token_urlsafe(24))=="DISABLED","closed-registration guard failed")
+            evidence.update(registration="OK" if provisioning else "DISABLED",duplicate_signup_rejected=provisioning)
+            step="authentication"
             uid,token=auth_round(ports[1],username,password,uid)
             # Actual server gacha detail lookup on active expected schedule IDs; no name/ID/token printed.
+            evidence.update(wrong_password_rejected=True,bare_username_rejected=True,unknown_account_rejected=True,right_password_ok=True)
+            step="active_banner_details"
             available=0
             for schedule in active_ids:
                 query=urllib.parse.urlencode({"s":token,"scheduleId":schedule})
                 if request(ports[1],"GET","/gacha/details?"+query,json_result=False)==200:available+=1
             check(available==len(active_ids),"active banner detail lookup incomplete")
+            evidence["active_banner_detail_count"]=available
             token=None
             check(owned_port(mongo.proc.pid,ports[0],"tcp"),"Mongo ownership lost")
+            step="database_audit"
             d=audit(java,cp,helper,ports[0],alias,username,uid,run)
             stage={"registration":"OK" if provisioning else "DISABLED","duplicate_signup_rejected":provisioning,"wrong_password_rejected":True,"bare_username_rejected":True,"unknown_account_rejected":True,"right_password_ok":True,"active_banner_detail_count":available,"database":d}
+            evidence["database"]=d
+            step="java_shutdown"
             stop=server.stop();active.pop("server",None);server=None;OWNED_HTTP.pop(ports[1],None);stage["shutdown"]=stop
             report["stages"]["provisioned" if provisioning else "closed_restart"]=stage
             check(server_ok(stop),"Java shutdown incomplete; do not trust save")
         password=None;uid=None;username=None
         resource_check()
         report["status"]="PASS"
-    except Blocked as e:report["reason"]=str(e)
-    except (OSError,ValueError,KeyError,subprocess.SubprocessError) as e:report["reason"]="bounded_operation_failed:"+type(e).__name__
+    except Blocked as e:report["reason"]=str(e);report["failed_step"]=step
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError) as e:report["reason"]="bounded_operation_failed:"+type(e).__name__;report["failed_step"]=step
     finally:
         monitor_stop.set()
         if monitor:monitor.join(timeout=3)

@@ -25,3 +25,14 @@ Actual current full StoryWalk journal is not in cloud workspace; no percentage o
 Independent sanitized [10-session aggregate](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/b1c5f0841b96a9eee1f39455c314ee076c5ac58f/docs/teyvat-offline/qa-human-session-aggregate/HUMAN_QA_AGGREGATE.json) contains **168 finish events / 167 unique IDs**. The schema intentionally exports unique IDs per session, so crosswalk input has 167 observations and must not be mistaken for 168 raw events. All 167 in the final assisted mixed-request session, native per-event speed undetermined. No grant observation in other sessions is not proof of no assistance. Updated implementation reads the aggregate directly and passes **7/7** unit tests. Updated SHA256 code 35836039ee0b9dbb79a830a077fe463e9cc8cf530b8776a144d344b52e4dbcc9, tests 7c5b701c34a3ec6aa57449eb682c8ad9d54bf3e3d6faecec6ba47601c38bc24e. [Measured crosswalk result](NATIVE_CROSSWALK_20261229.json) explicitly leaves walk comparison null because no full journal was located in the cloud workspace. No fake overlap, story completion or actual per-event speed claims.
 
 Separate upstream source restoration: [Theater room-entry exact v16 blob](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/commit/a5e4490821599e9d624b890bfea33d1b3d4ed7a7) on separate branch, not deployed; independent behavior test pending.
+
+## Actual saved-journal crosswalk (22:39 TRT; supersedes earlier no-journal note)
+Independent local log analyst located three saved StoryWalk journals, sanitized IDs/status only [source](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/f51317f2fe8a64d221dc6cde327001deff5f5147/docs/teyvat-offline/qa-human-session-aggregate/STORYWALK_SANITIZED_JOURNALS.json). Ran the actual Python tool against all three in cloud; [numeric results](NATIVE_STORYWALK_CROSSWALK_20261229.json).
+
+| Saved journal | Unique walk IDs | Native intersection done (simulated) | Native intersection forced | Native-only in this journal | Walk-only, not observed native |
+|---|---:|---:|---:|---:|---:|
+| Baseline discovery |5967|164|1|2|5802|
+| Stage5f pass2 discovery |5965|164|1|2|5800|
+| Strict partial Mondstadt |57|57|0|110|0|
+
+Native 37303 was forced in both discovery journals, yet its finish event appeared during real client QA. Native 30303 and 37603 absent from both full discovery journals. These are now the next source-backed mechanism investigation candidates. Strict partial coverage is deliberately not a complete story run. Do not count artificial test grants or assisted mixed-speed play as normal economy/route proof; investigate associated events individually before attributing success or failure. All saved journals and upstream data unchanged.

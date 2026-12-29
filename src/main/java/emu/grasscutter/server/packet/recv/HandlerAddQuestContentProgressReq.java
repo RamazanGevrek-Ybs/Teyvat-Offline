@@ -26,6 +26,12 @@ public class HandlerAddQuestContentProgressReq extends PacketHandler {
             if (scene != null && scene.getId() == param) {
                 HandlerPostEnterSceneReq.queueOwnWorldSceneEntryQuestEvent(player, scene);
             }
+        } else if (type == QuestContent.QUEST_CONTENT_ENTER_DUNGEON) {
+            // The client report only carries a dungeon ID. Never let it override the server's
+            // acknowledged scene/token and actual per-player entry-point evidence.
+            var scene = player.getScene();
+            var dungeon = scene == null ? null : scene.getDungeonManager();
+            if (dungeon != null) dungeon.replayEnteredDungeon(player, param);
         } else if (type != null) {
             player.getQuestManager().queueEvent(type, param);
         }

@@ -1,0 +1,12 @@
+<cloud-workspace>/v16-native-contract/test/Native37303GroupClearPredicateContractTest.java:23: warning: Unsafe is internal proprietary API and may be removed in a future release
+import sun.misc.Unsafe;
+               ^
+<cloud-workspace>/v16-native-contract/test/Native37303GroupClearPredicateContractTest.java:41: warning: Unsafe is internal proprietary API and may be removed in a future release
+        Field f=Unsafe.class.getDeclaredField("theUnsafe");f.setAccessible(true);
+                ^
+<cloud-workspace>/v16-native-contract/test/Native37303GroupClearPredicateContractTest.java:42: warning: Unsafe is internal proprietary API and may be removed in a future release
+        return type.cast(((Unsafe)f.get(null)).allocateInstance(type));
+                           ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings

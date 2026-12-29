@@ -220,6 +220,19 @@ public class GameQuest {
     }
 
     public boolean clearProgress(boolean notifyDelete) {
+        if (SumeruWorktopProgressCompatibility.ownsStep(this)) {
+            synchronized (getMainQuest()) {
+                getMainQuest().invalidateSumeruWorktopProof();
+                boolean changed = clearProgressInternal(notifyDelete);
+                // An unstarted step still invalidates an admitted asynchronous action.
+                if (!changed) getMainQuest().save();
+                return changed;
+            }
+        }
+        return clearProgressInternal(notifyDelete);
+    }
+
+    private boolean clearProgressInternal(boolean notifyDelete) {
         LiyueRescuePlotRecovery.clearReportForRollback(this);
         if (getMainQuestId() == 1008 && getSubQuestId() == 100808)
             getMainQuest().setLiyueAmberSuite(0);
@@ -413,6 +426,8 @@ public class GameQuest {
     public void fail() {
         if (!this.getMainQuest().prepareRewardIndexActions(this.questData.getFailExec())) return;
         this.state = QuestState.QUEST_STATE_FAILED;
+        if (SumeruWorktopProgressCompatibility.ownsStep(this))
+            getMainQuest().invalidateSumeruWorktopProof();
         this.finishTime = Utils.getCurrentSeconds();
         QuestTraceLog.failed(this);
         AmberFlightExamSupport.stopWithQuest(this);

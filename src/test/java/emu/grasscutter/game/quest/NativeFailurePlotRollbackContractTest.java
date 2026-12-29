@@ -134,6 +134,31 @@ class NativeFailurePlotRollbackContractTest {
         assertFalse(GameMainQuest.updateContentProgress(system,recovery,recoveryData.getFinishCond(),
             recovery.getFinishProgressList(),QuestContent.QUEST_CONTENT_FINISH_PLOT,"",0));
     }
+    @Test void nativeQueuedRollbackExecReachesTheSameLogicalResetBoundary(){
+        failed.setState(QUEST_STATE_FAILED);
+        recovery.setState(QUEST_STATE_FINISHED); // controlled post-condition fixture state
+        var action=recoveryData.getFinishExec().getFirst();
+        new QuestSystem(null).triggerExec(recovery,action,action.getParam());
+        player.getQuestManager().flushPendingEvents();
+        assertEquals(1,startCalls);
+        assertEquals(QUEST_STATE_UNSTARTED,first.getState());
+        assertEquals(QUEST_STATE_UNSTARTED,failed.getState());
+        assertEquals(QUEST_STATE_UNSTARTED,recovery.getState());
+    }
+    @Test void observedTalk30303MatchesOnlyItsAuthoredTalkId(){
+        var data=GSON.fromJson("""
+            {"subId":30303,"mainId":303,"finishCond":[
+              {"type":"QUEST_CONTENT_COMPLETE_TALK","param":[30303,0]}],"failCond":[]}
+            """,QuestData.class);
+        var quest=new GameQuest(null,data);
+        quest.setState(QUEST_STATE_UNFINISHED);
+        var system=new QuestSystem(null);
+        assertFalse(GameMainQuest.updateContentProgress(system,quest,data.getFinishCond(),
+            quest.getFinishProgressList(),QuestContent.QUEST_CONTENT_COMPLETE_TALK,"",30302));
+        assertTrue(GameMainQuest.updateContentProgress(system,quest,data.getFinishCond(),
+            quest.getFinishProgressList(),QuestContent.QUEST_CONTENT_COMPLETE_TALK,"",30303));
+        assertArrayEquals(new int[]{1},quest.getFinishProgressList());
+    }
     @Test void originalRollbackExecClearsLaterStateAndInvokesTargetStartBoundaryWithoutAnchor(){
         failed.setState(QUEST_STATE_FAILED); // observed phase fixture
         recovery.setState(QUEST_STATE_FINISHED); // fixture after successful condition, not real completion

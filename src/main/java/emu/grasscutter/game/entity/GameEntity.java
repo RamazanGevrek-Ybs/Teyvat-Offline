@@ -346,12 +346,7 @@ public abstract class GameEntity {
     }
 
     public GameEntity getTrueOwner() {
-        if (this instanceof EntityClientGadget gadget) {
-            GameEntity owner = gadget.getScene().getEntityById(gadget.getOwnerEntityId());
-
-            return (owner instanceof EntityClientGadget) ? owner.getTrueOwner() : owner;
-        }
-        return this;
+        return EntityClientGadget.resolveClientOwnerChain(this);
     }
 
     public void onAddAbilityModifier(AbilityModifier data) {

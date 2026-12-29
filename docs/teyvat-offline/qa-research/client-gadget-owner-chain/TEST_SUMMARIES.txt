@@ -1,0 +1,72 @@
+=== red.log ===
+  JUnit Jupiter:ClientGadgetOwnerChainTest:selfOwnerFailsClosedInBothQueryAndSubsequentConstruction()
+    => org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.StackOverflowError
+  JUnit Jupiter:ClientGadgetOwnerChainTest:creatingCollectorOnCyclicLinkDoesNotOverflowConstructor()
+    => org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.StackOverflowError
+  JUnit Jupiter:ClientGadgetOwnerChainTest:twoLateLinksCreateCycleAndOwnerQueryFailsClosed()
+    => org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.StackOverflowError
+  JUnit Jupiter:ClientGadgetOwnerChainTest:deepAcyclicChainResolvesWithoutRecursion()
+    => org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.StackOverflowError
+Test run finished after 253 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         7 tests found           ]
+[         0 tests skipped         ]
+[         7 tests started         ]
+[         0 tests aborted         ]
+[         3 tests successful      ]
+[         4 tests failed          ]
+=== green.log ===
+Test run finished after 461 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         7 tests found           ]
+[         0 tests skipped         ]
+[         7 tests started         ]
+[         0 tests aborted         ]
+[         7 tests successful      ]
+[         0 tests failed          ]
+=== integrated-red.log ===
+  JUnit Jupiter:ClientGadgetOwnerChainTest:selfOwnerFailsClosedInBothQueryAndSubsequentConstruction()
+    => org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.StackOverflowError
+  JUnit Jupiter:ClientGadgetOwnerChainTest:creatingCollectorOnCyclicLinkDoesNotOverflowConstructor()
+    => org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.StackOverflowError
+  JUnit Jupiter:ClientGadgetOwnerChainTest:twoLateLinksCreateCycleAndOwnerQueryFailsClosed()
+    => org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.StackOverflowError
+  JUnit Jupiter:ClientGadgetOwnerChainTest:deepAcyclicChainResolvesWithoutRecursion()
+    => org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.StackOverflowError
+Test run finished after 2555 ms
+[        50 containers found      ]
+[         0 containers skipped    ]
+[        50 containers started    ]
+[         0 containers aborted    ]
+[        50 containers successful ]
+[         0 containers failed     ]
+[       233 tests found           ]
+[         0 tests skipped         ]
+[       233 tests started         ]
+[         0 tests aborted         ]
+[       229 tests successful      ]
+[         4 tests failed          ]
+=== integrated.log ===
+Test run finished after 3517 ms
+[        50 containers found      ]
+[         0 containers skipped    ]
+[        50 containers started    ]
+[         0 containers aborted    ]
+[        50 containers successful ]
+[         0 containers failed     ]
+[       233 tests found           ]
+[         0 tests skipped         ]
+[       233 tests started         ]
+[         0 tests aborted         ]
+[       233 tests successful      ]
+[         0 tests failed          ]

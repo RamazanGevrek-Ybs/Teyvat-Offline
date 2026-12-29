@@ -2281,6 +2281,7 @@ public class Player implements PlayerHook, FieldFetch {
 
         this.activityManager = new ActivityManager(this);
         getQuestManager().onActivitiesReady();
+        emu.grasscutter.game.guild.NaturalGuildMissions.onLogin(this);
 
         session.send(new PacketPlayerEnterSceneNotify(this));
         session.send(new PacketPlayerLevelRewardUpdateNotify(rewardedLevels));

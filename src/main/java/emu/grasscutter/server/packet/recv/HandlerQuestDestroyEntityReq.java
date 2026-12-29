@@ -13,7 +13,7 @@ public class HandlerQuestDestroyEntityReq extends PacketHandler {
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
         val req = QuestDestroyEntityReq.parseFrom(payload);
         val scene = session.getPlayer().getWorld().getSceneById(req.getSceneId());
-        val entity = scene.getEntityById(req.getEntityId());
+        val entity = scene == null ? null : scene.getEntityById(req.getEntityId());
 
         if (entity != null) {
             scene.removeEntity(entity);

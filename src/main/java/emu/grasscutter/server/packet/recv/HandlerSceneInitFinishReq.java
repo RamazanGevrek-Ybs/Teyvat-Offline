@@ -21,6 +21,12 @@ public class HandlerSceneInitFinishReq extends PacketHandler {
         // A delayed acknowledgement from the previous scene must not change the new scene.
         if (player == null || player.getScene() == null
                 || req.getEnterSceneToken() != player.getEnterSceneToken()) {
+            // Numeric relation only, never the actual token or payload.
+            int relation = req.getEnterSceneToken() == 0 ? 0 : 1;
+            if (player != null && req.getEnterSceneToken() == player.getEnterSceneToken()) relation = 2;
+            emu.grasscutter.utils.QaEventTrace.note(player,
+                    emu.grasscutter.utils.QaEventTrace.Kind.SCENE_TOKEN_REJECT,
+                    PacketOpcodes.SceneInitFinishReq, relation, req.getUnknownFields().asMap().size());
             return;
         }
         var world = player.getWorld();

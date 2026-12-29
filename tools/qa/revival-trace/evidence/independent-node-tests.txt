@@ -1,0 +1,122 @@
+{
+  "passed": 29,
+  "total": 29,
+  "results": [
+    {
+      "name": "ordered synthetic complete",
+      "status": "PASS"
+    },
+    {
+      "name": "real filtered excerpt 2 attempts conservatively incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "same excerpt cannot be strict pass even if misdeclared full",
+      "status": "PASS"
+    },
+    {
+      "name": "complete filtered never promoted",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown session scope never promoted",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown provenance never promoted",
+      "status": "PASS"
+    },
+    {
+      "name": "empty input incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "no revival with orphan scene entry",
+      "status": "PASS"
+    },
+    {
+      "name": "missing init request fails full stream",
+      "status": "PASS"
+    },
+    {
+      "name": "missing post response without sufficient observation incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "missing post response after full observation deadline fails",
+      "status": "PASS"
+    },
+    {
+      "name": "full but late handshake timeout",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate complete Done pair before Post tolerated",
+      "status": "PASS"
+    },
+    {
+      "name": "unpaired Done retry fails",
+      "status": "PASS"
+    },
+    {
+      "name": "unexpected duplicate Ready fails",
+      "status": "PASS"
+    },
+    {
+      "name": "out-of-order Done before Init fails",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong packet direction fails",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong opcode fails (synthetic mismatch only)",
+      "status": "PASS"
+    },
+    {
+      "name": "overlap cannot allocate attempts confidently",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed packet log cannot pass",
+      "status": "PASS"
+    },
+    {
+      "name": "nonmonotonic timestamps fail",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid calendar timestamp fails",
+      "status": "PASS"
+    },
+    {
+      "name": "observation end before recorded events fails",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown optional packet ignored, malformed relevant still not ignored",
+      "status": "PASS"
+    },
+    {
+      "name": "extra scene traffic after handshake fails closed",
+      "status": "PASS"
+    },
+    {
+      "name": "multiple nonoverlapping full attempts pass",
+      "status": "PASS"
+    },
+    {
+      "name": "CLI logic on real excerpt returns 2, evidence remains incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown CLI argument throws",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid maxSeconds rejects",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Login rewind position scene provenance / Yeniden giriş konumu sahne kaynağı
+## TR
+**Kök neden (gerçek kaynak):** `GameMainQuest.hasRewindPosition` yazarlı QuestData.Guide.guideScene'e göre doğru sahnenin dummy-point pos/rot değerini açıyor, ancak yalnız koordinat ve rotasyon döndürüyor. `resumeOnLogin` genel yolu bu koordinatı yalnız 30 m Cartesian uzaklıkla karşılaştırıyor; farklı sahnelerde aynı koordinatlar olabilir. Player.onLogin ayrıca dungeon/home kaydını dünya sahnesine geri alabilir; başka sahnenin yakın görünen noktası dünya konumuna uygulanmamalı. Bu gerçek mekanizma kusuru kaynak/fixturedir; mevcut oyuncunun kaydında aynı hata gözlendi iddiası yok.
+
+**Dar değişiklik:** login için mevcut sceneId yeniden başlatma öncesinde yakalanıyor. Mevcut GameQuest.rewind işlemini ve seçilen rewind point/fallback sırasını aynen koruyoruz. Seçilen geçerli dummy-point yalnız guideScene (pozitif) mevcut login sceneId ile exact eşleşirse döndürülebilir; diğer sahne/0/eksik provenance ise null ve mevcut kayıt konumu korunur. Önceki farklı noktaya yapay fallback yok. Aynı sahne 30 m sınırı aynen kalır. Public rewindTo/rewind explicit rollback sözleşmeleri değişmedi; specialized recovery branch'leri değiştirilmedi. Yeni quest completion, bypass, teleport, XP veya ödül yok.
+
+**Gerçek JUnit before/after**, sabit v16 official JAR (SHA63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5) ve exact clean night 476f5db999b00dcbc41e06d8492c68c73e25b06a:
+| Panel | Önce | Sonra |
+|---|---:|---:|
+| Pristine v16, actual GameMainQuest | 5/9 | 9/9 |
+| Clean night, actual GameMainQuest (same overlay) | 5/9 | 9/9 |
+| Mevcut ordered night 231 + yeni 9 | 236/240 | 240/240 |
+
+Broad candidate JUnit 3.205 s, 0 skipped/failed/aborted. 4 kırmızı fixture baseline'da gerçek yanlış pos (11,20,30), rot (0,45,0) döndürdü: direct cross-scene near, fallback cross-scene near, valid cross-scene target with earlier same-scene fallback, unknown saved scene0. Sonra hepsi null; bir gerçek GameQuest.rewind reset ve start sınırı korundu. Same-scene near, far (>30m), selected same-scene fallback, missing point and unchanged explicit rollback positive/control geçti. IDs tamamen sentetik, asset fetch yok. Actual RewindData, QuestData, ScriptSceneData maps, Player and GameMainQuest/GameQuest kullanıldı; DB save ve world-dependent start boundary test override (world/client actions unexecuted).
+
+Sadece aday: **gerçek istemci, Mongo reload ve oyuncu kaydı test edilmedi**. Genel reentry proof değil; gerçek native 1x login before/after beklenir. Explicit rollback handlers'ın cross-scene warp davranışı ayrı inceleme gerektirir ve burada aynen bırakılmıştır. Kaynak/asset upload, kullanıcı bilgisayarı/problemli kayıt/Colab, deploy yok.
+
+## EN
+The actual generic login rewind path loses scene provenance: hasRewindPosition resolves the dummy point in the authored guideScene, but returns just position/rotation; resumeOnLogin only compares a 30m Cartesian radius and may therefore accept coordinates from another scene. Player login can already have returned from a dungeon/home to a world scene. This is a reproduced server-side synthetic mechanism defect, not a claimed observed player incident.
+
+Minimal login-only guard carries the saved scene ID through selection while leaving actual quest rewind/reset/start and selected-point/fallback ordering unchanged. The selected valid point is returned only if its guideScene equals the positive saved scene ID. Cross-scene or unknown returns null rather than choosing a less authoritative older point; existing distance guard remains. Explicit rollback API and specialized recoveries unchanged. No quest artificial completion or new cross-scene teleport. Exact matched broad JUnit 236/240→240/240, 231 prior controls retained, four newly reproduced failures resolved; pristine and clean focused 5/9→9/9. Actual source fixture maps + Player/GameQuest/MainQuest, DB persistence and world-dependent start boundary stubbed; client/native reload pending.
+
+Evidence: production 5c000176955869087853013bb5f136737288d695, tests d20f7cf12930d946cb06d677c621149444277cc6. Current original source SHA256 d204d18406c30e7f71b3a880b9fb47d220d0adcd00e0880341baa4836a3a3a57, candidate c95c911a3099ba38f02f9ed7c1598ac55d0cf24620807576b3b6d4566eb1ef02, test 29415bffb079f1e3478558f9a026012d15f7e4980f997e3c26acb63d2ed30a76, candidate class 9a864a89a2b3963ba1484ff5a7b5f1f14e5a7582ee562aaf27dfcfdf1ffbfb9a. Matched existing ordered selector list from clean-night plus LoginRewindSceneProvenanceTest, exact original/candidate source compiled with Java21/Lombok1.18.48 against the same official JAR/night overlay. Candidate class before original overlay, test classes unchanged. No full resource integration or deployment.

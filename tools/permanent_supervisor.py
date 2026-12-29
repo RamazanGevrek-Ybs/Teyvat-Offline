@@ -174,10 +174,17 @@ class Host:
         # Existing pinned Java driver, no game appender; temporary read-only EJSON export.
         from permanent_inventory import capture_inventory
         return capture_inventory(p,mongo,stage,owned_socket)
+def verify_bootstrap(p):
+    root=p["root"];b=private(root/"bootstrap");r=g.js(b/"RESULT.json")
+    require(set(r)=={"status","manifest_sha256","approval_sha256","snapshot_id","snapshot_manifest_sha256","players","registration_closed","active_banner_details"} and r["status"]=="BOOTSTRAP_ACCOUNT_ONLY_ARCHIVE_VERIFIED" and r["manifest_sha256"]==p["manifest_sha"] and r["snapshot_id"]=="bootstrap-initial" and r["players"]==0 and r["registration_closed"] is True and r["active_banner_details"]==3,"verified one-time bootstrap required")
+    g.valid_hash(r["approval_sha256"]);g.valid_hash(r["snapshot_manifest_sha256"])
+    v=g.verify_snapshot(root/"backups/bootstrap-initial")
+    require(v["manifest_sha256"]==r["snapshot_manifest_sha256"] and v["manifest"]["pins"]==p["pins"] and v["manifest"]["source"]["config_sha256"]==p["hashes"]["config"]["sha256"] and v["manifest"]["trigger"]=="manual","bootstrap initial archive/pins differ")
+    return True
 def run(p,session,host=None):
     host=host or Host();root=p["root"];fd=lock(root);s=None;j=None;m=None;jstop=False;mstop=False
     try:
-        unchanged(p);host.check(p)
+        unchanged(p);verify_bootstrap(p);host.check(p)
         backups=directory(root,"backups");sessions=directory(root,"sessions")
         for prior in sessions.iterdir():
             prior=private(prior);require((prior/"RESULT.json").is_file(),"unresolved prior session; manual recovery review required")

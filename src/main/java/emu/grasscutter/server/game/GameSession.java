@@ -183,6 +183,7 @@ public class GameSession implements GameSessionManager.KcpChannel {
                     }
                 }
                 tunnel.writeData(bytes);
+                emu.grasscutter.utils.QaEventTrace.packet(this.getPlayer(), false, packet.getOpcode());
             } catch (Exception e) {
                 Grasscutter.getLogger()
                         .debug(
@@ -318,6 +319,7 @@ public class GameSession implements GameSessionManager.KcpChannel {
                 prevPayloadLen = payloadLength;
                 prevStart = pktStart;
 
+                emu.grasscutter.utils.QaEventTrace.packet(this.getPlayer(), true, opcode);
                 getServer().getPacketHandler().handle(this, opcode, header, payload);
             }
         } catch (Throwable e) {

@@ -152,5 +152,97 @@ class DiagnosticTests(unittest.TestCase):
             self.assertEqual(b"preserved",original.read_bytes())
 
 
+class QuestTraceTests(unittest.TestCase):
+    def call(self, *args):
+        return subprocess.run([sys.executable, str(SCRIPT), *BASE_ARGS, *map(str, args)],
+                              capture_output=True, text=True, check=False)
+
+    @staticmethod
+    def line(uid, transition, main, sub, ts="2026-12-29T12:00:00Z"):
+        return f"{ts} uid={uid} {transition} main={main} sub={sub}\n".encode("ascii")
+
+    def test_real_grammar_filters_account_and_tracks_append_order(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "quest-trace.log"
+            path.write_bytes(
+                self.line(123456789, "start", 100, 101)
+                + self.line(987654321, "start", 9999, 9998)
+                + self.line(123456789, "finish", 100, 101)
+                + self.line(123456789, "start", 100, 102)
+                + self.line(123456789, "fail", 100, 102)
+                + self.line(123456789, "start", 100, 102)
+                + self.line(123456789, "start", 200, 201)
+            )
+            result = self.call("--quest-trace", path, "--trace-uid", "123456789")
+            self.assertEqual(0, result.returncode, result.stderr)
+            trace = json.loads(result.stdout)["quest_transition_trace"]
+            self.assertEqual("bounded_selected_account_trace_not_current_state", trace["scope"])
+            self.assertEqual(["start", "finish", "start", "fail", "start", "start"],
+                             [r["transition"] for r in trace["records"]])
+            self.assertEqual([102, 201], [r["sub_quest_id"] for r in
+                                         trace["recent_starts_without_later_terminal_in_window"]])
+            for secret in ("123456789", "987654321", "9999", "9998", str(path)):
+                self.assertNotIn(secret, result.stdout)
+
+    def test_exact_grammar_malformed_records_and_partial_never_exported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "quest-trace.log"
+            path.write_bytes(self.line(1, "start", 100, 101)
+                             + b"2026-12-29T12:00:01Z uid=1 finish main=100 sub=101 token=SECRET\n"
+                             + self.line(1, "unknown", 100, 101)
+                             + self.line(1, "start", 100, 102, "2026-99-29T12:00:00Z")
+                             + self.line(1, "finish", 100, 101).rstrip(b"\n"))
+            result = self.call("--quest-trace", path, "--trace-uid", "1")
+            self.assertEqual(0, result.returncode, result.stderr)
+            trace = json.loads(result.stdout)["quest_transition_trace"]
+            self.assertTrue(trace["partial_final_record_ignored"])
+            self.assertEqual(1, len(trace["records"]))
+            self.assertEqual("start", trace["records"][0]["transition"])
+            self.assertNotIn("SECRET", result.stdout)
+
+    def test_bounded_window_does_not_assert_state_or_export_old_records(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "quest-trace.log"
+            path.write_bytes(self.line(1, "start", 777, 777)
+                             + b"PRIVATE\n" * 5000
+                             + b"".join(self.line(1, "start", 100, x) for x in range(100, 170)))
+            trace = diag.read_quest_trace(path, 1)
+            self.assertTrue(trace["tail_window_truncated"])
+            self.assertEqual(12, len(trace["records"]))
+            self.assertEqual(28, trace["omitted_selected_records"])
+            self.assertEqual(28, trace["omitted_recent_start_candidates"])
+            self.assertNotIn("777", json.dumps(trace))
+            self.assertNotIn("PRIVATE", json.dumps(trace))
+
+    def test_both_arguments_required_no_echo(self):
+        for args in (("--quest-trace", "/secret/path/quest-trace.log"),
+                     ("--trace-uid", "SECRET"),
+                     ("--quest-trace", "/secret/path/quest-trace.log", "--trace-uid", "SECRET")):
+            result = self.call(*args)
+            self.assertNotEqual(0, result.returncode)
+            self.assertNotIn("secret", result.stderr.lower())
+            self.assertEqual("", result.stdout)
+
+    def test_exact_filename_and_symlink_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            valid = folder / "other.log"
+            valid.write_bytes(self.line(1,"start",100,101))
+            link = folder / "quest-trace.log"
+            link.symlink_to(valid)
+            for path in (valid, link):
+                result = self.call("--quest-trace", path, "--trace-uid", "1")
+                self.assertNotEqual(0, result.returncode)
+                self.assertNotIn(str(path), result.stderr)
+
+    def test_empty_selected_account_returns_no_claim(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "quest-trace.log"
+            path.write_bytes(self.line(2, "start", 100, 101))
+            trace = diag.read_quest_trace(path, 1)
+            self.assertEqual([], trace["records"])
+            self.assertEqual([], trace["recent_starts_without_later_terminal_in_window"])
+
+
 if __name__ == "__main__":
     unittest.main()

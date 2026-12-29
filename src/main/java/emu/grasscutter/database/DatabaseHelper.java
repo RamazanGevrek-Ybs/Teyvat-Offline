@@ -256,6 +256,9 @@ public final class DatabaseHelper {
         databaseWriters.submit(executor, task);
     }
 
+    public static long failedAsyncWrites() {
+        return databaseWriters.failedAsyncWrites();
+    }
     public static DatabaseWriterManager.ShutdownResult shutdownWriters(Duration timeout) {
         return databaseWriters.shutdown(timeout);
     }

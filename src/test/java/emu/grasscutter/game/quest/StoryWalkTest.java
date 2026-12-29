@@ -2,7 +2,6 @@ package emu.grasscutter.game.quest;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.mongodb.client.MongoClients;
 import emu.grasscutter.GameConstants;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.ServerResourceFixture;
@@ -75,10 +74,13 @@ final class StoryWalkTest {
     private static final int MAX_ROUNDS = 6000;
 
     private static String database;
+    private static String reservation;
 
     @BeforeAll
     static void setUp() {
+        reservation = null;
         database = "grasscutter_storywalk_" + UUID.randomUUID().toString().replace("-", "");
+        reservation = StoryWalkSnapshot.reserveWalkDatabase(database);
         Configuration.DATABASE.game.collection = database;
         Configuration.DATABASE.server.collection = database;
         Grasscutter.getConfig().server.game.enableScriptInBigWorld = true;
@@ -91,10 +93,7 @@ final class StoryWalkTest {
 
     @AfterAll
     static void dropDatabase() {
-        if (database == null) return;
-        try (var client = MongoClients.create(Configuration.DATABASE.game.connectionUri)) {
-            client.getDatabase(database).drop();
-        }
+        if (reservation != null) StoryWalkSnapshot.dropOwnedWalkDatabase(database, reservation);
     }
 
     @Test

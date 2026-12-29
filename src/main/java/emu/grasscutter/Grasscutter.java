@@ -129,6 +129,13 @@ public final class Grasscutter {
         var runMode = Grasscutter.getRunMode();
         // Refuse an unsafe permanent profile before database initialization or socket startup.
         emu.grasscutter.config.NaturalProfilePolicy.requireValid(config, runMode);
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+            emu.grasscutter.game.gacha.PrivateBannerCalendar.requireReady(
+                    FileUtils.getDataUserPath("Banners.private.json"),
+                    System.getenv("TEYVAT_PRIVATE_BANNER_SHA256"),
+                    config.server.game.gameOptions.bannerRotation.enabled,
+                    System.getenv("TEYVAT_NATURAL_BP_ANCHOR"), System.currentTimeMillis() / 1000L);
+        }
 
         // Create command map.
         commandMap = new CommandMap(true);
@@ -212,7 +219,11 @@ public final class Grasscutter {
             // GachaSystem is constructed before resources load as well. Build its item-derived
             // 4-star pools and resolve the banner fallback pools now that item data exists.
             emu.grasscutter.game.gacha.GachaEpitomizedCompanionHelper.loadGlobalPools();
-            if (gameServer != null) gameServer.getGachaSystem().refreshFallbackPools();
+            if (gameServer != null) {
+                gameServer.getGachaSystem().refreshFallbackPools();
+                if (emu.grasscutter.config.NaturalProfilePolicy.enabled())
+                    gameServer.getGachaSystem().requireActiveNaturalBannerPools(System.currentTimeMillis() / 1000L);
+            }
 
             // The game server, and with it the shop system, is built before the resources are, so
             // the shops that come out of the game data are listed now.

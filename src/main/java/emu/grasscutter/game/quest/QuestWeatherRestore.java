@@ -30,8 +30,7 @@ final class QuestWeatherRestore {
                 int areaId = areaWithFlag(action, 1);
                 if (areaId <= 0) continue;
                 var weather = weatherByArea.apply(areaId);
-                if (weather == null
-                        || weather.getGadgetID() <= 0
+                if (!QuestWeatherAreaSupport.hasDefinition(weather)
                         || weather.getSceneID() != currentSceneId) continue;
 
                 boolean hasFinishReset =

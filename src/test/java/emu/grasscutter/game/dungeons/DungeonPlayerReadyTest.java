@@ -103,6 +103,80 @@ final class DungeonPlayerReadyTest {
         assertEquals(List.of(DUNGEON, DUNGEON, DUNGEON), host.events.firstParams());
     }
 
+    @Test
+    void explicitEntryPointsBelongToEachParticipantAndCurrentToken() {
+        scene.setPrevScenePoint(1307); // shared return anchor must not override guest's point
+        manager.rememberEntryPoint(host, 1307);
+        manager.rememberEntryPoint(guest, 1338);
+        host.setSceneLoadState(SceneLoadState.LOADED);
+        guest.setSceneLoadState(SceneLoadState.LOADED);
+        manager.onPlayerLoaded(host);
+        manager.onPlayerLoaded(guest);
+        assertEquals(List.of(List.of(DUNGEON, 1307)), host.events.parameters());
+        assertEquals(List.of(List.of(DUNGEON, 1338)), guest.events.parameters());
+
+        host.setEnterSceneToken(1880);
+        manager.onPlayerLoaded(host);
+        // No new successful enterDungeon registration: old token's point is unknown, not reused.
+        assertEquals(List.of(List.of(DUNGEON, 1307), List.of(DUNGEON, 0)),
+                host.events.parameters());
+        assertEquals(0, manager.knownEntryPoint(host));
+    }
+
+    @Test
+    void clientReplayRequiresExactDungeonCurrentLoadAndPostEntryAcknowledgement() {
+        manager.rememberEntryPoint(host, 1307);
+        assertFalse(manager.replayEnteredDungeon(host, DUNGEON));
+        assertTrue(host.events.types().isEmpty());
+        host.setSceneLoadState(SceneLoadState.LOADED);
+        manager.onPlayerLoaded(host);
+        assertFalse(manager.replayEnteredDungeon(host, DUNGEON));
+        manager.notePostEntry(host, 1771); // wrong token
+        assertFalse(manager.replayEnteredDungeon(host, DUNGEON));
+        assertTrue(host.acknowledgePostEntry(scene, 1770));
+        assertFalse(manager.replayEnteredDungeon(host, DUNGEON)); // manager note still absent
+        manager.notePostEntry(host, 1770);
+        assertFalse(manager.replayEnteredDungeon(host, DUNGEON + 1));
+        assertTrue(manager.replayEnteredDungeon(host, DUNGEON));
+        assertEquals(List.of(List.of(DUNGEON, 1307), List.of(DUNGEON, 1307)),
+                host.events.parameters());
+
+        host.setEnterSceneToken(1880);
+        assertFalse(manager.replayEnteredDungeon(host, DUNGEON));
+        assertEquals(2, host.events.parameters().size());
+    }
+
+    @Test
+    void inheritedReturnAnchorAfterInternalJumpIsNotEntryProof() {
+        scene.setPrevScenePoint(1307);
+        manager.rememberEntryPoint(host, 0); // enterDungeon(passJump, savePrevious=false)
+        host.setSceneLoadState(SceneLoadState.LOADED);
+        manager.onPlayerLoaded(host);
+        assertTrue(host.acknowledgePostEntry(scene, 1770));
+        manager.notePostEntry(host, 1770);
+        assertEquals(List.of(List.of(DUNGEON, 0)), host.events.parameters());
+        assertFalse(manager.replayEnteredDungeon(host, DUNGEON));
+        assertEquals(1, host.events.parameters().size());
+        assertEquals(1307, scene.getPrevScenePoint(), "return anchor itself remains untouched");
+    }
+
+    @Test
+    void replacedRunCannotReplayThePreviousManagersAcknowledgedPoint() {
+        manager.rememberEntryPoint(host, 1307);
+        host.setSceneLoadState(SceneLoadState.LOADED);
+        manager.onPlayerLoaded(host);
+        assertTrue(host.acknowledgePostEntry(scene, 1770));
+        manager.notePostEntry(host, 1770);
+        var next = new DungeonManager(scene, data);
+        scene.setDungeonManager(next);
+        next.onPlayerLoaded(host);
+        next.notePostEntry(host, 1770);
+        assertFalse(manager.replayEnteredDungeon(host, DUNGEON));
+        assertFalse(next.replayEnteredDungeon(host, DUNGEON));
+        assertEquals(List.of(List.of(DUNGEON, 1307), List.of(DUNGEON, 0)),
+                host.events.parameters());
+    }
+
     private void attach(Player player, int token) {
         player.setScene(scene);
         player.setSceneId(SCENE);

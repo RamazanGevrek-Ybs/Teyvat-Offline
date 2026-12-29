@@ -4,6 +4,7 @@ import emu.grasscutter.Grasscutter;
 import emu.grasscutter.game.player.Player.SceneLoadState;
 import emu.grasscutter.game.props.FightProperty;
 import emu.grasscutter.net.packet.*;
+import emu.grasscutter.utils.QaNativeSceneSequence;
 import emu.grasscutter.net.proto.*;
 import emu.grasscutter.net.proto.ChangeHpDebtsReason;
 import emu.grasscutter.net.proto.EnterSceneDoneReqOuterClass.EnterSceneDoneReq;
@@ -26,7 +27,8 @@ public class HandlerEnterSceneDoneReq extends PacketHandler {
         var player = session.getPlayer();
         // A delayed acknowledgement from the previous scene must not change the new scene.
         if (player == null || player.getScene() == null
-                || req.getEnterSceneToken() != player.getEnterSceneToken()) {
+                || (req.getEnterSceneToken() != player.getEnterSceneToken()
+                        && !QaNativeSceneSequence.admits(player, session, req.getEnterSceneToken(), QaNativeSceneSequence.Phase.DONE))) {
             // Numeric relation only, never the actual token or payload.
             int relation = req.getEnterSceneToken() == 0 ? 0 : 1;
             if (player != null && req.getEnterSceneToken() == player.getEnterSceneToken()) relation = 2;
@@ -193,6 +195,7 @@ public class HandlerEnterSceneDoneReq extends PacketHandler {
 
         // Rsp
         session.send(new PacketEnterSceneDoneRsp(player));
+        QaNativeSceneSequence.completed(player, session, req.getEnterSceneToken(), QaNativeSceneSequence.Phase.DONE);
         emu.grasscutter.game.beyond.BeyondHallSystem.onSceneEntryDone(player);
         if (player.getSceneId() == 3) {
             player.getScene().getBlossomManager().notifyIcon(player);

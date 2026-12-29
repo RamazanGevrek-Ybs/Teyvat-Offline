@@ -1,0 +1,11 @@
+# Natural permanent startup gate / Kalıcı doğal başlangıç güvenliği
+
+30 December 2026. Independent release candidate, not installed. No credentials or future private banner lineup in GitHub.
+
+- Reject missing/changed private calendar, invalid structure, rotation, mismatched immutable Battle Pass/calendar UTC anchor, inactive period before MongoDB initialization. Reject premature HTTP startup; require natural Battle Pass enabled, global paid-for-all disabled.
+- Validate active character and weapon pools against actual loaded item metadata before opening sockets; single and ten-pull amounts and item IDs checked. Existing runtime debit guard validates effective pool and prevents debit/pity mutation when data is missing.
+- Theater login preserves prior currency and migration marker; separate immutable Mongo backup guard included. Clone-only isolated natural QA alias remains.
+- Broad actual Java fixture panel **255/255 passed** with exact existing 29-class clean story overlay, gather and area corrections, profile, Theater, startup/calendar source. New focused 15/15 and active pool 1/1. Real process with fixture resource directories but absent private calendar exits 1 at pre-DB check. Initial broad harness failed because artifact classpath omitted clean story overlay; identical ordered full overlay then passed, no tests modified. These are synthetic server tests, not native game/DB.
+- Native Mongo isolated trial: official local Mongo and DB tools already installed; first restricted sandbox disallowed socket; one approved exact isolated synthetic host attempt failed at Java seed/export timeout, owned mongod stopped and temporary test directory removed. No real backup restore acceptance. No existing save/credential touched. Permanent account NOT provisioned. No real data package or banner roster copied publicly.
+
+TR: Bu dal gerçek istemciye kurulmadı. Başlangıç doğrulaması pin, dönem ve aktif banner verisi yoksa sunucuyu açmaz; ücret/pity değişimi yapmadan önce gerçek meta verisini denetler. 255/255 sunucu testi geçti, Mongo geri yükleme gerçek ortamda henüz kanıtlanmadı. Kalıcı hesabın açılması bu kapı ve ayrı QA doğrulaması sonrasında yapılacak. Bütün mevcut kayıtlar korunuyor. Yıl sonu gelmeden takvim uzatması ayrıca doğrulanmalıdır; süresi dolmuş takvim güvenli biçimde reddedilir.

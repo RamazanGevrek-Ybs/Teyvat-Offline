@@ -60,3 +60,7 @@ QA-02 is a standalone, read-only parser for an already-captured single-session l
 The archived filtered live excerpt contains 3- and 2-second revive-request-to-post-response windows, one repeated Done pair each. Scene-init request and response were outside the previous log filter, hence both are INCOMPLETE_EVIDENCE; no missing timestamps supplied from the narrative description. User-confirmed live drowning/fall results are separately documented. Synthetic full-handshake parsing is not actual gameplay.
 
 Executed the same 29 tests in hosted V8 using a minimal fixture filesystem/console adapter; all 29 passed after fixing the hosted adapter. A real Node process wasn't launched. Reproduce independently with the above Node commands. No server/client modifications, user PC or live save touched. A future full whitelist capture and explicitly authorized local test must separately verify actual UI, controls, health and persistence. No story content in logs or reports.
+
+## Independent cloud Node verification / Bağımsız bulut Node doğrulaması
+
+After the initial V8 result, the parent reproduced the exact three committed source/fixture files in the Dot cloud CPU environment using Node v24.24.0. All **29/29** tests passed in the actual Node process; filtered excerpt CLI exited **2** as intended. See `evidence/independent-node-tests.txt` and `evidence/independent-live-excerpt.json`. This supplements the original V8 measurement above, not new gameplay. No user PC or client interaction.

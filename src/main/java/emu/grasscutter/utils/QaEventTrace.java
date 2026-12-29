@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class QaEventTrace {
     public enum Kind {
         PACKET_IN, PACKET_OUT, SCENE_BEGIN, SCENE_ACK, QUEST_QUEUED, GLOBAL_VAR,
-        LOCAL_VAR, DUNGEON_RESULT, NPC_TALK, CUTSCENE_FINISH, QUEST_EVENT_ERROR, TRACE_DROPPED
+        LOCAL_VAR, DUNGEON_RESULT, NPC_TALK, CUTSCENE_FINISH, QUEST_EVENT_ERROR, SCENE_TOKEN_REJECT, TRACE_DROPPED
     }
     private static final int MAX_BYTES = 16 * 1024 * 1024;
     private static final String SESSION = System.getenv("TEYVAT_QA_SESSION");
@@ -106,3 +106,4 @@ public final class QaEventTrace {
         } finally { failed = true; QUEUE.clear(); }
     }
 }
+

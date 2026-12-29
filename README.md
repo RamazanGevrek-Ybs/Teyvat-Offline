@@ -49,6 +49,7 @@ on PC and on Android. These parts are not complete yet:
 | Spiral Abyss | Only the first chamber is tested. |
 | Battle Pass, achievements | Many missions and achievements do not count yet. |
 | Card game | Lessons and duels work, also with autoplay; no own decks, card shop or rewards yet. |
+| Imaginarium Theater | Can be played from the first act to the credits; two seasons are tested, audience support is missing. |
 | Miliastra Wonderland | Figure, hall and merchant work; levels do not. |
 
 Everything in detail, with what is tested and what is not: [docs/status.md](docs/status.md).

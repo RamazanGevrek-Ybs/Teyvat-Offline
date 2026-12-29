@@ -12,6 +12,7 @@ import emu.grasscutter.database.DatabaseHelper;
 import emu.grasscutter.game.entity.*;
 import emu.grasscutter.game.entity.gadget.platform.BaseRoute;
 import emu.grasscutter.game.props.SceneType;
+import emu.grasscutter.game.theater.TheaterManager;
 import emu.grasscutter.game.quest.*;
 import emu.grasscutter.game.world.*;
 import emu.grasscutter.net.proto.VisionTypeOuterClass;
@@ -953,7 +954,9 @@ public class SceneScriptManager {
     public List<EntityGadget> getGadgetsInGroupSuite(
             SceneGroupInstance groupInstance, SceneSuite suite) {
         var group = groupInstance.getLuaGroup();
+        boolean stage = TheaterManager.isStage(scene.getId());
         return suite.sceneGadgets.stream()
+                .filter(m -> !stage || TheaterManager.isOnStage(m))
                 .filter(m -> {
                     var entity = scene.getEntityByConfigId(m.config_id, group.id);
                     // Many oculi are oneoff without persistent, as a gather point or as the
@@ -996,6 +999,8 @@ public class SceneScriptManager {
     private List<EntityMonster> getMonstersInGroupSuite(
             SceneGroupInstance groupInstance, SceneSuite suite, boolean questAreaApplies) {
         var group = groupInstance.getLuaGroup();
+        // The stage scripts list samples of every boss; the acts bring their own enemies.
+        if (TheaterManager.isStage(scene.getId())) return List.of();
         var questArea =
                 questAreaApplies ? this.questAreaFor(group) : QuestAreaMonsterFilter.none();
         return suite.sceneMonsters.stream()

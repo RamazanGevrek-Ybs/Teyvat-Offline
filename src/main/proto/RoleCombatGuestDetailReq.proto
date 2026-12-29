@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message RoleCombatGuestDetailReq {
+  message Friend {
+    uint32 uid = 3;
+    repeated uint32 avatar_id_list = 10;
+  }
+  // The one character that was chosen as the guest of the next run.
+  bool is_choice = 1;
+  repeated Friend friend_list = 5;
+}

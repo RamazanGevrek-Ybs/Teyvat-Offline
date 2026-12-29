@@ -71,7 +71,7 @@ public enum PlayerProperty {
     PROP_DIVE_CUR_STAMINA(
             10050, true), // Current diving stamina is bounded by PROP_DIVE_MAX_STAMINA.
     PROP_PHLOGISTON_ENABLE(10052, 0, 1),
-    PROP_PHLOGISTON_MAX_VALUE(10053, 0, 10000),
+    PROP_PLAYER_ROLE_COMBAT_COIN(10053, 0), // Toy Medals of the Imaginarium Theater
     PROP_CUR_PHLOGISTON(10054),
     PROP_RELIQUARY_TRANSFER_EXP(10055, 0), // 圣遗物分解的结余经验。
     PROP_MAX_TPS_STAMINA(10080, 0, 40_000), // 基础 200，供奉最多增加 200；协议值放大 100 倍。

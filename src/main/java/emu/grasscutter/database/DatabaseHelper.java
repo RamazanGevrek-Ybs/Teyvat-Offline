@@ -863,6 +863,15 @@ public final class DatabaseHelper {
                 .toList();
     }
 
+    /** What the characters of a player wear, also when the player is offline. */
+    public static List<GameItem> getEquippedItems(int uid) {
+        return DatabaseManager.getGameDatastore()
+                .find(GameItem.class)
+                .filter(Filters.eq("ownerId", uid), Filters.gt("equipCharacter", 0))
+                .stream()
+                .toList();
+    }
+
     public static List<Friendship> getFriends(Player player) {
         return DatabaseManager.getGameDatastore()
                 .find(Friendship.class)

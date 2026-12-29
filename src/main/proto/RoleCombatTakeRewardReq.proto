@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message RoleCombatTakeRewardReq {
+  repeated uint32 act_list = 2;
+  // Rewards of the Arcana challenges.
+  repeated uint32 extra_list = 13;
+}

@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "RoleCombatData.proto";
+import "RoleCombatScheduleDetail.proto";
+
+message RoleCombatOpenPageRsp {
+  RoleCombatScheduleDetail combat_detail = 1;
+  int32 retcode = 5;
+  RoleCombatData data = 7;
+}

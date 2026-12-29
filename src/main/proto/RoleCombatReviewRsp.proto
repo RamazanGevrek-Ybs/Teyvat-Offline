@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "RoleCombatData.proto";
+
+// The best run of every season.
+message RoleCombatReviewRsp {
+  message Season {
+    message Brief {
+      uint32 schedule_id = 3;
+      uint32 act = 7;
+      uint32 difficulty_id = 14;
+    }
+    message Avatar {
+      uint32 avatar_id = 2;
+      uint32 avatar_element_type = 5;
+      RoleCombatAvatarType avatar_type = 9;
+      uint32 costume_id = 10;
+    }
+    repeated uint32 star_act_list = 3;
+    Brief brief = 4;
+    // Fantastical Flowers paid for events.
+    uint32 used_coin = 5;
+    // Only the Arcana challenges.
+    repeated RoleCombatLevel level_list = 6;
+    // How often the audience has helped.
+    uint32 audience_support_count = 8;
+    repeated Avatar avatar_list = 9;
+    uint32 use_time = 10;
+    // How often the own characters have helped friends.
+    uint32 guest_support_count = 12;
+    // The Lunar Arcana cards drawn in the season.
+    repeated uint32 tarot_card_list = 15;
+  }
+  repeated Season season_list = 14;
+  int32 retcode = 15;
+}

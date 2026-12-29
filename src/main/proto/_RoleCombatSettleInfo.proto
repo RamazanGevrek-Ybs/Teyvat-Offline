@@ -2,21 +2,23 @@ syntax = "proto3";
 
 option java_package = "emu.grasscutter.net.proto";
 
-import "DIGMMKNOMJH.proto";
-import "IGNEGGFGNHB.proto";
 import "NBMAFDLIACA.proto";
+import "RoleCombatActResult.proto";
+import "RoleCombatData.proto";
 
 message _RoleCombatSettleInfo {
-  repeated IGNEGGFGNHB HMINJJJIEBB = 5;
-  repeated uint64 HFDHOLOKLJK = 12;
-  repeated uint64 avatar_guid_list = 6;
   repeated uint32 KNCAOGIMIJJ = 1;
-  DIGMMKNOMJH NAMEIDCGGIF = 3;
-  bool FBHFAMPKPPK = 20000;
-  bool INIDHGHIOOO = 20001;
+  // The run is over: "continue" asks for its result.
+  bool is_last_act = 2;
+  RoleCombatActResult act_result = 3;
+  repeated RoleCombatLevelTarget target_list = 5;
+  // The characters that can join the troupe now.
+  repeated uint64 candidate_guid_list = 6;
   uint32 difficulty_id = 8;
   uint32 coin_num = 9;
-  NBMAFDLIACA PEENJAIFAEN = 13;
-  uint32 GBNCKPFLFIM = 10;
+  // The characters that played the act.
+  repeated uint64 fighter_guid_list = 12;
+  // Why nobody can join.
+  NBMAFDLIACA no_candidate_reason = 13;
   uint32 use_time = 14;
 }

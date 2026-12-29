@@ -16,13 +16,19 @@ import java.util.function.IntUnaryOperator;
 /** Validates the entire proposed item batch against current inventory capacity. */
 final class InventoryRewardAdmission {
     private static final Set<Integer> VIRTUAL_REWARDS =
-            Set.of(101, 102, 105, 106, 107, 121, 201, 202, 203, 204);
+            Set.of(101, 102, 105, 106, 107, 121, 201, 202, 203, 204, 206);
 
     private InventoryRewardAdmission() {}
 
     static boolean isBoundedVirtualBalance(int id) {
         // Stored player properties use signed 32-bit counters, just like currencies.
-        return id == 106 || id == 107 || id == 201 || id == 202 || id == 203 || id == 204;
+        return id == 106
+                || id == 107
+                || id == 201
+                || id == 202
+                || id == 203
+                || id == 204
+                || id == 206;
     }
 
     static boolean supportsVirtualItem(int itemId) {
@@ -108,6 +114,8 @@ final class InventoryRewardAdmission {
                             case MATERIAL_FLYCLOAK -> ItemUseOp.ITEM_USE_GAIN_FLYCLOAK;
                             case MATERIAL_COSTUME -> ItemUseOp.ITEM_USE_GAIN_COSTUME;
                             case MATERIAL_NAMECARD -> ItemUseOp.ITEM_USE_GAIN_NAME_CARD;
+                            case MATERIAL_PHOTOGRAPH_POSE ->
+                                    ItemUseOp.ITEM_USE_UNLOCK_PHOTOGRAPH_POSE;
                             default -> null;
                         };
                 if (expected == null

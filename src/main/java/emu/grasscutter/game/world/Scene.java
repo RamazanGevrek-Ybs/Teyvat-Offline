@@ -87,6 +87,13 @@ public class Scene {
     @Getter @Setter private int prevScene;
     @Getter @Setter private int prevScenePoint;
     @Getter @Setter private int killedMonsterCount;
+
+    /** Hears of every hit that costs health, before the target falls. */
+    public interface DamageListener {
+        void onDamage(GameEntity target, int attackerId, float amount);
+    }
+
+    @Getter @Setter private volatile DamageListener damageListener;
     private Set<SceneNpcBornEntry> npcBornEntrySet;
     @Getter private boolean finishedLoading = false;
     private int lastReportedSceneTime = Integer.MIN_VALUE;

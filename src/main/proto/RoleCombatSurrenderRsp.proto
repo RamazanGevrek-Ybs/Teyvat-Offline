@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+import "RoleCombatData.proto";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message RoleCombatSurrenderRsp {
+  uint32 difficulty_id = 3;
+  int32 retcode = 6;
+  uint32 won_round_count = 14;
+  repeated RoleCombatLevel level_list = 15;
+}

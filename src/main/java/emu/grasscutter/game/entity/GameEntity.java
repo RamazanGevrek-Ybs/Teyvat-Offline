@@ -775,6 +775,10 @@ public abstract class GameEntity {
         }
 
         if (!Float.isFinite(effectiveDamage)) return;
+        if (effectiveDamage > 0 && this.getScene().getDamageListener() != null)
+            this.getScene()
+                    .getDamageListener()
+                    .onDamage(this, killerId, Math.min(effectiveDamage, curHp));
         this.addFightProperty(FightProperty.FIGHT_PROP_CUR_HP, -effectiveDamage);
 
         this.lastAttackType = attackType;

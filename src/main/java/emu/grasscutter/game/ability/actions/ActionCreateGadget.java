@@ -17,6 +17,9 @@ import java.util.function.IntPredicate;
 public class ActionCreateGadget extends AbilityActionHandler {
     private static final int LIGHT_GUIDE_FOLLOWER = 70950005;
 
+    /** Deals the damage of the theater's brilliant blessings; it belongs to the whole team. */
+    private static final int THEATER_ATTACKER = 44000623;
+
     /**
      * Whether the client is already running - and populating - the chain this creation hangs off,
      * in which case a copy of ours is a second one the player can see.
@@ -139,7 +142,10 @@ public class ActionCreateGadget extends AbilityActionHandler {
         final var entity =
                 action.gadgetID == LIGHT_GUIDE_FOLLOWER && "CurLocalAvatar".equals(action.target)
                         ? resolveTarget(ability, target, action.target)
-                        : ability.getOwner();
+                        // The team is in no scene and has no place of its own.
+                        : action.gadgetID == THEATER_ATTACKER
+                                ? resolveTarget(ability, target, "CurLocalAvatar")
+                                : ability.getOwner();
         if (entity == null) return false;
 
         // Kachina's client owns Turbo Twirly, including riding, energy and expiry.
@@ -264,7 +270,10 @@ public class ActionCreateGadget extends AbilityActionHandler {
                         ? new Position(createGadget.getRot())
                         : entity.getRotation().clone();
 
-        var owner = action.ownerIsTarget ? target : entity;
+        var owner =
+                action.gadgetID == THEATER_ATTACKER
+                        ? ability.getOwner()
+                        : action.ownerIsTarget ? target : entity;
         // Defer ability init until owner is set: Furina's OrderController onAdded immediately
         // CreateGadgets the Salon singers, and clientOwnsChain only recognises an avatar root once
         // getOwner() is non-null. Constructing with init-first left owner null and spawned a second

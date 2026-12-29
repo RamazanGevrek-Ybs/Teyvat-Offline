@@ -931,6 +931,13 @@ public class Avatar {
                 .forEach(this::addToExtraAbilityEmbryos);
         // Add any skill strings from this constellation
 
+        if (this.getPlayer() != null && this.getPlayer().getTheaterManager() != null) {
+            var theater = this.getPlayer().getTheaterManager();
+            this.getExtraAbilityEmbryos().addAll(theater.abilitiesOf(this.getAvatarId()));
+            this.addFightProperty(
+                    FightProperty.FIGHT_PROP_HP, theater.extraLife(this.getAvatarId()));
+        }
+
         // Set % stats
         FightProperty.forEachCompoundProperty(c ->
                 this.setFightProperty(
@@ -1343,7 +1350,7 @@ public class Avatar {
 
     public boolean isTrialAvatar() {
         // The type exists only in memory. The retired trial rows already on disk still carry an ID.
-        return this.avatarType == Type.TRIAL.getNumber() || this.trialAvatarId > 0;
+        return this.avatarType != Type.NORMAL.getNumber() || this.trialAvatarId > 0;
     }
 
     /**
@@ -1362,6 +1369,45 @@ public class Avatar {
     public void addRewardedFetterLevel(int fetterLevel) {
         if (this.rewardedFetterLevels == null) this.rewardedFetterLevels = new HashSet<>();
         this.rewardedFetterLevels.add(fetterLevel);
+    }
+
+    /**
+     * A copy of somebody else's character for this player, with the equipment it wears; it is never
+     * saved. Null when the tables do not know the character.
+     */
+    @Nullable public static Avatar guest(Avatar original, List<GameItem> equipment, Player player) {
+        var data = GameData.getAvatarDataMap().get(original.avatarId);
+        var depot = GameData.getAvatarSkillDepotDataMap().get(original.skillDepotId);
+        if (data == null || depot == null) return null;
+        var copy = new Avatar(data);
+        copy.avatarType = Type.MIRROR.getNumber();
+        // The client does not know this character yet.
+        copy.equipmentPreview = true;
+        copy.setOwner(player);
+        copy.level = original.level;
+        copy.promoteLevel = original.promoteLevel;
+        copy.fetterLevel = original.fetterLevel;
+        copy.costume = original.costume;
+        copy.weaponSkinId = original.weaponSkinId;
+        copy.flyCloak = original.flyCloak;
+        copy.traceEffect = original.traceEffect;
+        if (original.talentIdList != null) copy.talentIdList.addAll(original.talentIdList);
+        copy.skillLevelMap.putAll(original.skillLevelMap);
+        copy.setSkillDepotData(depot, false);
+        for (var item : equipment) {
+            var itemData = GameData.getItemDataMap().get(item.getItemId());
+            if (itemData == null) continue;
+            item.setItemData(itemData);
+            var worn = item.copyForGrant();
+            worn.setEquipCharacter(copy.avatarId);
+            worn.setOwner(player);
+            copy.equips.put(worn.getEquipSlot(), worn);
+        }
+        copy.recalcStats();
+        copy.currentHp = copy.getFightProperty(FightProperty.FIGHT_PROP_MAX_HP);
+        copy.setFightProperty(FightProperty.FIGHT_PROP_CUR_HP, copy.currentHp);
+        copy.equipmentPreview = false;
+        return copy;
     }
 
     /** 在副本上计算搭配属性，预览不写背包，也不发送战斗通知。 */
@@ -1408,6 +1454,17 @@ public class Avatar {
         return result.setTrialAvatarInfo(trial).build();
     }
 
+    /** Everything about a character is open, except the camera poses that have to be bought. */
+    public int fetterState(int fetterId) {
+        var data = GameData.getFetterDataMap().get(fetterId);
+        boolean locked =
+                data != null
+                        && data.isBoughtPose()
+                        && this.getPlayer() != null
+                        && !this.getPlayer().getPhotographPoses().contains(fetterId);
+        return (locked ? FetterState.NOT_OPEN : FetterState.FINISH).getValue();
+    }
+
     public AvatarInfo toProto() {
         int fetterLevel = this.getFetterLevel();
         AvatarFetterInfo.Builder avatarFetter =
@@ -1422,7 +1479,7 @@ public class Avatar {
                     avatarFetter.addFetterList(
                             FetterData.newBuilder()
                                     .setFetterId(fetterId)
-                                    .setFetterState(FetterState.FINISH.getValue())));
+                                    .setFetterState(this.fetterState(fetterId))));
         }
 
         avatarFetter.addAllRewardedFetterLevelList(this.getRewardedFetterLevels());
@@ -1485,6 +1542,17 @@ public class Avatar {
         // character screen shows the breakthrough; without this the client never enables it.
         emu.grasscutter.game.avatar.AvatarExtraLevelHelper.applyAvatarInfoExtraLevel(
                 avatarInfo, this);
+
+        // Lent equipment is in no backpack, so the client only knows it from here.
+        boolean mirror = this.avatarType == Type.MIRROR.getNumber();
+        if (this.trialAvatarId > 0 || mirror) avatarInfo.setTrialAvatarInfo(this.toTrialInfo());
+        if (mirror)
+            avatarInfo.setMirrorAvatarInfo(
+                    emu.grasscutter.net.proto.MirrorAvatarInfoOuterClass.MirrorAvatarInfo
+                            .newBuilder()
+                            .setCopyFromAvatarType(
+                                    (this.trialAvatarId > 0 ? Type.TRIAL : Type.NORMAL)
+                                            .getNumber()));
 
         return avatarInfo.build();
     }
@@ -1572,11 +1640,12 @@ public class Avatar {
      * @return The avatar's template.
      */
     private int getTrialTemplate() {
-        return this.getLevel() <= 9
-                ? 1
-                : (int)
-                        (Math.floor(this.getLevel() / 10f)
-                                * 10); // round trial level to fit template levels
+        return trialTemplate(GameData.getTrialAvatarTemplateDataMap().keySet(), this.getLevel());
+    }
+
+    /** The highest template that is not above the level: 1, 10, ... 40, 45, 55, ... 85. */
+    static int trialTemplate(java.util.Collection<Integer> templates, int level) {
+        return templates.stream().filter(t -> t <= level).max(Integer::compare).orElse(1);
     }
 
     /**
@@ -1602,7 +1671,7 @@ public class Avatar {
     public void applyTrialSkillLevels() {
         this.getSkillLevelMap()
                 .keySet()
-                .forEach(skill -> this.setSkillLevel(skill, this.getTrialSkillLevel()));
+                .forEach(skill -> this.skillLevelMap.put(skill, this.getTrialSkillLevel()));
     }
 
     /**
@@ -1658,15 +1727,21 @@ public class Avatar {
 
     /** Applies the correct items for the trial avatar. */
     public void applyTrialItems() {
+        var build =
+                GameData.getTrialAvatarCustomData().containsKey(this.getTrialAvatarId())
+                        ? null
+                        : TrialBuilds.get(this.getAvatarId(), this.getLevel());
         // Use an enhanced version of the weapon if available.
-        var weapon = new GameItem(this.getTrialWeaponId());
+        var weapon = new GameItem(build != null ? build.weaponId : this.getTrialWeaponId());
         weapon.setLevel(this.getLevel());
         weapon.setExp(0);
         weapon.setPromoteLevel(getMinPromoteLevel(this.getLevel()));
         this.getEquips().put(weapon.getEquipSlot(), weapon);
 
         // Add artifacts for the trial avatar.
-        this.getTrialReliquary()
+        if (build != null)
+            TrialBuilds.artifacts(build).forEach(a -> this.getEquips().put(a.getEquipSlot(), a));
+        else this.getTrialReliquary()
                 .forEach(id -> {
                     var reliquaryData = GameData.getTrialReliquaryDataMap().get((int) id);
                     if (reliquaryData == null) return;
@@ -1729,7 +1804,7 @@ public class Avatar {
                                         .setFromParentQuestId(this.getFromParentQuestId()));
 
         // Check if the avatar is a trial avatar.
-        if (this.getTrialAvatarId() > 0) {
+        if (this.isTrialAvatar()) {
             // Add the artifacts and weapons for the avatar.
             trialAvatar.addAllTrialEquipList(
                     this.getEquips().values().stream().map(GameItem::toProto).toList());
@@ -1779,9 +1854,11 @@ public class Avatar {
 
     @AllArgsConstructor
     @Getter
-    enum Type {
+    public enum Type {
         NORMAL(1),
-        TRIAL(2);
+        TRIAL(2),
+        /** A copy for one mode, like the troupe of the Imaginarium Theater. */
+        MIRROR(3);
 
         final int number;
     }

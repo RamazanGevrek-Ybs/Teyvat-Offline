@@ -66,6 +66,15 @@ be bought right in the wish screen with Primogems or Genesis Crystals.
 | Autoplay | Not available. | On PC a button on the table (T, or L3 on a controller), on Android `/cards auto on` in the chat, lets the server play your cards. Not in Diona's lessons and the first duel against Sucrose. | |
 | Strength of the opponents | Set per opponent. | Chosen by this server: weakest in the quest, strongest in the boss duels. | |
 
+## Imaginarium Theater
+
+| What | Official game | Here | Setting |
+| --- | --- | --- | --- |
+| Season | The current one, for a month. | All from July 2024 to December 2026 in turn, a new one every Monday at 04:00. | `theater.season`, `theater.monthly` |
+| Number of enemies | Set per fight. | Set by this server where the game data does not say it. | |
+| Lent characters | Their own equipment. | The best fitting weapon and Artifacts, chosen by this server. | |
+| Lunar Arcana card | The player chooses one. | The server draws it. | |
+
 ## Achievements
 
 | What | Official game | Here |

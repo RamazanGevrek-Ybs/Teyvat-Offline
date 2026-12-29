@@ -50,7 +50,9 @@ public enum ItemUseOp {
     ITEM_USE_UNLOCK_PROFILE_PICTURE(57),
     ITEM_USE_ADD_PHLOGISTON(60),
     /** Read from the item data by name; its real number is not known, so this one is made up. */
-    ITEM_USE_ADD_SNEZHNAYA_ENERGY(-100);
+    ITEM_USE_ADD_SNEZHNAYA_ENERGY(-100),
+    /** Made up as well. */
+    ITEM_USE_UNLOCK_PHOTOGRAPH_POSE(-101);
 
     private static final Int2ObjectMap<ItemUseOp> map = new Int2ObjectOpenHashMap<>();
 

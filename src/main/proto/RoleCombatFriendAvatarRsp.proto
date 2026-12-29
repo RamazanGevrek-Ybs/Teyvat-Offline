@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "FriendBrief.proto";
+
+// The guest characters friends offer.
+message RoleCombatFriendAvatarRsp {
+  message Friend {
+    enum Reason {
+      Reason_RENT_SUCC = 0;
+      Reason_RENT_LIMIT = 1;
+      Reason_RENT_REPEATED = 2;
+    }
+    FriendBrief friend_brief = 4;
+    repeated RoleCombatGuestAvatar avatar_list = 7;
+    // Why none of them can be invited.
+    Reason reason = 11;
+  }
+  int32 retcode = 5;
+  repeated Friend friend_list = 7;
+}
+
+message RoleCombatGuestAvatar {
+  uint32 avatar_id = 1;
+  uint32 level = 2;
+  uint32 costume_id = 3;
+  // How many constellations are open.
+  uint32 talent_level = 4;
+  uint32 avatar_element_type = 5;
+}

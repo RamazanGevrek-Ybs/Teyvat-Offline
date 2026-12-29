@@ -1,0 +1,9 @@
+# Discovery comparison tool / Keşif koşusu karşılaştırma aracı
+
+29 Dec 2026 around19:21 TRT. Second discovery running; no final candidate comparison yet. For later read-only output analysis, tools/teyvat-storywalk-diff.py compares two finished fresh-prologue journals using numeric IDs and provenance only. It requires exact filename, bounded regular files, no symlinks, rejects duplicate JSON properties, invalid IDs/categories, seeded steps, journal/finished-state inconsistency, incorrect waiting sets or wrong start. Reports SHA256s, done (simulated), forced, unplayable, waiting, unfinishable subset, ranks, main map counts, state transition matrix and numerical changed IDs. Never exports waiting descriptions or raw narratives. It does not certify matching builds/resources; verify manifests separately, and do not interpret a transition as native gameplay or verified bug fix.
+
+Run (only after candidate completes, not on live save): `python3 tools/teyvat-storywalk-diff.py /baseline/build/story-walk-from.json /candidate/build/story-walk-from.json`.
+
+Actual **5/5** synthetic tests passed. Baseline self-comparison using existing isolated discovery file: 5967 steps (5841 simulated,50 forced,76 unplayable), 833 main maps/745 finished,75 waiting/2 unfinishable, AR41. All delta zero, no changed sub IDs. No candidate result claimed. Source local blob67481066cafc05dd79aa9e44977a0fc19e0229c3 and tests06e5ece5509df2cfe83689436e3e19fe2b4ba5cf match remote.
+
+TR: İki turda hangi alt görevin durum/provenans değiştiğini sayısal kimliklerle karşılaştırır. Simüle `done` ile gerçek istemci/oynanış farklıdır. Testten sonra karşılaştırma çalışacak, önceki veriler orijinal tutuluyor.

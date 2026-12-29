@@ -1,0 +1,6 @@
+PARSED: GroupClearProbePolicy.java
+PARSED: GroupClearProbePolicyChecks.java
+PARSED: GroupClearServerFixtureProbe.java
+PARSED: GroupClearProbePolicyTest.java
+PARSED: ClearGroupMonsterEventBoundaryTest.java
+PASS: parse-only all five sources; explicit fixture guard, actual selected entity death, quest event barrier and classifier ordered; no fabricated completion/event or group-loading call

@@ -1,0 +1,134 @@
+=== pristine3.log ===
+  JUnit Jupiter:PlayerLevelRewardClaimTest:rewardCurrencyOutsideItemListIsDelivered()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:nullPlayerIsRejectedAndAnswered()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:futureRankIsRejectedWithoutPaying()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:refusedRewardKeepsTheRankClaimable()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:earnedRewardPaysOnceAndRetryIsAnswered()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:unknownFieldsAreSkippedAndLastRankWins()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingWrongWireTypeOrMalformedRankIsAnsweredWithoutPaying(String):[1] ""
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingWrongWireTypeOrMalformedRankIsAnsweredWithoutPaying(String):[2] "7805"
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingWrongWireTypeOrMalformedRankIsAnsweredWithoutPaying(String):[3] "4a0105"
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingWrongWireTypeOrMalformedRankIsAnsweredWithoutPaying(String):[4] "480580"
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingWrongWireTypeOrMalformedRankIsAnsweredWithoutPaying(String):[5] "4c"
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingRewardDataDoesNotConsumeTheClaim()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:rankRequestsRouteDecodeAndPayOnce(String, int):[1] "4802", "2"
+    => org.opentest4j.AssertionFailedError: expected: <8154> but was: <1739>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:rankRequestsRouteDecodeAndPayOnce(String, int):[2] "4803", "3"
+    => org.opentest4j.AssertionFailedError: expected: <8154> but was: <1739>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:rankRequestsRouteDecodeAndPayOnce(String, int):[3] "4804", "4"
+    => org.opentest4j.AssertionFailedError: expected: <8154> but was: <1739>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:unknownRankIsAnsweredWithoutThrowing()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+Test run finished after 1312 ms
+[        20 containers found      ]
+[         0 containers skipped    ]
+[        20 containers started    ]
+[         0 containers aborted    ]
+[        20 containers successful ]
+[         0 containers failed     ]
+[        82 tests found           ]
+[         0 tests skipped         ]
+[        82 tests started         ]
+[         0 tests aborted         ]
+[        66 tests successful      ]
+[        16 tests failed          ]
+=== current.log ===
+  JUnit Jupiter:PlayerLevelRewardClaimTest:rewardCurrencyOutsideItemListIsDelivered()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:nullPlayerIsRejectedAndAnswered()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:futureRankIsRejectedWithoutPaying()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:refusedRewardKeepsTheRankClaimable()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:earnedRewardPaysOnceAndRetryIsAnswered()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:unknownFieldsAreSkippedAndLastRankWins()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingWrongWireTypeOrMalformedRankIsAnsweredWithoutPaying(String):[1] ""
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingWrongWireTypeOrMalformedRankIsAnsweredWithoutPaying(String):[2] "7805"
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingWrongWireTypeOrMalformedRankIsAnsweredWithoutPaying(String):[3] "4a0105"
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingWrongWireTypeOrMalformedRankIsAnsweredWithoutPaying(String):[4] "480580"
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingWrongWireTypeOrMalformedRankIsAnsweredWithoutPaying(String):[5] "4c"
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:missingRewardDataDoesNotConsumeTheClaim()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:rankRequestsRouteDecodeAndPayOnce(String, int):[1] "4802", "2"
+    => org.opentest4j.AssertionFailedError: expected: <8154> but was: <1739>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:rankRequestsRouteDecodeAndPayOnce(String, int):[2] "4803", "3"
+    => org.opentest4j.AssertionFailedError: expected: <8154> but was: <1739>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:rankRequestsRouteDecodeAndPayOnce(String, int):[3] "4804", "4"
+    => org.opentest4j.AssertionFailedError: expected: <8154> but was: <1739>
+  JUnit Jupiter:PlayerLevelRewardClaimTest:unknownRankIsAnsweredWithoutThrowing()
+    => org.opentest4j.AssertionFailedError: Every claim must receive a response ==> expected: <1> but was: <0>
+Test run finished after 1281 ms
+[        20 containers found      ]
+[         0 containers skipped    ]
+[        20 containers started    ]
+[         0 containers aborted    ]
+[        20 containers successful ]
+[         0 containers failed     ]
+[        82 tests found           ]
+[         0 tests skipped         ]
+[        82 tests started         ]
+[         0 tests aborted         ]
+[        66 tests successful      ]
+[        16 tests failed          ]
+=== rank-pristine.log ===
+Test run finished after 947 ms
+[         6 containers found      ]
+[         0 containers skipped    ]
+[         6 containers started    ]
+[         0 containers aborted    ]
+[         6 containers successful ]
+[         0 containers failed     ]
+[        17 tests found           ]
+[         0 tests skipped         ]
+[        17 tests started         ]
+[         0 tests aborted         ]
+[        17 tests successful      ]
+[         0 tests failed          ]
+=== pristine73.log ===
+Test run finished after 2385 ms
+[        20 containers found      ]
+[         0 containers skipped    ]
+[        20 containers started    ]
+[         0 containers aborted    ]
+[        20 containers successful ]
+[         0 containers failed     ]
+[        83 tests found           ]
+[         0 tests skipped         ]
+[        83 tests started         ]
+[         0 tests aborted         ]
+[        83 tests successful      ]
+[         0 tests failed          ]
+=== current73.log ===
+Test run finished after 1238 ms
+[        20 containers found      ]
+[         0 containers skipped    ]
+[        20 containers started    ]
+[         0 containers aborted    ]
+[        20 containers successful ]
+[         0 containers failed     ]
+[        83 tests found           ]
+[         0 tests skipped         ]
+[        83 tests started         ]
+[         0 tests aborted         ]
+[        83 tests successful      ]
+[         0 tests failed          ]

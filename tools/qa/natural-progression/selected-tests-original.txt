@@ -1,0 +1,12 @@
+src/test/java/emu/grasscutter/game/managers/blossom/BlossomGraphTest.java
+src/test/java/emu/grasscutter/game/dungeons/DomainClaimPaymentPreflightTest.java
+src/test/java/emu/grasscutter/game/gacha/GachaRotationTest.java
+src/test/java/emu/grasscutter/game/achievement/AchievementRewardClaimTest.java
+src/test/java/emu/grasscutter/game/player/ExpGainDisplayTest.java
+src/test/java/emu/grasscutter/game/player/PlayerProgressManagerTransPointStateTest.java
+src/test/java/emu/grasscutter/game/player/PlayerProgressManagerOpenStateTest.java
+src/test/java/emu/grasscutter/game/player/WorldLevelAscensionTest.java
+src/test/java/emu/grasscutter/game/dailytask/DailyTaskRewardRecoveryTest.java
+src/test/java/emu/grasscutter/game/dailytask/DailyTaskEligibilityTest.java
+src/test/java/emu/grasscutter/server/packet/recv/PlayerLevelRewardClaimTest.java
+src/test/java/emu/grasscutter/server/packet/recv/AvatarExpeditionStartTest.java

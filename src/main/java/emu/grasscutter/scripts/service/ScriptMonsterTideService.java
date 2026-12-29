@@ -19,6 +19,8 @@ public final class ScriptMonsterTideService {
     private final int monsterSceneLimit;
     private final ConcurrentLinkedQueue<Integer> monsterConfigOrders;
     private final List<Integer> monsterConfigIds;
+    // Entity IDs are scene-local and unique for each actual spawn, including restored survivors.
+    private final java.util.Set<Integer> creditedDeaths = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private final OnMonsterCreated onMonsterCreated = new OnMonsterCreated();
     private final OnMonsterDead onMonsterDead = new OnMonsterDead();
     private final String source;
@@ -116,7 +118,7 @@ public final class ScriptMonsterTideService {
             synchronized (sceneScriptManager) {
                 if (unloaded || firstTurnStarted || sceneScriptManager.isDestroyed()) return;
                 firstTurnStarted = true;
-                for (int i = 0; !unloaded && i < monsterSceneLimit; i++) {
+                for (int i = 0; !unloaded && i < monsterSceneLimit && monsterTideCount.get() > 0; i++) {
                     var monster =
                             sceneScriptManager.createMonster(
                                     currentGroup.id, currentGroup.block_id, getNextMonster());
@@ -129,13 +131,16 @@ public final class ScriptMonsterTideService {
     public class OnMonsterCreated implements ScriptMonsterListener {
         @Override
         public void onNotify(EntityMonster sceneMonster) {
-            if (!unloaded
-                    && monsterConfigIds.contains(sceneMonster.getConfigId())
-                    && monsterSceneLimit > 0) {
+            if (!unloaded && belongsToTide(sceneMonster) && monsterSceneLimit > 0
+                    && monsterTideCount.getAndUpdate(n -> n > 0 ? n - 1 : n) > 0) {
                 monsterAlive.incrementAndGet();
-                monsterTideCount.decrementAndGet();
             }
         }
+    }
+
+    private boolean belongsToTide(EntityMonster monster) {
+        return monster != null && monster.getGroupId() == currentGroup.id
+                && monsterConfigIds.contains(monster.getConfigId()) && monster.getId() != 0;
     }
 
     public SceneMonster getNextMonster() {
@@ -155,15 +160,15 @@ public final class ScriptMonsterTideService {
     public class OnMonsterDead implements ScriptMonsterListener {
         @Override
         public void onNotify(EntityMonster sceneMonster) {
-            if (unloaded || monsterSceneLimit <= 0) {
+            if (unloaded || monsterSceneLimit <= 0 || !belongsToTide(sceneMonster)
+                    || !creditedDeaths.add(sceneMonster.getId())) return;
+            int previous = monsterAlive.getAndUpdate(n -> n > 0 ? n - 1 : n);
+            if (previous <= 0) {
+                creditedDeaths.remove(sceneMonster.getId());
                 return;
             }
-            if (monsterAlive.decrementAndGet() >= monsterSceneLimit) {
-                // maybe not happen
-                return;
-            }
-            monsterKillCount.incrementAndGet();
-            if (monsterTideCount.get() > 0) {
+            int kills = monsterKillCount.incrementAndGet();
+            if (previous - 1 < monsterSceneLimit && monsterTideCount.get() > 0) {
                 // add more
                 var next =
                         sceneScriptManager.createMonster(
@@ -175,7 +180,7 @@ public final class ScriptMonsterTideService {
                     new ScriptArgs(
                             currentGroup.id,
                             EventType.EVENT_MONSTER_TIDE_DIE,
-                            monsterKillCount.get());
+                            kills);
             scriptArgs.setEventSource(source);
             sceneScriptManager.callEvent(scriptArgs);
         }

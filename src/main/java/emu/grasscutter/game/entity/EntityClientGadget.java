@@ -95,18 +95,25 @@ public class EntityClientGadget extends EntityBaseGadget {
     }
 
     private GameEntity findOwnerEntity(GameEntity owner) {
-        if (owner instanceof EntityClientGadget ownerGadget) {
+        return resolveClientOwnerChain(owner);
+    }
 
-            GameEntity nextOwner =
-                    ownerGadget.getScene().getEntityById(ownerGadget.getOwnerEntityId());
-
-            if (nextOwner instanceof EntityClientGadget) {
-                return findOwnerEntity((EntityClientGadget) nextOwner);
-            }
-
-            return nextOwner;
+    /**
+     * Client create/destroy messages can arrive before their referenced owner is registered, and
+     * an entity ID may later be re-used. Follow live links without recursively trusting that every
+     * ownership graph is acyclic. Unknown/cyclic chains have no proven root.
+     */
+    static GameEntity resolveClientOwnerChain(GameEntity entity) {
+        if (!(entity instanceof EntityClientGadget)) return entity;
+        var visited = java.util.Collections.newSetFromMap(
+                new java.util.IdentityHashMap<GameEntity, Boolean>());
+        while (entity instanceof EntityClientGadget gadget) {
+            if (!visited.add(entity)) return null;
+            var scene = gadget.getScene();
+            if (scene == null || gadget.getOwnerEntityId() == 0) return null;
+            entity = scene.getEntityById(gadget.getOwnerEntityId());
         }
-        return owner;
+        return entity;
     }
 
     @Override

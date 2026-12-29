@@ -1,0 +1,3 @@
+PARSED: StoryWalkFromChapterTest.java
+PARSED: StoryWalkStrictPolicyTest.java
+PASS: source parse (not attribution/type compilation), configuration guard before DB, loop gate, strict guard before force finish, report before assert

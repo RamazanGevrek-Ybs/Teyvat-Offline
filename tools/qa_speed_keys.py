@@ -15,7 +15,7 @@ def ready(out):
     for line in reversed(lines):
         try:k=json.loads(line).get('kind')
         except ValueError:continue
-        if k=='scene_ack':return True
+        if k in ('scene_ack','scene_native_post'):return True
         if k=='scene_begin':return False
     return False
 

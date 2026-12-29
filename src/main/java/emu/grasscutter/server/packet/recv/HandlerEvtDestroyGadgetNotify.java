@@ -1,5 +1,6 @@
 package emu.grasscutter.server.packet.recv;
 
+import emu.grasscutter.utils.QaRockSeedTrace;
 import emu.grasscutter.game.ability.EscoffierSkillCookHelper;
 import emu.grasscutter.game.ability.IneffaRelayHelper;
 import emu.grasscutter.game.entity.EntityClientGadget;
@@ -22,6 +23,7 @@ public class HandlerEvtDestroyGadgetNotify extends PacketHandler {
             gadgetId = clientGadget.getGadgetId();
         }
 
+        QaRockSeedTrace.observe(session.getPlayer(),41,existing,null,entityId,0,0,0,0);
         session.getPlayer().getScene().onPlayerDestroyGadget(entityId);
         if (gadgetId > 0) {
             IneffaRelayHelper.onClientGadgetDestroyed(session.getPlayer(), entityId, gadgetId);
@@ -29,5 +31,6 @@ public class HandlerEvtDestroyGadgetNotify extends PacketHandler {
         // Escoffier's cooking pot destroyed: schedule the fallback payout, still preferring
         // SkillCookReq.
         EscoffierSkillCookHelper.onCookGadgetDestroyed(session.getPlayer(), entityId);
+        QaRockSeedTrace.observe(session.getPlayer(),42,existing,null,entityId,0,0,0,0);
     }
 }

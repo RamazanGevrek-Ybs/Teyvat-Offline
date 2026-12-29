@@ -24,6 +24,11 @@ public class HandlerEnterSceneDoneReq extends PacketHandler {
         EnterSceneDoneReq req = EnterSceneDoneReq.parseFrom(payload);
 
         var player = session.getPlayer();
+        // A delayed acknowledgement from the previous scene must not change the new scene.
+        if (player == null || player.getScene() == null
+                || req.getEnterSceneToken() != player.getEnterSceneToken()) {
+            return;
+        }
 
         // Finished loading
         player.setSceneLoadState(SceneLoadState.LOADED);

@@ -1,0 +1,46 @@
+Dot cloud Java21 exact-source contract with fake in-memory driver; no real Mongo access.
+
+BASELINE
+source SHA256=7b047ef7cc69251ea78bee92cbc4137e129091760cfe8386a8ded1bb6e2c0a02
+Actual snapshot class compiled against isolated in-memory driver doubles
+FAIL existing_restore_target_preserved java.lang.AssertionError: restore accepted occupied target
+FAIL same_source_target_preserved java.lang.AssertionError: same accepted
+PASS legacy_snapshot_into_fresh_walk
+FAIL existing_snapshot_save_preserved java.lang.AssertionError: overwrite accepted
+PASS fresh_snapshot_saved
+FAIL journal_interruption_not_published java.lang.AssertionError: partial published
+FAIL marker_only_interrupted_target_not_reused java.lang.AssertionError: partial reused
+FAIL competing_restore_only_one_wins java.lang.AssertionError: both succeed/fail: true/true
+FAIL separate_next_snapshot_preserves_prior java.lang.AssertionError: next incomplete
+FAIL production_named_target_rejected java.lang.AssertionError: prod-like accepted
+FAIL cleanup_token_ownership java.lang.NoSuchMethodException: emu.grasscutter.game.quest.StoryWalkSnapshot.dropOwnedWalkDatabase(java.lang.String,java.lang.String)
+FAIL datastore_mismatch_no_write java.lang.AssertionError: mismatched datastore accepted
+PASS copy_interruption_not_published
+PASS=3 FAIL=10 TOTAL=13
+
+real	0m1.043s
+user	0m2.294s
+sys	0m0.429s
+BASELINE_EXIT=1
+CANDIDATE
+source SHA256=282b590832f676723c3a644ba729da08194304eee1b3874e92baf38c193d6060
+Actual snapshot class compiled against isolated in-memory driver doubles
+PASS existing_restore_target_preserved
+PASS same_source_target_preserved
+PASS legacy_snapshot_into_fresh_walk
+PASS existing_snapshot_save_preserved
+PASS fresh_snapshot_saved
+PASS journal_interruption_not_published
+PASS marker_only_interrupted_target_not_reused
+PASS competing_restore_only_one_wins
+PASS separate_next_snapshot_preserves_prior
+PASS production_named_target_rejected
+PASS cleanup_token_ownership
+PASS datastore_mismatch_no_write
+PASS copy_interruption_not_published
+PASS=13 FAIL=0 TOTAL=13
+
+real	0m0.873s
+user	0m2.267s
+sys	0m0.153s
+CANDIDATE_EXIT=0

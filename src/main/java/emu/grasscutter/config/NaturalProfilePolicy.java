@@ -70,7 +70,7 @@ public final class NaturalProfilePolicy {
             var o = g.gameOptions;
             require(errors, LOOPBACK.equals(s.http.bindAddress) && LOOPBACK.equals(s.http.accessAddress)
                     && LOOPBACK.equals(g.bindAddress) && LOOPBACK.equals(g.accessAddress), "loopback server addresses");
-            require(errors, !s.http.policies.cors.enabled, "no cross-origin browser access");
+            require(errors, !s.http.policies.cors.enabled && !s.http.startImmediately, "no cross-origin or premature HTTP access");
             require(errors, !g.enableConsole && !s.http.webConsole.enabled && !s.logCommands
                     && !o.handbook.enable && !o.handbook.allowCommands, "no command consoles or command logging");
             require(errors, g.watchdog.enableDatabaseMonitor && !g.watchdog.enableAutoRestart, "database monitor and controlled restarts");
@@ -92,13 +92,13 @@ public final class NaturalProfilePolicy {
             require(errors, o.questing.enabled && !o.questing.triggerAllOnLogin
                     && !o.unlockAllOpenStatesOnLogin && o.newAccountIntro.enabled
                     && o.mapFogEnabled && !o.tower.skipEntranceFloors, "natural quest and exploration entry");
-            require(errors, o.staminaUsage && o.energyUsage && !o.battlePassPaidForAll
+            require(errors, o.staminaUsage && o.energyUsage && o.battlePassEnabled && !o.battlePassPaidForAll
                     && !o.trialCostumes && !o.artifactShop.enabled && !o.enableShopItems
                     && !o.iceCreature.unlimitedMaterial && o.iceCreature.areaLimitOverride == 0,
                     "no sandbox advantages");
             require(errors, !o.bannerRotation.enabled && o.bannerRotation.weaponBanners
                     && !o.bannerRotation.chronicle
-                    && privateBannerSha != null && privateBannerSha.matches("[a-fA-F0-9]{64}"),
+                    && privateBannerSha != null && privateBannerSha.matches("[a-f0-9]{64}"),
                     "pinned private banner calendar");
         } catch (RuntimeException ex) {
             errors.add("missing or invalid required configuration");

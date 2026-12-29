@@ -1,0 +1,12 @@
+# Clean + narrow Inazuma cold escort retry / Temiz aday + dar kapsamlı eskort yeniden başlatma
+
+TR: [Bağımsız kaynak/kanıt 088a09e](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/088a09e367c41333c0d22bfc3e2c25bbdb4bc1bc/docs/teyvat-offline/QA_V16_INAZUMA_ESCORT_COLD_RETRY.md) aynen ff0e9fa temiz quest entity guard adayına taşındı. İki ortak kaynak blob'u (SceneGroupInstance, SceneScriptManager) 9766cb6 ile birebir aynı, başka kaynak çakışması yok; önceki pending-suite comparator korunuyor. İki yeni path aynı upstream-base yok durumundan eklendi. 25 exact escort test + 7 existing spawn/tombstone tests + clean164: **194/196→196/196**, 43 container, 0 skip/fail/abort candidate. Baseline yalnız iki cold retry positive test red. Önceki ayrı rock QA paneliyle birleşim 208/210→210/210. Clean candidate 29-class overlay + exact 4-class escort delta, yalnız iki manager class override. 
+
+Bu bir **deneysel** gerçek mekanik düzeltmesi: ayrı kayıtta exact cold DB-loaded instance, aktif 201309 + verified predecessor, owner/metadata/route/vars/tombstone koşulları eşleşirse sadece ilgili deneme state'i resetlenir; starter24005 kullanıcı tarafından yeniden kullanılabilir. Quest, challenge, route veya başarı bildirimi zorla ilerletilmez. Cold loader provenance testte fixture ile simüle edildi; gerçek DB read/write ve kullanıcının kaydındaki tombstone varlığı bilinmiyor. Normal save veya live server'a kurulmadı. Fence ve passive observer source overlap ayrıca çözülecek; bu aday fence içermez. Native 1× controlled re-entry/interaction and actual route progress acceptance required.
+
+EN: exact isolated cold escort source/fixture port to the clean source including new entity metadata guards. No unrelated overwritten files. Real Java server-side matched clean panel 194/196→196/196; two intended baseline cold-start failures only. Original report's larger experimental rock panel 208/210→210/210. No database persistence or actual client proof. No installs, forced state, or game assets; native acceptance queue remains.
+
+- Clean packed overlay SHA256 `8b9b5ad6810a0f133e3053d962c83742bdde31bcc3738af0093e7aeee3a1fb72`.
+- Escort delta SHA256 `039fc410dd03ba94bf73f9281ee851e93e8ce54b2c34362f5a75736b91fead1e` (40,551 bytes).
+- Matched base log SHA256 a2032817ffd5d045c7c4e1e02954de5d4bd45e649838a6e6665e9baf329e5cc8.
+- Matched candidate log SHA256 a93aa3df7e25c8809d558729d0277c9159519b2fcf8456820a224cd865f0714b.

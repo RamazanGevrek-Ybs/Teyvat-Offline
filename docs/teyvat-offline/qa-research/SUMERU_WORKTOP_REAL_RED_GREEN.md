@@ -7,3 +7,6 @@ Candidate 0430ed6: three production blobs exact readback (686233b,7a0878f,d7e806
 
 ## Türkçe
 Eski sunucu ilk gerçek seçimden sonra ikinci görevi sessizce atlıyordu; aynı testte 0/1. Adayda iki farklı sıralama ve tekrar kontrolleri 2/2 geçiyor: ilk etkileşim ikinci görevi tamamlamıyor, ikinci gerçek etkileşim ilerletiyor. 4/4 bağımsız kontrat testi. Kaynak kodu 7.3.0'a sabit; hızlı art arda etkileşim, kayıt/yeniden giriş ve normal görev başlangıcı henüz doğrulanmadı. Bunlar tamamlanana dek deney dalı, gerçek istemci sonucu veya bölge tamamlanma yüzdesi yok.
+
+## 17:39 TRT — Deterministic actual fast-callback regression (FAILED, retained)
+Test `SumeruWorktopFastBacklogRealTest` (1eedc99) isolates a bounded test-only quest executor latch; no quest flags mutated. Both actual region/worktop actions ran before acceptance: old=2/new=-1, second UNSTARTED. Release latch and flush actual event queue: successor becomes UNFINISHED but new stays -1. Desired assertion 1 fails, 0/1. This proves initial candidate is insufficient under delayed event scheduling. Do not promote/deploy current candidate. Next investigate persistent distinct native action proof with fail-closed source/quest checks, queued replay on acceptance, rollback/reentry tests, no general skip. This is server timing fixture, not native client reproduction.

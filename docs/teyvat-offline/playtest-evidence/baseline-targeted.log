@@ -1,0 +1,52 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+14:17:03 <INFO:Grasscutter> Loading Grasscutter...
+14:17:03 <WARN:Language> Failed to load language file: en-.json, falling back to: en-US.json
+14:17:03 <INFO:Utils> To fully use questing, it is recommended to add the 'Server' folder.
+14:17:03 <INFO:Utils> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+14:17:03 <INFO:Utils> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+14:17:04 <INFO:RespawnPositionHelper> No unlocked scene points for uid=991541 sceneId=3, stay put
+14:17:04 <INFO:RespawnPositionHelper> No matching teleport waypoint for uid=991541 sceneId=3 unlocked=1, stay put
+
+Failures (5):
+  JUnit Jupiter:RespawnPositionPlaytestRegressionTest:teamRespawnUsesExistingWorldReentryLifecycle()
+    MethodSource [className = 'emu.grasscutter.game.player.RespawnPositionPlaytestRegressionTest', methodName = 'teamRespawnUsesExistingWorldReentryLifecycle', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: must use same scene lifecycle as ordinary scene respawn ==> expected: not <null>
+       org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:345)
+       emu.grasscutter.game.player.RespawnPositionPlaytestRegressionTest.teamRespawnUsesExistingWorldReentryLifecycle(RespawnPositionPlaytestRegressionTest.java:69)
+  JUnit Jupiter:RespawnPositionPlaytestRegressionTest:unlockedObfuscatedStatueIsSafeRespawnDestination()
+    MethodSource [className = 'emu.grasscutter.game.player.RespawnPositionPlaytestRegressionTest', methodName = 'unlockedObfuscatedStatueIsSafeRespawnDestination', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <20.0> but was: <10.0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:777)
+       emu.grasscutter.game.player.RespawnPositionPlaytestRegressionTest.unlockedObfuscatedStatueIsSafeRespawnDestination(RespawnPositionPlaytestRegressionTest.java:51)
+  JUnit Jupiter:ChronicleSelectedPoolRegressionTest:selectedCharacterWinIsTheChosenCharacter()
+    MethodSource [className = 'emu.grasscutter.game.gacha.ChronicleSelectedPoolRegressionTest', methodName = 'selectedCharacterWinIsTheChosenCharacter', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <4125> but was: <1003>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.gacha.ChronicleSelectedPoolRegressionTest.selectedCharacterWinIsTheChosenCharacter(ChronicleSelectedPoolRegressionTest.java:52)
+  JUnit Jupiter:ChronicleSelectedPoolRegressionTest:lossStaysInCharacterPoolThenGuaranteeResets()
+    MethodSource [className = 'emu.grasscutter.game.gacha.ChronicleSelectedPoolRegressionTest', methodName = 'lossStaysInCharacterPoolThenGuaranteeResets', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1003> but was: <15502>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.gacha.ChronicleSelectedPoolRegressionTest.lossStaysInCharacterPoolThenGuaranteeResets(ChronicleSelectedPoolRegressionTest.java:59)
+  JUnit Jupiter:ChronicleSelectedPoolRegressionTest:weaponLossStaysInDisplayedWeaponPoolThenGuaranteeResets()
+    MethodSource [className = 'emu.grasscutter.game.gacha.ChronicleSelectedPoolRegressionTest', methodName = 'weaponLossStaysInDisplayedWeaponPoolThenGuaranteeResets', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <14501> but was: <15502>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.gacha.ChronicleSelectedPoolRegressionTest.weaponLossStaysInDisplayedWeaponPoolThenGuaranteeResets(ChronicleSelectedPoolRegressionTest.java:68)
+
+Test run finished after 2264 ms
+[        13 containers found      ]
+[         0 containers skipped    ]
+[        13 containers started    ]
+[         0 containers aborted    ]
+[        13 containers successful ]
+[         0 containers failed     ]
+[        33 tests found           ]
+[         0 tests skipped         ]
+[        33 tests started         ]
+[         0 tests aborted         ]
+[        28 tests successful      ]
+[         5 tests failed          ]
+

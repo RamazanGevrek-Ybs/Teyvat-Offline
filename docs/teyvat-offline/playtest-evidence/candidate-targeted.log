@@ -1,0 +1,24 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+14:17:07 <INFO:Grasscutter> Loading Grasscutter...
+14:17:07 <WARN:Language> Failed to load language file: en-.json, falling back to: en-US.json
+14:17:07 <INFO:Utils> To fully use questing, it is recommended to add the 'Server' folder.
+14:17:07 <INFO:Utils> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+14:17:07 <INFO:Utils> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+14:17:08 <INFO:RespawnPositionHelper> No unlocked scene points for uid=991541 sceneId=3, stay put
+
+Test run finished after 2970 ms
+[        13 containers found      ]
+[         0 containers skipped    ]
+[        13 containers started    ]
+[         0 containers aborted    ]
+[        13 containers successful ]
+[         0 containers failed     ]
+[        33 tests found           ]
+[         0 tests skipped         ]
+[        33 tests started         ]
+[         0 tests aborted         ]
+[        33 tests successful      ]
+[         0 tests failed          ]
+

@@ -1,0 +1,21 @@
+{
+  "savedAt": "2000-01-01T00:00:00",
+  "startedFrom": "fixture",
+  "rank": 1,
+  "steps": [
+    {
+      "sub": 101,
+      "how": "done"
+    }
+  ],
+  "states": {
+    "10": {
+      "101": 3
+    }
+  },
+  "waiting": {},
+  "unfinishable": {},
+  "finishedMains": [
+    10
+  ]
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Opt-in local QA monitor: bounded numeric event traces, telemetry, manual incident snapshots."""
 from __future__ import annotations
-import argparse, collections, ctypes, ctypes.util, datetime as dt, json, os, pathlib, re, stat, subprocess, time, uuid
+import argparse, collections, ctypes, ctypes.util, datetime as dt, json, os, pathlib, re, shutil, stat, subprocess, time, uuid
 MAX_READ=65536
 MAX_LINE=512
 MAX_EVENTS=4096
@@ -153,8 +153,18 @@ def capture_window(out,name,window_id):
         if not m or int(m.group(),16)!=window_id:return "skipped_window_not_active"
         # Only an explicitly provided game-window XID, never root.
         if target.exists() or target.is_symlink():return "skipped_existing"
-        result=subprocess.run(["import","-window",hex(window_id),"-resize","1280x720>",str(target)],
-                              stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=4)
+        if shutil.which("import"):
+            result=subprocess.run(["import","-window",hex(window_id),"-resize","1280x720>",str(target)],
+                                  stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=4)
+        elif shutil.which("xwd") and shutil.which("ffmpeg"):
+            # Exact window only; no intermediate image written, no network or screen recording.
+            xwd=subprocess.run(["xwd","-silent","-id",hex(window_id)],capture_output=True,timeout=3)
+            if xwd.returncode or len(xwd.stdout)>32*1024*1024:return "unavailable"
+            result=subprocess.run(["ffmpeg","-loglevel","error","-n","-f","xwd_pipe","-i","pipe:0",
+                                   "-vf","scale=1280:720:force_original_aspect_ratio=decrease",
+                                   "-frames:v","1",str(target)],input=xwd.stdout,
+                                  stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=5)
+        else:return "unavailable"
         if result.returncode==0 and target.is_file() and not target.is_symlink():
             target.chmod(0o600);return name
     except (OSError,subprocess.SubprocessError,ValueError):pass

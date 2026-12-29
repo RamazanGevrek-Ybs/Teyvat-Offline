@@ -1,0 +1,32 @@
+Cloud OpenJDK 21.0.13.1; Python 3.12.16. Exact source files; compiled with explicit test doubles. No game or database.
+
+BASELINE
+source SHA256=da452631e25a6e3cf7d517685dfcbe6c1838a285be69897ee7453c7466048232
+Full exact manager source compiled against isolated contract doubles
+FAIL cancelled_cross_cap value=180 refresh=0 notify=1 (expected 180/12345/0)
+FAIL adjusted_below_cap value=190 refresh=0 notify=1 (expected 190/12345/1)
+PASS accepted_over_cap value=240 refresh=0 notify=1 (expected 240/0/1)
+PASS accepted_below_cap value=160 refresh=12345 notify=1 (expected 160/12345/1)
+PASS accepted_exact_cap value=200 refresh=0 notify=1 (expected 200/0/1)
+PASS resin_usage_disabled value=180 refresh=12345 notify=0 (expected 180/12345/0)
+PASS=4 FAIL=2 TOTAL=6
+BASELINE_EXIT=1
+CANDIDATE
+
+real	0m2.612s
+user	0m4.556s
+sys	0m0.916s
+source SHA256=97730064777d36c2165a7d15c5db8d0cfc6e07993920bc3bf639f6c2ad494478
+Full exact manager source compiled against isolated contract doubles
+PASS cancelled_cross_cap value=180 refresh=12345 notify=0 (expected 180/12345/0)
+PASS adjusted_below_cap value=190 refresh=12345 notify=1 (expected 190/12345/1)
+PASS accepted_over_cap value=240 refresh=0 notify=1 (expected 240/0/1)
+PASS accepted_below_cap value=160 refresh=12345 notify=1 (expected 160/12345/1)
+PASS accepted_exact_cap value=200 refresh=0 notify=1 (expected 200/0/1)
+PASS resin_usage_disabled value=180 refresh=12345 notify=0 (expected 180/12345/0)
+PASS=6 FAIL=0 TOTAL=6
+CANDIDATE_EXIT=0
+
+real	0m1.389s
+user	0m3.195s
+sys	0m0.374s

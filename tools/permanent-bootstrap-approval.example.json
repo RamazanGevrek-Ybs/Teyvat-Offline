@@ -1,0 +1,40 @@
+{
+  "schema": "teyvat-permanent-bootstrap-approval/v1",
+  "owner_approved": false,
+  "commit": "33aaec213f856411215f903b4a61e6c6107e4130",
+  "overlay_sha256": "0ecea1ea8272ec07135d7147203f50530e9581e577e95a8ff230153a16f08bd9",
+  "runtime_manifest_sha256": "NOT_APPROVED",
+  "native_account_qa_sha256": "5a54edd7c9e238ce6e03cdbda6be1b13c30fbfa289224d43f407a07e676553ae",
+  "gates": {
+    "native_first_player_relog": {
+      "status": "PENDING",
+      "path": "NOT_APPROVED",
+      "sha256": "NOT_APPROVED"
+    },
+    "native_earned_gacha": {
+      "status": "PENDING",
+      "path": "NOT_APPROVED",
+      "sha256": "NOT_APPROVED"
+    },
+    "native_battle_pass": {
+      "status": "PENDING",
+      "path": "NOT_APPROVED",
+      "sha256": "NOT_APPROVED"
+    },
+    "native_supervisor_backup": {
+      "status": "PENDING",
+      "path": "NOT_APPROVED",
+      "sha256": "NOT_APPROVED"
+    },
+    "native_mondstadt_daily": {
+      "status": "PENDING",
+      "path": "NOT_APPROVED",
+      "sha256": "NOT_APPROVED"
+    },
+    "welkin_guild_disabled_or_native_pass": {
+      "status": "PENDING",
+      "path": "NOT_APPROVED",
+      "sha256": "NOT_APPROVED"
+    }
+  }
+}

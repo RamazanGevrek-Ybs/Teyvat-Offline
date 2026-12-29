@@ -1,0 +1,33 @@
+Proposed replacement for refreshGroupSuite(int groupId,int suiteId) method only. Not applied to production.
+    public boolean refreshGroupSuite(int groupId, int suiteId) {
+        var targetGroupInstance = getGroupInstanceById(groupId);
+        if (targetGroupInstance == null) {
+            getGroupById(groupId); // Load the group, this ensures an instance is created and the if
+            // neccesary
+            // unloaded, but the suite data is stored
+            targetGroupInstance = getGroupInstanceById(groupId);
+            Grasscutter.getLogger()
+                    .debug(
+                            "Tried to refresh group suite {} in an unloaded and uncached group {} in scene {}.",
+                            suiteId,
+                            groupId,
+                            getScene().getId());
+            if (targetGroupInstance == null) return false;
+        }
+        Grasscutter.getLogger().debug("Refreshing group {} suite {}", groupId, suiteId);
+        int requestedSuiteId = suiteId;
+        suiteId =
+                refreshGroup(
+                        targetGroupInstance,
+                        suiteId,
+                        false); // If suiteId is zero, the value of suiteId changes
+        // The lower-level refresh may deliberately defer a valid suite (return 0).
+        // Reject only a positive suite that is still absent after its reload attempt.
+        if (suiteId <= 0 && requestedSuiteId > 0) {
+            var group = targetGroupInstance.getLuaGroup();
+            if (group == null || group.getSuiteByIndex(requestedSuiteId) == null) return false;
+        }
+        scene.broadcastPacket(new PacketGroupSuiteNotify(groupId, suiteId));
+
+        return true;
+    }

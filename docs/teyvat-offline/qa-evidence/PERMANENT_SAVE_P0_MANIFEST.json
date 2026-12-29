@@ -1,0 +1,38 @@
+{
+  "scope": "PERMANENT_SAVE_P0_SYNTHETIC_AND_ACTUAL_JAVA_CONTRACT_ONLY_NO_NATIVE_MONGO",
+  "base_commit": "1d231a994471056276f3277542a971ea75efcf83",
+  "theater_production_commit": "7630319e175dc03cbab337fcfa8c57c5f5ac4925",
+  "theater_test_commit": "f01bfb6519841a940acf4553af63f2ccf67708a6",
+  "theater_delta_sha256": "c79df6eb3de0ec8f0175d8cfcb16de136876f2a23e2192c09fc6930d5554b531",
+  "theater_delta_bytes": 25354,
+  "classes": {
+    "emu/grasscutter/game/theater/TheaterManager.class": "38c5a59c7844b56e39427e705146f3e9b7679ff89da24f98f9b02429dbd720d0"
+  },
+  "files": {
+    "src/TheaterManager.java": "9f9d349816dcd497f8530efb0e8b674610342ce168124cf0f0b2977eb5f855b7",
+    "TheaterLoginSaveSafetyTest.java": "812dd1157c4f0f28a05b4a4a5fbd3cd20ec98b1fea7234f5f86a66c3f697ef58",
+    "theater-selectors.txt": "b07a322deeeae866a04cef5f404330bd51409bb1adfbe43ee15492030ec52555",
+    "theater-broad-baseline.log": "16efa9227ccf3890cc5bba36b4180036f0d97f58ff0bcca99175817f633b1110",
+    "theater-broad-candidate.log": "0c759473877ae610c47360ee2b286f1b2135c19ff498acc7592153672887bc55",
+    "save_guard.py": "542a526a5901d0341e9ac437ae334d8e700dbfc6e0e78b4ec548756f7375e6e4",
+    "test_save_guard.py": "05d9e67bd280783e97ea5b227bbe29cd5fb75c90ded28a8efb86ced837edbf06",
+    "save-guard-tests-complete.log": "16d984fcb803cc0dc448592ee5b204eba9068db10f186f9c0777f1c3dd1fb446"
+  },
+  "tests": {
+    "theater_baseline": [
+      36,
+      43
+    ],
+    "theater_candidate": [
+      43,
+      43
+    ],
+    "theater_candidate_engine_ms": 3773,
+    "python_gate_passed": 37,
+    "python_gate_failed": 0,
+    "python_gate_wall_s": 0.889,
+    "mongo_actual": "UNAVAILABLE_NOT_RUN"
+  },
+  "save_guard_commit": "23c003ca81c5628db2df4e1a70585cc8a516106a",
+  "save_guard_test_commit": "686b8f7d46f94ca658edf73cdaa215b0f22d9250"
+}

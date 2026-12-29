@@ -1,5 +1,6 @@
 package emu.grasscutter.game.quest;
 
+import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.excels.quest.QuestData;
 import emu.grasscutter.game.entity.EntityGadget;
 import emu.grasscutter.game.entity.gadget.GadgetWorktop;
@@ -64,22 +65,14 @@ public final class SumeruWorktopProgressCompatibility {
     }
 
     static boolean matchesSecondSchema(QuestData data) {
-        if (!matchesFinish(data, SECOND, NEW)
-                || data.getAcceptCond() == null
-                || data.getAcceptCond().size() != 1) return false;
-        var accept = data.getAcceptCond().get(0);
-        if (accept == null
-                || accept.getType() != QuestCond.QUEST_COND_STATE_EQUAL
-                || accept.getParam() == null
-                || accept.getParam().length != 2) return false;
-        return accept.getParam()[0] == FIRST
-                && accept.getParam()[1] == QuestState.QUEST_STATE_FINISHED.getValue();
+        return matchesFinish(data, SECOND, NEW) && data.waitsOnlyFor(FIRST);
     }
 
     /** Only the exact known mismatch may bypass the missing-Lua-literal classifier. */
     static boolean handlesMissingNotify(QuestData data, SceneScriptIndex index, String reason) {
         return ("no script sends notify " + NEW).equals(reason)
                 && matchesSecondSchema(data)
+                && matchesFinish(GameData.getQuestDataMap().get(FIRST), FIRST, OLD)
                 && index.hasBlocks(SCENE)
                 && index.hasGroup(GROUP)
                 && !index.isStub(GROUP)

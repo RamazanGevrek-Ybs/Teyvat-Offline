@@ -1,0 +1,43 @@
+{
+  "actual_client_verified": "NOT_MEASURED",
+  "ambiguous_sub_parent_ids": [],
+  "chapter_both_endpoints": 326,
+  "chapter_both_endpoints_known": 326,
+  "chapter_rows": 442,
+  "chapter_unique_ids": 442,
+  "duplicate_main_ids": [],
+  "empty_main_by_declared_type": {
+    "EQ": 1,
+    "UNSPECIFIED": 1,
+    "WQ": 35
+  },
+  "excel_duplicate_sub_ids": [
+    30363,
+    30364
+  ],
+  "excel_rows": 34558,
+  "excel_unique_sub_ids": 34556,
+  "main_by_declared_type": {
+    "EQ": 277,
+    "IQ": 259,
+    "LQ": 467,
+    "UNSPECIFIED": 323,
+    "WQ": 3250
+  },
+  "only_bin_sub_count": 0,
+  "only_excel_sub_count": 0,
+  "parent_mismatch_sub_ids": [],
+  "region_mapping": "NOT_VERIFIED",
+  "scope": "resource_metadata_only_not_playable_scope_or_completion",
+  "sub_by_parent_declared_type": {
+    "EQ": 3180,
+    "IQ": 2143,
+    "LQ": 4819,
+    "UNSPECIFIED": 4533,
+    "WQ": 19881
+  },
+  "sub_rows": 34556,
+  "unique_main_ids": 4576,
+  "unique_sub_ids": 34556,
+  "unreadable_main_files": 0
+}

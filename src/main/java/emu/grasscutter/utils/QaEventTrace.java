@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class QaEventTrace {
     public enum Kind {
         PACKET_IN, PACKET_OUT, SCENE_BEGIN, SCENE_ACK, QUEST_QUEUED, GLOBAL_VAR,
-        LOCAL_VAR, DUNGEON_RESULT, NPC_TALK, CUTSCENE_FINISH, QUEST_EVENT_ERROR, SCENE_TOKEN_REJECT, TRACE_DROPPED
+        LOCAL_VAR, DUNGEON_RESULT, NPC_TALK, CUTSCENE_FINISH, QUEST_EVENT_ERROR, SCENE_TOKEN_REJECT, SCENE_NATIVE_WIRE, SCENE_NATIVE_POST, TRACE_DROPPED
     }
     private static final int MAX_BYTES = 16 * 1024 * 1024;
     private static final String SESSION = System.getenv("TEYVAT_QA_SESSION");
@@ -61,7 +61,9 @@ public final class QaEventTrace {
     }
     public static void packet(Player p, boolean inbound, int opcode) {
         if (!enabledFor(p) || opcode <= 0) return;
+        if (opcode == PacketOpcodes.EnterSceneReadyRsp && !inbound) QaNativeSceneSequence.ready(p);
         if (opcode == PacketOpcodes.PlayerEnterSceneNotify && !inbound) {
+            QaNativeSceneSequence.begin(p);
             note(p, Kind.SCENE_BEGIN, opcode, 0, 0);
             return;
         }

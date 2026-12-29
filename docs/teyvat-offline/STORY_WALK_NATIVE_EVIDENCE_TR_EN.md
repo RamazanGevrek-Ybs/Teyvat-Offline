@@ -1,0 +1,22 @@
+# Story Walk and native evidence / Story Walk ile gerçek istemci kanıtını ayırma
+
+## Source review
+The pristine v16 [StoryWalkTest.java](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/reference/upstream-v7.3.0-16-pristine/src/test/java/emu/grasscutter/game/quest/StoryWalkTest.java) is useful for discovery, not a full player substitute. It does the following deliberately:
+- lines 163–188: iterates scripted finish conditions, directly triggers a quest event;
+- lines 194–223: inserts required items into inventory and submits hand-in;
+- lines 226–240: raises Adventure Rank to gate rank;
+- lines 243–270: triggers start talk and opens story keys;
+- lines 273–297: calls step.finish() for certain blocked cases, recording skipped;
+- lines 387–415: directly sets region triggers, unlocked points, Lua progress, obtained inventory, completed dungeon bit and game time.
+The `finishedOrder` therefore contains both direct synthetic condition paths and forced steps; **it is not a natural route**. Existing strict policy and snapshot tools remain; do not remove or rewrite them. Actual client traces establish phase order and real finish-event observations, not whether every prerequisite was natural. User gave QA currency and AR aids; exclude normal economy claims.
+
+TR: Mevcut otomatik yürüyüş görev koşullarını doğrudan bildirebilir, eşya/AR ekleyebilir ve takılan görevi zorla bitirebilir. Bu bir keşif aracıdır. Gerçek istemci davranışını kanıtlamaz. Özellikle `ReportedScenePresenceFixture` ve `PackedDungeonPresenceFixture` eski sahne tokenini doğrudan gönderiyor; native 7.3 istemci alanlarının farklı temsillerini ölçmüyor. Böyle bir testte PASS, telde gerçek token eşitliğini kanıtlamaz. Aynı şekilde point22 ile başlayan eski sentetik test, actual113 gibi geçerli girişlerin reddedilmesini haklı çıkarmaz.
+
+## Reusable evidence crosswalk
+Added a dependency-free tool accepting sanitized numeric native finish IDs with speed/assistance context and optional StoryWalk JSON journal. Outputs disjoint matches (done, forced, skipped/unplayable, seeded, unknown, conflicting), native-only and walk-only IDs, unique observed IDs and provenance. Does not equate event counts with unique quest completions; missing walk journal means coverage unknown rather than failure. Conflicting duplicate journal entries never promoted to done. Example:
+```sh
+python3 tools/teyvat-offline/story_native_crosswalk.py sanitized_native.json --walk build/story-walk-from.json --out crosswalk.json
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/teyvat-offline -p 'test_story_native_crosswalk.py' -v
+```
+Cloud CPU measured **6/6 unit tests passed**, no resources/client/save required. Code SHA256 b1e98bba930cfbe9a16b3dabfddd14fd8f2ddc413ab20156a1b6cab2447fe7b1; test SHA256 3d79379a4fa8e95bef4a9d3162ea1759afdd63c615befdb6740b2054cca4faeb. 
+Actual current full StoryWalk journal is not in cloud workspace; no percentage or real overlap fabricated; next compare to locally authorized existing journal if available. The production source tree does not change.

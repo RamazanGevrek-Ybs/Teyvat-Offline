@@ -20,6 +20,10 @@ public class HandlerQuestCreateEntityReq extends PacketHandler {
         val req = QuestCreateEntityReq.parseFrom(payload);
         val entity = req.getEntity();
         val scene = session.getPlayer().getWorld().getSceneById(entity.getSceneId());
+        if (scene == null) {
+            session.send(new PacketQuestCreateEntityRsp(-1, req));
+            return;
+        }
 
         val pos = new Position(entity.getPos());
         val rot = new Position(entity.getRot());
@@ -29,6 +33,7 @@ public class HandlerQuestCreateEntityReq extends PacketHandler {
                 val gadgetId = entity.getGadgetId();
                 val gadgetInfo = entity.getGadget();
                 var gadgetData = GameData.getGadgetDataMap().get(gadgetId);
+                if (gadgetData == null || gadgetData.getType() == null) break;
                 gameEntity =
                         switch (gadgetData.getType()) {
                             case Vehicle ->
@@ -58,12 +63,14 @@ public class HandlerQuestCreateEntityReq extends PacketHandler {
             case ITEM_ID -> {
                 val itemId = entity.getItemId();
                 ItemData itemData = GameData.getItemDataMap().get(itemId);
+                if (itemData == null) break;
                 gameEntity = new EntityItem(scene, null, itemData, pos, 1, true);
             }
             case MONSTER_ID -> {
                 val monsterId = entity.getMonsterId();
                 val level = entity.getLevel();
                 MonsterData monsterData = GameData.getMonsterDataMap().get(monsterId);
+                if (monsterData == null) break;
                 gameEntity = new EntityMonster(scene, monsterData, pos, rot, level);
             }
             case NPC_ID -> {}

@@ -1,0 +1,71 @@
+javac 21.0.13.1
+PASS: simulated targets reached
+PASS: actual client never verified
+PASS: stop on explicit targets
+PASS: continue toward missing target
+PASS: specific missing target
+PASS: empty journal not accepted
+PASS: target forced never counts as simulated done
+PASS: target forced remains missing
+PASS: stop on target forced
+PASS: non-target forced still taints run
+PASS: target unplayable never counts as simulated done
+PASS: target unplayable remains missing
+PASS: stop on target unplayable
+PASS: non-target unplayable still taints run
+PASS: target seeded never counts as simulated done
+PASS: target seeded remains missing
+PASS: stop on target seeded
+PASS: non-target seeded still taints run
+PASS: action exception fails even when targets reached
+PASS: stop on action exception
+PASS: unknown provenance fails
+PASS: null ID invalid, no fabricated ID
+PASS: null ID fails
+PASS: null origin fails
+PASS: zero ID fails
+PASS: all categories counted separately
+PASS: default remains discovery, never strict pass
+PASS: default discovery still walks
+PASS: strict refuses snapshot starts
+PASS: strict refuses seeded chapters
+PASS: strict refuses snapshot writes
+PASS: strict requires explicit targets
+PASS: strict rejects duplicate targets
+PASS: strict rejects blank target
+PASS: strict rejects negative target
+PASS: strict rejects integer overflow target
+PASS: targets without strict mode cannot be silently ignored
+PASS: invalid mode refused
+PASS: negative action-error count invalid
+PASS: explicit matching test-only Mongo port accepted
+PASS: missing dedicated port refused
+PASS: default Mongo port refused
+PASS: remote game datastore refused
+PASS: mismatched server datastore refused
+PASS: extra URI routing refused
+PASS: unready fixture trial grant returns false
+PASS: blocked grant never delegates to mutating handler
+PASS: one blocked action recorded
+PASS: exact main/sub identifiers recorded from action boundary
+PASS: fixture blocker provenance
+PASS: blocked action prevents otherwise green strict acceptance
+PASS: fixture blocker never passes
+PASS: stop strict walk on fixture blocker
+PASS: discovery stays distinct despite blocker
+PASS: discovery includes blocker count
+PASS: non-fixture action delegates even if unready
+PASS: ready fixture preserves original handler false result
+PASS: delegate paths do not fake blocker records
+PASS: immutable evidence snapshot preserves earlier view
+PASS: repeated attempts preserved, not collapsed to one quest
+PASS: block reason explicit without payload
+PASS: negative blocker count invalid
+PASSED 62 policy assertions (not live-game tests)
+7c6b21bcddfa75e760fbe25f60f3ce05b530d39417bf9335c633bee85bbcb730  StoryWalkFixtureActions.java
+6ffd53f67847929bd086e58d6144a6e92def99fde0775a7a1dc6bc32391c1e07  StoryWalkFixtureTrialGrantHook.java
+82f190263803f9d695f8d304a9893a68a4b819df164c8155d05b817a6eff242a  StoryWalkFixtureTrialGrantHookTest.java
+31991660dfd63534fcfa91f466d0587e3e917bcd8e1a70fc608aff5055b82104  StoryWalkFromChapterTest.java
+19ba05085b4df2d9441edd5b0ca326d660d46fbfcdfb19ee4a3840590bdecf19  StoryWalkStrictPolicy.java
+3187bd746bbe54919e3a62a8255d7dcc4424b54249b1e21b2abade1f4da34aab  StoryWalkStrictPolicyChecks.java
+108ea64ef02d7443115810a8095e3c117f72da08501506fae8c328158590a786  StoryWalkTest.java

@@ -22,6 +22,21 @@ public class ScriptArgs {
 
     public int type; // lua event type, used by scripts and the ScriptManager
 
+    // Server-only admission from the validated native worktop packet; never a wire field.
+    @ToString.Exclude
+    private emu.grasscutter.game.quest.SumeruWorktopProgressCompatibility.Admission sumeruWorktopAdmission;
+
+    public ScriptArgs setSumeruWorktopAdmission(
+            emu.grasscutter.game.quest.SumeruWorktopProgressCompatibility.Admission admission) {
+        this.sumeruWorktopAdmission = admission;
+        return this;
+    }
+
+    public emu.grasscutter.game.quest.SumeruWorktopProgressCompatibility.Admission
+            getSumeruWorktopAdmission() {
+        return sumeruWorktopAdmission;
+    }
+
     public ScriptArgs(int groupId, int eventType) {
         this(groupId, eventType, 0, 0);
     }

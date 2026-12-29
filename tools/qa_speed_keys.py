@@ -6,6 +6,7 @@ import ctypes, ctypes.util, json, os, pathlib, re, stat, sys, time
 from teyvat_qa_monitor import active_game_window, iso
 
 KEYS={b'F7':1,b'F8':2,b'F9':5}
+BUTTONS={8:2,9:5}
 def ready(out):
     p=out/'events.jsonl'
     if not p.is_file():return False
@@ -55,7 +56,7 @@ def send_request(profile,session,n):
 def run(profile,session):
     x=ctypes.CDLL(ctypes.util.find_library('X11'))
     D=ctypes.c_void_p; W=ctypes.c_ulong; I=ctypes.c_int; U=ctypes.c_uint
-    for n,a,t in [('XOpenDisplay',[ctypes.c_char_p],D),('XStringToKeysym',[ctypes.c_char_p],W),('XKeysymToKeycode',[D,W],ctypes.c_ubyte),('XGrabKey',[D,I,U,W,I,I,I],I),('XUngrabKey',[D,I,U,W],I),('XSync',[D,I],I),('XPending',[D],I),('XNextEvent',[D,D],I),('XCloseDisplay',[D],I)]:
+    for n,a,t in [('XOpenDisplay',[ctypes.c_char_p],D),('XStringToKeysym',[ctypes.c_char_p],W),('XKeysymToKeycode',[D,W],ctypes.c_ubyte),('XGrabKey',[D,I,U,W,I,I,I],I),('XUngrabKey',[D,I,U,W],I),('XGrabButton',[D,U,U,W,I,U,I,I,W,W],I),('XUngrabButton',[D,U,U,W],I),('XSync',[D,I],I),('XPending',[D],I),('XNextEvent',[D,D],I),('XCloseDisplay',[D],I)]:
         f=getattr(x,n);f.argtypes=a;f.restype=t
     cbtype=ctypes.CFUNCTYPE(I,D,D); errors=[]
     @cbtype
@@ -66,15 +67,18 @@ def run(profile,session):
     keycodes={x.XKeysymToKeycode(display,x.XStringToKeysym(k)):v for k,v in KEYS.items()}
     # Only grab focused known game window, never globally root or desktop.
     mods=(0,2,16,18); window=None; last=0.; nxt=0.; event=(ctypes.c_long*24)()
+    def release(w):
+        for key in keycodes:
+            for m in mods:x.XUngrabKey(display,key,m,w)
+        for button in BUTTONS:
+            for m in mods:x.XUngrabButton(display,button,m,w)
     try:
         while (profile/'current-session').read_text().strip()==session:
             t=time.monotonic()
             if t>=nxt:
                 nxt=t+0.75; focused=active_game_window()
                 if focused!=window:
-                    if window:
-                        for key in keycodes:
-                            for m in mods:x.XUngrabKey(display,key,m,window)
+                    if window:release(window)
                     window=focused
                     if window:
                         errors.clear()
@@ -85,22 +89,31 @@ def run(profile,session):
                             for key in keycodes:
                                 for m in mods:x.XUngrabKey(display,key,m,window)
                             x.XSync(display,0);window=None
+                        if window:
+                            errors.clear()
+                            for button in BUTTONS:
+                                for m in mods:x.XGrabButton(display,button,m,window,0,4,1,1,0,0)
+                            x.XSync(display,0)
+                            if errors:
+                                # Keep working keyboard keys if the game already owns a side button.
+                                for button in BUTTONS:
+                                    for m in mods:x.XUngrabButton(display,button,m,window)
+                                x.XSync(display,0)
             while x.XPending(display):
                 x.XNextEvent(display,ctypes.byref(event))
                 # XKeyEvent keycode follows state; use structure for native alignment.
                 class KeyEvent(ctypes.Structure):
                     _fields_=[('type',I),('serial',W),('send_event',I),('display',D),('window',W),('root',W),('subwindow',W),('time',W),('x',I),('y',I),('x_root',I),('y_root',I),('state',U),('keycode',U),('same_screen',I)]
                 e=ctypes.cast(event,ctypes.POINTER(KeyEvent)).contents
-                if e.type==2 and e.keycode in keycodes and window and active_game_window()==window and time.monotonic()-last>=0.8:
+                speed=keycodes.get(e.keycode) if e.type==2 else BUTTONS.get(e.keycode) if e.type==4 else None
+                if speed is not None and window and active_game_window()==window and time.monotonic()-last>=0.8:
                     last=time.monotonic()
-                    try:send_request(profile,session,keycodes[e.keycode])
+                    try:send_request(profile,session,speed)
                     except (OSError,ValueError):pass
             time.sleep(0.08)
     except (OSError,ValueError):pass
     finally:
-        if window:
-            for key in keycodes:
-                for m in mods:x.XUngrabKey(display,key,m,window)
+        if window:release(window)
         x.XSync(display,0);x.XCloseDisplay(display)
 
 if __name__=='__main__':run(pathlib.Path(sys.argv[1]).resolve(),sys.argv[2])

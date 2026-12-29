@@ -1,5 +1,6 @@
 package emu.grasscutter.game.ability.actions;
 
+import emu.grasscutter.utils.QaRockSeedTrace;
 import com.google.protobuf.ByteString;
 import emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction;
 import emu.grasscutter.game.ability.Ability;
@@ -16,10 +17,12 @@ public class ActionExecuteGadgetLua extends AbilityActionHandler {
             AbilityModifierAction action,
             ByteString abilityData,
             GameEntity target) {
+        QaRockSeedTrace.action(ability,target,20,"Owner".equals(action.target) ? 1 : "Target".equals(action.target) ? 2 : 0,emu.grasscutter.game.ability.AbilityManager.isServerOwnedChain() ? 1 : 0,0);
         if (action.predicates != null && !action.predicates.isEmpty()) {
             @SuppressWarnings("unchecked")
             var predicates = (List<Map<String, Object>>) (List<?>) action.predicates;
             if (!PredicateEvaluator.all(predicates, ability, ability.getOwner(), target, action)) {
+                QaRockSeedTrace.action(ability,target,21,0,0,0);
                 return true;
             }
         }
@@ -32,10 +35,13 @@ public class ActionExecuteGadgetLua extends AbilityActionHandler {
             var param2 = action.param2.getInt(ability);
             var param3 = action.param3.getInt(ability);
 
-            owner.getEntityController().onClientExecuteRequest(owner, param1, param2, param3);
+            QaRockSeedTrace.action(ability,target,22,param1,param2,param3);
+            var result = owner.getEntityController().onClientExecuteRequest(owner, param1, param2, param3);
+            QaRockSeedTrace.action(ability,target,23,result,0,0);
             return true;
         }
 
+        QaRockSeedTrace.action(ability,target,24,0,0,0);
         return false;
     }
 }

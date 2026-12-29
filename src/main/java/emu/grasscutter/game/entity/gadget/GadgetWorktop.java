@@ -19,6 +19,7 @@ public final class GadgetWorktop extends GadgetContent {
 
     public GadgetWorktop(EntityGadget gadget) {
         super(gadget);
+        if (gadget != null) worktopOptions.addAll(gadget.takeInitialWorktopOptions());
     }
 
     public Set<Integer> getWorktopOptions() {

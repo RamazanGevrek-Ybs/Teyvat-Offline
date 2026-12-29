@@ -13,3 +13,6 @@ The server script index previously admitted scenes with blocks even if root meta
 Source c4b52e6 blob92e0557e785e308066e5ddba9bfe40042600cc2b; exact fixture05964aa. Stage5i reported presence patch retained. Compiled World.class and both generated nested classes; packed Stage5j SHA256 075d0ea78bc995279e573eea329beed7d1aed7a1d171386f65e43b20350520df; ZIP integrity passed. 143/143 selected regressions (134 previous,9 additional teleport/scene gates) passed. Original protected backup files SHA256 verified.
 
 Known missing root/block resource constraints stay BLOCKED, toward authored mechanic only. Other DungeonData metadata reader in DomainDungeonHelper is not claimed fixed by this entry guard for an already corrupt historical save; no evidence of such a user save.
+
+
+20:26 TRT packed Stage5j actual prior reported-presence fixture, fresh physical Mongo27111, both single/batch early reports UNFINISHED with no ack, correct post FINISHED, logout ownership 1/1/0 and 2/2/0, exit0. This confirms the packed combination retained Stage5i controls. Non-live candidate may be promoted; native gameplay and missing resources remain pending.

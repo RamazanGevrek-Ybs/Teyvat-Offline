@@ -26,6 +26,9 @@ class Guards(unittest.TestCase):
             with patch.object(q,"sha",return_value="wrong"):
                 with self.assertRaises(RuntimeError):q.io_bench(d)
             self.assertFalse(d.exists())
+    def test_wine_plan_unknown_disk_blocks(self):
+        with patch.object(q,"require_safe"),patch.object(q.os,"geteuid",return_value=0),patch.object(q,"run",side_effect=[{"status":"FAIL"},{"status":"FAIL"},{"status":"PASS","output":"\'https://example.invalid/wine.deb\' wine.deb 100 SHA256:abc"}]):
+            self.assertEqual(q.install_graphics(wine=True)["status"],"BLOCKED")
     def test_timeout(self):
         self.assertEqual(q.run([sys.executable,"-c","import time;time.sleep(5)"],.1)["status"],"TIMEOUT")
     def test_cli_drive_path_rejected(self):

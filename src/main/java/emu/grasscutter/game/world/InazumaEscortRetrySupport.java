@@ -33,6 +33,13 @@ public final class InazumaEscortRetrySupport {
     private InazumaEscortRetrySupport(){}
 
     public static boolean prepare(Scene scene,SceneGroupInstance instance) {
+        // Read-only eligibility can see malformed resource/legacy save metadata. Refuse before any
+        // state mutation; never turn a missing field into recovery authority.
+        try { if (!eligible(scene, instance)) return false; }
+        catch (RuntimeException malformed) { return false; }
+        return instance.resetReviewedInazumaEscortAttempt();
+    }
+    private static boolean eligible(Scene scene,SceneGroupInstance instance) {
         if(!QuestManager.isQuestingActive() || scene==null || scene.getId()!=3
                 || scene.getSceneType()!=SceneType.SCENE_WORLD || instance==null
                 || instance.getGroupId()!=GROUP || instance.getActiveSuiteId()!=1
@@ -59,8 +66,7 @@ public final class InazumaEscortRetrySupport {
             int v=host.getPlayerProgress().getCurrentProgress(key);
             if(v!=0 && v!=-1)return false;
         }
-        if(!reviewedMetadata(instance.getLuaGroup()))return false;
-        return instance.resetReviewedInazumaEscortAttempt();
+        return reviewedMetadata(instance.getLuaGroup());
     }
 
     static boolean activeRewoundQuest(GameQuest quest) {

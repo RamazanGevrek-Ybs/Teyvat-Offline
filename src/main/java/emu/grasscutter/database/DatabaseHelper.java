@@ -530,6 +530,16 @@ public final class DatabaseHelper {
      * silently, so progress simply disappeared.
      */
     private static void saveWithRetry(Object object) {
+        if (object instanceof Player player && Player.offlineWelkinEnabled()) {
+            synchronized (player.offlineWelkinWriteLock()) {
+                saveWithRetryUnlocked(object);
+            }
+            return;
+        }
+        saveWithRetryUnlocked(object);
+    }
+
+    private static void saveWithRetryUnlocked(Object object) {
         var name = object.getClass().getSimpleName();
         try {
             DatabaseManager.getGameDatastore().save(object);
@@ -821,6 +831,17 @@ public final class DatabaseHelper {
     public static void savePlayerNow(Player character) {
         if (character == null) return;
         runSynchronousDatabaseWrite(() -> saveWithRetry(character));
+    }
+
+    /** Do not swallow an ambiguous or rejected write: no grant-success packet may precede ACK. */
+    public static void saveOfflineWelkinNow(Player player) {
+        if (!Player.offlineWelkinEnabled())
+            throw new IllegalStateException("Offline Welkin experiment is not enabled");
+        synchronized (player.offlineWelkinWriteLock()) {
+            runSynchronousDatabaseWrite(() -> DatabaseManager.getGameDatastore().save(player,
+                    new dev.morphia.InsertOneOptions().writeConcern(
+                            com.mongodb.WriteConcern.JOURNALED)));
+        }
     }
 
     public static void saveAvatar(Avatar avatar) {

@@ -189,6 +189,13 @@ def active_game_window():
         info=subprocess.run(["xprop","-id",hex(wid),"WM_CLASS"],capture_output=True,text=True,timeout=2,check=True)
         names=[v.casefold() for v in re.findall(r'"([^"]+)"',info.stdout)]
         if any(v in ("genshinimpact.exe","genshin impact","yuanshen.exe") for v in names):return wid
+        # Proton/UMU may use a Steam-style class. Confirm exact game process as well.
+        if "steam_app_genshin" in names:
+            pi=subprocess.run(["xprop","-id",hex(wid),"_NET_WM_PID"],capture_output=True,text=True,timeout=2,check=True)
+            match=re.search(r"=\s+(\d+)",pi.stdout)
+            if match:
+                comm=(pathlib.Path("/proc")/match.group(1)/"comm").read_text().strip().casefold()
+                if comm.startswith(("genshinimpact","yuanshen.exe")):return wid
     except (OSError,subprocess.SubprocessError,ValueError):pass
     return None
 

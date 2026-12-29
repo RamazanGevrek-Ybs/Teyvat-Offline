@@ -1,0 +1,25 @@
+test_bad_provenance (test_story_journal_audit.AuditTests.test_bad_provenance) ... ok
+test_done_is_simulation_only (test_story_journal_audit.AuditTests.test_done_is_simulation_only) ... ok
+test_duplicate_json_key (test_story_journal_audit.AuditTests.test_duplicate_json_key) ... ok
+test_duplicate_step (test_story_journal_audit.AuditTests.test_duplicate_step) ... ok
+test_empty (test_story_journal_audit.AuditTests.test_empty) ... ok
+test_error_summary_absent (test_story_journal_audit.AuditTests.test_error_summary_absent) ... ok
+test_extra_main (test_story_journal_audit.AuditTests.test_extra_main) ... ok
+test_forced_never_pass (test_story_journal_audit.AuditTests.test_forced_never_pass) ... ok
+test_full_file_roundtrip_no_story (test_story_journal_audit.AuditTests.test_full_file_roundtrip_no_story) ... ok
+test_invalid_state_and_bool (test_story_journal_audit.AuditTests.test_invalid_state_and_bool) ... ok
+test_missing_state (test_story_journal_audit.AuditTests.test_missing_state) ... ok
+test_report_error_duplicates (test_story_journal_audit.AuditTests.test_report_error_duplicates) ... ok
+test_reported_errors (test_story_journal_audit.AuditTests.test_reported_errors) ... ok
+test_seeded_partial (test_story_journal_audit.AuditTests.test_seeded_partial) ... ok
+test_state_not_finished (test_story_journal_audit.AuditTests.test_state_not_finished) ... ok
+test_unfinishable (test_story_journal_audit.AuditTests.test_unfinishable) ... ok
+test_unjournaled_finished (test_story_journal_audit.AuditTests.test_unjournaled_finished) ... ok
+test_unplayable_never_pass (test_story_journal_audit.AuditTests.test_unplayable_never_pass) ... ok
+test_waiting_blocks_and_redacts (test_story_journal_audit.AuditTests.test_waiting_blocks_and_redacts) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.005s
+
+OK
+elapsed=0.031317 sec peak_rss=12544 KiB

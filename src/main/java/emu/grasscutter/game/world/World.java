@@ -452,9 +452,17 @@ public class World implements Iterable<Player> {
         val sceneData = GameData.getSceneDataMap().get(sceneId);
         if (sceneData == null) return false;
         if (dungeonData != null) {
+            // Block scripts do not imply that the dungeon has usable root scene metadata.
+            // Refuse before changing world/player state rather than throwing during entry.
+            var dungeonMeta = emu.grasscutter.scripts.data.SceneMeta.of(dungeonData.getSceneId());
+            if (dungeonMeta == null || dungeonMeta.config == null) {
+                Grasscutter.getLogger().warn("Refused dungeon {}: missing scene {} metadata",
+                        dungeonData.getId(), dungeonData.getSceneId());
+                return false;
+            }
             teleportProps
-                    .teleportTo(dungeonData.getStartPosition())
-                    .teleportRot(dungeonData.getStartRotation());
+                    .teleportTo(dungeonMeta.config.born_pos)
+                    .teleportRot(dungeonMeta.config.born_rot);
             teleportProps
                     .enterType(EnterType.EnterType_ENTER_DUNGEON)
                     .enterReason(EnterReason.DungeonEnter);

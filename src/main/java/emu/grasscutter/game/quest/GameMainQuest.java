@@ -497,6 +497,11 @@ public class GameMainQuest {
     public void cancel() {}
 
     public List<Position> rewindTo(GameQuest targetQuest, boolean notifyDelete) {
+        return rewindTo(targetQuest, notifyDelete, null);
+    }
+
+    /** A login may rewind quest state, but its coordinates belong to exactly one authored scene. */
+    private List<Position> rewindTo(GameQuest targetQuest, boolean notifyDelete, Integer loginScene) {
         if (targetQuest == null || !targetQuest.rewind(notifyDelete)) {
             return null;
         }
@@ -507,7 +512,8 @@ public class GameMainQuest {
 
         List<Position> posAndRot = new ArrayList<>();
         if (hasRewindPosition(targetQuest.getSubQuestId(), posAndRot)) {
-            return posAndRot;
+            return mayUseLoginRewindPosition(targetQuest.getSubQuestId(), loginScene)
+                    ? posAndRot : null;
         }
 
         int targetOrder = targetQuest.getQuestData().getOrder();
@@ -527,11 +533,21 @@ public class GameMainQuest {
 
         for (GameQuest quest : rewindQuests) {
             if (hasRewindPosition(quest.getSubQuestId(), posAndRot)) {
-                return posAndRot;
+                // Do not substitute an older point merely because the selected valid point is
+                // in another scene. Retain the saved location while preserving quest rewind.
+                return mayUseLoginRewindPosition(quest.getSubQuestId(), loginScene)
+                        ? posAndRot : null;
             }
         }
 
         return null;
+    }
+
+    private static boolean mayUseLoginRewindPosition(int subId, Integer loginScene) {
+        if (loginScene == null) return true; // Existing explicit rollback contract, not login.
+        var data = GameData.getQuestDataMap().get(subId);
+        var guide = data == null ? null : data.getGuide();
+        return loginScene > 0 && guide != null && loginScene == guide.getGuideScene();
     }
 
     /** Resume reviewed parallel stages without replaying completed talks or resetting counters. */
@@ -581,7 +597,8 @@ public class GameMainQuest {
             // an open quest elsewhere (e.g. Rite of Descension waiting at "Talk to Paimon") must
             // not pull the player back there on every login.
             var loggedOutAt = new Position(getOwner().getPosition());
-            var rewindPos = rewind();
+            int loggedOutScene = getOwner().getSceneId();
+            var rewindPos = rewind(loggedOutScene);
             if (rewindPos != null
                     && loggedOutAt.computeDistance(rewindPos.get(0)) > LOGIN_REWIND_RADIUS) {
                 return null;
@@ -619,6 +636,10 @@ public class GameMainQuest {
     // Rewinds to the last finished/unfinished rewind quest, and returns the avatar rewind position
     // (if it exists)
     public List<Position> rewind() {
+        return rewind(null);
+    }
+
+    private List<Position> rewind(Integer loginScene) {
         if (this.questManager == null) {
             this.questManager = getOwner().getQuestManager();
         }
@@ -658,7 +679,7 @@ public class GameMainQuest {
                         .max(Comparator.comparingInt(a -> a.getQuestData().getOrder()))
                         .orElse(null);
 
-        return rewindTo(rewindTarget != null ? rewindTarget : highestActiveQuest, false);
+        return rewindTo(rewindTarget != null ? rewindTarget : highestActiveQuest, false, loginScene);
     }
 
     public boolean hasRewindPosition(int subId, List<Position> posAndRot) {

@@ -27,6 +27,25 @@ final class StoryWalkSnapshotTest {
     }
 
     @Test
+    void copyRequiresDistinctTestOnlySnapshotAndWalkDatabases() {
+        var snapshot = StoryWalkSnapshot.database("chapter-1");
+        var other = StoryWalkSnapshot.database("chapter-2");
+        var walk = "grasscutter_storywalk_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+        assertDoesNotThrow(() -> StoryWalkSnapshot.validateCopy(snapshot, walk));
+        assertDoesNotThrow(() -> StoryWalkSnapshot.validateCopy(walk, other));
+        assertThrows(IllegalArgumentException.class,
+                () -> StoryWalkSnapshot.validateCopy(snapshot, snapshot));
+        assertThrows(IllegalArgumentException.class,
+                () -> StoryWalkSnapshot.validateCopy(snapshot, other));
+        assertThrows(IllegalArgumentException.class,
+                () -> StoryWalkSnapshot.validateCopy(snapshot, "grasscutter"));
+        assertThrows(IllegalArgumentException.class,
+                () -> StoryWalkSnapshot.validateCopy("grasscutter", snapshot));
+        assertThrows(IllegalArgumentException.class,
+                () -> StoryWalkSnapshot.validateCopy(snapshot, "grasscutter_storywalk_bad"));
+    }
+
+    @Test
     @SuppressWarnings("deprecation")
     void savedFieldsAreCopiedAndSessionFieldsAreNot() throws Exception {
         var from = new Player();

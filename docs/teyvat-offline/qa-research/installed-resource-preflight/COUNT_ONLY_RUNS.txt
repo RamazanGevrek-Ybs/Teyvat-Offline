@@ -1,0 +1,10 @@
+=== private-run.log ===
+SUMMARY {"state":"PREFLIGHT_ERROR","error_class":"IOException"}
+=== private-run2.log ===
+SUMMARY {"state":"METADATA_PREFLIGHT_PASS","catalog_item_count":18071,"normalized_gacha_rows":572,"calendar_rows":40,"provisional_phase_count":18,"active_at_first_provisional_phase":5,"linked_rows_not_evaluated":0,"cost_cases":152,"guard_pass":152,"guard_fail":0,"invalid_cost_cases":0,"missing_unique_drawable_items":0,"invalid_rarity_unique":0,"invalid_type_unique":0,"invalid_avatar_gain_unique":0,"derived_four_star_character_count":57,"derived_four_star_weapon_count":150}
+=== missing-reward.log ===
+SUMMARY {"state":"METADATA_PREFLIGHT_BLOCKED","catalog_item_count":18070,"normalized_gacha_rows":572,"calendar_rows":40,"provisional_phase_count":18,"active_at_first_provisional_phase":5,"linked_rows_not_evaluated":0,"cost_cases":152,"guard_pass":150,"guard_fail":2,"invalid_cost_cases":0,"missing_unique_drawable_items":1,"invalid_rarity_unique":0,"invalid_type_unique":0,"invalid_avatar_gain_unique":0,"derived_four_star_character_count":57,"derived_four_star_weapon_count":150}
+=== missing-cost.log ===
+SUMMARY {"state":"METADATA_PREFLIGHT_BLOCKED","catalog_item_count":18070,"normalized_gacha_rows":572,"calendar_rows":40,"provisional_phase_count":18,"active_at_first_provisional_phase":5,"linked_rows_not_evaluated":0,"cost_cases":152,"guard_pass":148,"guard_fail":4,"invalid_cost_cases":4,"missing_unique_drawable_items":0,"invalid_rarity_unique":0,"invalid_type_unique":0,"invalid_avatar_gain_unique":0,"derived_four_star_character_count":57,"derived_four_star_weapon_count":150}
+=== invalid-gain.log ===
+SUMMARY {"state":"METADATA_PREFLIGHT_BLOCKED","catalog_item_count":18071,"normalized_gacha_rows":572,"calendar_rows":40,"provisional_phase_count":18,"active_at_first_provisional_phase":5,"linked_rows_not_evaluated":0,"cost_cases":152,"guard_pass":152,"guard_fail":0,"invalid_cost_cases":0,"missing_unique_drawable_items":0,"invalid_rarity_unique":0,"invalid_type_unique":0,"invalid_avatar_gain_unique":1,"derived_four_star_character_count":57,"derived_four_star_weapon_count":150}

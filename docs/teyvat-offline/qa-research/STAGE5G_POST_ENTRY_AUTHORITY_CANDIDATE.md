@@ -1,0 +1,20 @@
+# Stage5g — stale scene entry cannot prematurely advance story / Eski sahne bildirimi erken görev ilerletmez
+
+29 Dec 2026 ~19:59 TRT. Stage5f ec0f53e base, independent non-main source candidate. Two actual source-backed forced-discovery steps 302903 / 303103 expect scene1075. Local authored point579 personal scene3→1075. This is not an actual client protocol capture; real server handlers and post-auth recording transport with test-only quest seed, current/previous genuine generated token, isolated synthetic accounts and fresh databases.
+
+## Red → green
+Exact [fixture68899c3](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/68899c3c1c2de1aedb5055d4c18707d931015948/src/test/java/emu/grasscutter/game/quest/PersonalScenePresenceFixture.java).
+| Test | Stage5f | Stage5g |
+|---|---|---|
+| Actual personal scene transition and normal current token acknowledgement, 302903 | FINISHED | FINISHED |
+| Actual same transition, previous scene's generated token before load, 303103 | FINISHED despite postAck=false (red) | UNFINISHED, postAck=false |
+| Then correct current load/ack, 303103 | Not reached by failed assertion | FINISHED |
+Baseline exit1, candidate exit0; each account independent, actual logout ownership1/1/0 then2/2/0 candidate. No fabricated quest event or direct completion. Stale packet is test-sent from previous real token, not a guessed opcode, no official server/client involved.
+
+Root cause: HandlerPostEnterSceneReq queued scene presence and room/dungeon side effects and constructed response **before** checking current loaded scene token with Player.acknowledgePostEntry at the end. Its response also unfreezes unlocked scene points. A delayed previous-scene report could fire current scene actions before the actual load. Narrow fix checks same current scene object, exact token and LOADED as Player.acknowledgePostEntry before any side effects. Existing valid path and later acknowledgement/dungeon notification retained. No new packet numbers, no broad changes to generic quest report or other handshake stages. Duplicate valid current reports are not newly suppressed. Native first-login/scene load variants remain unverified, user live deployment prohibited until acceptance.
+
+Source commit a8f2234fd3f62174dd3e82be57c677acfa9fd5f0 exact blob cb35d60a52008e2f322f889ae68d2b7dd4b053a1; 5 unit controls exact test source24fd8865cde58e3cc46b8020ed8e577d4d461566 blob a4f2d5f5b978eceeaa8aad88312a5e81b87b7f45 passed5/5. Packed Stage5g 24 classes,134163 bytes, SHA256 a7a81014c2286a4051b47250f32b852bf2797e2858d9a79b4bb4f14fbacb8851. Expanded selected JUnit134/134 (prior124+5 new+5 existing own/home scene). First attempt130/134 because old QuestEventRecorder helper lacked parameters() for newer compiled tests: preserve NoSuchMethodError report, fixed test classpath precedence to previously tested newer recorder, reran134/134. No test weakened. Both compiler-emitted handler classes packed.
+
+Actual packed cross-region regression: prior native server two dungeon1322 entrances 2025/2029 (700903/700501) correct quest finished/opposite remained UNFINISHED in both after real post-entry. Exit0, exact new account ownership1/1/0 then2/2/0. Actual account login/scene writes160/62 and160/413. Candidate original real room and dungeon tests green; no native graphics/auth/long-run or real save. Both original SHA backups verified before final isolated boot; all databases shut down. No assets, client binaries or user saves published.
+
+**TR:** Gerçek sunucu testinde eski sahneden geciken post-entry mesajı yeni sahne henüz hazır değilken görevi bitirebiliyordu. Aynı gerçek senaryoda önceki geçerli sahne tokenı artık ilerletmiyor; yeni sahnenin geçerli yükleme bildirimiyle doğru ilerliyor. 5/5 yeni ve134/134 seçili regresyon, iki önceki gerçek zindan giriş kontrolü de paket üzerinde geçti. Bu kanıt sunucu tarafı; gerçek istemcide siyah ekranın kesin düzeldiği söylenemez, doğru ilk giriş/yeniden giriş ayrıca test edilmeli. Çalışan sunucuya kurulmadı.

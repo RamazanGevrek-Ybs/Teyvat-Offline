@@ -73,6 +73,17 @@ final class MondstadtSuiteRealFixtureTest {
         var first=GroupClearServerFixtureProbe.killOneInIsolatedFixture(scene,player,quest,group,entity,()->false);
         assertEquals(GroupClearProbePolicy.Outcome.PARTIAL_WAVE_OBSERVED,first.outcome());
         assertEquals(2,first.after().livingMonsterEntities().size());
+        // Non-retry refresh must not revive defeated ban_refresh monsters.
+        var instance=scripts.getGroupInstanceById(group);
+        int outsideSuiteConfig=611; // Actual authored config of suite 1; synthetic marker control.
+        assertTrue(before.authoredMonsterConfigs().contains(outsideSuiteConfig));
+        assertFalse(before.activeSuiteMonsterConfigs().contains(outsideSuiteConfig));
+        instance.getDeadEntities().add(outsideSuiteConfig);
+        assertTrue(scripts.refreshGroupSuite(group,2,quest),"ordinary same-suite refresh");
+        var ordinary=GroupClearServerFixtureProbe.observe(scene,group);
+        assertEquals(2,ordinary.livingMonsterEntities().size());
+        assertTrue(ordinary.recordedDeadConfigs().containsAll(java.util.Set.of(870,outsideSuiteConfig)));
+        System.out.println("ORDINARY_REFRESH_PRESERVES_DEAD_AND_OTHER_SUITE");
         quest.fail();
         player.getQuestManager().flushPendingEvents();
         for(int i=0;i<100;i++){
@@ -86,6 +97,8 @@ final class MondstadtSuiteRealFixtureTest {
         assertEquals(java.util.Set.of(870,871,872),new java.util.HashSet<>(retry.livingMonsterEntities().values()));
         assertEquals(3,retry.livingMonsterEntities().size(),"no duplicate enemies after retry");
         assertFalse(retry.clearPredicate());
+        assertTrue(retry.recordedDeadConfigs().contains(outsideSuiteConfig),"unrelated suite marker preserved");
+        assertFalse(retry.recordedDeadConfigs().contains(870),"only failed target suite reset");
         var ids=new java.util.ArrayList<>(retry.livingMonsterEntities().keySet());
         for (int n=0;n<ids.size();n++) {
             int id=ids.get(n);

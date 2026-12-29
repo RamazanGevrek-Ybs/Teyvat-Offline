@@ -1,0 +1,27 @@
+# Sanitized extracted packet-name excerpt, not a full raw log.
+# Exact literal lines available in the earlier read-only log review; SceneInit lines
+# were omitted by that review's filter. Do not fill them from the narrative report.
+# No account, player, private payload or entity IDs are included.
+# The first window is the user-reported drowning revival; second is fall revival.
+2026-12-29T14:24:05Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> RECV: WorldPlayerReviveReq (343) via HandlerWorldPlayerReviveReq
+2026-12-29T14:24:05Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: PlayerEnterSceneNotify (28255)
+2026-12-29T14:24:06Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> RECV: EnterSceneReadyReq (4492) via HandlerEnterSceneReadyReq
+2026-12-29T14:24:06Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: EnterScenePeerNotify (9390)
+2026-12-29T14:24:06Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: EnterSceneReadyRsp (4095)
+2026-12-29T14:24:06Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> RECV: EnterSceneDoneReq (4107) via HandlerEnterSceneDoneReq
+2026-12-29T14:24:07Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: EnterSceneDoneRsp (8167)
+2026-12-29T14:24:07Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> RECV: EnterSceneDoneReq (4107) via HandlerEnterSceneDoneReq
+2026-12-29T14:24:07Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: EnterSceneDoneRsp (8167)
+2026-12-29T14:24:08Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> RECV: PostEnterSceneReq (21559) via HandlerPostEnterSceneReq
+2026-12-29T14:24:08Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: PostEnterSceneRsp (2159)
+2026-12-29T14:27:23Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> RECV: WorldPlayerReviveReq (343) via HandlerWorldPlayerReviveReq
+2026-12-29T14:27:23Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: PlayerEnterSceneNotify (28255)
+2026-12-29T14:27:23Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> RECV: EnterSceneReadyReq (4492) via HandlerEnterSceneReadyReq
+2026-12-29T14:27:23Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: EnterScenePeerNotify (9390)
+2026-12-29T14:27:23Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: EnterSceneReadyRsp (4095)
+2026-12-29T14:27:24Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> RECV: EnterSceneDoneReq (4107) via HandlerEnterSceneDoneReq
+2026-12-29T14:27:24Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: EnterSceneDoneRsp (8167)
+2026-12-29T14:27:24Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> RECV: EnterSceneDoneReq (4107) via HandlerEnterSceneDoneReq
+2026-12-29T14:27:24Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: EnterSceneDoneRsp (8167)
+2026-12-29T14:27:25Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> RECV: PostEnterSceneReq (21559) via HandlerPostEnterSceneReq
+2026-12-29T14:27:25Z <INFO:emu.grasscutter.net.packet.DecodedPacketLogger> SEND: PostEnterSceneRsp (2159)

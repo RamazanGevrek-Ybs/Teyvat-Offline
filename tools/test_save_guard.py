@@ -54,6 +54,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(x["status"],"ARCHIVE_VERIFIED_NOT_DATABASE_RESTORED")
         self.assertNotEqual(p["destination_port"],p["source_port"])
         self.assertFalse(set(p["mapping"])&set(p["mapping"].values()))
+        self.assertEqual(set(p["mapping"].values()),{"teyvat_qa_natural_1234567890abcdef_0"})
+        self.assertEqual(p["natural_qa_environment_review_only"],{"TEYVAT_NATURAL_QA":"1"})
         self.assertEqual(len(p["argv_review_only"]),1)
         for argv in p["argv_review_only"]:
             self.assertNotIn("--drop",argv);self.assertIn("--stopOnError",argv);self.assertIn("--nsInclude="+next(k for k in p["mapping"] if "--nsFrom="+k+".*" in argv)+".*",argv)
@@ -222,7 +224,7 @@ class Tests(unittest.TestCase):
         self.assertTrue(receipt["no_auto_deploy"])
     def test_shutdown_failures_block_new_good_snapshot_preserve_prior(self):
         old=self.snap()
-        for marker in ("Database shutdown incomplete", "Not every player was logged out before shutdown", "Logic thread did not terminate", "Failed to save Player."):
+        for marker in ("Database shutdown incomplete", "Not every player was logged out before shutdown", "Logic thread did not terminate", "Failed to save Player.", "Database writers are shutting down", "World save failed.", "Player (UID 1) logout save failed."):
             self.shutdown.write_text("synthetic log "+marker)
             with self.assertRaises(g.GuardError):self.snap("failed")
             self.assertFalse((self.backup/"failed").exists())

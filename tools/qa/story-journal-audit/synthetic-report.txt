@@ -1,0 +1,2 @@
+Synthetic fixture only
+Errors: 0

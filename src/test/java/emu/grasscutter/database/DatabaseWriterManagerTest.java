@@ -11,6 +11,22 @@ import org.junit.jupiter.api.Test;
 
 class DatabaseWriterManagerTest {
     @Test
+    void actualAsyncFailureIsStickyEvenWhenExecutorDrains() throws Exception {
+        var fixture = new Fixture();
+        try {
+            var pool=fixture.pools.get("default");
+            var reached=new CountDownLatch(1);
+            fixture.manager.submit(pool, () -> { throw new IllegalStateException("synthetic write failed"); });
+            fixture.manager.submit(pool, reached::countDown);
+            assertTrue(reached.await(2, TimeUnit.SECONDS));
+            assertTrue(fixture.manager.shutdown(Duration.ofSeconds(2)).completed());
+            assertEquals(1,fixture.manager.failedAsyncWrites());
+            assertTrue(fixture.manager.shutdown(Duration.ofSeconds(1)).completed());
+            assertEquals(1,fixture.manager.failedAsyncWrites());
+        } finally { fixture.close(); }
+    }
+
+    @Test
     void shutdownDrainsAllFourWritersBeforeReportingSuccess() throws Exception {
         var fixture = new Fixture();
         var started = new CountDownLatch(4);

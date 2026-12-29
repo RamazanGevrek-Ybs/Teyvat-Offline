@@ -56,6 +56,11 @@ public final class QuestEventRecorder {
         return events.stream().map(Event::type).toList();
     }
 
+    public List<List<Integer>> parameters() {
+        await();
+        return events.stream().map(e -> Arrays.stream(e.params()).boxed().toList()).toList();
+    }
+
     public List<Integer> firstParams() {
         await();
         return events.stream().map(e -> e.params()[0]).toList();

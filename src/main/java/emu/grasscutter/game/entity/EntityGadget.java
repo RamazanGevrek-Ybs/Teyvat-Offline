@@ -895,10 +895,13 @@ public class EntityGadget extends EntityBaseGadget {
 
     /** Where a gadget on its way through a point array is now; otherwise its position. */
     public synchronized Position currentPlatformPosition() {
-        if (routeConfig instanceof PointArrayRoute route && route.isStarted()) {
+        // An authored point-array placeholder may be marked started before a script assigns points.
+        // It has no interpolated position yet; retain the gadget's existing world position.
+        if (routeConfig instanceof PointArrayRoute route && route.isStarted()
+                && !route.getPoints().isEmpty()) {
             return route.positionAt(getScene().getSceneTime() - route.getStartSceneTime());
         }
-        return position.clone();
+        return position == null ? null : position.clone();
     }
 
     /** Sets a value the abilities of this gadget read, for everybody here and who comes later. */

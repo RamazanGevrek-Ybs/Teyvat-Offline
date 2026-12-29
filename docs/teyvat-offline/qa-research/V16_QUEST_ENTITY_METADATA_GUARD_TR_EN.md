@@ -22,3 +22,6 @@ The two original network handlers dereference missing scene or entity metadata b
 - Focus candidate: 7b5844d6daf1bdc194fe35c34c2a3de1939d6c33ca130091191d0a2bd59e42ed
 - Combined base: 3f124fdfaf6d716633475f4b4efdd02fcc8a41d895e2cd6d62c5a39f407d68ee
 - Combined candidate: c3f02892b2431e299f97aedd8987df3fb713edd054467b4e9d229bb70fe03246
+
+### Packaged check / Paket doğrulaması
+29 unique class-only entries, 2 expected EntityGadget overrides, ZIP CRC and each selected class byte exact. 210,269 bytes SHA256 8b9b5ad6810a0f133e3053d962c83742bdde31bcc3738af0093e7aeee3a1fb72. Single overlay+official v16 rerun 164/164; 40 containers zero skip/fail. Log SHA256 e9f5dc8ae86a77716b25936c5e5257eb2c5f3e802d3ac6ffd7b6a35cf8a94515. Artifact retained privately; clean source+manifest public, no deployment, native pending. Rock QA overlay + two entity handler classes 178/178 tested separately, not bundled here. 

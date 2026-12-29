@@ -399,6 +399,8 @@ public final class UnplayableQuests {
             String first = null;
             for (int i = 0; i < conds.size(); i++) {
                 var reason = whyImpossible(conds.get(i), index, dungeonScene, questGroups);
+                if (SumeruWorktopProgressCompatibility.handlesMissingNotify(quest, index, reason))
+                    reason = null;
                 if (reason == null) reason = notifyFromStubOnly(quest, conds.get(i), index);
                 // Waiting for a step that only starts after this one never helps (Caribert 800917
                 // waits for 800922, which waits for 800917); it alone does not make a step

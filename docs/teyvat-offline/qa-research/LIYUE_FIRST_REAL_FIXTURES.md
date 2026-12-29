@@ -7,3 +7,8 @@
 - 100314 native activation for nonempty suite still unproven, 102102 and 102205 pending actual targeted checks. Five original discovery forced states remain unchanged. No natural story percentage.
 
 **TR:** Birleşik adayla iki Liyue mekanizması gerçek server fixture geçti. Birinde başlangıç suite2'den tek düşman oluştu ve gerçek son ölümle suite1'e döndü; diğerinde sekiz gerçek düşman oluştu, ilk yedi ölüm görevi bitirmedi, sekizincisi bitirdi. Görev başlangıçları fixture olarak sağlandı, doğal hikâye ve gerçek istemci hareketi/savaş hasarı kanıtlanmadı.
+
+## Additional checks / Ek gerçek fixture sonuçları
+- 102205 1/1 (13,855ms), 27040: seeded predecessor102204, simulated documented COMPLETE_TALK -> actual successor starts suite2/3. One actual death then simulated fail invokes real suite1 and rollback predecessor. Target UNSTARTED, predecessor UNFINISHED, no live enemies. Repeat talk through actual quest handler, all three spawn in suite2; 2 partial then actual final death FINISHED and suite1 empty. No same-quest-ban_refresh reset needed, and no client team wipe claimed.
+- 102102 1/1 (14,760ms), 27041: actual configured begin suite2, 5 live configs; wrong target rejected, 4 partial, 5th death FINISHED and configured finish switches suite4 empty. Other gadget puzzle/wave activation not tested.
+- 100314 initial diagnostic unexpectedly found actual suite2 and one live config424001; existing restored_execs_6_5.json is source of restored beginExec merged at runtime (no new activation patch). Subsequent actual last death FINISHED but authored finish transition to suite3 remained in suite2 after 10s. This is a separate deferred cleanup issue; diagnosis and exact repeat test underway. No full Liyue gameplay claim.

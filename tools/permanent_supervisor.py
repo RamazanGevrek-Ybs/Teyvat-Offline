@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dedicated foreground permanent server; never starts client, changes save or deploys updates."""
-import argparse, fcntl, json, os, re, signal, socket, subprocess, sys, time
+import argparse, fcntl, hashlib, json, os, re, signal, socket, subprocess, sys, time
 from pathlib import Path
 import save_guard as g
 DB=g.PERMANENT_DB
@@ -8,6 +8,8 @@ MARK="Permanent save shutdown drain completed"
 FAIL="Permanent save shutdown drain incomplete"
 FLOOR=2621440
 BASE_SHA="63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5"
+PACK_COMMIT="6adf030a9f27b8cfff47433cab43918a7d1a342e"
+CRITICAL={"ExcelBinOutput/"+x+"ExcelConfigData.json" for x in ("Material","Weapon","Reliquary","Avatar","BattlePassMission","BattlePassReward")}
 STOP=False
 class Blocked(RuntimeError):pass
 def require(ok,why):
@@ -24,6 +26,36 @@ def directory(root,name):
     p=root/name
     if not p.exists():p.mkdir(mode=0o700)
     return private(p)
+def resource_hash(path):
+    fd,stat=g.file_fd(path);h=hashlib.sha256()
+    with os.fdopen(fd,"rb") as f:
+        require(stat.st_size<=g.MAX_ARCHIVE,"resource file too large")
+        for block in iter(lambda:f.read(g.CHUNK),b""):h.update(block)
+        require(g.stable(stat,os.fstat(f.fileno())),"resource changed during hash")
+    return h.hexdigest()
+def resource_proof(resources,manifest,full=False):
+    m=g.js(manifest)
+    require(set(m) in ({"schema","resource_pack_commit","setup","critical","files"},{"schema","resource_pack_commit","setup","critical","files","source_archive_sha256"}) and m["schema"]=="teyvat-resource-proof/v1" and m["resource_pack_commit"]==PACK_COMMIT,"wrong resource manifest schema/pack")
+    setup=m["setup"];require(set(setup)=={"kind","sha256"} and setup["kind"] in ("verified_archive_sha256","tree_manifest_sha256"),"resource setup provenance absent");g.valid_hash(setup["sha256"])
+    critical=m["critical"];require(isinstance(critical,dict) and CRITICAL.issubset(critical),"critical item/avatar/BP inputs missing")
+    def verify(entries):
+        for name,sha in entries.items():
+            p=inside(resources,name);require(p.is_file(),"resource file missing");g.valid_hash(sha);g.require(resource_hash(p)==sha,"resource hash mismatch")
+    verify(critical)
+    files=m["files"];require(isinstance(files,dict),"invalid resource tree map")
+    if setup["kind"]=="tree_manifest_sha256":
+        require(bool(files) and g.digest(g.canonical(files))==setup["sha256"] and all(files.get(k)==v for k,v in critical.items()),"setup tree manifest hash or critical mismatch")
+    if full:
+        require(setup["kind"]=="tree_manifest_sha256","full setup tree proof required before update; archive-ID-only evidence insufficient")
+        actual=set()
+        for d,dirs,names in os.walk(resources,followlinks=False):
+            for name in dirs:
+                require(not (Path(d)/name).is_symlink(),"symlink in resource tree")
+            for name in names:
+                p=Path(d)/name;require(not p.is_symlink() and p.is_file(),"nonregular resource tree entry")
+                actual.add(p.relative_to(resources).as_posix())
+        require(actual==set(files),"resource tree membership changed");verify(files)
+    return True
 def preflight(root,manifest="runtime-manifest.json"):
     root=rootpath(root);mf=inside(root,manifest);raw=g.read_small(mf);m=g.loads(raw)
     require(set(m)=={"schema","profile","kind","version","commit","config","base","overlay","resource_manifest","banner","resource_root","anchor","ports","mongo_runtime","java","mongod","tools_dir"},"manifest schema")
@@ -37,6 +69,7 @@ def preflight(root,manifest="runtime-manifest.json"):
     require(hashes["base"]["sha256"]==BASE_SHA,"wrong official JAR")
     resources=Path(m["resource_root"])
     require(resources==root.parent/"resource-pack-6adf030/resources" and (root/"resources").is_symlink() and (root/"resources").resolve(strict=True)==resources.resolve(strict=True),"wrong shared resources link")
+    resource_proof(resources,files["resource_manifest"])
     ports=m["ports"];require(set(ports)=={"mongo","http","game"} and len(set(ports.values()))==3,"distinct ports required")
     for port in ports.values():g.valid_port(port)
     info=g.inspect_config(files["config"]);g.permanent_roles(info["databases"]);require(info["port"]==ports["mongo"],"Mongo port mismatch")
@@ -172,14 +205,22 @@ def run(p,session,host=None):
             if j is not None and j.poll() is None and not jstop:host.stop(j,True)
             if m is not None and m.poll() is None and not mstop and (j is None or j.poll() is not None):host.stop(m,False)
         finally:os.close(fd)
-def restore_review(p,session,rid,port):
+def restore_review(p,session,rid,port,full_proof=None):
     fd=lock(p["root"])
     try:
         unchanged(p);r=p["root"];receipt=g.js(private(inside(r,"sessions/"+g.valid_id(session)))/"RESULT.json")
         require(receipt["status"]=="VERIFIED_ARCHIVE_NOT_CLIENT_RESTORE" and receipt["trigger"]=="pre-update" and receipt["manifest_sha256"]==p["manifest_sha"],"matching pre-update session required")
         snap=r/"backups"/session;v=g.verify_snapshot(snap)
         require(v["manifest_sha256"]==receipt["snapshot_manifest_sha256"] and v["manifest"]["source_inventory"] is not None,"source inventory missing or mismatch")
-        free(port,"tcp");return g.plan_restore(snap,directory(r,"restore-review"),rid,port,list(p["ports"].values()),p["pins"],p["m"]["mongo_runtime"])
+        original=p["files"]["resource_manifest"];proof=original;orig=g.js(original)
+        if full_proof is not None:
+            require(orig["setup"]["kind"]=="verified_archive_sha256","supplement only for archive-bootstrap proof")
+            proof=inside(r,full_proof);full=g.js(proof)
+            require(full.get("source_archive_sha256")==orig["setup"]["sha256"] and full.get("critical")==orig["critical"],"supplemental full tree not tied to pinned archive/critical inputs")
+        resource_proof(Path(p["m"]["resource_root"]),proof,full=True)
+        free(port,"tcp");review_root=directory(r,"restore-review");plan=g.plan_restore(snap,review_root,rid,port,list(p["ports"].values()),p["pins"],p["m"]["mongo_runtime"])
+        write(review_root/(rid+"-resource-proof.json"),{"status":"FULL_RESOURCE_TREE_MATCH","source_runtime_manifest_sha256":p["manifest_sha"],"resource_proof_sha256":g.file_hash(proof)["sha256"],"restore_plan_sha256":plan["manifest_sha256"]})
+        return plan
     finally:os.close(fd)
 def signal_stop(*_):
     global STOP
@@ -189,7 +230,7 @@ def main():
     sp.add_parser("preflight")
     a=sp.add_parser("run");a.add_argument("--session",required=True)
     a=sp.add_parser("stop");a.add_argument("--session",required=True);a.add_argument("--pre-update",action="store_true")
-    a=sp.add_parser("restore-review");a.add_argument("--session",required=True);a.add_argument("--restore-id",required=True);a.add_argument("--port",type=int,required=True)
+    a=sp.add_parser("restore-review");a.add_argument("--session",required=True);a.add_argument("--restore-id",required=True);a.add_argument("--port",type=int,required=True);a.add_argument("--full-resource-proof")
     a=ap.parse_args()
     try:
         if a.cmd=="stop":request(a.root,a.session,"pre-update" if a.pre_update else "session-end");return 0
@@ -197,7 +238,7 @@ def main():
         if a.cmd=="preflight":out={"status":"PIN_MATCH_NOT_NATIVE_READY","manifest_sha256":p["manifest_sha"]}
         elif a.cmd=="run":signal.signal(signal.SIGTERM,signal_stop);signal.signal(signal.SIGINT,signal_stop);out=run(p,a.session)
         else:
-            v=restore_review(p,a.session,a.restore_id,a.port);out={"status":v["status"],"manifest_sha256":v["manifest_sha256"]}
+            v=restore_review(p,a.session,a.restore_id,a.port,a.full_resource_proof);out={"status":v["status"],"manifest_sha256":v["manifest_sha256"]}
         print(json.dumps(out));return 0
     except (Blocked,g.GuardError,OSError,ValueError,KeyError,TypeError,subprocess.TimeoutExpired) as e:
         print(json.dumps({"status":"BLOCKED","reason":str(e) if isinstance(e,(Blocked,g.GuardError)) else type(e).__name__}),file=sys.stderr);return 2

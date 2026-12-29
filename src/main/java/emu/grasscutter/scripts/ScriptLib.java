@@ -416,6 +416,8 @@ public class ScriptLib {
             player.getQuestManager()
                     .queueEvent(QuestContent.QUEST_CONTENT_LUA_NOTIFY, var1, params);
         }
+        emu.grasscutter.game.quest.SumeruWorktopProgressCompatibility.onNativeProgress(
+                getSceneScriptManager(), currentGroup.getIfExists(), callParams.getIfExists(), var1);
 
         return 0;
     }

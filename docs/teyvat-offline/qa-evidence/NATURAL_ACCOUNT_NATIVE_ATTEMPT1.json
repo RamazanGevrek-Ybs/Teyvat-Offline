@@ -1,0 +1,39 @@
+{
+  "status": "PARTIAL_NATIVE_QA",
+  "scope": "isolated QA only, no game client or permanent account",
+  "artifact_sha256": "0ecea1ea8272ec07135d7147203f50530e9581e577e95a8ff230153a16f08bd9",
+  "resource_clone": {
+    "files": 80804,
+    "bytes": 2711091031
+  },
+  "calendar": {
+    "active_character_count": 2,
+    "active_weapon_count": 1
+  },
+  "startup": [
+    "owned HTTP bind",
+    "owned game bind",
+    "ready"
+  ],
+  "shutdown": {
+    "java_exit": 143,
+    "forced": false,
+    "marker": "completed",
+    "mongo_exit": 0
+  },
+  "harness_result": "bounded_operation_failed:TimeoutExpired",
+  "separate_native_qa_db_readback": {
+    "account_count": 1,
+    "qa_only": true,
+    "permissions_empty": true,
+    "player_count": 0,
+    "owned_mongo_exit": 0
+  },
+  "diagnostic": {
+    "plain_log_helper_seconds": 0.76,
+    "exit": 1,
+    "note": "Deliberately wrong expected UID field in independent diagnostic; confirmed default logback-related timeout gone. Actual credential verification restart requires fresh QA rerun; no credential data stored."
+  },
+  "production_mutation": false,
+  "client_launch": false
+}

@@ -72,7 +72,10 @@ public class HandlerPostEnterSceneReq extends PacketHandler {
         // Fresh 7.1 starts the opening from AQ351/35104. Do not add the independent legacy
         // first-login cutscene on top of that bootstrap.
         if (!freshPlayerBootstrap) this.playOpeningCutscene(player);
-        if (player.acknowledgePostEntry(scene, entryToken) && entryRun != null) entryRun.notePostEntry(player, entryToken);
+        if (player.acknowledgePostEntry(scene, entryToken)) {
+            if (entryRun != null) entryRun.notePostEntry(player, entryToken);
+            emu.grasscutter.utils.QaEventTrace.note(player, emu.grasscutter.utils.QaEventTrace.Kind.SCENE_ACK, scene.getId(), 0, 0);
+        }
     }
 
     static boolean isCurrentLoadedEntry(Player player, Scene scene, int token) {

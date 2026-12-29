@@ -137,6 +137,7 @@ public final class DungeonSystem extends BaseGameSystem {
             player.setPrevSceneForDungeon(origin.getId());
             player.setPrevPosForDungeon(originPos);
         }
+        DungeonManager entryRun;
         synchronized (scene) {
             var currentRun = scene.getDungeonManager();
             boolean joinsExistingRun =
@@ -157,10 +158,11 @@ public final class DungeonSystem extends BaseGameSystem {
                 MissingDomainFallbackManager.install(scene, data);
                 scene.addDungeonSettleObserver(basicDungeonSettleObserver);
             }
+            entryRun = scene.getDungeonManager();
         }
         // Do not use the scene's inherited return anchor for an internal pass-jump.
         // The explicit positive entry request belongs to this player and this scene token.
-        scene.getDungeonManager().rememberEntryPoint(player, savePrevious ? pointId : 0);
+        entryRun.rememberEntryPoint(player, savePrevious ? pointId : 0);
         if (DomainDungeonHelper.isDomainScene(scene)) {
             DomainDungeonHelper.onPlayerEnterDomain(player);
         }

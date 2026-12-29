@@ -1,0 +1,71 @@
+=== red-final.log ===
+02:11:33 <INFO:DailyTaskManager> [DailyTask] Commission 990010 completed from group 133001900.
+02:11:33 <INFO:DailyTaskManager> [DailyTask] Commission 990011 completed from group 133001901.
+02:11:33 <INFO:DailyTaskManager> [DailyTask] Commission 990012 completed from group 133001902.
+02:11:33 <INFO:DailyTaskManager> [DailyTask] Commission 990013 completed from group 133001903.
+02:11:33 <INFO:DailyTaskManager> [DailyTask] Granted four-commission reward 990003 to UID 10001.
+  JUnit Jupiter:NaturalMondstadtCommissionTest:insufficientAndOtherCityNeverFallBack()
+    => org.opentest4j.AssertionFailedError: expected: <0> but was: <4>
+  JUnit Jupiter:NaturalMondstadtCommissionTest:missingBonusPreventsBoardAndLeavesPriorQuotaAlone()
+    => org.opentest4j.AssertionFailedError: expected: <0> but was: <4>
+  JUnit Jupiter:NaturalMondstadtCommissionTest:fourCertifiedOnlyAndNoAdminFinishOrReroll()
+    => org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+  JUnit Jupiter:NaturalMondstadtCommissionTest:rewardMissingDoesNotConsumeQuotaThenRetrySucceeds()
+    => org.opentest4j.AssertionFailedError: expected: <0> but was: <4>
+  JUnit Jupiter:NaturalMondstadtCommissionTest:staleUncertifiedBoardNeverPublishedOrClaimed()
+    => org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+  JUnit Jupiter:NaturalMondstadtCommissionTest:groupOverlapCannotCountOneKillForTwoTasks()
+    => org.opentest4j.AssertionFailedError: expected: <0> but was: <4>
+  JUnit Jupiter:NaturalMondstadtCommissionTest:emptyCertifiedPoolDoesNotIssueOrConsumeQuota()
+    => org.opentest4j.AssertionFailedError: expected: <0> but was: <4>
+Test run finished after 448 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[        11 tests found           ]
+[         0 tests skipped         ]
+[        11 tests started         ]
+[         0 tests aborted         ]
+[         4 tests successful      ]
+[         7 tests failed          ]
+=== green-final.log ===
+02:11:36 <INFO:DailyTaskManager> [DailyTask] Commission 990010 completed from group 133001900.
+02:11:36 <INFO:DailyTaskManager> [DailyTask] Commission 990011 completed from group 133001901.
+02:11:36 <INFO:DailyTaskManager> [DailyTask] Commission 990012 completed from group 133001902.
+02:11:36 <INFO:DailyTaskManager> [DailyTask] Commission 990013 completed from group 133001903.
+02:11:36 <INFO:DailyTaskManager> [DailyTask] Granted four-commission reward 990003 to UID 10001.
+Test run finished after 509 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[        11 tests found           ]
+[         0 tests skipped         ]
+[        11 tests started         ]
+[         0 tests aborted         ]
+[        11 tests successful      ]
+[         0 tests failed          ]
+=== expanded-final.log ===
+02:11:42 <INFO:DailyTaskManager> [DailyTask] Commission 990010 completed from group 133001900.
+02:11:42 <INFO:DailyTaskManager> [DailyTask] Commission 990011 completed from group 133001901.
+02:11:42 <INFO:DailyTaskManager> [DailyTask] Commission 990012 completed from group 133001902.
+02:11:42 <INFO:DailyTaskManager> [DailyTask] Commission 990013 completed from group 133001903.
+02:11:42 <INFO:DailyTaskManager> [DailyTask] Granted four-commission reward 990003 to UID 10001.
+Test run finished after 2019 ms
+[        21 containers found      ]
+[         0 containers skipped    ]
+[        21 containers started    ]
+[         0 containers aborted    ]
+[        21 containers successful ]
+[         0 containers failed     ]
+[        94 tests found           ]
+[         0 tests skipped         ]
+[        94 tests started         ]
+[         0 tests aborted         ]
+[        94 tests successful      ]
+[         0 tests failed          ]

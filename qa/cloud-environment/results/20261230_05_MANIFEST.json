@@ -1,0 +1,70 @@
+{
+  "DEPENDENCY_REPORT.json": {
+    "bytes": 88,
+    "sha256": "092ca16bceaa1698cace8c90e573a81762e2c40ca9eb671d6c4f699eb7119ae4"
+  },
+  "render/1280x720-high.png": {
+    "bytes": 830326,
+    "sha256": "2632e42f7ec25a5e7db59fac780a54f1d08fcf15e39378a761e3c0cebeb54669"
+  },
+  "render/1280x720-low.png": {
+    "bytes": 709811,
+    "sha256": "59b816d974df4a9af439067bc88bc52f5d0a404b251eef197246622c7de9f298"
+  },
+  "render/1280x720-medium.png": {
+    "bytes": 791412,
+    "sha256": "fefd7102eb227cc840a7453f0f8a8d7c389fe1222a9d3213b3056d2138e88f85"
+  },
+  "render/320x240-high.png": {
+    "bytes": 100458,
+    "sha256": "42027ed07d9acf7c4077fa34d5eba6ba91c2918bce35626fb13508437e79b3c9"
+  },
+  "render/320x240-low.png": {
+    "bytes": 87547,
+    "sha256": "4128cb897464c825adcba429605b0e83854b466f62d3806abbb8180ae02d7754"
+  },
+  "render/320x240-medium.png": {
+    "bytes": 97008,
+    "sha256": "5ae2a615424077a6f24a566b068c83f8194b5329e0815d3fd4d139c1d9d3704b"
+  },
+  "render/640x360-high.png": {
+    "bytes": 221891,
+    "sha256": "883d78471870485afc3ec2b736800958c6fde81c94ceb01360d5207d408e69a0"
+  },
+  "render/640x360-low.png": {
+    "bytes": 192725,
+    "sha256": "c672d0a5ba499dd538ac42d695bf8c82497d6454bc31898cacab8954050b12c8"
+  },
+  "render/640x360-medium.png": {
+    "bytes": 213400,
+    "sha256": "3074df621d4494c4596dd95120090506f914056ca6e0166235557a8ac6d399ef"
+  },
+  "render/960x540-high.png": {
+    "bytes": 476824,
+    "sha256": "3d8e9b8eb981d9dc57df5d7f0a12a4e8fec5ba9aa3bab6dab7667e55a6b2f4e1"
+  },
+  "render/960x540-low.png": {
+    "bytes": 410180,
+    "sha256": "a646b972b3d389de922a0d1be50735b6109390a3f7fe9770c9678917b68b2f8f"
+  },
+  "render/960x540-medium.png": {
+    "bytes": 456070,
+    "sha256": "7e3e024b2011c19ad6df51bad0486f4a86daa7517e2a3ed0cab055531afde74f"
+  },
+  "render/CPU_TEXTURED_3D_RESULTS.json": {
+    "bytes": 19817,
+    "sha256": "3310806bc412633201f36bb7fcf2649eae8f6aa6dc1497dd611667e6705737d7"
+  },
+  "render_stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "render_stdout.log": {
+    "bytes": 19818,
+    "sha256": "7e36992f55283de2a883a5dff40ba62d283716d5b0bc79c25703a58767bb3d55"
+  },
+  "textured_3d_cpu_benchmark.py": {
+    "bytes": 16497,
+    "sha256": "24f31b6cb70f3ac5f94ae5601b2e2b588ecda8f8007e74e17bf6c6c4c9866987"
+  }
+}

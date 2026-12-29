@@ -12,6 +12,12 @@ public class PacketGetActivityInfoRsp extends BasePacket {
 
         var proto = GetActivityInfoRsp.newBuilder();
 
+        if (activityManager == null) {
+            proto.setRetcode(emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_FAIL_VALUE);
+            this.setData(proto);
+            return;
+        }
+
         activityIdList.stream()
                 .map(activityManager::getInfoProtoByActivityId)
                 .filter(Objects::nonNull)

@@ -26,14 +26,24 @@ def positive_id(value):
 def compare(native, walk=None):
     if not isinstance(native.get("sessions"), list):
         raise ValueError("native sessions required")
+    aggregate = native.get("schema") == "teyvat-human-qa-aggregate/v1"
+    source_mode = "unique_ids_per_session" if aggregate else "input_observations"
     native_by_id = defaultdict(set)
     finish_observations = 0
     for session in native["sessions"]:
-        speed = session.get("speed_context", "unknown")
-        assisted = session.get("assisted")
+        if aggregate:
+            # Requested speed is session provenance, not per-event measured speed.
+            speed = {"1x": "1x", "mixed_requested_native_unverified": "mixed"}.get(
+                session.get("speed_provenance"), "unknown")
+            # A missing grant observation cannot prove unassisted play.
+            assisted = True if session.get("artificial_grant_observed") is True else None
+            ids = session["quest_ids"]["finish"]
+        else:
+            speed = session.get("speed_context", "unknown")
+            assisted = session.get("assisted")
+            ids = session["finish_ids"]
         if speed not in SPEEDS or (assisted is not None and type(assisted) is not bool):
             raise ValueError("invalid speed/assistance provenance")
-        ids = session["finish_ids"]
         if not isinstance(ids, list):
             raise ValueError("finish_ids must be a list")
         assistance = "assisted" if assisted is True else "unassisted" if assisted is False else "unknown"
@@ -59,6 +69,7 @@ def compare(native, walk=None):
         "interpretation": "native finish events and simulated journal evidence, not natural story completion",
         "walk_available": walk is not None,
         "native_sessions": len(native["sessions"]),
+        "native_input_mode": source_mode,
         "native_finish_observations_in_input": finish_observations,
         "native_unique_finish_ids": len(native_ids),
         "walk_unique_journal_ids": len(walk_ids) if walk is not None else None,

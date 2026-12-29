@@ -1,5 +1,6 @@
 package emu.grasscutter.game.entity.gadget;
 
+import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.excels.GatherData;
 import emu.grasscutter.game.entity.EntityGadget;
@@ -22,6 +23,19 @@ public final class GadgetGatherPoint extends GadgetContent implements CreditsOwn
 
         this.gatherData = GameData.getGatherDataMap().get(gadget.getPointType());
 
+        // A partial resource pack must not abort a whole scene group or offer phantom loot.
+        if (gatherData == null || gatherData.getGadgetId() <= 0
+                || gatherData.getItemId() <= 0
+                || GameData.getGadgetDataMap().get(gatherData.getGadgetId()) == null
+                || GameData.getItemDataMap().get(gatherData.getItemId()) == null) {
+            gatherObjectChild = null;
+            gadget.setInteractEnabled(false);
+            Grasscutter.getLogger().warn(
+                    "GatherPoint unavailable: gadgetId={} configId={} pointType={}",
+                    gadget.getGadgetId(), gadget.getConfigId(), gadget.getPointType());
+            return;
+        }
+
         var scene = gadget.getScene();
         gatherObjectChild = new EntityGadget(scene, gatherData.getGadgetId(), gadget.getBornPos());
 
@@ -39,21 +53,23 @@ public final class GadgetGatherPoint extends GadgetContent implements CreditsOwn
     }
 
     public int getItemId() {
-        return this.gatherData.getItemId();
+        return this.gatherData == null ? 0 : this.gatherData.getItemId();
     }
 
     public boolean isForbidGuest() {
-        return this.gatherData.isForbidGuest();
+        return this.gatherData == null || this.gatherData.isForbidGuest();
     }
 
     @Override
     public synchronized boolean onInteract(Player player, GadgetInteractReq req) {
-        if (harvested) return false;
+        if (harvested || gatherObjectChild == null) return false;
+        var itemData = GameData.getItemDataMap().get(getItemId());
+        if (itemData == null) return false;
         if (isForbidGuest() && getGadget().getScene().getHost() != player) {
             player.sendPacket(new PacketGadgetInteractRsp());
             return false;
         }
-        GameItem item = new GameItem(getItemId(), 1);
+        GameItem item = new GameItem(itemData, 1);
 
         if (!player.getInventory().addItem(item, ActionReason.Gather)) {
             player.sendPacket(new PacketGadgetInteractRsp());
@@ -66,6 +82,7 @@ public final class GadgetGatherPoint extends GadgetContent implements CreditsOwn
     }
 
     public void onBuildProto(SceneGadgetInfo.Builder gadgetInfo) {
+        if (gatherObjectChild == null || GameData.getItemDataMap().get(getItemId()) == null) return;
         // todo does official use this for the spawners?
         GatherGadgetInfo gatherGadgetInfo =
                 GatherGadgetInfo.newBuilder()

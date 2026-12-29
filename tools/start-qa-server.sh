@@ -30,9 +30,10 @@ mkdir -m 700 "$profile/server/logs"
 export TEYVAT_QA_SESSION="$session" TEYVAT_QA_UID=701
 m="$runtime/mongodb/bin/mongod"
 "$m" --bind_ip 127.0.0.1 --port 27113 --dbpath "$profile/mongo" --logpath "$run/mongo.log" --pidfilepath "$run/mongo.pid" --wiredTigerCacheSizeGB 0.25 --fork
-mpid="$(cat "$run/mongo.pid")"; spid=""; monitor=""; hotkey=""
+mpid="$(cat "$run/mongo.pid")"; spid=""; monitor=""; hotkey=""; speedkeys=""
 cleanup() {
   if [[ -n "$spid" ]] && kill -0 "$spid" 2>/dev/null; then kill -TERM "$spid" 2>/dev/null || true; wait "$spid" 2>/dev/null || true; fi
+  [[ -z "$speedkeys" ]] || { kill "$speedkeys" 2>/dev/null || true; wait "$speedkeys" 2>/dev/null || true; }
   [[ -z "$hotkey" ]] || kill "$hotkey" 2>/dev/null || true
   if [[ -n "$monitor" ]]; then kill -TERM "$monitor" 2>/dev/null || true; wait "$monitor" 2>/dev/null || true; fi
   kill -TERM "$mpid" 2>/dev/null || true
@@ -85,5 +86,9 @@ echo "READY: separate storyqa UID 701, no GM grants."
 printf '%s\n' "$session" > "$profile/current-session"
 if [[ "${1:-}" == --prepare-only ]]; then exit 0; fi
 if [[ "${TEYVAT_QA_HOTKEY:-0}" == 1 && -n "${DISPLAY:-}" ]]; then python3 "$profile/tools/teyvat_qa_monitor.py" hotkey --out "$run/diagnostics" > "$run/hotkey.log" 2>&1 & hotkey=$!; fi
-echo "Automatic diagnostics active. Ctrl+C: stop QA only."
+if [[ -n "${DISPLAY:-}" ]]; then
+  python3 "$profile/tools/qa_speed_keys.py" "$profile" "$session" > "$run/speed-keys.log" 2>&1 & speedkeys=$!
+fi
+echo "Automatic diagnostics active; F7=1x, F8=2x trial, F9=5x only after native verification. Ctrl+C: stop QA only."
 wait "$spid"
+

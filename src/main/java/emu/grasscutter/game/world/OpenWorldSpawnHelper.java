@@ -60,7 +60,17 @@ public final class OpenWorldSpawnHelper {
     public static final int GATHER_REFRESH_DAILY = 999900;
     public static final int GATHER_REFRESH_SPECIALTY = 999921;
     public static final int GATHER_REFRESH_CRYSTAL = 999932;
-    private static final Map<String, Long> LOCAL_COOLDOWN = new ConcurrentHashMap<String, Long>();
+    private record LocalCooldown(long consumedAt, int refreshId, int gatherItemId) {
+        Document toDocument() {
+            return new Document("consumedAt", consumedAt)
+                    .append("refreshId", refreshId)
+                    .append("gatherItemId", gatherItemId);
+        }
+    }
+
+    // Preserve the same metadata locally as in the persisted document. In particular, a
+    // temporarily unavailable DB must not turn a one-time oculus into an ordinary cooldown.
+    private static final Map<String, LocalCooldown> LOCAL_COOLDOWN = new ConcurrentHashMap<>();
     private static volatile Field loadedGridBlocksField;
 
     private OpenWorldSpawnHelper() {}
@@ -269,7 +279,7 @@ public final class OpenWorldSpawnHelper {
             float z,
             int refreshId,
             long consumedAt) {
-        LOCAL_COOLDOWN.put(key(ownerUid, sceneId, groupId, configId), consumedAt);
+        LOCAL_COOLDOWN.put(key(ownerUid, sceneId, groupId, configId), new LocalCooldown(consumedAt, refreshId, itemId));
         try {
             Document persistDoc =
                     new Document("ownerUid", ownerUid)
@@ -464,7 +474,7 @@ public final class OpenWorldSpawnHelper {
         int n4 = OpenWorldSpawnHelper.resolveRefreshId(scene, n2);
         long l = System.currentTimeMillis() / 1000L;
         String string = OpenWorldSpawnHelper.key(n, scene.getId(), n2, n3);
-        LOCAL_COOLDOWN.put(string, l);
+        LOCAL_COOLDOWN.put(string, new LocalCooldown(l, n4, 0));
         try {
             int n5 =
                     entityMonster.getMonsterData() != null
@@ -536,14 +546,10 @@ public final class OpenWorldSpawnHelper {
             return false;
         }
         String string = OpenWorldSpawnHelper.key(n3, scene.getId(), n, n2);
-        Long l = LOCAL_COOLDOWN.get(string);
-        if (l != null) {
+        LocalCooldown local = LOCAL_COOLDOWN.get(string);
+        if (local != null) {
             Document document2;
-            document =
-                    new Document("consumedAt", (Object) l)
-                            .append(
-                                    "refreshId",
-                                    (Object) OpenWorldSpawnHelper.resolveRefreshId(scene, n));
+            document = local.toDocument();
             Document document3 = null;
             try {
                 document3 =
@@ -607,7 +613,10 @@ public final class OpenWorldSpawnHelper {
             }
             long l2 = OpenWorldSpawnHelper.readConsumedAt(document);
             if (l2 > 0L) {
-                LOCAL_COOLDOWN.put(string, l2);
+                int gatherItemId = document.get("gatherItemId") instanceof Number item
+                        ? item.intValue() : 0;
+                LOCAL_COOLDOWN.put(string, new LocalCooldown(l2,
+                        OpenWorldSpawnHelper.readRefreshId(document, scene, n), gatherItemId));
             }
             return true;
         } catch (Throwable throwable) {

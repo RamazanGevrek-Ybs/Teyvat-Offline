@@ -65,11 +65,13 @@ def main():
             print("QA game launch failed.",file=sys.stderr);app.exit(4)
         def poll_game(self):
             was=self.proc is not None
+            exitcode=self.proc.poll() if was else None
             super().poll_game()
             if was and self.proc is None:
                 # Stock poll_game has already restored the original local game files.
-                print("QA_GAME_EXITED",flush=True)
+                print(f"QA_GAME_EXITED code={exitcode}",flush=True)
                 QTimer.singleShot(0,app.quit)
     win=QAWindow(cfg);win.show()
     return app.exec()
 if __name__=="__main__":raise SystemExit(main())
+

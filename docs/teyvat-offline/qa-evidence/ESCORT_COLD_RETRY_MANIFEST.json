@@ -1,0 +1,35 @@
+{
+  "scope": "EXPERIMENTAL_COLD_ESCORT_RETRY_SYNTHETIC_ONLY_NATIVE_PENDING",
+  "base": "9766cb65308e438502a4f640a2cb8f6edecf8251",
+  "source_commit": "1c7124151a2efa5145397f7785d9055637e56e93",
+  "artifact_sha256": "039fc410dd03ba94bf73f9281ee851e93e8ce54b2c34362f5a75736b91fead1e",
+  "artifact_bytes": 40551,
+  "classes": {
+    "emu/grasscutter/game/world/InazumaEscortRetrySupport.class": "220ba85ae523b9177f8de85d29d90d067326b900645d3463285d2bb96ca9fcce",
+    "emu/grasscutter/game/world/SceneGroupInstance.class": "76f21f686d5fa00cc68836a2bbc9474f87d22ce0155fef8816a57ffcc2cec7ba",
+    "emu/grasscutter/scripts/SceneScriptManager$TimeAxisKey.class": "438064632d1fc2affbc5d8c7a67e64df87a9eb29ad56bd1672c0eb7f03b461e3",
+    "emu/grasscutter/scripts/SceneScriptManager.class": "0e31ccde0326a0acd4d60fad540a8338dba9f713e43e25ecf1627c8fc06f1c26"
+  },
+  "sources": {
+    "InazumaEscortRetrySupport.java": "347440d71e675f8fd6aa32dd73d24a5ca27e0109dd68d5bd18f5aba52bae3998",
+    "SceneGroupInstance.java": "acfdb0f2c290b77eb2de6f00ce707ae04ae02bb98f7ba41eae9ff7256ff7d9be",
+    "SceneScriptManager.java": "0d2aa0bb22c7b13fd219a1a7325f53fd5ca0f3fad0ff054d56aa92b179ad0fb8"
+  },
+  "test_source_sha256": "2614f305369d943f3bba1a2a0a671b61664dfa56bbb580867f5c3b732f82524b",
+  "selectors_sha256": "054c5ade6d1214057a340e7368595182e5a9c930e01104b93e599bc08bb5b495",
+  "baseline_log_sha256": "c3affc52201945568b0d7f732d28a0560bcccf6f96733c9011c59373495589a8",
+  "candidate_log_sha256": "7a80c1bc2dc482cdfa5708e5f853299791cdf72c0f838b963f10825056e54100",
+  "tests": {
+    "baseline": 208,
+    "candidate": 210,
+    "total_each": 210,
+    "baseline_failed": 2,
+    "candidate_failed": 0,
+    "skipped": 0,
+    "baseline_engine_ms": 4301,
+    "candidate_engine_ms": 4514,
+    "escort_controls": 25,
+    "existing_combined": 178,
+    "extra_upstream_persistence": 7
+  }
+}

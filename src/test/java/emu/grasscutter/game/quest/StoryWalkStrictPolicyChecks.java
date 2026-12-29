@@ -101,6 +101,39 @@ final class StoryWalkStrictPolicyChecks {
                 "mismatched server datastore refused");
         check(rejects(()->p.requireDedicatedDatabase("28000","mongodb://127.0.0.1:28000/?replicaSet=x","mongodb://127.0.0.1:28000")),
                 "extra URI routing refused");
+        var actions = new StoryWalkFixtureActions();
+        var delegated = new java.util.concurrent.atomic.AtomicInteger();
+        check(!actions.attemptTrialGrant(true, false, 10, 20,
+                        () -> { delegated.incrementAndGet(); return true; }),
+                "unready fixture trial grant returns false");
+        check(delegated.get() == 0, "blocked grant never delegates to mutating handler");
+        check(actions.count() == 1, "one blocked action recorded");
+        var first = actions.snapshot().get(0);
+        check(first.mainQuestId() == 10 && first.subQuestId() == 20,
+                "exact main/sub identifiers recorded from action boundary");
+        check(first.status().equals("BLOCKED_FIXTURE"), "fixture blocker provenance");
+        check(p.evaluate(valid, 0, actions.count()).status() == StoryWalkStrictPolicy.Status.BLOCKED_FIXTURE,
+                "blocked action prevents otherwise green strict acceptance");
+        check(!p.evaluate(valid, 0, actions.count()).passed(), "fixture blocker never passes");
+        check(p.shouldStop(Map.of(), 0, actions.count()), "stop strict walk on fixture blocker");
+        check(discovery.evaluate(valid, 0, actions.count()).status() == StoryWalkStrictPolicy.Status.DISCOVERY_ONLY,
+                "discovery stays distinct despite blocker");
+        check(discovery.evaluate(valid, 0, actions.count()).blockedFixtureActions() == 1,
+                "discovery includes blocker count");
+        check(actions.attemptTrialGrant(false, false, 10, 20,
+                        () -> { delegated.incrementAndGet(); return true; }),
+                "non-fixture action delegates even if unready");
+        check(!actions.attemptTrialGrant(true, true, 10, 20,
+                        () -> { delegated.incrementAndGet(); return false; }),
+                "ready fixture preserves original handler false result");
+        check(delegated.get() == 2 && actions.count() == 1, "delegate paths do not fake blocker records");
+        var snapshot = actions.snapshot();
+        actions.attemptTrialGrant(true, false, 10, 20, () -> true);
+        check(snapshot.size() == 1 && actions.count() == 2, "immutable evidence snapshot preserves earlier view");
+        check(actions.snapshot().size() == 2, "repeated attempts preserved, not collapsed to one quest");
+        check(actions.evidence().get(0).get("reason").equals("STORY_PLAYER_LOGIN_PACKETS_NOT_SENT"),
+                "block reason explicit without payload");
+        check(rejects(()->p.evaluate(valid,0,-1)), "negative blocker count invalid");
         System.out.println("PASSED " + passed + " policy assertions (not live-game tests)");
         return passed;
     }

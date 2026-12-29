@@ -37,3 +37,9 @@ The candidate accepts an optional second literal zero only. Existing one-argumen
 A full native server regression should confirm the owner is in the intended loaded scene, actual dynamic registration and replacement handling, actual initial suite and live config set, partial/last deaths with real Lua settlement, exact quest state, saved registration and scene-entry replay. Parser success alone cannot establish any of these. A fixture that manually loads the group or switches suite would bypass the original failing mechanism. No natural travel or client pass is claimed.
 
 Exact source-extracted Java test: 37/39 baseline → 39/39 candidate, OpenJDK21.0.13.1, exit0. Native JUnit contract source included; full repository JUnit and actual 200922 candidate fixture were not run by this audit agent. No user PC, paid service, client download, raw asset or save used.
+
+## Final native server follow-up / Nihai native sunucu doğrulaması
+
+Independent main fixture operator compiled the exact production and test Git blobs. Actual full-source parser JUnit 3/4 → 4/4; native Stage5b 200922 fixture 0/1 → 1/1, two real spawned enemies, first death partial, final death FINISHED. Root fixture source commit `62e1ef6`, actual report commit `4c5005d` (same experiment branch). These are native server results, not natural client/GUI/persistence certification.
+
+Ayrı ana fixture operatörü birebir Git bloblarını derledi. Gerçek parser JUnit 3/4→4/4; native 200922 fixture 0/1→1/1; iki gerçek spawn, ilk ölümde kısmi, son ölümde FINISHED. Gerçek istemci/GUI veya persistence sonucu değildir.

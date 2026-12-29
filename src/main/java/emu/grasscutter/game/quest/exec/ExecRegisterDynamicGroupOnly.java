@@ -42,7 +42,13 @@ public final class ExecRegisterDynamicGroupOnly extends QuestExecHandler {
     }
 
     static int[] parseGroupIds(String... params) {
-        if (params == null || params.length != 1 || params[0] == null) return new int[0];
+        // Restored native actions carry the optional literal "0" flag after the group list.
+        // Its nonzero semantics are unverified, so reject all other flags and arities.
+        if (params == null
+                || params.length < 1
+                || params.length > 2
+                || params[0] == null
+                || (params.length == 2 && !"0".equals(params[1]))) return new int[0];
         try {
             var ids =
                     Arrays.stream(params[0].split(",", -1))

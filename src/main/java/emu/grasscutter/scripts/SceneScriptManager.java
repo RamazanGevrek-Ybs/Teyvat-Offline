@@ -554,9 +554,16 @@ public class SceneScriptManager {
             if (targetGroupInstance == null) return false;
         }
         Grasscutter.getLogger().debug("Refreshing group {} suite {}", groupId, suiteId);
+        int requestedSuiteId = suiteId;
         suiteId = retryFailedQuestSuite && suiteId > 0
                 ? refreshGroup(targetGroupInstance, suiteId, false, null, true)
                 : refreshGroup(targetGroupInstance, suiteId, false);
+        // The lower-level refresh can legitimately defer a valid suite or resolve a zero reset.
+        // Reject only positive suites still missing after its reload attempt.
+        if (suiteId <= 0 && requestedSuiteId > 0) {
+            var group = targetGroupInstance.getLuaGroup();
+            if (group == null || group.getSuiteByIndex(requestedSuiteId) == null) return false;
+        }
         scene.broadcastPacket(new PacketGroupSuiteNotify(groupId, suiteId));
 
         return true;

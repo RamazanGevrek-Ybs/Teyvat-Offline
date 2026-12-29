@@ -64,6 +64,7 @@ public class EntityGadget extends EntityBaseGadget {
     @Getter private int state;
     @Getter @Setter private int pointType;
     @Getter private GadgetContent content;
+    private boolean worktopInitOptionsConsumed;
 
     @Getter(onMethod_ = @Override, lazy = true)
     private final Int2FloatMap fightProperties = new Int2FloatOpenHashMap();
@@ -279,6 +280,26 @@ public class EntityGadget extends EntityBaseGadget {
                                 .setParam3(oldState)
                                 // A trigger can wait for one gadget by naming it as the source.
                                 .setEventSource(configId));
+    }
+
+    /** Consume authored initial options once for this entity, never on subsequent content rebuilds. */
+    public synchronized List<Integer> takeInitialWorktopOptions() {
+        if (worktopInitOptionsConsumed) return List.of();
+        if (gadgetData == null || (gadgetData.getType() != EntityType.Worktop
+                && gadgetData.getType() != EntityType.SealGadget)) return List.of();
+        worktopInitOptionsConsumed = true;
+        if (metaGadget == null || metaGadget.worktop_config == null
+                || metaGadget.worktop_config.init_options == null) return List.of();
+
+        // Defensively verify metadata assembled outside LuaSerializer as well. Never cast a
+        // loosely typed generic list element or partially install a malformed list.
+        List<?> authored = metaGadget.worktop_config.init_options;
+        var valid = new ArrayList<Integer>(authored.size());
+        for (Object entry : authored) {
+            if (!(entry instanceof Integer option) || option <= 0) return List.of();
+            valid.add(option);
+        }
+        return List.copyOf(valid);
     }
 
     /** Replace gadget content even if {@link #buildContent()} already assigned one. */

@@ -68,6 +68,18 @@ public final class DefaultAuthenticators {
         }
     }
 
+    /** Permanent accounts require an existing hashed password, never a fail-open login. */
+    static boolean verifyPermanentPassword(Account account, String rawPassword) {
+        try {
+            return account != null && account.getPassword() != null
+                    && account.getPassword().startsWith("$2")
+                    && rawPassword != null && !rawPassword.isEmpty()
+                    && verifyPassword(account, rawPassword);
+        } catch (RuntimeException invalidHash) {
+            return false;
+        }
+    }
+
     /** Handles the authentication request from the username and password form. */
     public static class PasswordAuthenticator implements Authenticator<LoginResultJson> {
         @Override
@@ -120,7 +132,8 @@ public final class DefaultAuthenticators {
             // The cost is that a mistyped username registers that typo rather than reporting a bad
             // login - unavoidable when the credential comes from one free-text box, and the reason
             // the password is checked below for names that already exist.
-            if (account == null && ACCOUNT.autoCreate) {
+            if (account == null && ACCOUNT.autoCreate
+                    && !emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
                 // This account has been created AUTOMATICALLY. There will be no permissions added.
                 account =
                         useIntegrationPassword
@@ -149,6 +162,12 @@ public final class DefaultAuthenticators {
                                             "messages.dispatch.account.account_login_create_success",
                                             address,
                                             account.getId()));
+                }
+            } else if (account != null && emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+                successfulLogin = verifyPermanentPassword(account, plainPassword(requestData, useIntegrationPassword));
+                if (!successfulLogin) {
+                    responseMessage = translate("messages.dispatch.account.password_error");
+                    loggerMessage = translate("messages.dispatch.account.login_password_error", address);
                 }
             } else if (account != null) {
                 String rawPassword = plainPassword(requestData, useIntegrationPassword);

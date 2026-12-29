@@ -88,7 +88,10 @@ public class ResinManager extends BasePlayerManager {
         // Add resin.
         int currentResin = this.player.getProperty(PlayerProperty.PROP_PLAYER_RESIN);
         int newResin = currentResin + amount;
-        this.player.setProperty(PlayerProperty.PROP_PLAYER_RESIN, newResin);
+        // A property event may reject or adjust the grant. Use the credited value, not the
+        // requested amount, so a rejected or reduced grant cannot strand resin below the cap.
+        if (!this.player.setProperty(PlayerProperty.PROP_PLAYER_RESIN, newResin)) return;
+        newResin = this.player.getProperty(PlayerProperty.PROP_PLAYER_RESIN);
 
         // Stop recharging if player is now at or over the cap.
         if (newResin >= GAME_OPTIONS.resinOptions.cap) {

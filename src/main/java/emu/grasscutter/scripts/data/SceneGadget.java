@@ -38,6 +38,15 @@ public class SceneGadget extends SceneObject {
     public SceneBossChest boss_chest;
     public int interact_id;
 
+    /** Authored initial interaction options for a newly spawned worktop. */
+    public WorktopConfig worktop_config;
+
+    @Setter
+    @ToString
+    public static class WorktopConfig {
+        public List<Integer> init_options;
+    }
+
     /**
      * Note: this field indicates whether the gadget should disappear permanently. For example, if
      * isOneOff=true, like most chests, it will disappear permanently after interacted. If

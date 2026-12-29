@@ -32,6 +32,7 @@ public abstract class ChallengeFactory {
             Scene scene,
             SceneGroup group) {
         val challengeData = GameData.getDungeonChallengeConfigDataMap().get(challengeDataId);
+        if (challengeData == null) return null;
         val challengeType = challengeData.getChallengeType();
 
         for (var handler : challengeFactoryHandlers) {

@@ -8,6 +8,7 @@ import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.excels.PlayerLevelData;
 import emu.grasscutter.data.excels.world.WeatherData;
 import emu.grasscutter.database.DatabaseHelper;
+import emu.grasscutter.config.NaturalProfilePolicy;
 import emu.grasscutter.game.ability.WaterResonanceHelper;
 import emu.grasscutter.game.*;
 import emu.grasscutter.game.ability.AbilityManager;
@@ -350,6 +351,13 @@ public class Player implements PlayerHook, FieldFetch {
     @Getter @Setter private Date moonCardStartTime;
     @Getter @Setter private int moonCardDuration;
     @Getter @Setter private Set<Date> moonCardGetTimes;
+    @Transient private final transient Object offlineWelkinWriteLock = new Object();
+    @Transient private boolean offlineWelkinPending;
+    public Object offlineWelkinWriteLock() { return offlineWelkinWriteLock; }
+    public static boolean offlineWelkinEnabled() {
+        return NaturalProfilePolicy.enabled()
+                && "1".equals(System.getenv("TEYVAT_OFFLINE_WELKIN_EXPERIMENT"));
+    }
 
     @Transient @Getter private boolean paused;
     @Transient @Getter @Setter private Future<?> queuedTeleport;
@@ -1296,6 +1304,7 @@ public class Player implements PlayerHook, FieldFetch {
     }
 
     public boolean rechargeMoonCard() {
+        if (offlineWelkinEnabled()) return false;
         var bag = this.getInventory();
         synchronized (bag) {
             Date now = new Date();
@@ -1321,6 +1330,10 @@ public class Player implements PlayerHook, FieldFetch {
     }
 
     void getTodayMoonCard(Date now) {
+        if (offlineWelkinEnabled()) {
+            grantOfflineWelkin(now);
+            return;
+        }
         var bag = this.getInventory();
         synchronized (bag) {
             if (!moonCard) return;
@@ -1340,6 +1353,64 @@ public class Player implements PlayerHook, FieldFetch {
             this.save();
             this.sendPacket(new PacketCardProductRewardNotify(remaining));
         }
+    }
+
+    /** Single-document login grant; notify only after a journaled write returns. */
+    void grantOfflineWelkin(Date now) {
+        synchronized (getInventory()) {
+            synchronized (offlineWelkinWriteLock) {
+                // An ambiguous previous write may have committed. Retry exact staged state,
+                // never increment a second time or roll back an already-committed receipt.
+                if (offlineWelkinPending) {
+                    persistOfflineWelkin();
+                    offlineWelkinPending = false;
+                }
+                var zone = ZoneId.systemDefault();
+                var today = now.toInstant().atZone(zone).toLocalDate();
+                var start = moonCardStartTime == null ? null
+                        : moonCardStartTime.toInstant().atZone(zone).toLocalDate();
+                var latest = moonCardGetTimes == null ? null : moonCardGetTimes.stream()
+                        .filter(Objects::nonNull).map(d -> d.toInstant().atZone(zone).toLocalDate())
+                        .max(LocalDate::compareTo).orElse(null);
+                var plan = OfflineWelkinPolicy.next(today, start, moonCardDuration, latest);
+                if (plan == null || !plan.changes()) return;
+                var primo = PlayerProperty.PROP_PLAYER_HCOIN;
+                var crystal = PlayerProperty.PROP_PLAYER_MCOIN;
+                int previousPrimo = getPrimogems();
+                int previousCrystals = getCrystals();
+                long nextPrimo = (long) previousPrimo + plan.primogems();
+                long nextCrystals = (long) previousCrystals + plan.crystals();
+                if (previousPrimo < 0 || previousCrystals < 0
+                        || nextPrimo > getPropertyMax(primo) || nextCrystals > getPropertyMax(crystal)) {
+                    throw new IllegalStateException("Offline Welkin balance limit; grant not applied");
+                }
+                // Exact approved virtual currency grant; bypass inventory history asynchronous saves.
+                getProperties().put(primo.getId(), (int) nextPrimo);
+                getProperties().put(crystal.getId(), (int) nextCrystals);
+                moonCard = true;
+                moonCardStartTime = Date.from(plan.start().atStartOfDay(zone).toInstant());
+                moonCardDuration = plan.duration();
+                if (moonCardGetTimes == null) moonCardGetTimes = new HashSet<>();
+                if (plan.primogems() != 0)
+                    moonCardGetTimes.add(Date.from(today.atStartOfDay(zone).toInstant()));
+                offlineWelkinPending = true;
+                persistOfflineWelkin();
+                offlineWelkinPending = false;
+                if (plan.crystals() != 0) {
+                    sendPacket(new PacketPlayerPropNotify(this, crystal));
+                    sendPacket(new PacketPlayerPropChangeNotify(this, crystal, plan.crystals()));
+                }
+                if (plan.primogems() != 0) {
+                    sendPacket(new PacketPlayerPropNotify(this, primo));
+                    sendPacket(new PacketPlayerPropChangeNotify(this, primo, plan.primogems()));
+                    sendPacket(new PacketCardProductRewardNotify(plan.remaining()));
+                }
+            }
+        }
+    }
+
+    void persistOfflineWelkin() {
+        DatabaseHelper.saveOfflineWelkinNow(this);
     }
 
     public synchronized void addExpeditionInfo(

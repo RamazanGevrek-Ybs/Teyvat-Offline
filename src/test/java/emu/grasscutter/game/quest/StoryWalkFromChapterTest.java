@@ -85,9 +85,20 @@ final class StoryWalkFromChapterTest {
 
     private static String database;
     private static StoryWalkSnapshot.Meta resumed;
+    private static StoryWalkStrictPolicy strictPolicy;
 
     @BeforeAll
     static void setUp() {
+        // Validate strict evidence configuration before creating/restoring a database.
+        strictPolicy = StoryWalkStrictPolicy.configure(
+                System.getenv("GRASSCUTTER_STORY_STRICT"),
+                System.getenv("GRASSCUTTER_STORY_FROM"),
+                System.getenv("GRASSCUTTER_STORY_STRICT_TARGETS"),
+                System.getenv("GRASSCUTTER_STORY_SAVE"));
+        strictPolicy.requireDedicatedDatabase(
+                System.getenv("GRASSCUTTER_STORY_STRICT_DB_PORT"),
+                Configuration.DATABASE.game.connectionUri,
+                Configuration.DATABASE.server.connectionUri);
         database = "grasscutter_storywalk_" + UUID.randomUUID().toString().replace("-", "");
         Configuration.DATABASE.game.collection = database;
         Configuration.DATABASE.server.collection = database;
@@ -203,6 +214,10 @@ final class StoryWalkFromChapterTest {
         String endReason = "the walk ran out of rounds";
         for (int round = 0; round < MAX_ROUNDS; round++) {
             record(quests, journal, skipped, "done");
+            if (strictPolicy.shouldStop(journal, errors.size())) {
+                endReason = "strict target gate: " + strictPolicy.evaluate(journal, errors.size()).status();
+                break;
+            }
             var waiting = waitingSteps(quests);
             // Some steps are started with a delay; give them time before skipping or stopping.
             for (int wait = 0;
@@ -341,6 +356,10 @@ final class StoryWalkFromChapterTest {
                 break;
             }
             var step = forced.get();
+            if (strictPolicy.enabled()) {
+                endReason = "strict walk stopped before force-finishing subquest " + step.getSubQuestId();
+                break;
+            }
             skipped.put(step.getSubQuestId(), describe(step));
             step.finish();
             drain();
@@ -356,7 +375,9 @@ final class StoryWalkFromChapterTest {
 
         record(quests, journal, skipped, "done");
         for (var step : waitingSteps(quests)) stuck.put(step.getSubQuestId(), describe(step));
-        writeJournal(quests, journal, stuck, unfinishable, startedFrom, player.getLevel());
+        var strictResult = strictPolicy.evaluate(journal, errors.size());
+        writeJournal(
+                quests, journal, stuck, unfinishable, startedFrom, player.getLevel(), strictResult, endReason);
 
         var report = new StringBuilder();
         report.append("Walk started from ").append(startedFrom).append('\n');
@@ -397,6 +418,7 @@ final class StoryWalkFromChapterTest {
         stuck.forEach(
                 (id, why) -> report.append("  ").append(id).append(' ').append(why).append('\n'));
         report.append("Walk ended: ").append(endReason).append('\n');
+        report.append("Acceptance (simulated only): ").append(strictResult.asMap()).append('\n');
         report.append("Errors: ").append(errors.size()).append('\n');
         errors.forEach(e -> report.append("  ").append(e).append('\n'));
         var file = Path.of("build", "story-walk-from.txt").toAbsolutePath();
@@ -427,6 +449,9 @@ final class StoryWalkFromChapterTest {
         assertTrue(
                 errors.isEmpty(),
                 "reporting a player action failed, see build/story-walk-from.txt");
+        if (strictPolicy.enabled()) {
+            assertTrue(strictResult.passed(), "strict simulated target acceptance failed: " + strictResult.asMap());
+        }
     }
 
     /**
@@ -472,7 +497,9 @@ final class StoryWalkFromChapterTest {
             Map<Integer, String> waiting,
             Map<Integer, String> unfinishable,
             String startedFrom,
-            int rank)
+            int rank,
+            StoryWalkStrictPolicy.Result strictResult,
+            String endReason)
             throws java.io.IOException {
         var steps = new ArrayList<Map<String, Object>>();
         journal.forEach((id, how) -> steps.add(Map.of("sub", id, "how", how)));
@@ -499,6 +526,8 @@ final class StoryWalkFromChapterTest {
                         .toList());
         out.put("waiting", waiting);
         out.put("unfinishable", unfinishable);
+        out.put("acceptance", strictResult.asMap());
+        out.put("endReason", endReason);
         var file = Path.of("build", "story-walk-from.json").toAbsolutePath();
         Files.writeString(file, emu.grasscutter.utils.JsonUtils.encode(out));
     }

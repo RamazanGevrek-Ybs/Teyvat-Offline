@@ -36,3 +36,9 @@ Only a restored copy of test save, separate DB; keep the original 7.3.0 client a
 6. Chronicle target character and weapon loss/win cases on boosted copy only; Fate Point reset and history.
 
 Do not mark PT-003 fixed unless the real client leaves the loading screen and passes these retests. No public upload of game assets or private save. No client or upstream update.
+
+## Isolated live candidate deployment / Ayrı canlı aday kurulumu (14:21 TRT)
+
+- Original post-Columbina test archive SHA checked after graceful logout; 160 wish history records, 10 avatar documents and 29 quest documents. Original client DLL restored to initial SHA after exit. Original server shut down gracefully.
+- Base JAR and 53,114-byte overlay verified against pinned hashes on the laptop. Overlay itself passed the same 33-targeted-test run in classpath-first order. `mongorestore` restored **815 documents, zero failed**, into a physically separate DB directory and namespace `teyvat_live_qa` on loopback port 27029. Original DB port 27028 not used by QA. Candidate started with the overlay first, port 8088 TCP and 22101 UDP bound only to loopback; version/status endpoint 7.3.0 returned success. No save or game assets uploaded.
+- Packet logging is restricted to the known revival/scene transition opcode whitelist, with all payload logging disabled. Live drowning reproduction requested from player; all five live acceptance scenarios still pending at deployment. If it fails, inspect actual trace; no guessed mapping.

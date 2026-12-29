@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ProfilePicture.proto";
+
+// The friends who were helped by the own characters in this season.
+message RoleCombatGuestRecordRsp {
+  message Record {
+    uint32 uid = 1;
+    string nickname = 2;
+    ProfilePicture profile_picture = 3;
+    uint32 avatar_id = 7;
+    uint32 costume_id = 8;
+    uint32 round = 9;
+    uint32 difficulty_id = 10;
+    uint32 star_count = 11;
+    fixed32 time = 12;
+  }
+  int32 retcode = 2;
+  repeated Record record_list = 6;
+}

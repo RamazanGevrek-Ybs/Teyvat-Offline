@@ -32,6 +32,7 @@ import emu.grasscutter.data.excels.reliquary.ReliquaryLevelData;
 import emu.grasscutter.data.excels.reliquary.ReliquaryMainPropData;
 import emu.grasscutter.data.excels.reliquary.ReliquarySetData;
 import emu.grasscutter.data.excels.scene.*;
+import emu.grasscutter.data.excels.theater.*;
 import emu.grasscutter.data.excels.tower.TowerBuffData;
 import emu.grasscutter.data.excels.tower.TowerFloorData;
 import emu.grasscutter.data.excels.tower.TowerLevelData;
@@ -597,6 +598,66 @@ public final class GameData {
             new Int2ObjectOpenHashMap<>();
 
     @Getter
+    private static final Int2ObjectMap<RoleCombatScheduleData> roleCombatScheduleDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatAvatarConfigData> roleCombatAvatarConfigDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatDifficultyData> roleCombatDifficultyDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatFightRuleData> roleCombatFightRuleDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatExtraLevelTargetData>
+            roleCombatExtraLevelTargetDataMap = new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatBuffData> roleCombatBuffDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatBuildTagData> roleCombatBuildTagDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatBuildData> roleCombatBuildDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatChanceData> roleCombatChanceDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatChanceEffectData> roleCombatChanceEffectDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatRewardData> roleCombatRewardDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatOneoffRewardData> roleCombatOneoffRewardDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatOneoffArcanaRewardData> roleCombatOneoffArcanaRewardDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatMedalRewardData> roleCombatMedalRewardDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<RoleCombatLevelData> roleCombatLevelDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
     private static final Int2ObjectMap<TowerScheduleData> towerScheduleDataMap =
             new Int2ObjectOpenHashMap<>();
 
@@ -725,6 +786,7 @@ public final class GameData {
     private static final Int2ObjectMap<AvatarPromoteData> avatarPromoteDataMap =
             new Int2ObjectOpenHashMap<>();
 
+    @Getter
     private static final Int2ObjectMap<FetterData> fetterDataMap = new Int2ObjectOpenHashMap<>();
     private static final Int2ObjectMap<ReliquaryLevelData> reliquaryLevelDataMap =
             new Int2ObjectOpenHashMap<>();

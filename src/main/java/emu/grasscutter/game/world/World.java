@@ -13,6 +13,7 @@ import emu.grasscutter.game.entity.EntityWorld;
 import emu.grasscutter.game.player.PhlogistonRegion;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.player.Player.SceneLoadState;
+import emu.grasscutter.game.theater.TheaterManager;
 import emu.grasscutter.game.props.EnterReason;
 import emu.grasscutter.game.props.EntityIdType;
 import emu.grasscutter.game.props.PlayerProperty;
@@ -523,6 +524,11 @@ public class World implements Iterable<Player> {
         }
 
         Scene oldScene = player.getScene();
+        // A teleport leaves the theater without the usual end of a dungeon.
+        if (oldScene != null
+                && TheaterManager.isStage(oldScene.getId())
+                && teleportProperties.getSceneId() != oldScene.getId())
+            player.getTheaterManager().onLeaveStage();
         var newScene = this.getSceneById(teleportProperties.getSceneId());
         // Re-entering the same dungeon starts a fresh instance instead of keeping the old chamber.
         if (newScene == oldScene

@@ -8,6 +8,50 @@ This repository starts with v7.3.0-13, together with v7.2.0-31.3, the last relea
 7.2.0. The other releases and the history before are in
 [Grasscutter-old](https://github.com/propanisen/Grasscutter-old).
 
+## v7.3.0-16 (2026-12-29)
+
+> [!IMPORTANT]
+> **This release needs the current resource pack** (`Server/theater_fights.json` and
+> `Server/trial_avatar_builds.json` are new; `Server/world_quest_starts.json` and
+> `ExcelBinOutput/RoleCombatLevelExcelConfigData.json` changed).
+> Run `./ServerUpdate.sh` (Windows: `ServerUpdate.cmd`) in the server folder: it updates the jar,
+> the start scripts, `data/` and a resource pack cloned with git. **A resource pack from a zip has
+> to be replaced by hand.** Coming from v7.3.0-7 or older: see
+> [Updating](docs/setup.md#updating).
+
+### Highlights
+- **The Imaginarium Theater can be played**, with every season from July 2024 to December 2026.
+- The card game is tested on Android.
+
+### Added
+- **Imaginarium Theater.** Choosing the difficulty and the troupe, the acts with their enemies,
+  stage effects and targets, characters joining after an act, the event cards between the acts, the
+  credits, the rewards, the shop and the page of past performances. The season of July 2024 is
+  played from the first act to the last in the hard mode, and acts 4 to 10 of December 2026 in the
+  Lunar mode. In both tests the enemies were defeated by command, so how hard the acts are is not
+  tested.
+- The seasons run one after the other, a new one every Monday, starting with July 2024. After
+  December 2026 they start again. `server.game.gameOptions.theater` changes this: `monthly` for a
+  new season on the first of the month, `season` for one that stays, e.g. `"2026-12"`.
+- The way in: the quest "Unbegun, Unending Story" starts from Adventure Rank 35, once the Prologue
+  is finished.
+- Opening characters you do not own are lent, with a fitting weapon and Artifacts.
+- Friends can lend each other guest characters. (a fight with one is tested; the limits of 15
+  supports per season and one per friend are not)
+- Lunar mode with its two extra challenges and the Lunar Arcana cards. You cannot choose the card:
+  the server draws it.
+- Still missing: support from the audience, the wish list and the exchange of Lunar Arcana cards.
+  The explanation of the extra challenges comes up every time the event cards are opened.
+
+### Changed
+- Camera poses that Wolfy sells in the theater are locked until you buy them for Toy Medals. Before,
+  all of them were open. `/unlock all` opens them too.
+
+### Fixed
+- Every account had 10,000 Toy Medals from the start. They are set to 0 once, at the next login.
+- Durin's quest could not go from the library of the Knights of Favonius into its domain. (not
+  tested in the game yet)
+
 ## v7.3.0-15 (2026-12-27)
 
 > [!IMPORTANT]

@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message RoleCombatAvatarPick {
+  oneof detail {
+    uint32 avatar_id = 1;
+    uint32 trial_config_id = 3;
+    uint32 rent_avatar_id = 6;
+  }
+  bool is_opening = 4;
+}
+
+message RoleCombatSelectAvatarReq {
+  repeated RoleCombatAvatarPick pick_list = 9;
+  uint32 difficulty_id = 13;
+}

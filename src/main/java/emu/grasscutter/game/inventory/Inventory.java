@@ -704,6 +704,8 @@ public class Inventory extends BasePlayerManager implements Iterable<GameItem> {
                     this.player.setCrystals(this.player.getCrystals() + count);
             case 204 -> // Home Coin
                     this.player.setHomeCoin(this.player.getHomeCoin() + count);
+            case 206 -> // Toy Medal
+                    this.player.setToyMedals(this.player.getToyMedals() + count);
             case 314, 315, 316, 317, 318 -> // Reputation points of a city
                     new emu.grasscutter.game.city.CityReputationManager(this.player)
                             .addPoints(itemId, count);
@@ -727,6 +729,8 @@ public class Inventory extends BasePlayerManager implements Iterable<GameItem> {
                     player.useLegendaryKey(count);
             case 204 -> // Home Coin
                     player.setHomeCoin(player.getHomeCoin() - count);
+            case 206 -> // Toy Medal
+                    player.setToyMedals(player.getToyMedals() - count);
             default -> {
                 var gameItem = getInventoryTab(ItemType.ITEM_MATERIAL).getItemById(itemId);
                 removeItem(gameItem, count);
@@ -750,6 +754,8 @@ public class Inventory extends BasePlayerManager implements Iterable<GameItem> {
                 return this.player.getProperty(PlayerProperty.PROP_PLAYER_LEGENDARY_KEY);
             case 204: // Home Coin
                 return this.player.getHomeCoin();
+            case 206: // Toy Medal
+                return this.player.getToyMedals();
             default:
                 GameItem item =
                         getInventoryTab(ItemType.ITEM_MATERIAL)

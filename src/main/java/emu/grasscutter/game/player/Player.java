@@ -46,6 +46,9 @@ import emu.grasscutter.game.systems.ArtifactTransmuterSystem;
 import emu.grasscutter.game.systems.ReliquaryState;
 import emu.grasscutter.game.systems.ReliquarySystem;
 import emu.grasscutter.game.talk.TalkManager;
+import emu.grasscutter.game.theater.TheaterManager;
+import emu.grasscutter.game.theater.TheaterRecord;
+import emu.grasscutter.game.theater.TheaterRun;
 import emu.grasscutter.game.tower.*;
 import emu.grasscutter.game.world.*;
 import emu.grasscutter.net.packet.BasePacket;
@@ -78,6 +81,8 @@ import lombok.*;
 
 @Entity(value = "players", useDiscriminator = false)
 public class Player implements PlayerHook, FieldFetch {
+    private static final int MAX_PHLOGISTON = 10000;
+
     @Id private int id;
 
     @Indexed(options = @IndexOptions(unique = true))
@@ -156,6 +161,8 @@ public class Player implements PlayerHook, FieldFetch {
     @Getter @Setter private boolean unlimitedStamina;
 
     @Getter private Set<Integer> nameCardList;
+    /** Camera poses bought in the theater; the other poses are open for everybody. */
+    @Getter private Set<Integer> photographPoses = new HashSet<>();
     @Getter private Set<Integer> flyCloakList;
     @Getter private Set<Integer> traceEffectList;
     @Getter private Set<Integer> costumeList;
@@ -300,6 +307,7 @@ public class Player implements PlayerHook, FieldFetch {
     @Getter private transient AbilityManager abilityManager;
     @Getter private transient QuestManager questManager;
     @Getter private transient TowerManager towerManager;
+    @Getter private final transient TheaterManager theaterManager = new TheaterManager(this);
     @Getter private transient SotSManager sotsManager;
     @Getter private transient MapMarksManager mapMarksManager;
     @Getter private transient StaminaManager staminaManager;
@@ -326,6 +334,12 @@ public class Player implements PlayerHook, FieldFetch {
     private PlayerProfile playerProfile;
     @Getter private TeamManager teamManager;
     private TowerData towerData;
+    /** The run in the Imaginarium Theater; null without one. */
+    @Getter @Setter private TheaterRun theaterRun;
+    /** What was reached in the theater, and the rewards for it. */
+    @Getter private TheaterRecord theaterRecord = new TheaterRecord();
+    /** The theater season whose introduction was shown last. */
+    @Getter @Setter private int theaterSeasonSeen;
     @Getter private PlayerGachaInfo gachaInfo;
     private PlayerCollectionRecords collectionRecordStore;
     @Getter private ArrayList<ShopLimit> shopLimit;
@@ -949,7 +963,6 @@ public class Player implements PlayerHook, FieldFetch {
                 PlayerProperty.PROP_DIVE_MAX_STAMINA,
                 PlayerProperty.PROP_DIVE_MAX_STAMINA.getMax());
         this.setOrFetch(PlayerProperty.PROP_PLAYER_RESIN, 200);
-        this.setOrFetch(PlayerProperty.PROP_PHLOGISTON_MAX_VALUE, 10000);
         // The active scene enables phlogiston when the player actually enters Natlan.
         this.setProperty(PlayerProperty.PROP_PHLOGISTON_ENABLE, 0, false);
 
@@ -965,7 +978,7 @@ public class Player implements PlayerHook, FieldFetch {
                 this.getProperty(PlayerProperty.PROP_DIVE_MAX_STAMINA));
         this.setProperty(
                 PlayerProperty.PROP_CUR_PHLOGISTON,
-                this.getProperty(PlayerProperty.PROP_PHLOGISTON_MAX_VALUE));
+                MAX_PHLOGISTON);
     }
 
     private void applyStartingSceneTags() {
@@ -1007,6 +1020,14 @@ public class Player implements PlayerHook, FieldFetch {
 
     public boolean setCrystals(int crystals) {
         return this.setProperty(PlayerProperty.PROP_PLAYER_MCOIN, crystals);
+    }
+
+    public int getToyMedals() {
+        return this.getProperty(PlayerProperty.PROP_PLAYER_ROLE_COMBAT_COIN);
+    }
+
+    public boolean setToyMedals(int medals) {
+        return this.setProperty(PlayerProperty.PROP_PLAYER_ROLE_COMBAT_COIN, medals);
     }
 
     public int getHomeCoin() {
@@ -1449,6 +1470,16 @@ public class Player implements PlayerHook, FieldFetch {
         this.getPersonalLineList().add(personalLineId);
         this.getQuestManager()
                 .queueEvent(QuestCond.QUEST_COND_PERSONAL_LINE_UNLOCK, personalLineId);
+    }
+
+    /** Unlocks a camera pose and tells the client about the character it belongs to. */
+    public boolean addPhotographPose(int poseId) {
+        var pose = GameData.getFetterDataMap().get(poseId);
+        if (pose == null) return false;
+        this.getPhotographPoses().add(poseId);
+        var avatar = this.getAvatars().getAvatarById(pose.getAvatarId());
+        if (avatar != null) this.sendPacket(new PacketAvatarFetterDataNotify(avatar));
+        return true;
     }
 
     public void addNameCard(int nameCardId) {
@@ -2180,6 +2211,9 @@ public class Player implements PlayerHook, FieldFetch {
 
         session.send(new PacketFinishedParentQuestNotify(this));
         session.send(new PacketBattlePassAllDataNotify(this));
+        // Also without a run: the client keeps the last one over a new login, and then neither
+        // "continue" nor a new run opens.
+        this.getTheaterManager().onLogin();
         session.send(new PacketQuestListNotify(this));
         session.send(new PacketQuestGlobalVarNotify(this));
         // Tips met before they were tracked, so the codex matches this account's progress.

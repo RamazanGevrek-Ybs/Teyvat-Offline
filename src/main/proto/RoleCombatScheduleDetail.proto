@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "Uint32Pair.proto";
+
+message RoleCombatScheduleDetail {
+  uint32 cur_schedule_id = 1;
+  uint32 difficulty_id = 2;
+  bool is_first_interact = 6;
+  uint32 next_schedule_change_time = 8;
+  // The characters offered to friends.
+  repeated uint32 guest_avatar_list = 10;
+  // The highest act of a finished run in this season.
+  uint32 best_act = 12;
+  uint32 cur_round = 13;
+  // Only with a value here the client asks for the past performances.
+  uint32 review_count = 14;
+  // The acts whose reward of this season was taken.
+  repeated uint32 taken_act_list = 15;
+  // The highest act of a finished run in any season.
+  uint32 best_act_ever = 795;
+  // The most Arcana challenges won in a finished run, in this season and in any.
+  uint32 best_arcana = 40;
+  uint32 best_arcana_ever = 1573;
+  // One and both Arcana challenges: whose reward was taken, and the first-time ones.
+  repeated uint32 taken_arcana_list = 168;
+  repeated Uint32Pair taken_first_arcana_list = 554;
+  // The Lunar Arcana cards the player has, and how many of each.
+  repeated Uint32Pair tarot_card_list = 894;
+  uint32 schedule_start_time = 873;
+  // The acts whose star was won in the best run of this season.
+  repeated uint32 star_act_list = 1152;
+  // The acts whose first-time reward was taken; the value has to be there.
+  repeated Uint32Pair taken_first_act_list = 1342;
+  // The difficulty levels that were finished once in any season; they open the harder ones.
+  repeated uint32 finished_level_list = 2044;
+  // The numbers of stars whose reward was taken.
+  repeated uint32 taken_star_list = 1968;
+}

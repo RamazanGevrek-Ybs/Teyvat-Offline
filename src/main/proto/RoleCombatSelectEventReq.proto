@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+// Asks for the events between two acts, or for new ones.
+message RoleCombatSelectEventReq {
+  bool is_reset = 4;
+}

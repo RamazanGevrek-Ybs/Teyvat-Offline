@@ -396,6 +396,7 @@ public class GameQuest {
 
         QuestTraceLog.finished(this);
         ArchonActStartSupport.onQuestFinished(this);
+        this.getOwner().getTheaterManager().onQuestFinished(this.subQuestId);
 
         this.save();
         Grasscutter.getLogger().debug("Quest {} was completed.", subQuestId);

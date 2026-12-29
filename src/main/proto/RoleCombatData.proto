@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "Uint32Pair.proto";
+
+enum RoleCombatState {
+  RoleCombatState_NONE = 0;
+  RoleCombatState_READY_SELECT_AVATAR = 1;
+  RoleCombatState_READY_SELECT_CARD = 2;
+  RoleCombatState_READY_ENTER_FIGHT = 3;
+  RoleCombatState_ALL_FINISH = 4;
+  RoleCombatState_WAIT_ALL_FINISH = 5;
+}
+
+enum RoleCombatAvatarType {
+  RoleCombatAvatarType_NONE = 0;
+  RoleCombatAvatarType_FORMAL_MIRROR = 1;
+  RoleCombatAvatarType_TRIAL_MIRROR = 2;
+  RoleCombatAvatarType_RENT_MIRROR = 3;
+}
+
+// A character of the troupe: the opening characters and the main cast.
+message RoleCombatAvatar {
+  uint32 costume_id = 3;
+  uint32 avatar_element_type = 6;
+  uint32 avatar_level = 12;
+  uint32 avatar_id = 14;
+  RoleCombatAvatarType avatar_type = 15;
+}
+
+// A character that has joined the fighting troupe; use_time counts the acts it has played.
+message RoleCombatTeamAvatar {
+  uint32 use_time = 10;
+  uint64 avatar_guid = 14;
+  RoleCombatAvatarType avatar_type = 15;
+}
+
+message RoleCombatLevelTarget {
+  uint32 coin = 4;
+  uint32 target_id = 6;
+  bool is_finish = 11;
+}
+
+message RoleCombatCurLevel {
+  uint32 level_id = 6;
+  repeated RoleCombatLevelTarget target_list = 11;
+  uint32 coin = 13;
+}
+
+message RoleCombatLevel {
+  uint32 level_id = 1;
+  // Arcana challenges: the Lunar Arcana card that belongs to it, 1 to 22.
+  uint32 tarot_card_id = 4;
+  bool is_star = 7;
+  // Who played it, only in the final result.
+  repeated uint32 avatar_id_list = 13;
+  bool is_finish = 5;
+}
+
+enum RoleCombatEventKind {
+  RoleCombatEventKind_NONE = 0;
+  RoleCombatEventKind_FIGHT = 1;
+  RoleCombatEventKind_COMPANION = 2;
+  RoleCombatEventKind_BLESSING = 3;
+  RoleCombatEventKind_MYSTERY = 4;
+  RoleCombatEventKind_BRILLIANT_BLESSING = 5;
+}
+
+// One choice inside an event: a character, a blessing or a mystery.
+message RoleCombatCard {
+  uint32 card_id = 2;
+  RoleCombatEventKind kind = 3;
+  uint64 avatar_guid = 15;
+}
+
+// The client needs this for every kind of event, the levels only for a fight.
+message RoleCombatEventDetail {
+  repeated RoleCombatCurLevel level_list = 6;
+  uint32 card_count = 10;
+}
+
+message RoleCombatEvent {
+  repeated RoleCombatCard card_list = 2;
+  repeated uint32 tag_list = 3;
+  RoleCombatEventKind kind = 6;
+  RoleCombatEventDetail detail = 7;
+  uint32 redraw_count = 8;
+  // The star-shaped event of an Arcana challenge.
+  bool is_arcana = 12;
+  uint32 cost = 14;
+  // Companions: 1 random, 2 of an element, 3 invitation. Mysteries: 2 rare.
+  uint32 sub_kind = 15;
+}
+
+// The events between two acts; chosen_index is -1 while none is open.
+message RoleCombatEventInfo {
+  repeated RoleCombatCard selected_card_list = 2;
+  int32 chosen_index = 4;
+  uint32 reset_count = 6;
+  repeated RoleCombatEvent event_list = 13;
+}
+
+message RoleCombatData {
+  repeated RoleCombatAvatar avatar_list = 1;
+  uint32 cur_round = 2;
+  repeated RoleCombatLevel level_list = 4;
+  RoleCombatState state = 6;
+  // Brilliant blessings: which one, and its step.
+  repeated Uint32Pair blessing_step_list = 7;
+  uint32 level_id = 8;
+  uint32 coin = 9;
+  uint32 won_round_count = 10;
+  RoleCombatCurLevel cur_level = 11;
+  repeated RoleCombatTeamAvatar team_avatar_list = 12;
+  repeated uint64 avatar_guid_list = 13;
+  RoleCombatEventInfo event_info = 15;
+  uint32 blessing_level = 1217;
+}

@@ -17,7 +17,7 @@ import java.util.List;
 public class FetterData extends GameResource {
     private int avatarId;
     private int fetterId;
-    private List<OpenCondData> openCond;
+    private List<OpenCondData> openConds;
 
     @Override
     public int getId() {
@@ -29,7 +29,14 @@ public class FetterData extends GameResource {
     }
 
     public List<OpenCondData> getOpenConds() {
-        return openCond;
+        return openConds;
+    }
+
+    /** A camera pose that is only open once it was bought. */
+    public boolean isBoughtPose() {
+        return this.openConds != null
+                && this.openConds.stream()
+                        .anyMatch(c -> "FETTER_COND_UNLOCK_PHOTOGRAPH_POSE".equals(c.getCondType()));
     }
 
     @Override

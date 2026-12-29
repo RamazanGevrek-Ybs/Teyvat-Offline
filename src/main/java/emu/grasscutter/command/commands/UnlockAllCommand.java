@@ -100,6 +100,9 @@ public final class UnlockAllCommand implements CommandHandler {
                     .keySet()
                     .forEach(targetPlayer.getTraceEffectList()::add);
 
+            GameData.getFetterDataMap().values().stream()
+                    .filter(f -> f.isBoughtPose())
+                    .forEach(f -> targetPlayer.getPhotographPoses().add(f.getId()));
             var fetterEntries = GameData.getFetterDataEntries();
             for (var avatar : targetPlayer.getAvatars().getAvatars().values()) {
                 var dataFetters = fetterEntries.get(avatar.getAvatarId());

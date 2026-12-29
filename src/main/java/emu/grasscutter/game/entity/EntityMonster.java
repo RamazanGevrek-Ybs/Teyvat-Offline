@@ -70,9 +70,23 @@ public class EntityMonster extends GameEntity {
     private boolean commissionDeathReported;
     @Getter @Setter private boolean goldenHousePhaseTransitionPending;
 
+    /** Affixes of this one enemy beside those of its kind. */
+    private final List<Integer> extraAffixes;
+
     public EntityMonster(
             Scene scene, MonsterData monsterData, Position pos, Position rot, int level) {
+        this(scene, monsterData, pos, rot, level, List.of());
+    }
+
+    public EntityMonster(
+            Scene scene,
+            MonsterData monsterData,
+            Position pos,
+            Position rot,
+            int level,
+            List<Integer> extraAffixes) {
         super(scene);
+        this.extraAffixes = extraAffixes;
 
         this.id = this.getWorld().getNextEntityId(EntityIdType.MONSTER);
         this.monsterData = monsterData;
@@ -160,6 +174,11 @@ public class EntityMonster extends GameEntity {
                 affixes = new ArrayList<>(affixes);
                 affixes.addAll(monsterData.getAffix());
             }
+        }
+
+        if (!this.extraAffixes.isEmpty()) {
+            affixes = affixes == null ? new ArrayList<>() : new ArrayList<>(affixes);
+            affixes.addAll(this.extraAffixes);
         }
 
         if (affixes != null) {
@@ -630,6 +649,7 @@ public class EntityMonster extends GameEntity {
                         .setGroupId(this.getGroupId())
                         .setConfigId(this.getConfigId())
                         .addAllAffixList(data.getAffix())
+                        .addAllAffixList(this.extraAffixes)
                         .setAuthorityPeerId(this.getWorld().getHostPeerId())
                         .setPoseId(this.getPoseId())
                         .setBlockId(DomainDungeonHelper.notifySceneId(this.getScene().getId()))

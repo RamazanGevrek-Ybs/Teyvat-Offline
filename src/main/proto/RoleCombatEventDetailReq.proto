@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+// Chooses one of the events between two acts.
+message RoleCombatEventDetailReq {
+  uint32 param = 5;
+  uint32 index = 10;
+}

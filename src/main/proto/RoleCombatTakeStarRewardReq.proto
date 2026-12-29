@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message RoleCombatTakeStarRewardReq {
+  repeated uint32 star_list = 1;
+}

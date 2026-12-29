@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message RoleCombatGuestPageRsp {
+  int32 retcode = 5;
+  // How often the own characters have helped friends in this season.
+  uint32 support_count = 11;
+}

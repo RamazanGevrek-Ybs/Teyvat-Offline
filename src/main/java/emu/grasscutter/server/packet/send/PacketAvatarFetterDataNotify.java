@@ -1,7 +1,6 @@
 package emu.grasscutter.server.packet.send;
 
 import emu.grasscutter.game.avatar.Avatar;
-import emu.grasscutter.game.props.FetterState;
 import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.AvatarFetterDataNotifyOuterClass.AvatarFetterDataNotify;
 import emu.grasscutter.net.proto.AvatarFetterInfoOuterClass.AvatarFetterInfo;
@@ -26,7 +25,7 @@ public class PacketAvatarFetterDataNotify extends BasePacket {
                 avatarFetter.addFetterList(
                         FetterData.newBuilder()
                                 .setFetterId(avatar.getFetterList().get(i))
-                                .setFetterState(FetterState.FINISH.getValue()));
+                                .setFetterState(avatar.fetterState(avatar.getFetterList().get(i))));
             }
         }
 

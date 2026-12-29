@@ -6,6 +6,7 @@ import emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction;
 import emu.grasscutter.data.binout.AbilityModifier.AbilityModifierAction.LuaCallType;
 import emu.grasscutter.game.ability.Ability;
 import emu.grasscutter.game.entity.GameEntity;
+import emu.grasscutter.game.theater.TheaterManager;
 import emu.grasscutter.scripts.ScriptLoader;
 import java.util.concurrent.TimeUnit;
 import javax.script.Bindings;
@@ -27,6 +28,13 @@ public final class ActionServerLuaCall extends AbilityActionHandler {
         var scriptManager = scene.getScriptManager();
 
         var functionName = action.funcName;
+
+        // The stages' scripts are not part of the data; the theater counts by itself.
+        if (functionName != null && TheaterManager.isStage(scene.getId())) {
+            int kind = action.param1.getInt(ability);
+            scene.getPlayers().forEach(p -> p.getTheaterManager().count(functionName, kind));
+            return true;
+        }
 
         // Set the script library's manager.
         var scriptLib = ScriptLoader.getScriptLib();

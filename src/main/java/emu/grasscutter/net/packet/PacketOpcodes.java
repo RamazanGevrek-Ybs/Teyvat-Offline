@@ -3306,4 +3306,55 @@ public final class PacketOpcodes {
     public static final int PlayerConfirmMatchRsp = 6692; // CFBKHALGCIO
     public static final int PlayerGuestConfirmMatchReq = 2017; // APGCIMBCFNE
     public static final int PlayerGuestConfirmMatchRsp = 27683; // OOOGHDHDELC
+
+    // Imaginarium Theater, 7.3 (not yet verified in game)
+    public static final int RoleCombatEnterRestRoomReq = 5127; // seen in game, name is ours
+    public static final int RoleCombatOpenPageReq = 4469;
+    public static final int RoleCombatOpenPageRsp = 3003;
+    public static final int RoleCombatDataNotify = 4999;
+    public static final int RoleCombatSelectAvatarReq = 20036;
+    public static final int RoleCombatSetFightTeamReq = 4024;
+    public static final int RoleCombatSetFightTeamRsp = 9769;
+    public static final int RoleCombatContinueFightReq = 22081;
+    public static final int RoleCombatQuitStageReq = 8968;
+    public static final int RoleCombatSurrenderReq = 23832;
+    public static final int RoleCombatSurrenderRsp = 28349;
+    public static final int RoleCombatRestartActReq = 4921; // seen in game, name is ours
+    public static final int RoleCombatSelectEventReq = 28580;
+    public static final int RoleCombatSelectEventRsp = 7670; // confirmed in game, name is ours
+    public static final int RoleCombatEventDetailReq = 8467;
+    public static final int RoleCombatEventDetailRsp = 26094; // confirmed in game, name is ours
+    public static final int RoleCombatRedrawCardReq = 23955; // seen in game, name is ours
+    public static final int RoleCombatRedrawCardRsp = 29372; // confirmed in game, name is ours
+    public static final int RoleCombatSelectCardReq = 26648;
+    public static final int RoleCombatSelectCardRsp = 23346;
+    public static final int RoleCombatSelectRewardAvatarReq = 3990;
+    public static final int RoleCombatSelectRewardAvatarRsp = 1043;
+    public static final int RoleCombatStartFightReq = 8776;
+    public static final int RoleCombatFinalResultReq = 7479; // seen in game, name is ours
+    public static final int RoleCombatFinalResultRsp = 25719; // confirmed in game, name is ours
+    public static final int RoleCombatScheduleDetailNotify = 7896;
+    public static final int RoleCombatTakeRewardReq = 1333;
+    // The client accepts both answers for both requests, so these two may be swapped.
+    public static final int RoleCombatTakeRewardRsp = 5674;
+    public static final int RoleCombatTakeOneoffRewardRsp = 29694;
+    public static final int RoleCombatTakeOneoffRewardReq = 2403;
+    public static final int RoleCombatTakeStarRewardReq = 25233;
+    public static final int RoleCombatTrialAvatarPreviewReq = 963;
+    public static final int RoleCombatTrialAvatarPreviewRsp = 6823;
+    public static final int RoleCombatAvatarScoreReq = 5331;
+    public static final int RoleCombatFriendAvatarRsp = 29615;
+    public static final int RoleCombatFriendAvatarReq = 25940;
+    public static final int RoleCombatAvatarScoreRsp = 25979;
+    // The guest characters: confirmed in game, the names are ours.
+    public static final int RoleCombatGuestPageReq = 9836;
+    public static final int RoleCombatGuestPageRsp = 23770;
+    public static final int RoleCombatSetGuestReq = 20732;
+    public static final int RoleCombatSetGuestRsp = 27249;
+    public static final int RoleCombatGuestRecordReq = 27606;
+    public static final int RoleCombatGuestRecordRsp = 4042;
+    public static final int RoleCombatGuestDetailReq = 929;
+    public static final int RoleCombatGuestDetailRsp = 4413;
+    public static final int RoleCombatReviewReq = 3071; // seen in game, name is ours
+    public static final int RoleCombatReviewRsp = 26428; // confirmed in game, name is ours
 }

@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+// The button that fills the main cast takes the characters with the highest numbers.
+message RoleCombatAvatarScoreRsp {
+  int32 retcode = 8;
+  map<uint32, float> score_map = 13;
+}

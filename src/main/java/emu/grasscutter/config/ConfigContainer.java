@@ -640,6 +640,7 @@ public class ConfigContainer {
         public ResinOptions resinOptions = new ResinOptions();
         public Rates rates = new Rates();
         public TowerOptions tower = new TowerOptions();
+        public TheaterOptions theater = new TheaterOptions();
 
         public HandbookOptions handbook = new HandbookOptions();
         public BirthdayMailOptions birthdayMail = new BirthdayMailOptions();
@@ -698,6 +699,18 @@ public class ConfigContainer {
         }
 
         /** Spiral Abyss. */
+        /** Imaginarium Theater. */
+        public static class TheaterOptions {
+            /**
+             * The season that stays on stage, as year and month: "2024-07" to "2026-12". Empty
+             * rotates through all of them, starting with July 2024.
+             */
+            public String season = "";
+
+            /** Change the season on the first of the month instead of every Monday. */
+            public boolean monthly = false;
+        }
+
         public static class TowerOptions {
             /**
              * Which rotation to serve, or 0 to rotate on the 1st and the 16th like the game does.

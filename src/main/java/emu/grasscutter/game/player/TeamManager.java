@@ -776,7 +776,12 @@ public final class TeamManager extends BasePlayerDataManager {
     }
 
     public Avatar getPartyAvatar(int avatarId) {
-        var trial = this.usingTrialTeam ? this.trialAvatars.get(avatarId) : null;
+        var trial =
+                this.usingTrialTeam
+                        ? this.trialAvatars.get(avatarId)
+                        : this.useTemporarilyTeamIndex >= 0
+                                ? this.getPlayer().getTheaterManager().lentAvatar(avatarId)
+                                : null;
         return trial != null ? trial : this.getPlayer().getAvatars().getAvatarById(avatarId);
     }
 
@@ -876,6 +881,11 @@ public final class TeamManager extends BasePlayerDataManager {
                             for (Long aLong : list) {
                                 Avatar avatar =
                                         this.getPlayer().getAvatars().getAvatarByGuid(aLong);
+                                if (avatar == null)
+                                    avatar =
+                                            this.getPlayer()
+                                                    .getTheaterManager()
+                                                    .lentAvatarByGuid(aLong);
                                 if (avatar == null || newTeam.contains(avatar)) {
 
                                     return null;
@@ -1268,6 +1278,7 @@ public final class TeamManager extends BasePlayerDataManager {
     public static void sendPlayerDieNotify(
             Scene scene, Player player, PlayerDieType dieType, int killerEntityId) {
         if (player == null) return;
+        if (player.getTheaterManager().onTeamDefeated()) return;
         if (scene != null
                 && scene.getSceneType() == SceneType.SCENE_DUNGEON
                 && scene.getDungeonManager() != null) {

@@ -1916,13 +1916,19 @@ public class ScriptLib {
         if (points.isEmpty()) return 4;
         var turn = options.get("turn_mode");
         synchronized (gadget) {
+            var start = gadget.currentPlatformPosition();
+            if (start == null) {
+                logger.warn("[LUA] scene {} gadget {} has no position for point array {}",
+                        scene.getId(), entityConfigId, pointArrayId);
+                return 4;
+            }
             gadget.startPointArray(
                     new PointArrayRoute(
                             pointArrayId,
                             points,
                             options.get("route_type").optint(0),
                             turn.isnil() || turn.toboolean(),
-                            gadget.currentPlatformPosition(),
+                            start,
                             gadget.getRotation().clone()));
         }
         return 0;

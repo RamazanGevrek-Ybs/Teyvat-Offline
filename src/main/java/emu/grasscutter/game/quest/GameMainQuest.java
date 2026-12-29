@@ -47,6 +47,45 @@ public class GameMainQuest {
     @Setter(AccessLevel.PACKAGE)
     private boolean liyueRescuePlotReported;
 
+    // Exact native Sumeru worktop callback evidence, never inferred from an old Lua counter.
+    private long sumeruWorktopAttempt;
+    private int sumeruWorktopProofMask;
+    private transient long sumeruWorktopReplayIssued = -1;
+
+    synchronized long sumeruWorktopAttempt() { return sumeruWorktopAttempt; }
+
+    synchronized int sumeruWorktopProofMask() {
+        return sumeruWorktopAttempt >= 0 && sumeruWorktopProofMask >= 0
+                        && sumeruWorktopProofMask <= 3
+                ? sumeruWorktopProofMask : 0;
+    }
+
+    synchronized boolean recordSumeruWorktopProof(long attempt, int bit) {
+        if (parentQuestId != 3022 || attempt < 0 || attempt != sumeruWorktopAttempt
+                || sumeruWorktopProofMask < 0 || sumeruWorktopProofMask > 3
+                || (bit != 1 && bit != 2)) return false;
+        int next = sumeruWorktopProofMask | bit;
+        if (next == sumeruWorktopProofMask) return false;
+        sumeruWorktopProofMask = next;
+        return true;
+    }
+
+    synchronized void invalidateSumeruWorktopProof() {
+        if (parentQuestId != 3022) return;
+        sumeruWorktopAttempt = sumeruWorktopAttempt >= 0 && sumeruWorktopAttempt < Long.MAX_VALUE
+                ? sumeruWorktopAttempt + 1 : -1;
+        sumeruWorktopProofMask = 0;
+        sumeruWorktopReplayIssued = -1;
+    }
+
+    synchronized boolean claimSumeruWorktopReplay(long attempt) {
+        if (parentQuestId != 3022 || attempt < 0 || attempt != sumeruWorktopAttempt
+                || sumeruWorktopProofMask != 3 || sumeruWorktopReplayIssued == attempt)
+            return false;
+        sumeruWorktopReplayIssued = attempt;
+        return true;
+    }
+
     @Getter
     @Setter(AccessLevel.PACKAGE)
     private int liyueAmberSuite;

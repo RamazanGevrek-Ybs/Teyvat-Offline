@@ -189,5 +189,6 @@ public class HandlerEnterSceneDoneReq extends PacketHandler {
         player.getTheaterManager().onRoomEntered();
         emu.grasscutter.game.quest.AmberFlightExamSupport.onSceneLoaded(player);
         emu.grasscutter.game.quest.MondstadtStoryQuestSupport.onSceneLoaded(player);
+        emu.grasscutter.utils.QaEventTrace.phase(player, 1, req.getEnterSceneToken());
     }
 }

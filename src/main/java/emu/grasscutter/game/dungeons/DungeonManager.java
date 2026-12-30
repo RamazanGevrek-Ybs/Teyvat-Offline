@@ -3,6 +3,7 @@ package emu.grasscutter.game.dungeons;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.common.ItemParamData;
+import emu.grasscutter.data.common.PointData;
 import emu.grasscutter.data.excels.dungeon.*;
 import emu.grasscutter.data.excels.world.WorldLevelData;
 import emu.grasscutter.game.activity.trialavatar.TrialAvatarActivityHandler;
@@ -215,14 +216,12 @@ public final class DungeonManager {
     public synchronized boolean activateRespawnPoint(
             int pointId, @Nullable String clientPointType) {
         if (pointId <= 0 || pointId > 0xffff) return false;
-        val respawnPoint = GameData.getScenePointEntryById(scene.getId(), pointId);
-
+        var respawnPoint = usableRespawnPoint(pointId);
         if (respawnPoint == null) {
-            Grasscutter.getLogger().warn("trying to activate unknown respawn point {}", pointId);
+            Grasscutter.getLogger().warn("trying to activate unavailable respawn point {}", pointId);
             return false;
         }
-        if (clientPointType != null
-                && !clientPointType.equals(respawnPoint.getPointData().getType())) {
+        if (clientPointType != null && !clientPointType.equals(respawnPoint.getType())) {
             return false;
         }
         boolean newlyActivated = activeDungeonWayPoints.add(pointId);
@@ -234,24 +233,28 @@ public final class DungeonManager {
         return true;
     }
 
+    private static boolean finitePosition(Position p) {
+        return p != null && Float.isFinite(p.getX())
+                && Float.isFinite(p.getY()) && Float.isFinite(p.getZ());
+    }
+
+    /** Read current metadata rather than trusting that an admitted checkpoint stays available. */
+    private PointData usableRespawnPoint(int pointId) {
+        if (pointId <= 0) return null;
+        var entry = GameData.getScenePointEntryById(scene.getId(), pointId);
+        var data = entry != null ? entry.getPointData() : null;
+        return data != null && finitePosition(data.getTeleportDestination()) ? data : null;
+    }
+
     @Nullable public Position getRespawnLocation() {
-        if (newestWayPoint
-                == 0) { // validity is checked before setting it, so if != 0 its always valid
-            return null;
-        }
-        var pointData =
-                GameData.getScenePointEntryById(scene.getId(), newestWayPoint).getPointData();
-        return pointData.getTeleportDestination();
+        var data = usableRespawnPoint(newestWayPoint);
+        return data != null ? data.getTeleportDestination() : null;
     }
 
     public Position getRespawnRotation() {
-        if (newestWayPoint
-                == 0) { // validity is checked before setting it, so if != 0 its always valid
-            return null;
-        }
-        val pointData =
-                GameData.getScenePointEntryById(scene.getId(), newestWayPoint).getPointData();
-        return pointData.getRot() != null ? pointData.getRot() : null;
+        var data = usableRespawnPoint(newestWayPoint);
+        var rotation = data != null ? data.getRot() : null;
+        return finitePosition(rotation) ? rotation : null;
     }
 
     /** Keep legacy callers on the same guarded, receipted claim path as GadgetRewardStatue. */

@@ -173,6 +173,17 @@ public class GameHome {
                 || sceneId == 2001
                 || !defaults.containsKey(sceneId)
                 || !saved.isUntouchedCopyOf(defaults.get(2001))) return;
+        var room = getMainHouseMap().get(sceneId);
+        // A player may have edited only the mansion while leaving the borrowed
+        // outdoor layout untouched. Keep both when the client's edit receipt is
+        // present; rebuilding the outdoor house could otherwise discard that room.
+        if (room != null
+                && (room.getArrangementData() != null
+                    || (room.getBlockItems() != null
+                        && room.getBlockItems().values().stream()
+                            .anyMatch(block -> block != null && block.getArrangementData() != null)))) {
+            return;
+        }
         sceneMap.remove(sceneId);
         this.getMainHouseMap().remove(sceneId);
         Grasscutter.getLogger()

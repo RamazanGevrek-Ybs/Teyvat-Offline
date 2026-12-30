@@ -10,8 +10,6 @@ public class ExecDecQuestVar extends QuestExecHandler {
     @Override
     public boolean execute(
             GameQuest quest, QuestData.QuestExecParam condition, String... paramStr) {
-        quest.getMainQuest()
-                .decQuestVar(Integer.parseInt(paramStr[0]), Integer.parseInt(paramStr[1]));
-        return true;
+        return ExecSetQuestVar.mutateAndSave(quest, QuestExec.QUEST_EXEC_DEC_QUEST_VAR, paramStr);
     }
 }

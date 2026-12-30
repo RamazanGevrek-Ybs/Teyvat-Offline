@@ -6,6 +6,7 @@ import emu.grasscutter.data.common.ItemParamData;
 import emu.grasscutter.data.excels.CombineData;
 import emu.grasscutter.game.inventory.GameItem;
 import emu.grasscutter.game.inventory.InventoryAddPolicy;
+import emu.grasscutter.game.inventory.InventoryGrantBuilder;
 import emu.grasscutter.game.inventory.ItemType;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.props.ActionReason;
@@ -103,11 +104,20 @@ public class CombineManger extends BaseGameSystem {
             return null;
         }
         int resultCount = (int) total;
+        // Individual equipment/effect items must be materialized individually before
+        // admission; GameItem's equipment constructor would silently reduce count to one.
+        List<GameItem> outputs;
+        try {
+            outputs = InventoryGrantBuilder.create(output, resultCount, 1);
+        } catch (IllegalArgumentException invalidOutput) {
+            player.sendPacket(new PacketCombineRsp(Retcode.RET_COMBINE_COUNT_TOO_LARGE_VALUE));
+            return null;
+        }
         // 产物能完整入包后才扣材料。
         var granted =
                 player.getInventory()
                         .addItems(
-                                List.of(new GameItem(output, resultCount)),
+                                outputs,
                                 ActionReason.Combine,
                                 InventoryAddPolicy.ALL_OR_NOTHING,
                                 () ->

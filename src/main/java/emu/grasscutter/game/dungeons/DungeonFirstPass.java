@@ -4,6 +4,9 @@ import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.common.ItemParamData;
 import emu.grasscutter.game.inventory.GameItem;
+import emu.grasscutter.game.inventory.InventoryAddPolicy;
+import emu.grasscutter.game.inventory.InventoryGrantBuilder;
+import java.util.ArrayList;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.props.ActionReason;
 import java.util.Arrays;
@@ -29,14 +32,28 @@ public final class DungeonFirstPass {
     /** Gives the reward of a completed domain, once per player. */
     public static void grant(Player player, int dungeonId) {
         var items = rewards(dungeonId);
-        if (items.isEmpty() || !player.getPlayerProgress().claimDungeonFirstPass(dungeonId)) return;
-        // An item this version does not know must not stop the settlement of the domain.
-        var known =
-                items.stream()
-                        .filter(item -> GameData.getItemDataMap().containsKey(item.getId()))
-                        .map(GameItem::new)
-                        .toList();
-        player.getInventory().addItems(known, ActionReason.DungeonFirstPass);
+        if (items.isEmpty()) return;
+        var rewards = new ArrayList<GameItem>();
+        try {
+            for (var item : items) {
+                rewards.addAll(
+                        InventoryGrantBuilder.create(
+                                GameData.getItemDataMap().get(item.getId()), item.getCount(), 1));
+            }
+        } catch (IllegalArgumentException invalidReward) {
+            // Do not consume a first-pass entitlement when its full metadata is unavailable.
+            return;
+        }
+        var receipt =
+                player.getInventory().addItems(
+                        rewards,
+                        ActionReason.DungeonFirstPass,
+                        InventoryAddPolicy.ALL_OR_NOTHING,
+                        () -> player.getPlayerProgress().claimDungeonFirstPass(dungeonId),
+                        () -> {});
+        // Admission rejects before the claim callback; an ambiguous failure after that
+        // callback remains claimed, just as other receipted grants do.
+        if (!receipt.allAccepted()) return;
         Grasscutter.getLogger()
                 .debug("First completion of domain {} rewarded uid={}", dungeonId, player.getUid());
     }

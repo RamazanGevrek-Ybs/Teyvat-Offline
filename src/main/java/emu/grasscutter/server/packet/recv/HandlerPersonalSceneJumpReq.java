@@ -26,7 +26,11 @@ public class HandlerPersonalSceneJumpReq extends PacketHandler {
                 || !"PersonalSceneJumpPoint".equals(point.getType())
                 || point.getTranPos() == null
                 || point.getTranSceneId() <= 0
-                || player.getWorld() == null) {
+                || player.getWorld() == null
+                // The same explicit quest point restrictions apply to authored building doors.
+                // Do not require static unlocked=true: quest doors may use normal interaction.
+                || player.isScenePointForceLocked(prevSceneId, pointId)
+                || player.isScenePointHidden(prevSceneId, pointId)) {
             session.send(new PacketPersonalSceneJumpRsp(Retcode.RET_ENTER_SCENE_FAIL));
             return;
         }

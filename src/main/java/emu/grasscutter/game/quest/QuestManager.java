@@ -211,19 +211,20 @@ public final class QuestManager extends BasePlayerManager {
         var record = givings == null ? null : givings.get(givingId);
         if (record != null && record.isFinished()) return false;
 
-        List<GameQuest> pending = List.of();
+        var pending =
+                getActiveMainQuests().stream()
+                        .flatMap(main -> main.getActiveQuests().stream())
+                        .filter(QuestManager::isQuestVisible)
+                        .filter(quest -> !pendingGivingGroups(quest, givingId).isEmpty())
+                        .toList();
         IntPredicate accepted = group -> true;
-        if (record == null) {
-            pending =
-                    getActiveMainQuests().stream()
-                            .flatMap(main -> main.getActiveQuests().stream())
-                            .filter(QuestManager::isQuestVisible)
-                            .filter(quest -> !pendingGivingGroups(quest, givingId).isEmpty())
-                            .toList();
-            if (pending.isEmpty()) return false;
+        if (record == null && pending.isEmpty()) return false;
+        if (!pending.isEmpty()
+                && (record == null || !hasItemGivingAcceptConsumer(givingId))) {
             var groups = new HashSet<Integer>();
             pending.forEach(quest -> groups.addAll(pendingGivingGroups(quest, givingId)));
-            // Without an activated hand-in, items no step waits for would be lost.
+            // A persisted activation must not bypass an explicit pending group requirement.
+            // Activated acceptance-only consumers can intentionally choose another branch.
             if (!groups.contains(0)) accepted = groups::contains;
         }
 
@@ -237,6 +238,23 @@ public final class QuestManager extends BasePlayerManager {
                 .forEach(GameQuest::save);
         triggerEvent(QuestCond.QUEST_COND_ITEM_GIVING_FINISHED, "", givingId, groupId);
         return true;
+    }
+
+    // Some authored branches start on ITEM_GIVING_FINISHED rather than finishing an active
+    // step. Without a complete eligibility proof preserve the existing activated branch behavior.
+    private static boolean hasItemGivingAcceptConsumer(int givingId) {
+        return GameData.getQuestDataMap().values().stream()
+                .filter(Objects::nonNull)
+                .filter(data -> data.getAcceptCond() != null)
+                .flatMap(data -> data.getAcceptCond().stream())
+                .anyMatch(condition -> {
+                    if (condition == null
+                            || condition.getType() != QuestCond.QUEST_COND_ITEM_GIVING_FINISHED) {
+                        return false;
+                    }
+                    var params = condition.getParam();
+                    return params != null && params.length >= 2 && params[0] == givingId;
+                });
     }
 
     private static boolean hasPendingExactGiving(GameQuest quest, int givingId) {
@@ -501,6 +519,28 @@ public final class QuestManager extends BasePlayerManager {
         if (!isQuestingActive()) return;
         eventExecutor.submit(() -> LiyueActFourEntrySupport.resumeNextChapter(this));
         eventExecutor.submit(() -> TribalChronicles.refresh(this.player));
+        eventExecutor.submit(this::recheckItemAcceptConditions);
+    }
+
+    /** Recheck authored item-count and persisted-history prerequisites after activities are available. */
+    private void recheckItemAcceptConditions() {
+        for (var type : List.of(QuestCond.QUEST_COND_PACK_HAVE_ITEM,
+                QuestCond.QUEST_COND_ITEM_NUM_LESS_THAN,
+                QuestCond.QUEST_COND_HISTORY_GOT_ANY_ITEM)) {
+            var itemIds = new LinkedHashSet<Integer>();
+            GameData.getBeginCondQuestMap().entrySet().stream()
+                    .filter(e -> e.getKey().startsWith(type.name()))
+                    .flatMap(e -> e.getValue().stream())
+                    .filter(q -> q != null && q.getAcceptCond() != null)
+                    .flatMap(q -> q.getAcceptCond().stream())
+                    .filter(c -> c != null && c.getType() == type && c.getParam() != null
+                            && c.getParam().length > 0 && c.getParam()[0] > 0
+                            && (type == QuestCond.QUEST_COND_HISTORY_GOT_ANY_ITEM
+                                    || c.getParam().length >= 2 && c.getParam()[1] >= 0)
+                            && (c.getParamStr() == null || c.getParamStr().isEmpty()))
+                    .forEach(c -> itemIds.add(c.getParam()[0]));
+            for (int itemId : itemIds) this.triggerEvent(type, "", itemId);
+        }
     }
 
     public void onLogin() {
@@ -1161,12 +1201,18 @@ public final class QuestManager extends BasePlayerManager {
                 || type == QuestCond.QUEST_COND_STATE_NOT_EQUAL
                 // A rank reached long ago is not reported again either.
                 || type == QuestCond.QUEST_COND_PLAYER_LEVEL_EQUAL_GREATER
+                // Inventory count is a live prerequisite, not a historical latch.
+                || type == QuestCond.QUEST_COND_PACK_HAVE_ITEM
+                || type == QuestCond.QUEST_COND_ITEM_NUM_LESS_THAN
+                // The persisted acquisition history survives a prior session.
+                || type == QuestCond.QUEST_COND_HISTORY_GOT_ANY_ITEM
                 || type == QuestCond.QUEST_COND_QUEST_GLOBAL_VAR_EQUAL
                 || type == QuestCond.QUEST_COND_QUEST_GLOBAL_VAR_GREATER
                 || type == QuestCond.QUEST_COND_QUEST_GLOBAL_VAR_LESS
                 // An event that ended long ago never reports it again; Interlude Act III
                 // (101907) waits for event 2013001 to be over.
                 || type == QuestCond.QUEST_COND_ACTIVITY_END
+                || type == QuestCond.QUEST_COND_ACTIVITY_COND
                 || type == QuestCond.QUEST_COND_MAIN_COOP_ENTER_SAVE_POINT;
     }
 

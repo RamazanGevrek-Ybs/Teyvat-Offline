@@ -39,9 +39,13 @@ public class ExecRegisterDynamicGroup extends QuestExecHandler {
         int suiteId = scene.loadDynamicGroup(groupId);
         if (suiteId == -1) return false;
 
-        quest.getMainQuest()
-                .getQuestGroupSuites()
-                .add(QuestGroupSuite.of().scene(sceneId).group(groupId).suite(suiteId).build());
+        var parent = quest.getMainQuest();
+        // Re-registering must not replace an explicit quest-owned suite with its initial suite.
+        // Save a newly registered group after the action, just as REGISTER_DYNAMIC_GROUP_ONLY does.
+        if (parent.rememberRegisteredGroup(
+                QuestGroupSuite.of().scene(sceneId).group(groupId).suite(suiteId).build())) {
+            parent.save();
+        }
 
         Grasscutter.getLogger()
                 .debug(

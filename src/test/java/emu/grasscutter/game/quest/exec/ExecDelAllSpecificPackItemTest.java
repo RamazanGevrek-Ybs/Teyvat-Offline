@@ -131,6 +131,45 @@ final class ExecDelAllSpecificPackItemTest {
         assertTrue(player.deletions.isEmpty());
     }
 
+    @Test
+    void authoredZeroFlagClearsExactListedMaterialsAndLeavesOtherStacks() throws Exception {
+        // 7210323 / 7211223 restored execution metadata; item definitions are fixture-only.
+        int a = 100798, b = 100799, c = 100800;
+        for (int id : List.of(a,b,c)) register(id, ItemType.ITEM_MATERIAL);
+        var first = store(a, 2);
+        var second = store(b, 3);
+        var third = store(c, 5);
+        var unrelated = store(UNRELATED, 7);
+        var data = JsonUtils.decode("{subId:7210323,mainId:72103,finishCond:[],failCond:[]}", QuestData.class);
+        var nativeActionQuest = new GameQuest(null, data) {
+            @Override public Player getOwner() { return player; }
+        };
+        new QuestSystem(null).triggerExec(nativeActionQuest, action, "100798,100799,100800", "0");
+        drainQuestEvents();
+        assertEquals(Set.of(first.getGuid(),second.getGuid(),third.getGuid()),player.deletedGuids());
+        assertEquals(Set.of(unrelated.getGuid()),player.getInventory().getItems().keySet());
+        assertEquals(7,unrelated.getCount());
+        assertTrue(new ExecDelAllSpecificPackItem().execute(nativeActionQuest, action, "100798,100799,100800", "0"));
+        assertEquals(3,player.deletions.size());
+    }
+
+    @Test
+    void unsupportedFlagOrInvalidItemStillRejectsBeforeDeletion() {
+        var valid = store(FIRST, 4);
+        var h = new ExecDelAllSpecificPackItem();
+        for (String flag : List.of("1","-1","","00"," 0","unknown")) {
+            assertFalse(h.execute(quest,action,Integer.toString(FIRST),flag),flag);
+        }
+        assertFalse(h.execute(quest,action,Integer.toString(FIRST), (String)null));
+        assertFalse(h.execute(quest,action,Integer.toString(FIRST),"0","0"));
+        assertFalse(h.execute(quest,action,FIRST+","+WEAPON,"0"));
+        assertFalse(h.execute(quest,action,FIRST+","+UNKNOWN,"0"));
+        assertFalse(h.execute(quest,action,FIRST+",","0"));
+        assertSame(valid,player.getInventory().getItemByGuid(valid.getGuid()));
+        assertEquals(4,valid.getCount());
+        assertTrue(player.deletions.isEmpty());
+    }
+
     private void register(int id, ItemType type) {
         var data =
                 JsonUtils.decode(

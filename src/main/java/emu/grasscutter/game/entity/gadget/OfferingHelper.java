@@ -91,6 +91,13 @@ public final class OfferingHelper {
 
     private static final java.nio.file.Path LEVELS_FILE =
             java.nio.file.Path.of("data", "offering_levels.json");
+    /** Unknown claim history must not be treated as an empty, payable offering. */
+    private static volatile boolean progressBlocked;
+
+    private static void blockProgress(Throwable failure) {
+        progressBlocked = true;
+        Grasscutter.getLogger().error("Offering progress history unavailable; upgrades and claims blocked", failure);
+    }
 
     private OfferingHelper() {}
 
@@ -162,6 +169,7 @@ public final class OfferingHelper {
         if (player == null || offeringId <= 0) {
             return;
         }
+        ensureProgressLoaded(player);
         int lv = Math.max(0, level);
         LEVELS.computeIfAbsent(player.getUid(), u -> new ConcurrentHashMap<>()).put(offeringId, lv);
         try {
@@ -210,11 +218,14 @@ public final class OfferingHelper {
         }
         try {
             ensureLevelsFile();
-            if (java.nio.file.Files.exists(LEVELS_FILE)) {
+            if (!java.nio.file.Files.notExists(LEVELS_FILE)) {
                 String json = java.nio.file.Files.readString(LEVELS_FILE);
                 var root = new com.google.gson.JsonParser().parse(json).getAsJsonObject();
                 String uidKey = String.valueOf(player.getUid());
-                if (root.has(uidKey) && root.get(uidKey).isJsonObject()) {
+                if (root.has(uidKey) && !root.get(uidKey).isJsonObject()) {
+                    throw new IllegalArgumentException("Malformed offering progress row");
+                }
+                if (root.has(uidKey)) {
                     var o = root.getAsJsonObject(uidKey);
                     for (var e : o.entrySet()) {
                         if (!e.getKey().matches("\\d+") || !e.getValue().isJsonPrimitive()) {
@@ -227,7 +238,7 @@ public final class OfferingHelper {
                 }
             }
         } catch (Throwable t) {
-            Grasscutter.getLogger().debug("OfferingHelper load json: {}", t.toString());
+            blockProgress(t);
         }
         try {
             for (var e : map.entrySet()) {
@@ -244,44 +255,46 @@ public final class OfferingHelper {
         ConcurrentHashMap<Integer, java.util.Set<Integer>> map = new ConcurrentHashMap<>();
         try {
             ensureLevelsFile();
-            if (!java.nio.file.Files.exists(LEVELS_FILE)) {
+            if (java.nio.file.Files.notExists(LEVELS_FILE)) {
                 return map;
             }
             String json = java.nio.file.Files.readString(LEVELS_FILE);
             var root = new com.google.gson.JsonParser().parse(json).getAsJsonObject();
             String uidKey = String.valueOf(player.getUid());
-            if (!root.has(uidKey) || !root.get(uidKey).isJsonObject()) {
-                return map;
-            }
+            if (!root.has(uidKey)) return map;
+            if (!root.get(uidKey).isJsonObject())
+                throw new IllegalArgumentException("Malformed offering progress row");
             var o = root.getAsJsonObject(uidKey);
-            if (!o.has("taken") || !o.get("taken").isJsonObject()) {
-                return map;
-            }
+            if (!o.has("taken")) return map;
+            if (!o.get("taken").isJsonObject())
+                throw new IllegalArgumentException("Malformed offering reward history");
             for (var e : o.getAsJsonObject("taken").entrySet()) {
                 int oid = Integer.parseInt(e.getKey());
                 var set = java.util.concurrent.ConcurrentHashMap.<Integer>newKeySet();
-                if (e.getValue().isJsonArray()) {
-                    for (var el : e.getValue().getAsJsonArray()) {
-                        set.add(el.getAsInt());
-                    }
+                if (!e.getValue().isJsonArray())
+                    throw new IllegalArgumentException("Malformed offering reward levels");
+                for (var el : e.getValue().getAsJsonArray()) {
+                    if (!el.isJsonPrimitive() || !el.getAsJsonPrimitive().isNumber())
+                        throw new IllegalArgumentException("Malformed offering reward level");
+                    set.add(Integer.parseInt(el.getAsString()));
                 }
                 map.put(oid, set);
             }
         } catch (Throwable t) {
-            Grasscutter.getLogger().debug("OfferingHelper load taken: {}", t.toString());
+            blockProgress(t);
         }
         return map;
     }
 
     private static synchronized void savePlayerProgress(int uid) {
+        if (progressBlocked) return;
+        java.nio.file.Path temp = null;
         try {
             ensureLevelsFile();
             com.google.gson.JsonObject root = new com.google.gson.JsonObject();
-            if (java.nio.file.Files.exists(LEVELS_FILE)) {
+            if (!java.nio.file.Files.notExists(LEVELS_FILE)) {
                 String json = java.nio.file.Files.readString(LEVELS_FILE);
-                if (!json.isBlank()) {
-                    root = new com.google.gson.JsonParser().parse(json).getAsJsonObject();
-                }
+                root = new com.google.gson.JsonParser().parse(json).getAsJsonObject();
             }
             com.google.gson.JsonObject o = new com.google.gson.JsonObject();
             ConcurrentHashMap<Integer, Integer> map = LEVELS.get(uid);
@@ -301,11 +314,28 @@ public final class OfferingHelper {
                 o.add("taken", takenObj);
             }
             root.add(String.valueOf(uid), o);
-            java.nio.file.Files.writeString(
-                    LEVELS_FILE,
-                    new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(root));
+            var target = LEVELS_FILE.toAbsolutePath();
+            temp = java.nio.file.Files.createTempFile(target.getParent(), ".offering-levels-", ".tmp");
+            var bytes = new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(root)
+                    .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            try (var channel = java.nio.channels.FileChannel.open(temp, java.nio.file.StandardOpenOption.WRITE)) {
+                var buffer = java.nio.ByteBuffer.wrap(bytes);
+                while (buffer.hasRemaining()) channel.write(buffer);
+                channel.force(true);
+            }
+            java.nio.file.Files.move(temp, target, java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         } catch (Throwable t) {
-            Grasscutter.getLogger().warn("OfferingHelper save json failed: {}", t.toString());
+            // A reward or upgrade may already have committed. Retain its in-memory state,
+            // but do not risk spending or granting another operation with unavailable history.
+            blockProgress(t);
+        } finally {
+            if (temp != null) {
+                try { java.nio.file.Files.deleteIfExists(temp); }
+                catch (java.io.IOException t) {
+                    Grasscutter.getLogger().warn("Could not remove offering temporary file", t);
+                }
+            }
         }
     }
 
@@ -314,9 +344,7 @@ public final class OfferingHelper {
         if (dir != null && !java.nio.file.Files.exists(dir)) {
             java.nio.file.Files.createDirectories(dir);
         }
-        if (!java.nio.file.Files.exists(LEVELS_FILE)) {
-            java.nio.file.Files.writeString(LEVELS_FILE, "{}");
-        }
+
     }
 
     public static OfferingInfo buildOfferingInfo(int offeringId) {
@@ -479,6 +507,12 @@ public final class OfferingHelper {
                 return true;
             }
             ensureProgressLoaded(player);
+            // A cache hit must not hide a ledger that became unreadable since login.
+            if (!progressBlocked) loadPlayerTaken(player);
+            if (progressBlocked) {
+                sendOfferingRsp(player, offeringId, Retcode.RET_SVR_ERROR_VALUE, null, requestHeader);
+                return true;
+            }
             UpgradePlan plan;
             var inventory = player.getInventory();
             try {
@@ -818,6 +852,12 @@ public final class OfferingHelper {
                 return true;
             }
             ensureProgressLoaded(player);
+            // A cache hit must not hide a ledger that became unreadable since login.
+            if (!progressBlocked) loadPlayerTaken(player);
+            if (progressBlocked) {
+                sendTakeRewardRsp(player, offeringId, takeLevel, Retcode.RET_SVR_ERROR_VALUE, null, requestHeader);
+                return true;
+            }
             if (takeLevel <= 0 || takeLevel > getLevel(player, offeringId)) {
                 sendTakeRewardRsp(
                         player,

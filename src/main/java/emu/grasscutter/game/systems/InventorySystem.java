@@ -550,7 +550,16 @@ public class InventorySystem extends BaseGameSystem {
     }
 
     public void promoteWeapon(Player player, long targetGuid) {
-        GameItem weapon = player.getInventory().getItemByGuid(targetGuid);
+        var inventory = player.getInventory();
+        // Serialize the whole lookup, stage eligibility, payment and mutation with
+        // weapon enhancement/refinement and inventory removal on this same monitor.
+        synchronized (inventory) {
+            promoteWeapon(player, inventory, targetGuid);
+        }
+    }
+
+    private void promoteWeapon(Player player, Inventory inventory, long targetGuid) {
+        GameItem weapon = inventory.getItemByGuid(targetGuid);
 
         if (weapon == null || weapon.getItemType() != ItemType.ITEM_WEAPON) {
             return;
@@ -584,7 +593,7 @@ public class InventorySystem extends BaseGameSystem {
             costs = Arrays.copyOf(costs, costs.length + 1);
             costs[costs.length - 1] = new ItemParamData(202, nextPromoteData.getCoinCost());
         }
-        if (!player.getInventory().payItems(costs)) {
+        if (!inventory.payItems(costs)) {
             return;
         }
 

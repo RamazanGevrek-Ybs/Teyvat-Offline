@@ -322,8 +322,15 @@ public class EntityAvatar extends GameEntity {
         }
     }
 
+    /** A burstless trial avatar has no elemental energy bar to fill. */
+    private ElementType elementalEnergyType() {
+        var depot = this.getAvatar().getSkillDepot();
+        return depot == null || depot.getEnergySkillData() == null ? null : depot.getElementType();
+    }
+
     public boolean addEnergy(float amount) {
-        var elementType = this.getAvatar().getSkillDepot().getElementType();
+        var elementType = elementalEnergyType();
+        if (elementType == null) return false;
         var curEnergyProp = elementType.getCurEnergyProp();
         var curEnergy = this.getFightProperty(curEnergyProp);
         var maxEnergy = this.getFightProperty(elementType.getMaxEnergyProp());
@@ -344,6 +351,7 @@ public class EntityAvatar extends GameEntity {
 
     /** Flat elemental energy from an ability; special-energy gauges are left alone. */
     public void addAbilityEnergy(float amount) {
+        if (elementalEnergyType() == null) return;
         var energySkill = this.getAvatar().getSkillDepot().getEnergySkillData();
         if (!this.getPlayer().getEnergyManager().isEnergyUsage()
                 || (energySkill != null && energySkill.getSpecialEnergyMin() > 0)) return;
@@ -364,7 +372,8 @@ public class EntityAvatar extends GameEntity {
             boolean isFlat,
             ChangeEnergyReason energyReason) {
 
-        val elementType = this.getAvatar().getSkillDepot().getElementType();
+        val elementType = elementalEnergyType();
+        if (elementType == null) return;
         val curEnergyProp = elementType.getCurEnergyProp();
         val maxEnergyProp = elementType.getMaxEnergyProp();
 

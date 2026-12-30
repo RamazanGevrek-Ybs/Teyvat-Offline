@@ -17,7 +17,7 @@ public class HandlerSceneTransToPointReq extends PacketHandler {
      * server error.
      */
     static boolean isOpenPortal(emu.grasscutter.data.common.PointData point) {
-        return point != null && point.isUnlocked() && "PORTAL".equals(point.getPointType());
+        return point != null && point.isInitiallyOpenPortal();
     }
 
     @Override

@@ -65,7 +65,7 @@ final class DailyTaskTideRestoreTest {
         assertEquals(2, tide.snapshot().alive);
         assertEquals(2, tide.snapshot().tideCount);
 
-        cold.getScriptMonsterSpawnService().onMonsterDead(null);
+        cold.getScriptMonsterSpawnService().onMonsterDead(monster(GROUP,1,101));
         assertEquals(1, cold.added.size(), "a kill after restore spawns the next pending wave");
         assertEquals(1, tide.snapshot().killCount);
     }
@@ -115,7 +115,7 @@ final class DailyTaskTideRestoreTest {
         live.startMonsterTideInGroup("1", group, new Integer[] {1, 2, 3, 4}, 4, 2);
         live.refuseCreation = true;
         live.added.clear();
-        assertDoesNotThrow(() -> live.getScriptMonsterSpawnService().onMonsterDead(null));
+        assertDoesNotThrow(() -> live.getScriptMonsterSpawnService().onMonsterDead(monster(GROUP,1,102)));
         assertTrue(live.added.isEmpty());
     }
 
@@ -224,6 +224,64 @@ final class DailyTaskTideRestoreTest {
         assertTrue(scripts.added.isEmpty());
     }
 
+    static emu.grasscutter.game.entity.EntityMonster monster(int group,int config,int entityId) throws Exception {
+        var e=alloc(DailyTaskGroupLifecycleTest.E.class);
+        e.setGroupId(group);e.setConfigId(config);e.id=entityId;return e;
+    }
+
+    @Test
+    void foreignGroupWithMatchingConfigCannotAffectActiveTide() throws Exception {
+        var scripts=scripts();
+        scripts.startMonsterTideInGroup("1",group,new Integer[]{1,2,3,4},4,2);
+        var tide=scripts.getMonsterTides(GROUP).get(0);
+        var foreign=monster(GROUP+1,1,11);
+        scripts.getScriptMonsterSpawnService().onMonsterCreatedListener.forEach(l->l.onNotify(foreign));
+        assertEquals(2,tide.snapshot().alive);assertEquals(2,tide.snapshot().tideCount);
+        scripts.getScriptMonsterSpawnService().onMonsterDead(foreign);
+        assertEquals(2,tide.snapshot().alive);assertEquals(0,tide.snapshot().killCount);
+        assertEquals(2,scripts.added.size());
+    }
+
+    @Test
+    void unrelatedAndDuplicateDeathsCannotConsumeWaveOrReplayKill() throws Exception {
+        var scripts=scripts();
+        scripts.startMonsterTideInGroup("1",group,new Integer[]{1,2,3,4},4,2);
+        var tide=scripts.getMonsterTides(GROUP).get(0);
+        scripts.getScriptMonsterSpawnService().onMonsterDead(monster(GROUP,999,5));
+        scripts.getScriptMonsterSpawnService().onMonsterDead(null);
+        assertEquals(0,tide.snapshot().killCount);assertEquals(2,scripts.added.size());
+        var first=(emu.grasscutter.game.entity.EntityMonster)scripts.added.get(0);
+        scripts.getScriptMonsterSpawnService().onMonsterDead(first);
+        assertEquals(1,tide.snapshot().killCount);assertEquals(3,scripts.added.size());
+        scripts.getScriptMonsterSpawnService().onMonsterDead(first);
+        assertEquals(1,tide.snapshot().killCount);assertEquals(3,scripts.added.size());
+    }
+
+    @Test
+    void firstWaveCannotSpawnMoreThanAuthoredTotalAndFinishedTideIgnoresExtraDeaths() throws Exception {
+        var scripts=scripts();
+        scripts.startMonsterTideInGroup("1",group,new Integer[]{1},1,3);
+        var tide=scripts.getMonsterTides(GROUP).get(0);
+        assertEquals(1,scripts.added.size());assertEquals(1,tide.snapshot().alive);
+        assertEquals(0,tide.snapshot().tideCount);
+        scripts.getScriptMonsterSpawnService().onMonsterDead((emu.grasscutter.game.entity.EntityMonster)scripts.added.get(0));
+        assertFalse(tide.isPending());assertEquals(0,tide.snapshot().alive);
+        scripts.getScriptMonsterSpawnService().onMonsterDead(monster(GROUP,1,2000));
+        assertEquals(1,tide.snapshot().killCount);assertEquals(0,tide.snapshot().alive);
+    }
+
+    @Test
+    void eligibleDeathAboveSceneLimitCountsButDoesNotRefill() throws Exception {
+        var scripts=scripts();
+        scripts.startMonsterTideInGroup("1",group,new Integer[]{1,2,3,4},4,2);
+        var tide=scripts.getMonsterTides(GROUP).get(0);
+        scripts.createMonster(GROUP,3001,group.monsters.get(3));
+        assertEquals(3,tide.snapshot().alive);
+        scripts.getScriptMonsterSpawnService().onMonsterDead((emu.grasscutter.game.entity.EntityMonster)scripts.added.get(0));
+        assertEquals(2,tide.snapshot().alive);assertEquals(1,tide.snapshot().killCount);
+        assertEquals(2,scripts.added.size());
+    }
+
     static T scripts() throws Exception {
         var scene = alloc(DailyTaskGroupLifecycleTest.S.class);
         scene.creationSentinel = false;
@@ -243,6 +301,7 @@ final class DailyTaskTideRestoreTest {
         DailyTaskGroupLifecycleTest.S scene;
         List<GameEntity> added;
         boolean refuseCreation;
+        int nextEntityId=1000;
         java.util.concurrent.CountDownLatch beforeFirstTurn;
 
         T() {
@@ -270,6 +329,8 @@ final class DailyTaskTideRestoreTest {
             try {
                 var entity = alloc(DailyTaskGroupLifecycleTest.E.class);
                 entity.setConfigId(meta.config_id);
+                entity.setGroupId(groupId);
+                entity.id=++nextEntityId;
                 if (!isRestoringMonster())
                     getScriptMonsterSpawnService()
                             .onMonsterCreatedListener

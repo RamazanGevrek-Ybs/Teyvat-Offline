@@ -148,6 +148,14 @@ public class CookingCompoundManager extends BasePlayerManager {
                     new PacketPlayerCompoundMaterialRsp(Retcode.RET_COMPOUND_QUEUE_FULL_VALUE));
             return;
         }
+        // A paid processing order must have a valid, representable output definition.
+        // Check the entire pending quantity before consuming any more ingredients.
+        try {
+            collectOutput(compound, Math.addExact(queuedCount, count), new LinkedHashMap<>());
+        } catch (IllegalArgumentException | ArithmeticException invalidRecipe) {
+            player.sendPacket(new PacketPlayerCompoundMaterialRsp(Retcode.RET_FAIL_VALUE));
+            return;
+        }
         // try to consume raw materials
         if (!player.getInventory().payItems(compound.getInputVec(), count)) {
             player.sendPacket(
@@ -206,25 +214,7 @@ public class CookingCompoundManager extends BasePlayerManager {
                 int quantity = queue.getOutputCount(now);
                 if (quantity <= 0) continue;
 
-                var compound = GameData.getCompoundDataMap().get(id);
-                if (compound == null
-                        || compound.getOutputVec() == null
-                        || compound.getOutputVec().stream().noneMatch(item -> item.getId() > 0)) {
-                    sendOutputResult(List.of(), Retcode.RET_FAIL_VALUE);
-                    return;
-                }
-                for (var item : compound.getOutputVec()) {
-                    if (item.getId() <= 0)
-                        continue; // The original tables include empty padding rows.
-                    if (item.getCount() <= 0) {
-                        sendOutputResult(List.of(), Retcode.RET_FAIL_VALUE);
-                        return;
-                    }
-                    rewards.merge(
-                            item.getId(),
-                            Math.multiplyExact(item.getCount(), quantity),
-                            Math::addExact);
-                }
+                collectOutput(GameData.getCompoundDataMap().get(id), quantity, rewards);
                 claimable.add(queue);
             }
             for (var entry : rewards.entrySet()) {
@@ -262,6 +252,28 @@ public class CookingCompoundManager extends BasePlayerManager {
                                         .build())
                         .toList(),
                 Retcode.RET_SUCC_VALUE);
+    }
+
+    /** Shared output-definition guard for ordering and collection; zero-ID padding is valid. */
+    private static void collectOutput(CompoundData compound, int quantity, Map<Integer, Integer> rewards) {
+        if (compound == null || compound.getOutputVec() == null || quantity <= 0) {
+            throw new IllegalArgumentException("Missing compound output");
+        }
+        boolean found = false;
+        for (var item : compound.getOutputVec()) {
+            if (item == null) throw new IllegalArgumentException("Null compound output");
+            if (item.getId() <= 0) continue;
+            var definition = GameData.getItemDataMap().get(item.getId());
+            if (item.getCount() <= 0 || definition == null || definition.getItemType() == null) {
+                throw new IllegalArgumentException("Invalid compound output");
+            }
+            found = true;
+            rewards.merge(
+                    item.getId(),
+                    Math.multiplyExact(item.getCount(), quantity),
+                    Math::addExact);
+        }
+        if (!found) throw new IllegalArgumentException("No compound output");
     }
 
     private void sendOutputResult(List<ItemParam> items, int retcode) {

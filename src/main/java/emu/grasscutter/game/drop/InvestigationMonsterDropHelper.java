@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.game.entity.EntityMonster;
+import emu.grasscutter.game.entity.EntityItem;
 import emu.grasscutter.game.inventory.GameItem;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.props.ActionReason;
@@ -188,28 +189,39 @@ public final class InvestigationMonsterDropHelper {
         if (items.isEmpty()) {
             return;
         }
+        List<EntityItem> ground = new ArrayList<>();
         try {
-            // Ground drops for the host (same as DropSystem fallToGround path).
+            // Prepare and serialize every pickup before registering any. If preparation fails,
+            // the existing inventory fallback is safe because nothing was published.
             for (GameItem item : items) {
-                scene.addItemEntity(item.getItemId(), item.getCount(), monster);
+                ground.addAll(scene.prepareItemEntities(item.getItemId(), item.getCount(), monster));
             }
-            Grasscutter.getLogger()
-                    .debug(
-                            "InvestigationMonsterDrop monster={} level={} items={}",
-                            monster.getMonsterData().getId(),
-                            monster.getLevel(),
-                            items.size());
-        } catch (Throwable t) {
-            // Fallback: inventory grant
+        } catch (Throwable preparation) {
             try {
-                host.getInventory().addItems(items, ActionReason.MonsterDie);
-            } catch (Throwable t2) {
-                Grasscutter.getLogger()
-                        .warn(
-                                "InvestigationMonsterDrop failed monster={}: {}",
-                                monster.getMonsterData().getId(),
-                                t2.toString());
+                var result = host.getInventory().addItems(items, ActionReason.MonsterDie);
+                if (!result.allAccepted()) {
+                    Grasscutter.getLogger().warn(
+                            "InvestigationMonsterDrop fallback refused monster={}",
+                            monster.getMonsterData().getId());
+                }
+            } catch (Throwable t) {
+                Grasscutter.getLogger().warn(
+                        "InvestigationMonsterDrop fallback failed monster={}",
+                        monster.getMonsterData().getId(), t);
             }
+            return;
+        }
+        try {
+            scene.addEntities(ground);
+            Grasscutter.getLogger().debug(
+                    "InvestigationMonsterDrop monster={} level={} items={}",
+                    monster.getMonsterData().getId(), monster.getLevel(), items.size());
+        } catch (Throwable delivery) {
+            // addEntities can have registered entities before throwing during notification.
+            // A full inventory fallback here would duplicate an unknown subset of the drops.
+            Grasscutter.getLogger().warn(
+                    "InvestigationMonsterDrop delivery uncertain; no inventory replay monster={}",
+                    monster.getMonsterData().getId(), delivery);
         }
     }
 

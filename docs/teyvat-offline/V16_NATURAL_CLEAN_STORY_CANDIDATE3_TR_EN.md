@@ -1,0 +1,12 @@
+# Natural + clean story QA candidate 3 — TR/EN
+
+TR — 30 Aralık gece; source 71ff80750a9d292aea2c072809173376c7f174f7. Önceki b8c2dc7 aday2 üzerine üç bağımsız düzeltme, dört üretim kaynak dosyası. 10/10 kaynak/test/rapor blobları eş.
+- Reddedilmiş NPC konuşması artık kart oyunu duel başlatmaz; actual plugin veto, wrong loaded NPC, overlap prepared talk; mevcut sole-transfer-retry receipt ve geçerli konuşma preserved (ac566d7, 3 kırmızı).
+- Doğal ve doğal QA profilinde Sakura sunu sisteminin login/interaction koşulsuz force-open state'i yok; açık native state çalışır; default QA uyumluluğu aynı, kapalı durumda doğru NOT_OPEN ve fallback ilan yok. Ledger atomic fix aynen korunuyor. Gerçek açma gereksinimi native test bekliyor (5df3b76, 2 kırmızı).
+- Zindan ilk bitirme ödül hakkı dolu envanter ve bilinmeyen metadata nedeniyle pre-admission reddedilirse geri alınamaz biçimde tüketilmiyor; mevcut hak correct retry once, ambiguous post-write failure fail-closed (f4c1367, 2 kırmızı).
+
+Aynı exact panel 865/872→**872/872**; önceki 855 kontrol korunuyor, arşiv birebir 872/872; eski archived günlük görev mapping1/1; doğal BP13/13. 184 class-only sınıf, 836373 B SHA256 `079379913dd97a78057628da9a2287a5b48f2b7cbbd169fb67e5dc36cac125eb`. Log hash baseline `8dbeff81a3b1e3a720a83fcb07fface6959bc44300f741f164b64df27c409b26`, aday `c0d609c2fb986ededfba93f0c6b4644590570f5b9b750117441753ff07a26a05`, archive `0c7b9f4108dacda23b69a08fae9d4806bff40925f7425289c0a301cdb84ff112`, legacy `a6db9b5758763046a4b63c8f4e3a414616e6c1fbb79941ea078bd1f46895eae1`, BP `b47921506e8bf6eec9534f29aac349cd1c602fa329d184346ebe04d44d26535c`.
+
+40 pending73 legacy offering borcu ve iki drop resource kontrolü halen ayrı. Gerçek native istemci, DB save ve önceki gerçek QA account ile yeni artifact backend startup/relogin dahil kabul bekliyor. Kalıcı emek hesabı kurulmadı; eski kayıtlar/PC/Colab untouched. Gizli gelecekteki banner verisi veya kullanıcı parolası yok.
+
+EN — Three independently verified corrections merged. Rejected NPC actions cannot schedule a duel; opt-in natural profiles respect the authored known offering openstate instead of force-granting it (actual natural acquisition remains to test); first-pass reward entitlement retained on pre-admission rejection and no blind replay on ambiguous write. Matched 865/872→872/872, exact artifact repeats supported panel and prior archived daily1/1 + BP13/13. Native client/DB verification remains pending, none deployed.

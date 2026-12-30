@@ -5,11 +5,15 @@ import com.mongodb.WriteConcern;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Updates;
+import com.mongodb.client.model.Sorts;
+import com.mongodb.client.model.Projections;
 import emu.grasscutter.database.DatabaseManager;
 import emu.grasscutter.database.DatabaseHelper;
 import emu.grasscutter.game.guild.NaturalGuildLedger.*;
 import org.bson.Document;
 import java.util.List;
+import java.util.ArrayList;
+import java.time.Instant;
 
 /** A single document per player/period, atomic credit and claim reservation. No TTL. */
 final class NaturalGuildMongoStore implements Store {
@@ -52,6 +56,21 @@ final class NaturalGuildMongoStore implements Store {
         Stage stage=Stage.valueOf(d.getString("stage"));
         if(stage!=Stage.OPEN && count!=p.target) throw new IllegalStateException("invalid guild receipt");
         return new State(count,stage);
+    }
+    @Override public List<String> completedOpenPriorKeys(int uid,Period p,Instant now) {
+        String current=p.key(uid,now);
+        String prefix="guild-v1:"+uid+":"+p.name()+":";
+        // _id prefix and strict older date separate users/periods without a schema migration.
+        // Do not replay RESERVED/DELIVERED receipts or incomplete periods.
+        var query=Filters.and(Filters.regex("_id","^"+prefix+"[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
+                Filters.lt("_id",current),Filters.eq("schema",NaturalGuildLedger.SCHEMA),
+                Filters.eq("period",p.name()),Filters.eq("target",p.target),
+                Filters.eq("count",p.target),Filters.eq("stage",Stage.OPEN.name()));
+        var keys=new ArrayList<String>();
+        for(var row:collection().find(query).projection(Projections.include("_id"))
+                .sort(Sorts.ascending("_id")).limit(NaturalGuildLedger.PRIOR_RETRY_LIMIT))
+            keys.add(row.getString("_id"));
+        return List.copyOf(keys);
     }
     @Override public State credit(String key,Period p,String event) {
         State before=read(key,p);

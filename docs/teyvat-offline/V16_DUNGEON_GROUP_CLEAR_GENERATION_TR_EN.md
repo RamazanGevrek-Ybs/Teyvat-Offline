@@ -1,0 +1,19 @@
+# Dungeon group-clear run identity / Zindan grup-temizliği tur kimliği
+
+## Türkçe
+QA7 `8a2603a62ecb72cc22a6dd4b5a3f4920ee20e2cc` ve pristine DungeonGroupClear.java birebir, blob `02874b310c2e4b72a3d079f730d9258999f46022`. Mevcut onMonsterDeath, son düşman gidince 2 tick gecikmeli confirm planlıyor; confirm yalnız sahnedeki DungeonManager nesnesi aynı mı ve grup boş mu kontrol ediyor. DungeonManager.restartDungeon aynı nesnenin koşullarını sıfırlayıp mevcut claimRunIdentity'yi değiştirir (in-place multiplayer reset çağrısı mevcut). Eski tur callback'i yeni turdaki geçici boş sahneyi tamamlanmış grup sayabiliyor.
+
+Dar aday yalnız DungeonGroupClear: planlama anında mevcut getClaimOperationId alınır, callback aynı DungeonManager + aynı tur kimliği + hâlâ beklenen grup + canlı düşman yok kontrolü yapar. Kimlik kontrolü/dispatch restartDungeon'un da kullandığı manager monitor altında; yeni kimlik, save alanı veya ödül eklenmedi. Mevcut 2 tick, gerçek wave ve replacement manager davranışı korunur. Eşzamanlı genel lock-stress ve gerçek oyun sıklığı ölçülmedi; özellikle solo native yeniden başlatma genelde yeni manager kurar, bu fixture in-place reset'i doğrular.
+
+Aynı 4 gerçek Java test **3/4→4/4**, 0 atlama, engine 1,707→1,624 sn. Gerçek onMonsterDeath+ServerTaskScheduler: son fixture monster çıkarıldı, eski callback planlandı, tick1, gerçek restartDungeon, tick2. QA7 yeni boş turda isFinishedSuccessfully=true; aday false. Sonraki yeni tur gerçek group clear planı başarı sağlar. İki kontrol (callback öncesi yeni wave ve manager replacement) ve özgün DungeonGroupClearTest geçmeye devam etti. Gerçek Java scene/dungeon/scheduler; sentetik group/condition, fixture global server alanı restore edildi. Native istemci, actual oyun verisi, real save, full Gradle ve deploy yok.
+
+## English
+QA7 DungeonGroupClear source is identical to pristine. A two-tick group-clear callback only checks DungeonManager object identity and absence of live monsters. In-place DungeonManager.restartDungeon reuses the object, resets completion flags and rotates the existing claim run ID. An old callback can therefore settle the new empty initialization window. The candidate captures that run identity at scheduling and checks it together with the existing manager/group/clear gates under the manager monitor shared with restart. No new reward, identity storage, save field or artificial completion. Existing delay and fresh-wave/replacement handling preserved. Native timing frequency and lock-stress unverified; in-place reset is used by cooperative path, whereas typical solo restart creates a new manager.
+
+Matched **3/4→4/4**, zero skipped, engine 1.707→1.624 seconds. Actual server scheduler first tick, actual manager restart, second tick: QA7 falsely marks the restarted manager successful; candidate stays unfinished and later valid same-run group clear succeeds. Existing whole-group control and two new wave/replacement-manager controls pass. Actual source lifecycle with synthetic entities and conditions, fixture static server restored. No native client, game resources, real save, full Gradle or deployment.
+
+Source SHA256 `180473aad26fbae5dd8ce471c48d4c4cfef21a4a3946b64a4e28137bcc149979`.
+Test SHA256 `0d3dd568fa26d9a669488c18f65503c0c630d933b5fbb498f1b87a50220bd44a`.
+Baseline/candidate raw log SHA256 `66b0c8ef0565d5d83bda96e27ff1d226f1c6caeb62b3114819df5f94fe8808f6` / `c9de1de8ecdf50437bfb6fe4e2cb5875645ad55c7e8fb37ab9f132817e91eff5`.
+
+Java21 compiler, original source hierarchy/root config, QA7 fidelity overlay before official v16 JAR SHA256 `63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5`, JUnit standalone6.1.3 and existing ServerResourceFixture/TestPlayers/TestWorld. Select `DungeonGroupClearRunTest` and `DungeonGroupClearTest` with/without the candidate class before QA7.

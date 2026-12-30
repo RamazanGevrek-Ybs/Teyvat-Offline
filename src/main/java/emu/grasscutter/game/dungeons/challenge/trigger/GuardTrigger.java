@@ -25,9 +25,24 @@ public class GuardTrigger extends ChallengeTrigger {
 
     @Override
     public void onGadgetDamage(WorldChallenge challenge, EntityGadget gadget) {
-        if (gadget.getConfigId() != entityToProtectCFGId) {
+        if (gadget.getConfigId() != entityToProtectCFGId
+                || gadget.getGroupId() != challenge.getGroup().id
+                || gadget.getScene() != challenge.getScene()
+                || challenge.getScene().getEntityById(gadget.getId()) != gadget) {
             return;
         }
+        if (challenge.getGuardEntity() == null) {
+            // A challenge may begin before its protected gadget has spawned. A real damage
+            // callback can bind only the unique live gadget with the authored group/config.
+            long matches = challenge.getScene().getEntities().values().stream()
+                    .filter(entity -> entity.getGroupId() == challenge.getGroup().id
+                            && entity.getConfigId() == entityToProtectCFGId)
+                    .count();
+            if (matches != 1) return;
+            challenge.setGuardEntity(gadget);
+        }
+        // Never switch an already bound guard to a different entity with a reused config ID.
+        if (challenge.getGuardEntity() != gadget) return;
         var percent = challenge.getGuardEntityHpPercent();
 
         if (percent != lastSendPercent) {

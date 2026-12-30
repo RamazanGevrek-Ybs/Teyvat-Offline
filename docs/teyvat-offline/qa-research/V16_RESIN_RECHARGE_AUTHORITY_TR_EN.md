@@ -1,0 +1,17 @@
+# Resin recharge actual-credit authority / Reçine yenilenmesi gerçek bakiye doğrulaması
+
+**Status:** server-side fixture red/green, not deployed; native client and verified save/reload pending.
+
+## TR
+Temiz v16 adayındaki ve upstream v16'daki ResinManager aynı blob `e5c4d1c1d565887b152c02d22e6859bb5c049cc1` (aday `1d231a994471056276f3277542a971ea75efcf83`, upstream `277606a80aa9816413410ce2c2fc96864e98065c`). Player.onTick içindeki rechargeResin, biriken çevrimdışı / çevrimiçi reçineyi verir. Player.setPropertyWithSanityCheck gerçek PlayerPropertyChangeEvent çağırır ve bu işlem iptal edilebilir veya yeni değer değiştirilebilir; ayrıca property aralık kontrolü başarısız olabilir. Eski rechargeResin yazma sonucunu ve gerçek bakiyeyi okumadan istenen yeni değer üzerinden zamanlayıcıyı ilerletiyor veya sıfırlıyordu. Bu, reddedilmiş/kısmi bir dolumda kazanılan reçineyi kaybettirebilir.
+
+Yalnız rechargeResin değişti: başarısız yazımda süreyi korur; başarılı işlemde gerçek bakiye üzerinden geçen aralıkların gerçekten verilen kısmını tüketir. Gerçek bakiye cap üstünde ise doğal dolum durur, aksi halde yalnız gerçek pozitif kredi kadar saat ilerler. Normal ödeme, mevcut refill, cap ve rate ayarları değiştirilmedi. Önceki addResin ayrı adayla yöntem çakışması yok; birleşimde iki değişiklik ayrı korunmalıdır. İleri/geri sistem saati, ücretli resin alma işlemi ve Mongo atomikliği bu değişikliğin kapsamı değildir.
+
+Testte gerçek ResinManager, gerçek Player.setProperty, gerçek PluginManager ve PlayerPropertyChangeEvent callback, gerçek ResinChangeNotify protobuf kullanıldı. Sistem saati değiştirilmedi; kontrollü geçmiş due timestamp, sentetik test hesabı. Eski 1/6, yeni 6/6. Reddedilen cap fill/retry, cap altı reddi, kısmi cap fill/retry, başarılı fakat değişmeyen property, normal dört aralık ve event-adjusted cap üstü. Doğru protobuf değerleri ve timestamp kontrol edildi. 145/145 ilgili seçilmiş mevcut v7.3 regresyon ve yeni testler geçti (domain, world boss, reward, inventory, weekly, crafting). Resmi v16 fat JAR SHA256 `63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5`, overlay compile; tam Gradle veya native doğrulaması değildir.
+
+Native QA listesi: ayrı test hesabında cap altındaki reçine, normal kazanım, çıkış/giriş, cap dolduğunda durması, ödeme sonrası yeni timer, HUD/map timer ve save restore. Gerçek hesap, saat veya kayıt değiştirilmedi. Kullanıcının bilgisayarı, interneti, Colab veya ücretli kaynak kullanılmadı.
+
+## EN
+Natural resin accrual previously advanced or cleared the persisted timer using the requested property value even when the real property mutation was rejected or adjusted by the supported property event. A canceled or partial cap fill could consume elapsed time without granting the earned resin. The isolated fix in rechargeResin preserves the timer on rejected writes and advances only for actual positive delivered credit (bounded by elapsed intervals), stopping only when actual balance reaches the configured cap. No changes to payment, refill, rates, other code or saved player data. The earlier addResin candidate is a distinct method and should be preserved when merged.
+
+Real manager, real Player property dispatch through PluginManager, real callbacks and protobuf: baseline 1/6 -> candidate 6/6. Current selected broad 145/145. Native HUD, offline re-entry and persisted save/restore unverified. No host clock change or deployment.

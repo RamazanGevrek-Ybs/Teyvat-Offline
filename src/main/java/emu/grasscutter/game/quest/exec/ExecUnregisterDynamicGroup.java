@@ -22,15 +22,21 @@ public class ExecUnregisterDynamicGroup extends QuestExecHandler {
         var world = quest.getOwner().getWorld();
         if (world == null) return false;
 
-        unregister(
+        var parent = quest.getMainQuest();
+        if (parent == null || quest.getOwner().getQuestManager().getMainQuestById(parent.getParentQuestId()) != parent) return false;
+        boolean changed = unregisterAndReport(
                 List.copyOf(world.getScenes().values()),
-                quest.getMainQuest().getQuestGroupSuites(),
+                parent.getQuestGroupSuites(),
                 groupIds);
+        // Actions are queued after the quest state is saved; persist the removed override now.
+        // Do not resurrect a quest that was removed or replaced during deferred execution.
+        if (changed && quest.getOwner().getQuestManager().getMainQuestById(parent.getParentQuestId()) == parent) parent.save();
         return true;
     }
 
-    static void unregister(
+    static boolean unregisterAndReport(
             Collection<Scene> scenes, List<QuestGroupSuite> savedSuites, int... groupIds) {
+        boolean changed = false;
         for (int groupId : groupIds) {
             // The player may be somewhere else by now, for example in the domain of the quest.
             for (var scene : scenes) {
@@ -41,7 +47,12 @@ public class ExecUnregisterDynamicGroup extends QuestExecHandler {
                         .debug("Unregistered group {} in scene {}", groupId, scene.getId());
             }
             // Otherwise the next login would bring the group back.
-            savedSuites.removeIf(saved -> saved.getGroup() == groupId);
+            if (savedSuites != null) changed |= savedSuites.removeIf(saved -> saved.getGroup() == groupId);
         }
+        return changed;
+    }
+
+    static void unregister(Collection<Scene> scenes, List<QuestGroupSuite> savedSuites, int... groupIds) {
+        unregisterAndReport(scenes, savedSuites, groupIds);
     }
 }

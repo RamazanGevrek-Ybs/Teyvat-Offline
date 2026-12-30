@@ -12,11 +12,11 @@ public class ExecGrantTrialAvatar extends QuestExecHandler {
     public boolean execute(
             GameQuest quest, QuestData.QuestExecParam condition, String... paramStr) {
         try {
-            quest.getOwner()
+            if (!quest.getOwner()
                     .getTeamManager()
-                    .addTrialAvatar(Integer.parseInt(paramStr[0]), quest.getMainQuestId());
+                    .grantQuestTrialAvatar(Integer.parseInt(paramStr[0]), quest.getMainQuestId())) return false;
             Grasscutter.getLogger()
-                    .debug("Added trial avatar to team for quest {}", quest.getSubQuestId());
+                    .debug("Admitted trial avatar grant for quest {}", quest.getSubQuestId());
             return true;
         } catch (RuntimeException exception) {
             exception.printStackTrace();

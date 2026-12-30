@@ -14,8 +14,10 @@ public class HandlerNpcTalkReq extends PacketHandler {
         var req = NpcTalkReq.parseFrom(payload);
 
         int npcEntityId = req.getNpcEntityId() != 0 ? req.getNpcEntityId() : req.getEntityId();
+        boolean accepted;
         try {
-            session.getPlayer().getTalkManager().triggerTalkAction(req.getTalkId(), npcEntityId);
+            accepted = session.getPlayer().getTalkManager()
+                    .triggerTalkActionIfAccepted(req.getTalkId(), npcEntityId);
         } catch (TransferRejected rejected) {
             session.send(new PacketNpcTalkRsp(req.getNpcEntityId(), req.getTalkId(),
                     req.getEntityId(), Retcode.RET_FAIL.getNumber()));
@@ -23,6 +25,8 @@ public class HandlerNpcTalkReq extends PacketHandler {
         }
         session.send(
                 new PacketNpcTalkRsp(req.getNpcEntityId(), req.getTalkId(), req.getEntityId()));
-        emu.grasscutter.game.gcg.GcgSystem.onTalk(session.getPlayer(), req.getTalkId());
+        if (accepted) {
+            emu.grasscutter.game.gcg.GcgSystem.onTalk(session.getPlayer(), req.getTalkId());
+        }
     }
 }

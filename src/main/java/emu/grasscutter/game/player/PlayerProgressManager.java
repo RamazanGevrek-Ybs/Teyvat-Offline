@@ -1347,7 +1347,12 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
     public void unlockSceneArea(int sceneId, int areaId) {
         // Add the area to the list of unlocked areas in its scene.
         boolean changed = this.player.getUnlockedSceneAreas(sceneId).add(areaId);
-        if (changed) notifyBlossom(sceneId);
+        if (changed) {
+            // Quest execution saves its own record, not this player's area ledger.
+            // Preserve the actual unlock before notifications and later relog.
+            this.player.save();
+            notifyBlossom(sceneId);
+        }
 
         // A quest may request area 1 before statue (3,7) is activated.
         // Preserve quest progress but do not reveal the area on the client yet.

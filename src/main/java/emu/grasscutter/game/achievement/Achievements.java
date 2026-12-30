@@ -8,6 +8,8 @@ import emu.grasscutter.data.excels.achievement.AchievementData;
 import emu.grasscutter.database.DatabaseHelper;
 import emu.grasscutter.game.inventory.GameItem;
 import emu.grasscutter.game.inventory.InventoryAddResult;
+import emu.grasscutter.game.inventory.InventoryGrantBuilder;
+import emu.grasscutter.data.excels.RewardData;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.props.ActionReason;
 import emu.grasscutter.net.proto.AchievementOuterClass.Achievement.Status;
@@ -370,15 +372,9 @@ public class Achievements {
                 return;
             }
 
-            for (var itemParamData : data.getRewardItemList()) {
-                var itemData = GameData.getItemDataMap().get(itemParamData.getId());
-                if (itemData == null) {
-                    Grasscutter.getLogger().warn("itemData == null!");
-                    this.player.sendPacket(
-                            new PacketTakeAchievementRewardRsp(Retcode.RET_FAIL_VALUE));
-                    return;
-                }
-                rewards.add(new GameItem(itemData, itemParamData.getCount()));
+            if (!appendRewardItems(data, rewards)) {
+                this.player.sendPacket(new PacketTakeAchievementRewardRsp(Retcode.RET_FAIL_VALUE));
+                return;
             }
         }
 
@@ -435,14 +431,10 @@ public class Achievements {
                 return;
             }
 
-            for (var itemParamData : data.getRewardItemList()) {
-                var itemData = GameData.getItemDataMap().get(itemParamData.getId());
-                if (itemData == null) {
-                    Grasscutter.getLogger().warn("itemData == null!");
-                    this.player.sendPacket(new PacketTakeAchievementGoalRewardRsp());
-                    return;
-                }
-                rewards.add(new GameItem(itemData, itemParamData.getCount()));
+            if (!appendRewardItems(data, rewards)) {
+                this.player.sendPacket(
+                        new PacketTakeAchievementGoalRewardRsp(Retcode.RET_FAIL_VALUE));
+                return;
             }
         }
 
@@ -464,6 +456,22 @@ public class Achievements {
         this.player.sendPacket(
                 new PacketTakeAchievementGoalRewardRsp(
                         ids, rewards.stream().map(GameItem::toItemParam).toList()));
+    }
+
+    /** Materialize every authored component, including the separate currency/EXP fields. */
+    private static boolean appendRewardItems(RewardData data, List<GameItem> rewards) {
+        var items = data.getAllRewardItems();
+        if (items.isEmpty()) return false;
+        try {
+            for (var item : items) {
+                rewards.addAll(
+                        InventoryGrantBuilder.create(
+                                GameData.getItemDataMap().get(item.getId()), item.getCount(), 1));
+            }
+            return true;
+        } catch (IllegalArgumentException invalidReward) {
+            return false;
+        }
     }
 
     private static int rewardGrantRetcode(InventoryAddResult result) {

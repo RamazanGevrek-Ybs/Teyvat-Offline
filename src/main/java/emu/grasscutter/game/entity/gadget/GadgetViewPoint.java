@@ -10,7 +10,8 @@ import emu.grasscutter.server.packet.send.PacketCodexDataUpdateNotify;
 import emu.grasscutter.server.packet.send.PacketGadgetInteractRsp;
 
 /** A viewpoint ("Aussichtspunkt"): looking at it adds the view to the archive. */
-public final class GadgetViewPoint extends GadgetContent {
+public final class GadgetViewPoint extends GadgetContent implements CreditsOwnInteraction {
+    private boolean retired;
     /** CodexType.CODEX_VIEW. */
     public static final int CODEX_TYPE_VIEW = 7;
 
@@ -19,15 +20,23 @@ public final class GadgetViewPoint extends GadgetContent {
     }
 
     @Override
-    public boolean onInteract(Player player, GadgetInteractReq req) {
+    public synchronized boolean onInteract(Player player, GadgetInteractReq req) {
+        var view = CodexViewData.byGadget(getGadget().getGroupId(), getGadget().getConfigId());
+        if (retired || view == null || view.getId() <= 0 || player.getCodex() == null) {
+            player.sendPacket(new PacketGadgetInteractRsp());
+            return false;
+        }
         player.sendPacket(
                 new PacketGadgetInteractRsp(getGadget(), InteractType.InteractType_INTERACT_VIEW));
-        var view = CodexViewData.byGadget(getGadget().getGroupId(), getGadget().getConfigId());
-        if (view != null && player.getCodex().unlockView(view.getId())) {
+        if (player.getCodex().unlockView(view.getId())) {
             player.sendPacket(new PacketCodexDataUpdateNotify(CODEX_TYPE_VIEW, view.getId()));
+            player.onGadgetInteracted(getGadget().getGadgetId());
         }
-        // Gone once seen, as in the original game; seenByAll keeps it from spawning again.
-        return view != null;
+        // Match the existing spawn policy: leave the shared viewpoint available to other
+        // present players until every one has actually seen it.
+        retired = seenByAll(getGadget().getScene().getPlayers(),
+                getGadget().getGroupId(), getGadget().getConfigId());
+        return retired;
     }
 
     /** Whether every player has seen the viewpoint at this group gadget (false if none is). */

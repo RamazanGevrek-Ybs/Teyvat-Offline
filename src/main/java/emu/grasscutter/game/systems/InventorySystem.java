@@ -616,6 +616,14 @@ public class InventorySystem extends BaseGameSystem {
     }
 
     public void promoteAvatar(Player player, long guid) {
+        var inventory = player.getInventory();
+        // Re-read membership, stage and costs under the same monitor as payment.
+        synchronized (inventory) {
+            promoteAvatar(player, inventory, guid);
+        }
+    }
+
+    private void promoteAvatar(Player player, Inventory inventory, long guid) {
         Avatar avatar = player.getAvatars().getAvatarByGuid(guid);
 
         // Sanity checks
@@ -650,7 +658,7 @@ public class InventorySystem extends BaseGameSystem {
             costs = Arrays.copyOf(costs, costs.length + 1);
             costs[costs.length - 1] = new ItemParamData(202, nextPromoteData.getCoinCost());
         }
-        if (!player.getInventory().payItems(costs)) {
+        if (!inventory.payItems(costs)) {
             return;
         }
 

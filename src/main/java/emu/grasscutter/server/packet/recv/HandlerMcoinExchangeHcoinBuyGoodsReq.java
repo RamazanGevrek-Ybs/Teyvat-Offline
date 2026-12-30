@@ -31,9 +31,17 @@ public class HandlerMcoinExchangeHcoinBuyGoodsReq extends PacketHandler {
         if (mcoin > 0) {
             // One Genesis Crystal buys one Primogem, whatever hcoin says; the exchange stands even
             // if the purchase fails.
-            player.setCrystals(player.getCrystals() - mcoin);
-            player.setPrimogems(player.getPrimogems() + mcoin);
-            player.save();
+            if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+                if (!emu.grasscutter.game.inventory.NaturalCurrencyExchange.exchange(player, mcoin, mcoin)) {
+                    session.send(new PacketMcoinExchangeHcoinBuyGoodsRsp(
+                            req, Retcode.RET_SHOP_CONTENT_NOT_MATCH_VALUE, null));
+                    return;
+                }
+            } else {
+                player.setCrystals(player.getCrystals() - mcoin);
+                player.setPrimogems(player.getPrimogems() + mcoin);
+                player.save();
+            }
         }
 
         var bought =

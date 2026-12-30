@@ -1257,6 +1257,18 @@ public class Avatar {
     }
 
     private boolean unlockConstellation(int talentId, boolean skipPayment, boolean finalizeChange) {
+        var owner = this.getPlayer();
+        if (!skipPayment && owner != null) {
+            // Validate, debit and apply under the same inventory monitor. Replayed requests
+            // for one constellation must not consume the same stage's item twice.
+            synchronized (owner.getInventory()) {
+                return applyConstellationUnlock(talentId, false, finalizeChange);
+            }
+        }
+        return applyConstellationUnlock(talentId, skipPayment, finalizeChange);
+    }
+
+    private boolean applyConstellationUnlock(int talentId, boolean skipPayment, boolean finalizeChange) {
         int currentTalentLevel = this.getCoreProudSkillLevel();
         if (this.skillDepot == null
                 || currentTalentLevel < 0

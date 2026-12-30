@@ -1,0 +1,111 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+04:25:26 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+04:25:26 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+04:25:26 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+04:25:26 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+04:25:26 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+04:25:26 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:25:26 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:25:26 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:25:26 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:25:26 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:25:26 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:25:26 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:25:26 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+Test run finished after 1795 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         6 tests found           ]
+[         0 tests skipped         ]
+[         6 tests started         ]
+[         0 tests aborted         ]
+[         6 tests successful      ]
+[         0 tests failed          ]
+

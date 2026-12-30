@@ -256,6 +256,11 @@ public final class InvestigationHandbookHelper {
                 if (getTargetState(player, target.id, progress, total) == STATE_REWARD_TAKEN) {
                     return 0;
                 }
+                // Reward admission must enforce the same authored chapter gate as the UI.
+                // Saved exploration progress is preserved for a later eligible claim.
+                if (!isChapterUnlocked(player, CHAPTERS_BY_ID.get(target.investigationId), player.getLevel())) {
+                    return 1;
+                }
                 if (progress < total) {
                     Grasscutter.getLogger()
                             .info(
@@ -326,13 +331,15 @@ public final class InvestigationHandbookHelper {
             if (chapter == null) {
                 return 1;
             }
+            // Direct requests also reconcile saved exploration state, just like target claims.
+            reconcileFromPlayerState(player);
             List<TargetDef> targets = TARGETS_BY_CHAPTER.getOrDefault(chapterId, List.of());
             synchronized (player) {
                 if (player.getPlayerProgress().getInvestigationChapterState(chapterId)
                         == STATE_REWARD_TAKEN) {
                     return 0;
                 }
-                if (targets.isEmpty()) {
+                if (!isChapterUnlocked(player, chapter, player.getLevel()) || targets.isEmpty()) {
                     return 1;
                 }
                 for (TargetDef target : targets) {

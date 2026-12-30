@@ -126,12 +126,19 @@ public final class HomeFarm {
         notifyField(fieldGuid);
     }
 
-    private void onPicked(HomeCrop crop) {
+    private void onPicked(HomeCrop crop, int point, EntityHomeCrop source) {
         synchronized (this) {
             var state = shown.get(crop);
             if (state == null
-                    || state.entities().stream()
-                            .anyMatch(e -> e instanceof EntityHomeCrop && !e.isDead())) return;
+                    || state.entities().stream().noneMatch(entity -> entity == source)
+                    || !crop.recordPicked(point)) return;
+            if (state.entities().stream()
+                    .anyMatch(e -> e instanceof EntityHomeCrop && !e.isDead())) {
+                // A partially harvested bundle survives editing, realm exit and reload.
+                scene.getHome().save();
+                notifyField(crop.getFieldGuid());
+                return;
+            }
             crops().remove(crop);
             hide(crop);
             finishChange(crop.getFieldGuid());
@@ -174,7 +181,7 @@ public final class HomeFarm {
         var pos = new Position(place.getPos());
         var rot = new Position(place.getRot());
         if (status == HomePlantFieldStatus.HOME_PLANT_FIELD_STATUS_SPROUT)
-            return List.of(new EntityHomeCrop(scene, plant.getSproutGadgetID(), pos, rot, () -> {}));
+            return List.of(new EntityHomeCrop(scene, plant.getSproutGadgetID(), pos, rot, ignored -> {}));
         if (status != HomePlantFieldStatus.HOME_PLANT_FIELD_STATUS_GATHER) return List.of();
 
         int bundleId =
@@ -184,22 +191,27 @@ public final class HomeFarm {
                         .findFirst()
                         .orElse(0);
         var bundle = GameData.getGatherBundleDataMap().get(bundleId);
-        if (bundle == null) return List.of(toPick(crop, crop.getGatherId(), pos, rot));
+        if (bundle == null) return List.of(toPick(crop, crop.getGatherId(), 0, pos, rot));
 
         var entities = new ArrayList<GameEntity>();
         entities.add(
                 new emu.grasscutter.game.entity.EntityGadget(
                         scene, bundle.getBaseGadgetId(), pos, rot));
-        for (var point : bundle.getUsedPoints())
+        var points = bundle.getUsedPoints();
+        for (int i = 0; i < points.size(); i++) {
+            if (crop.wasPicked(i)) continue;
+            var point = points.get(i);
             entities.add(
                     toPick(
                             crop,
                             point.getPointType(),
+                            i,
                             pos.clone().add(turned(point.getOffsetX(), point.getOffsetY(),
                                     point.getOffsetZ(), rot.getY())),
                             rot.clone().add(
                                     new Position(
                                             point.getRotX(), point.getRotY(), point.getRotZ()))));
+        }
         return entities;
     }
 
@@ -212,10 +224,10 @@ public final class HomeFarm {
                 (float) (z * Math.cos(angle) - x * Math.sin(angle)));
     }
 
-    private GameEntity toPick(HomeCrop crop, int gatherId, Position pos, Position rot) {
+    private GameEntity toPick(HomeCrop crop, int gatherId, int point, Position pos, Position rot) {
         var gather = GameData.getGatherDataMap().get(gatherId);
         var entity =
-                new EntityHomeCrop(scene, gather.getGadgetId(), pos, rot, () -> onPicked(crop));
+                new EntityHomeCrop(scene, gather.getGadgetId(), pos, rot, source -> onPicked(crop, point, source));
         entity.setPointType(gatherId);
         entity.buildContent();
         return entity;
@@ -282,7 +294,7 @@ public final class HomeFarm {
                         .setEndTime(crop.getSownAt() + plant.getTime());
                 var state = shown.get(crop);
                 if (state != null)
-                    state.entities().forEach(entity -> place.addEntityIdList(entity.getId()));
+                    state.entities().stream().filter(entity -> !entity.isDead()).forEach(entity -> place.addEntityIdList(entity.getId()));
             }
             proto.addSubFieldList(place);
         }

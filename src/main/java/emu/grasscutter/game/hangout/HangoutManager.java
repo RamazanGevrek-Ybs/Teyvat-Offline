@@ -6,6 +6,8 @@ import emu.grasscutter.data.excels.CoopChapterData;
 import emu.grasscutter.data.excels.CoopChapterData.CoopCondition;
 import emu.grasscutter.data.excels.CoopPointData;
 import emu.grasscutter.game.inventory.GameItem;
+import emu.grasscutter.game.inventory.InventoryAddPolicy;
+import emu.grasscutter.game.inventory.InventoryGrantBuilder;
 import emu.grasscutter.game.player.BasePlayerManager;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.props.ActionReason;
@@ -168,25 +170,60 @@ public class HangoutManager extends BasePlayerManager {
         run(() -> {
             var data = GameData.getCoopRewardDataMap().get(rewardConfigId);
             int result = Retcode.RET_FAIL_VALUE;
-            if (data != null && rewardState(data.getChapterId(), data.getId()) == CoopReward.State.State_UNLOCK) {
-                var reward = GameData.getRewardDataMap().get(data.getRewardId());
-                if (reward != null) {
-                    change(
-                            data.getChapterId(),
-                            record -> HangoutRecord.add(record.takenRewards, data.getId()));
-                    var items =
-                            reward.getAllRewardItems().stream()
-                                    .map(item -> new GameItem(item.getId(), item.getCount()))
-                                    .toList();
-                    player.getInventory().addItems(items, ActionReason.TakeCoopReward);
-                    result = 0;
+            boolean attempted = false;
+            try {
+                if (data != null
+                        && rewardState(data.getChapterId(), data.getId()) == CoopReward.State.State_UNLOCK) {
+                    attempted = true;
+                    var reward = GameData.getRewardDataMap().get(data.getRewardId());
+                    if (reward != null) {
+                        // Materialize every authored item before touching the persistent receipt.
+                        var items = new ArrayList<GameItem>();
+                        for (var item : reward.getAllRewardItems()) {
+                            items.addAll(InventoryGrantBuilder.create(
+                                    GameData.getItemDataMap().get(item.getId()), item.getCount(), 1));
+                        }
+                        if (!items.isEmpty()) {
+                            var delivery = player.getInventory().addItems(
+                                    items,
+                                    ActionReason.TakeCoopReward,
+                                    InventoryAddPolicy.ALL_OR_NOTHING,
+                                    () -> rewardState(data.getChapterId(), data.getId())
+                                            == CoopReward.State.State_UNLOCK,
+                                    () -> change(data.getChapterId(),
+                                            saved -> HangoutRecord.add(saved.takenRewards, data.getId())));
+                            if (delivery.allAccepted() && rewardRecorded(data.getChapterId(), data.getId())) {
+                                result = 0;
+                            } else if (rewardRecorded(data.getChapterId(), data.getId())) {
+                                // Admission confirms before insertion. A later failure is not a
+                                // transaction rollback: do not grant the same reward again.
+                                Grasscutter.getLogger().error(
+                                        "Hangout reward delivery needs inspection uid={} reward={}",
+                                        player.getUid(), rewardConfigId);
+                            }
+                        }
+                    }
                 }
+            } catch (RuntimeException failure) {
+                Grasscutter.getLogger().warn(
+                        "Hangout reward failed uid={} reward={}", player.getUid(), rewardConfigId, failure);
             }
-            if (result == 0)
-                player.sendPacket(
-                        new PacketCoopRewardUpdateNotify(rewardProtos(data.getChapterId())));
-            player.sendPacket(new PacketTakeCoopRewardRsp(rewardConfigId, result));
+            // If admission already confirmed but actual delivery failed, refresh the consumed
+            // receipt but return failure. The player must not receive false success or a retry.
+            try {
+                if (attempted && rewardRecorded(data.getChapterId(), data.getId())) {
+                    player.sendPacket(
+                            new PacketCoopRewardUpdateNotify(rewardProtos(data.getChapterId())));
+                }
+            } finally {
+                player.sendPacket(new PacketTakeCoopRewardRsp(rewardConfigId, result));
+            }
         });
+    }
+
+    private boolean rewardRecorded(int chapterId, int rewardConfigId) {
+        var taken = record(chapterId).takenRewards;
+        return taken != null && taken.contains(rewardConfigId);
     }
 
     public void startPoint(int pointId) {

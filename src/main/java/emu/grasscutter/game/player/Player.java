@@ -2125,6 +2125,72 @@ public class Player implements PlayerHook, FieldFetch {
         }
     }
 
+    /** Restore only a known world destination before creating the login world. */
+    private void restoreTransientSceneOnLogin() {
+        var savedScene = GameData.getSceneDataMap().get(this.getSceneId());
+        // TPS instances are not restored; keep their existing default-world fallback.
+        if (emu.grasscutter.game.tps.TpsAvatarSystem.isTpsScene(savedScene)) {
+            restoreLoginWorld(0, null);
+            return;
+        }
+        if (GameHome.HOME_SCENE_IDS.contains(this.getSceneId())
+                || (savedScene != null && (savedScene.getSceneType() == SceneType.SCENE_HOME_WORLD
+                        || savedScene.getSceneType() == SceneType.SCENE_HOME_ROOM))) {
+            var previous = GameData.getSceneDataMap().get(this.prevScene);
+            // A home entered from a dungeon should return to the dungeon's saved world origin,
+            // not create another empty instance or apply home coordinates to a world.
+            if (previous != null && previous.getSceneType() == SceneType.SCENE_DUNGEON) {
+                restoreLoginWorld(this.prevSceneForDungeon, this.getPrevPosForDungeon());
+            } else {
+                restoreLoginWorld(this.prevScene, this.getPrevPosForHome());
+            }
+            return;
+        }
+        // A dungeon run is not recreated by login. Its saved origin is an id/position pair,
+        // not a location that can be carried into a different scene after choosing a fallback.
+        if (savedScene != null && savedScene.getSceneType() == SceneType.SCENE_DUNGEON) {
+            restoreLoginWorld(this.prevSceneForDungeon, this.getPrevPosForDungeon());
+        }
+    }
+
+    private static boolean isLoginReturnWorld(int sceneId) {
+        var data = GameData.getSceneDataMap().get(sceneId);
+        return sceneId > 0 && data != null && data.getId() == sceneId
+                && data.getSceneType() == SceneType.SCENE_WORLD
+                && !emu.grasscutter.game.tps.TpsAvatarSystem.isTpsScene(data);
+    }
+
+    private static boolean isFiniteLoginPosition(Position pos) {
+        return pos != null && Float.isFinite(pos.getX()) && Float.isFinite(pos.getY())
+                && Float.isFinite(pos.getZ());
+    }
+
+    private static Position authoredLoginPosition(int sceneId) {
+        if (!isLoginReturnWorld(sceneId)) return null;
+        var meta = ScriptLoader.getSceneMeta(sceneId);
+        var pos = meta == null || meta.config == null ? null : meta.config.resolveBornPos();
+        return isFiniteLoginPosition(pos) ? pos : null;
+    }
+
+    private void restoreLoginWorld(int originScene, Position originPos) {
+        boolean knownOrigin = isLoginReturnWorld(originScene);
+        int targetScene = knownOrigin ? originScene : 3;
+        // Position.ZERO is a coordinate sentinel, not an object identity after deserialization.
+        Position targetPos = knownOrigin && isFiniteLoginPosition(originPos)
+                        && !originPos.equal3d(Position.ZERO)
+                ? originPos : authoredLoginPosition(targetScene);
+        if (targetPos == null && targetScene != 3) {
+            targetScene = 3;
+            targetPos = authoredLoginPosition(targetScene);
+        }
+        // Do not mutate the saved scene or position until a real authored/saved pair is known.
+        if (targetPos == null) {
+            throw new IllegalStateException("No valid world return position available at login");
+        }
+        this.setSceneId(targetScene);
+        this.position.set(targetPos);
+    }
+
     public void onLogin() {
         // A trial avatar saved into a team (e.g. logging out inside a trial dungeon) has no avatar
         // to build an entity from.
@@ -2137,37 +2203,7 @@ public class Player implements PlayerHook, FieldFetch {
             this.applyStartingSceneTags();
         }
 
-        // A TPS dungeon is not saved: logging back into one finds no dungeon running, an empty
-        // scene and a client that never finishes loading. Start in Teyvat instead.
-        var savedScene = GameData.getSceneDataMap().get(this.getSceneId());
-        if (emu.grasscutter.game.tps.TpsAvatarSystem.isTpsScene(savedScene)) {
-            this.setSceneId(3);
-            this.position.set(ScriptLoader.getSceneMeta(3).config.born_pos);
-        }
-
-        if (GameHome.HOME_SCENE_IDS.contains(this.getSceneId())) {
-            this.setSceneId(this.prevScene <= 0 ? 3 : this.prevScene);
-            var pos = this.getPrevPosForHome();
-            if (pos.equals(Position.ZERO)) {
-                pos = ScriptLoader.getSceneMeta(this.getSceneId()).config.born_pos;
-            }
-            this.position.set(pos);
-        }
-
-        // The same holds for every other dungeon, and mid-quest it strands the step: the scene
-        // comes back with no running dungeon, so the subquest never gets its rewind. Arriving in
-        // the world is what fires ENTER_MY_WORLD and lets the quest's own fail/rollback execs
-        // restart the segment, so send the player back to where they walked in from.
-        savedScene = GameData.getSceneDataMap().get(this.getSceneId());
-        if (savedScene != null && savedScene.getSceneType() == SceneType.SCENE_DUNGEON) {
-            var originScene = this.prevSceneForDungeon > 0 ? this.prevSceneForDungeon : 3;
-            var originPos = this.getPrevPosForDungeon();
-            this.setSceneId(originScene);
-            this.position.set(
-                    originPos != null && !originPos.equals(Position.ZERO)
-                            ? originPos
-                            : ScriptLoader.getSceneMeta(originScene).config.born_pos);
-        }
+        restoreTransientSceneOnLogin();
 
         World world = new World(this);
         world.addPlayer(this);

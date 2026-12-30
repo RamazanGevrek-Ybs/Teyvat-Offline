@@ -1,0 +1,24 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+04:04:15 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+04:04:15 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+04:04:15 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+04:04:15 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+04:04:15 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+04:04:16 <[34mINFO[0;39m:[1;30mCommandMap[0;39m> Commands are disabled in the permanent F2P profile.
+
+Test run finished after 2125 ms
+[         7 containers found      ]
+[         0 containers skipped    ]
+[         7 containers started    ]
+[         0 containers aborted    ]
+[         7 containers successful ]
+[         0 containers failed     ]
+[        42 tests found           ]
+[         0 tests skipped         ]
+[        42 tests started         ]
+[         0 tests aborted         ]
+[        42 tests successful      ]
+[         0 tests failed          ]
+

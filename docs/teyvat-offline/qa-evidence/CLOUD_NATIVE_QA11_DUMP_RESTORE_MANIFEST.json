@@ -1,0 +1,80 @@
+{
+  "teyvat_qa_cloud_native_fixture": {
+    "archive": "teyvat_qa_cloud_native_fixture.archive.gz",
+    "sha256": "c6e7c6bce7d123a25dffcda093ad50637ad0d6bdd0aa4c3ae0e8c4aafde2c22c",
+    "bytes": 2919,
+    "source": [
+      "achievements\t1\td78bacfed836ca527bf0212e3179dd9249c4a1808bbee11fe4b8903b57ebc05f\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "homes\t1\t6dbd8d1f5a71454f97cbcb38415a4b449f6d879dadda1cd42bd9287e21ccdf3d\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "players\t1\tafe1c4b9146964884270e4dd408cdebaa908fad4671c6f939ef6295627440c07\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "quests\t1\t3bc70fa625c4b0e5baf5e0646cf1056d77e6e8866896aaaf124633478e0012fc\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "achievements\t1\td78bacfed836ca527bf0212e3179dd9249c4a1808bbee11fe4b8903b57ebc05f\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "homes\t1\t6dbd8d1f5a71454f97cbcb38415a4b449f6d879dadda1cd42bd9287e21ccdf3d\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "players\t1\tafe1c4b9146964884270e4dd408cdebaa908fad4671c6f939ef6295627440c07\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "quests\t1\t3bc70fa625c4b0e5baf5e0646cf1056d77e6e8866896aaaf124633478e0012fc\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  },
+  "teyvat_qa_cloud_benefits_fixture": {
+    "archive": "teyvat_qa_cloud_benefits_fixture.archive.gz",
+    "sha256": "e34de1a1b437fad85526aaf161f3ce54d6f66e7e6604d23a82dcd5a9124b9d5e",
+    "bytes": 2137,
+    "source": [
+      "players\t1\t79a49f32df07129d2ba03417f9e4a29212a36735db8614dab33a83dabcf40ba9\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "players\t1\t79a49f32df07129d2ba03417f9e4a29212a36735db8614dab33a83dabcf40ba9\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  },
+  "teyvat_qa_cloud_bp_fixture": {
+    "archive": "teyvat_qa_cloud_bp_fixture.archive.gz",
+    "sha256": "c83f6b0c8e554299bdff661e8bfb74930c9e4bbce819dd2b14fe8ed7ec42d7b3",
+    "bytes": 581,
+    "source": [
+      "battlepass\t1\teba1ed2407955cc08dd402061f6df8af7a3ba72dca1e03cc1c6629932c22c7e4\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "battlepass\t1\teba1ed2407955cc08dd402061f6df8af7a3ba72dca1e03cc1c6629932c22c7e4\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  },
+  "teyvat_qa_cloud_quest_fixture": {
+    "archive": "teyvat_qa_cloud_quest_fixture.archive.gz",
+    "sha256": "fedf41c0016ed0d4f449f524f1c27c8d3b1a3cdb9e005bb60dd7f48868dca208",
+    "bytes": 2077,
+    "source": [
+      "players\t1\ta55e0faa436649d20c4a723283025237fb3d545f267d38b91213ee4e380b30e7\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "players\t1\ta55e0faa436649d20c4a723283025237fb3d545f267d38b91213ee4e380b30e7\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  },
+  "teyvat_qa_guild_prior_fixture": {
+    "archive": "teyvat_qa_guild_prior_fixture.archive.gz",
+    "sha256": "1aae0b444162b8a8e80122410dd96964aa85f05ec4aedfe2bf70d12189fed927",
+    "bytes": 876,
+    "source": [
+      "natural_guild_periods\t6\tbb44d88597ae69d9f6092556a5c1fe754e597abc9ff4c77f08f801ff8f8a437b\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "natural_guild_periods\t6\tbb44d88597ae69d9f6092556a5c1fe754e597abc9ff4c77f08f801ff8f8a437b\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  },
+  "teyvat_qa_daily_calendar_fixture": {
+    "archive": "teyvat_qa_daily_calendar_fixture.archive.gz",
+    "sha256": "2bdd9ee5c302e54c453dd27b00140b1530993fa384dd5c00bcc8f7485c9cb24b",
+    "bytes": 546,
+    "source": [
+      "dailytasks\t1\t6a3759dfdd005c699831d3353b907ec050b7ea308e538358035f3b051cbcfa62\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "dailytasks\t1\t6a3759dfdd005c699831d3353b907ec050b7ea308e538358035f3b051cbcfa62\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  }
+}

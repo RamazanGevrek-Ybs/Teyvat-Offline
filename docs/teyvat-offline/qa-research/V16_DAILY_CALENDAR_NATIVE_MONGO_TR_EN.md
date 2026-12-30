@@ -1,0 +1,16 @@
+# V16 — Native daily calendar Mongo roundtrip / Günlük görev Mongo kayıt dönüş testi
+
+## TR
+QA11 kaynak 7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea, fidelity overlay SHA256 33a7a8d4c127f9be147ddbfac366e7ee24a7b866072aaf35f4f99bb0ffc1d04f. Mevcut DailyTaskManager blob 1c00ce6791a4d3d8e29ce997a336a811b797fa80. Üretim kodu değişmedi; bulut reset sonrası resmi MongoDB Community Debian12 7.0.50 paketi tekrar indirildi ve önceki beklenen SHA256 ile eşleşti:
+- Resmi kaynak: https://repo.mongodb.org/apt/debian/dists/bookworm/mongodb-org/7.0/main/binary-amd64/mongodb-org-server_7.0.50_amd64.deb
+- Paket SHA256 6d7e011dc0d89b40f7a555a0374d8135b4777a1bd3603509ab969d4adddcf9d6.
+- Çıkarılmış mongod SHA256 c8d5b1e6bb8401f33e00e13c782f3e9c024a75e3ea9db742d89f843caed2e37d.
+- İzole port29019 startup/temiz exit0.
+
+**Gerçek Mongo7, iki sahipli süreç, yeni sentetik DB:** Yazım aşamasında gerçek DatabaseHelper.loadDailyTaskManager/saveDailyTaskManager ve normal sentetik mevcut görev mapping fixture: dört gerçek nearby death callback, Katheryne handler ve gerçek Inventory 10→23. İleri kayıt tarihi fixture alanında simüle edildi, işletim sistemi saati değişmedi. Gerçek Mongo dailytasks belgesinde dört bitmiş görev ve bonus alındı işareti kaydedildi.
+Mongo ve JVM temiz kapatıldı, aynı izole veri klasörüyle yeniden açıldı. Gerçek yükleme sonrası mevcut saat daha eski; ensureDailyTasksForToday 0, onPlayerLogin ve claim yeni ödül vermedi. Belge önce/sonra Document eşit. İleri tarihe dönmeyi temsil eden test-only tarih subclass'ına yüklenmiş gerçek alanlar aktarıldı; ensure4, ikinci Katheryne isteği yeni ödül ve yeni save oluşturmadı. Belge değişmedi, bayrak ve bitmiş görevler korundu.
+İki faz 1/1+1/1 PASS, sahipli mongod exit0+0. Aynı iki faz taşınabilir guarded runner ile tekrar PASS, iki temiz process exit. Gerçek istemci, gerçek player inventory save ve Mongo çapraz koleksiyon crash atomicity doğrulanmadı. Normal/kalıcı kullanıcı hesabı yok, sentetik ordinary board, sertifikalı görev havuzu değiştirilmedi. Herhangi bir oyun varlığı, yerel kullanıcı PC/interneti, Colab veya ücretli hizmet kullanılmadı.
+
+## EN
+Cloud-only dependency recovery and actual isolated Mongo7.0.50 restart verification on exact QA11. Official package and extracted binary matched the verified checksums above. Real daily manager/DatabaseHelper persisted an earned ordinary synthetic board and paid score marker after actual death callbacks and Katheryne inventory payout. A future saved date was simulated only in the fixture, not by changing system clock. After Mongo/JVM restart, actual load and backward-date login preserved the document and paid state; test-only returned-date adapter carried the loaded fields and produced no new grant or write. Both phases passed twice, all owned process exits zero. Player inventory is actual server logic with persistence boundary stub; no real account, cross-collection atomicity, native client, or permanent certified pool validated.
+Use only the guarded runner with explicit absolute QA classpath and isolated fresh output dir. Native test is disabled unless `qa.daily.phase=write|read`. Test fixture blob f850b8bd8fa48222479cafe365b506257959ec90, runner 5e612b6bf4818151b591a6c8846e6f9a4cf27ecb.

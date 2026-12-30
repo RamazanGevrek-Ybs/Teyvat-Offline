@@ -1031,6 +1031,20 @@ public class InventorySystem extends BaseGameSystem {
                                 || player.getUnlockedCombines().contains(diagram.getI()))) {
                     return null;
                 }
+                // Furniture ownership is likewise a single persisted bit. A failed
+                // post-use unlock must not consume a duplicate or a whole stack.
+                if (action instanceof ItemUseUnlockFurnitureFormula formula
+                        && (count != 1 || formula.getI() <= 0
+                                || player.getUnlockedFurniture() == null
+                                || player.getUnlockedFurniture().contains(formula.getI()))) {
+                    return null;
+                }
+                if (action instanceof ItemUseUnlockFurnitureSuite suite
+                        && (count != 1 || suite.getI() <= 0
+                                || player.getUnlockedFurnitureSuite() == null
+                                || player.getUnlockedFurnitureSuite().contains(suite.getI()))) {
+                    return null;
+                }
             }
         }
 

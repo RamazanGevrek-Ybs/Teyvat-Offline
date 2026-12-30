@@ -310,7 +310,12 @@ public class FurnitureManager extends BasePlayerManager {
                         rewards,
                         ActionReason.FurnitureMakeTake,
                         InventoryAddPolicy.ALL_OR_NOTHING,
-                        () -> !isFastFinish || inventory.payItem(SPEED_UP_VIAL, 1),
+                        // In the natural profile a stale fast-finish request may arrive
+                        // after the timer expires. Charge only if a speed-up is still needed.
+                        () -> !isFastFinish
+                                || (emu.grasscutter.config.NaturalProfilePolicy.enabled()
+                                        && slotItem.isFinished())
+                                || inventory.payItem(SPEED_UP_VIAL, 1),
                         () -> {});
         if (!receipt.allAccepted()) {
             boolean vialUnavailable =

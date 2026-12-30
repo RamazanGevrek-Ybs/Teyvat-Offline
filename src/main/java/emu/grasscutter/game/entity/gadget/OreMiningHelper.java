@@ -8,6 +8,7 @@ import emu.grasscutter.game.entity.EntityClientGadget;
 import emu.grasscutter.game.entity.EntityGadget;
 import emu.grasscutter.game.entity.GameEntity;
 import emu.grasscutter.game.props.ElementType;
+import emu.grasscutter.game.props.EntityType;
 import emu.grasscutter.game.props.FightProperty;
 import emu.grasscutter.game.props.WeaponType;
 import emu.grasscutter.game.world.Position;
@@ -148,7 +149,17 @@ public final class OreMiningHelper {
                             result.getDamage());
         }
 
-        // After defense remap: clear bramble/frozen/rock seals before Scene drops chest attacks.
+        // Scene.handleAttack owns chest seal processing after this defense remap. Applying it
+        // here as well consumed two burn steps per hit; trying to mine a rejected bramble hit
+        // could also reset the chest's HP and lock state.
+        if (target instanceof EntityGadget chest
+                && (chest.getContent() instanceof GadgetChest
+                        || (chest.getGadgetData() != null
+                                && chest.getGadgetData().getType() == EntityType.Chest))) {
+            return changed ? builder.build() : result;
+        }
+
+        // Preserve the existing non-chest environmental and elemental flora handling.
         if (target instanceof EntityGadget sealGadget) {
             try {
                 ElementType elem = ElementType.getTypeByValue(result.getElementType());

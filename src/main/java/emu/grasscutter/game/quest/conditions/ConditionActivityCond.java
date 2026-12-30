@@ -5,7 +5,6 @@ import static emu.grasscutter.game.quest.enums.QuestCond.QUEST_COND_ACTIVITY_CON
 import emu.grasscutter.data.excels.quest.QuestData;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.quest.QuestValueCond;
-import lombok.val;
 
 @QuestValueCond(QUEST_COND_ACTIVITY_COND)
 public class ConditionActivityCond extends BaseCondition {
@@ -17,8 +16,13 @@ public class ConditionActivityCond extends BaseCondition {
             QuestData.QuestAcceptCondition condition,
             String paramStr,
             int... params) {
-        val activityCondId = condition.getParam()[0];
-        val targetState = condition.getParam()[1]; // only 1 for now
-        return owner.getActivityManager().meetsCondition(activityCondId) == (targetState == 1);
+        if (owner == null || condition == null || condition.getParam() == null
+                || condition.getParam().length < 2) return false;
+        int activityCondId = condition.getParam()[0];
+        int targetState = condition.getParam()[1];
+        var activities = owner.getActivityManager();
+        // Activity data may not be loaded during early login/birth acceptance rechecks.
+        return activities != null && activityCondId > 0 && (targetState == 0 || targetState == 1)
+                && activities.meetsCondition(activityCondId) == (targetState == 1);
     }
 }

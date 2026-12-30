@@ -15,7 +15,9 @@ public class ConditionPersonalLineUnlock extends BaseCondition {
             QuestData.QuestAcceptCondition condition,
             String paramStr,
             int... params) {
-        var personalLineId = condition.getParam()[0];
-        return owner.getPersonalLineList().contains(personalLineId);
+        var expected = condition == null ? null : condition.getParam();
+        return owner != null && expected != null && expected.length > 0 && expected[0] > 0
+                && owner.getPersonalLineList() != null
+                && owner.getPersonalLineList().contains(expected[0]);
     }
 }

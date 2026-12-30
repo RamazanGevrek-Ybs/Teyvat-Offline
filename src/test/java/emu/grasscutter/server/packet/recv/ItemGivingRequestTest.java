@@ -286,6 +286,84 @@ final class ItemGivingRequestTest {
     }
 
     @Test
+    void activatedGroupCannotTakeAnUnwantedItemWhenOnlyOneGroupIsPending() throws Exception {
+        var quest = activeQuest(false);
+        quest.getQuestData().getFinishCond().get(0).setParam(new int[] {GROUP_GIVING, FIRST_GROUP});
+        var first = player.inventory.stock(FIRST_ITEM, 3);
+        var second = player.inventory.stock(SECOND_ITEM, 3);
+        player.getPlayerProgress().getItemGivings().put(GROUP_GIVING,
+                ItemGiveRecord.builder().givingId(GROUP_GIVING).build());
+        var request = ItemGivingReq.newBuilder().setGivingId(GROUP_GIVING);
+        var wrong = give(request.clone().addItemParamList(item(SECOND_ITEM, 1)));
+        assertAll(
+                () -> assertNotEquals(0, wrong.getRetcode()),
+                () -> assertCounts(first, 3, second, 3),
+                () -> assertEquals(QuestState.QUEST_STATE_UNFINISHED, quest.getState()),
+                () -> assertTrue(player.getPlayerProgress().getItemGivings().containsKey(GROUP_GIVING)));
+
+        assertEquals(0, give(request.clone().addItemParamList(item(FIRST_ITEM, 1))).getRetcode());
+        assertCounts(first, 2, second, 3);
+        assertEquals(QuestState.QUEST_STATE_FINISHED, quest.getState());
+        assertNotEquals(0, give(request.clone().addItemParamList(item(FIRST_ITEM, 1))).getRetcode());
+        assertCounts(first, 2, second, 3);
+    }
+
+    @Test
+    void activatedWildcardAcceptsEitherAuthoredGroup() throws Exception {
+        var quest = activeQuest(false);
+        quest.getQuestData().getFinishCond().get(0).setParam(new int[] {GROUP_GIVING, 0});
+        var second = player.inventory.stock(SECOND_ITEM, 3);
+        player.getPlayerProgress().getItemGivings().put(GROUP_GIVING,
+                ItemGiveRecord.builder().givingId(GROUP_GIVING).build());
+        var result = give(ItemGivingReq.newBuilder().setGivingId(GROUP_GIVING)
+                .addItemParamList(item(SECOND_ITEM, 1)));
+        assertEquals(0,result.getRetcode());
+        assertEquals(SECOND_GROUP,result.getGivingGroupId());
+        assertEquals(2,second.getCount());
+        assertEquals(QuestState.QUEST_STATE_FINISHED,quest.getState());
+    }
+
+    @Test
+    void activatedBranchConsumerRemainsCompatibleEvenWithAnotherPendingGroup() throws Exception {
+        var quest = activeQuest(false);
+        quest.getQuestData().getFinishCond().get(0).setParam(new int[] {GROUP_GIVING, FIRST_GROUP});
+        var second = player.inventory.stock(SECOND_ITEM, 3);
+        player.getPlayerProgress().getItemGivings().put(GROUP_GIVING,
+                ItemGiveRecord.builder().givingId(GROUP_GIVING).build());
+        int branchId = 99192701;
+        var definitions = GameData.getQuestDataMap();
+        var old = definitions.put(branchId, GSON.fromJson(
+                """
+                {"subId":99192701,"mainId":991927,"acceptCond":[{"type":"QUEST_COND_ITEM_GIVING_FINISHED","param":[1902402,190240202]}],"finishCond":[],"failCond":[]}
+                """,
+                QuestData.class));
+        try {
+            var result = give(ItemGivingReq.newBuilder().setGivingId(GROUP_GIVING)
+                    .addItemParamList(item(SECOND_ITEM, 1)));
+            assertEquals(0,result.getRetcode());
+            assertEquals(SECOND_GROUP,result.getGivingGroupId());
+            assertEquals(2,second.getCount());
+            assertEquals(QuestState.QUEST_STATE_UNFINISHED,quest.getState());
+        } finally {
+            if(old==null) definitions.remove(branchId);
+            else definitions.put(branchId,old);
+        }
+    }
+
+    @Test
+    void finishedActivationCannotPayAgainEvenForPendingGroup() throws Exception {
+        var quest=activeQuest(false);
+        quest.getQuestData().getFinishCond().get(0).setParam(new int[]{GROUP_GIVING,FIRST_GROUP});
+        var first=player.inventory.stock(FIRST_ITEM,3);
+        player.getPlayerProgress().getItemGivings().put(GROUP_GIVING,
+                ItemGiveRecord.builder().givingId(GROUP_GIVING).finished(true).build());
+        assertNotEquals(0,give(ItemGivingReq.newBuilder().setGivingId(GROUP_GIVING)
+                .addItemParamList(item(FIRST_ITEM,1))).getRetcode());
+        assertEquals(3,first.getCount());
+        assertEquals(QuestState.QUEST_STATE_UNFINISHED,quest.getState());
+    }
+
+    @Test
     void aFastHandInWorksWithAndWithoutNamedItems() throws Exception {
         GameData.getGivingDataMap()
                 .get(GIVING)

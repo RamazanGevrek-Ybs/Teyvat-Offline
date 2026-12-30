@@ -1,0 +1,17 @@
+# Ingredient processing output validation / İşlenmiş malzeme tarif ve sıra güvenliği
+
+**Status:** actual 7.3 server handlers and inventory debit fixture verified. Native client/recipe-resource and persistence acceptance pending; not deployed.
+
+## TR
+Temiz v16 aday `1d231a994471056276f3277542a971ea75efcf83`, upstream `277606a80aa9816413410ce2c2fc96864e98065c`; CookingCompoundManager aynı kaynak blob `0561e58133691bfc2d458299a462bdb448d16ab4`. Malzeme işleme emri, çıktı kaynağı eksik/geçersiz olsa da malzemeleri ödeyip ücretli iş sırası oluşturabiliyor/var olan sırayı uzatabiliyordu. Ayrıca mevcut claim sırasında null çıktı alanı NPE ile yanıtı kesiyordu. Bu hata doğal oyuncu kayıtları ve kaynak güncellemeleri açısından önemlidir; kullanıcıda gerçekleşti iddiası yok.
+
+Tek sınıfta ortak collectOutput doğrulaması: mevcut çıktı kaynağının tanımı, geçerli pozitif miktar, güvenli multiplication ve toplam, gerçek item türü kontrolü; yerleşik sıfır-ID padding kayıtları korunur. Yeni / ek işlemden önce bütün bekleyen miktar doğrulanır, sonra mevcut payment path çalışır. Claim sırasında ortak kontrol kullanılır. Eksik/tutarsız kaynak varsa queue bilgisi ve malzemeler korunur; düzeltilen kaynakla daha önceki ücretli sipariş normal şekilde alınabilir. Zamanlama, recipe erişimi, ücret, payout kapasitesi ve grup claim-all semantiği değiştirilmedi. Veritabanı çok-belgeli atomikliği veya gerçek kaynak değişimi migration garantisi değildir.
+
+Gerçek HandlerPlayerCompoundMaterialReq ve HandlerTakeCompoundOutputReq, CookingCompoundManager ve gerçek Inventory material debit/grant fixture; yalnız DB save kaydı sayılır. Eski 1/5 -> yeni 5/5. Eksik output eski 20->18 malzeme, aday 20->20. Geçersiz ek sipariş eski 18->15, aday 18->18 ve önceki 2 sipariş korunur. Toplam çıktı integer overflow eski 20->19, aday 20->20. Null output claim eski NPE, aday RET_FAIL ve aynı iki ürünlük queue korunur; kaynak düzeltildiğinde 4 gerçek inventory item credit. Normal padding ve escrow/claim eski/yeni başarılı. Mevcut cooking/compound 16/16; geniş güncel odaklı 160/160. Resmi upstream v16 fat JAR SHA256 `63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5`, overlay compile, tam Gradle değil. Sentetik geçerli/invalid tarif fixture'ları gerçek 7.3 veri satırlarını temsil ettiği iddia edilmez.
+
+Native kabul: doğal malzeme toplama, mevcuttan işleme, kısmi çıktı, tam kapasite, yeniden giriş ve QA save restore; kaynak değişimi test kopyasında önce doğrulanmalı. PC, oyun dosyaları, gerçek kayıt, ücretli kaynak, Colab kullanılmadı.
+
+## EN
+The start handler previously charged ingredients for a recipe even when its output definition was missing, invalid or would overflow aggregate output. The claim path also threw on a null output row. A shared output validation guard runs before any new/append payment and during claim; paid queues remain retryable, valid zero-ID padding remains. No timing, recipe access, costs, inventory eligibility or group semantics change.
+
+Real native Java packet handlers, manager, actual inventory stocks: baseline 1/5 -> candidate 5/5. Missing result old 20->18 versus 20->20; invalid append old 18->15 versus unchanged 18; aggregate overflow old 20->19 versus unchanged 20; null output claim old NPE versus failure response and successful retry with corrected resource; normal output unaffected. Existing relevant cooking tests 16/16; focused broad 160/160. Native client and real Mongo verification explicitly pending; synthetic data only.

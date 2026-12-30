@@ -1563,17 +1563,26 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
     /** Shows scenery for the time of a quest. A tag the player already has is left alone. */
     public void addTemporarySceneTag(int sceneId, int sceneTagId) {
         if (checkSceneTag(sceneId, sceneTagId)) return;
-        addSceneTag(sceneId, sceneTagId);
+        // Persist visibility and borrowed ownership together. Saving visibility
+        // first can make temporary scenery permanent if a login resumes that snapshot.
+        player.getSceneTags().computeIfAbsent(sceneId, k -> new HashSet<>()).add(sceneTagId);
         player.getTemporarySceneTags()
                 .computeIfAbsent(sceneId, k -> new HashSet<>())
                 .add(sceneTagId);
         player.save();
+        player.sendPacket(new PacketPlayerWorldSceneInfoListNotify(player));
     }
 
     /** Takes the scenery of a quest away again, unless the player has it for good. */
     public void delTemporarySceneTag(int sceneId, int sceneTagId) {
         var borrowed = player.getTemporarySceneTags().get(sceneId);
-        if (borrowed != null && borrowed.remove(sceneTagId)) delSceneTag(sceneId, sceneTagId);
+        if (borrowed == null || !borrowed.remove(sceneTagId)) return;
+        var visible = player.getSceneTags().get(sceneId);
+        boolean changed = visible != null && visible.remove(sceneTagId);
+        // Legacy or interrupted snapshots can contain a borrow marker without
+        // a visible tag. Its removal still needs to reach the persistent record.
+        player.save();
+        if (changed) player.sendPacket(new PacketPlayerWorldSceneInfoListNotify(player));
     }
 
     public boolean checkSceneTag(int sceneId, int sceneTagId) {

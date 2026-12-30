@@ -611,6 +611,8 @@ public final class UnplayableQuests {
 
     /** Skips a step that just started if it cannot work. */
     static void onQuestStarted(GameQuest quest) {
+        // The natural profile must never substitute a synthetic finish for gameplay.
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) return;
         var listed = get().reason(quest.getSubQuestId());
         var reason = listed != null ? listed : missingTalkReason(quest.getQuestData());
         if (reason == null) return;
@@ -629,6 +631,8 @@ public final class UnplayableQuests {
     }
 
     private static void skip(GameQuest quest, String reason) {
+        // Recheck at execution: an already-queued default-profile task is not authority.
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) return;
         if (quest.getState() != QuestState.QUEST_STATE_UNFINISHED) return;
         Grasscutter.getLogger()
                 .info(

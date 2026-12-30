@@ -1,0 +1,24 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+03:30:34 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+03:30:34 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+03:30:34 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+03:30:34 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+03:30:34 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+03:30:34 <[34mINFO[0;39m:[1;30mUnplayableQuests[0;39m> Skipping quest step 100100 of main quest 1001 for uid 0: synthetic missing script fixture.
+
+Test run finished after 1971 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[        16 tests found           ]
+[         0 tests skipped         ]
+[        16 tests started         ]
+[         0 tests aborted         ]
+[        16 tests successful      ]
+[         0 tests failed          ]
+

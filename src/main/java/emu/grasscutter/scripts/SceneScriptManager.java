@@ -1317,6 +1317,10 @@ public class SceneScriptManager {
                     switch (eventType) {
                         case EventType.EVENT_ENTER_REGION, EventType.EVENT_LEAVE_REGION ->
                                 this.getTriggersByEvent(eventType).stream()
+                                        // Region config IDs are local to their authored group.
+                                        .filter(t ->
+                                                params.getGroupId() == 0
+                                                        || t.getCurrentGroup().id == params.getGroupId())
                                         .filter(t ->
                                                 (t.getName().length() <= 12
                                                                 || t.getName()
@@ -1461,9 +1465,7 @@ public class SceneScriptManager {
             if (event == EventType.EVENT_ENTER_REGION || event == EventType.EVENT_LEAVE_REGION) {
                 // The region an event names is not always still loaded - get(0) on the empty result
                 // threw out of here, leaving the trigger ongoing and never deregistering it
-                this.regions.values().stream()
-                        .filter(p -> p.getConfigId() == params.param1)
-                        .findFirst()
+                findEventRegion(params)
                         .ifPresent(region -> {
                             var metaRegion = region.getMetaRegion();
                             this.getScene()
@@ -1493,6 +1495,27 @@ public class SceneScriptManager {
         } finally {
             ongoingTriggers.remove(trigger);
         }
+    }
+
+    private Optional<EntityRegion> findEventRegion(ScriptArgs params) {
+        // MembershipTick supplies the exact source region entity, even if another group
+        // uses the same config ID. Do not substitute a replacement after deregistration.
+        if (params.getSourceEntityId() != 0) {
+            return Optional.ofNullable(regions.get(params.getSourceEntityId()))
+                    .filter(region -> regionMatches(region, params));
+        }
+        // Legacy synthetic/broadcast events can omit the source entity. Resolve only
+        // an unambiguous matching region; never credit an arbitrary group.
+        var matches = regions.values().stream()
+                .filter(region -> regionMatches(region, params))
+                .limit(2)
+                .toList();
+        return matches.size() == 1 ? Optional.of(matches.getFirst()) : Optional.empty();
+    }
+
+    private static boolean regionMatches(EntityRegion region, ScriptArgs params) {
+        return region.getConfigId() == params.param1
+                && (params.getGroupId() == 0 || region.getGroupId() == params.getGroupId());
     }
 
     private LuaValue callScriptFunc(String funcName, SceneGroup group, ScriptArgs params) {

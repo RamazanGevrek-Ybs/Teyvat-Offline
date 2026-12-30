@@ -78,6 +78,7 @@ public class EntityGadget extends EntityBaseGadget {
     private emu.grasscutter.net.proto.BMJNJLKCODGOuterClass.BMJNJLKCODG curveMoveInfo;
 
     private volatile ConfigRouteRun configRouteRun;
+    private volatile boolean platformRemoved;
 
     @Getter @Setter private int stopValue = 0; // Controller related, inited to zero
     @Getter @Setter private int startValue = 0; // Controller related, inited to zero
@@ -470,6 +471,13 @@ public class EntityGadget extends EntityBaseGadget {
 
     @Override
     public void onRemoved() {
+        // Scene.removeEntity holds the scene monitor. Route callbacks take the gadget monitor
+        // and sample the scene clock, so do not acquire the gadget monitor from this method.
+        // Fence retained callbacks immediately; retire their scheduler state on the next tick.
+        platformRemoved = true;
+        if (routeConfig != null) {
+            getScene().getScheduler().scheduleDelayedTask(this::retireRemovedPlatform, 1);
+        }
         super.onRemoved();
         if (this.content instanceof emu.grasscutter.game.entity.gadget.GadgetFishPool pool)
             pool.onRemoved();
@@ -614,7 +622,7 @@ public class EntityGadget extends EntityBaseGadget {
     }
 
     public synchronized boolean startPlatform() {
-        if (routeConfig == null) {
+        if (platformRemoved || routeConfig == null) {
             return false;
         }
 
@@ -693,6 +701,7 @@ public class EntityGadget extends EntityBaseGadget {
                                             .getScheduler()
                                             .scheduleDelayedTask(
                                                     () -> {
+                                                        if (platformRemoved) return;
                                                         if (timedPlatform
                                                                 && (!configRoute.isStarted()
                                                                         || configRoute.getRouteId()
@@ -796,7 +805,8 @@ public class EntityGadget extends EntityBaseGadget {
     }
 
     boolean isCurrentConfigRouteRun(ConfigRouteRun run) {
-        return configRouteRun == run
+        return !platformRemoved
+                && configRouteRun == run
                 && routeConfig == run.config
                 && run.config.getRouteId() == run.routeId;
     }
@@ -837,6 +847,7 @@ public class EntityGadget extends EntityBaseGadget {
      * about the points that ask for it.
      */
     public synchronized void startPointArray(PointArrayRoute route) {
+        if (platformRemoved) return;
         invalidatePlatformRouteRun();
         var scene = getScene();
         if (routeConfig instanceof ConfigRoute old) {
@@ -861,7 +872,7 @@ public class EntityGadget extends EntityBaseGadget {
 
     /** Handles the points reached since the last tick; returns whether the gadget still moves. */
     synchronized boolean advancePointArray(PointArrayRoute route) {
-        while (routeConfig == route && route.isStarted()) {
+        while (!platformRemoved && routeConfig == route && route.isStarted()) {
             int elapsed = getScene().getSceneTime() - route.getStartSceneTime();
             if (elapsed < route.arrivalMillis(route.getNextPoint())) return true;
             var point = route.pointAt(route.getNextPoint());
@@ -950,6 +961,17 @@ public class EntityGadget extends EntityBaseGadget {
     public synchronized void invalidatePlatformRouteRun() {
         if (configRouteRun != null) configRouteRun.cancel();
         configRouteRun = null;
+    }
+
+    /** Retire a detached entity's own route, without emitting a fake arrival or stop packet. */
+    private synchronized void retireRemovedPlatform() {
+        if (!platformRemoved || routeConfig == null) return;
+        invalidatePlatformRouteRun();
+        if (routeConfig instanceof ConfigRoute config) {
+            for (int id : config.getScheduledIndexes()) getScene().getScheduler().cancelTask(id);
+            config.getScheduledIndexes().clear();
+        }
+        routeConfig.stopRoute(getScene());
     }
 
     private void publishPlatformStart() {

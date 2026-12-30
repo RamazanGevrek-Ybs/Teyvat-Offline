@@ -31,6 +31,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Regression tests for quest team lock/unlock/mirror execs and scene level tag exec/content (#253).
  */
+@org.junit.jupiter.api.extension.ExtendWith(emu.grasscutter.ServerResourceFixture.class)
 final class QuestTeamAndLevelTagTest {
     private static final int TAG_INITIAL = 999001;
     private static final int TAG_SWITCHED = 999002;
@@ -426,6 +427,171 @@ final class QuestTeamAndLevelTagTest {
         assertSame(
                 GameData.getLevelTagGroupDataMap(),
                 GameData.getMapByResourceDef(LevelTagGroupData.class));
+    }
+
+    // Exact restored actions: 1203003 grants trial 37 and 1203005 removes trial 37.
+    // Avatar/skill/depot data remains the same synthetic metadata as earlier lock tests.
+    @Test
+    void simpleTrialGrantDefersUntilLoginWithoutLockingOrMutatingTheRoster() throws Exception {
+        try (var f = new SimpleTrialFixture()) {
+            assertTrue(f.grant());
+            assertTrue(f.grant());
+            assertFalse(f.team.isUsingTrialTeam());
+            assertFalse(f.team.isTeamLockedByQuest());
+            assertTrue(f.team.getTrialAvatars().isEmpty());
+            assertTrue(f.sent.isEmpty());
+            f.login();
+            assertTrue(f.team.isUsingTrialTeam());
+            assertFalse(f.team.isTeamLockedByQuest());
+            assertEquals(37, f.team.getTrialAvatars().get(10000057).getTrialAvatarId());
+            assertEquals(f.parent, f.team.getTrialAvatars().get(10000057).getFromParentQuestId());
+            assertEquals(1, f.sent.stream().filter(p -> p.getOpcode() == PacketOpcodes.AvatarAddNotify).count());
+            assertFalse(f.player.getScene().isInScene(f.team.getCurrentAvatarEntity()));
+            f.team.flushPendingQuestTeamLocksAfterLogin();
+            assertEquals(1, f.sent.stream().filter(p -> p.getOpcode() == PacketOpcodes.AvatarAddNotify).count());
+        }
+    }
+
+    @Test
+    void pendingSimpleTrialGrantCancelledByAuthoredRemoveBeforeLogin() throws Exception {
+        try (var f = new SimpleTrialFixture()) {
+            assertTrue(f.grant());
+            var remove = f.action(1203005, QuestExec.QUEST_EXEC_REMOVE_TRIAL_AVATAR);
+            assertTrue(new emu.grasscutter.game.quest.exec.ExecRemoveTrialAvatar()
+                    .execute(f.quest, remove, remove.getParam()));
+            f.login();
+            assertTrue(f.team.getTrialAvatars().isEmpty());
+            assertFalse(f.team.isUsingTrialTeam());
+            assertFalse(f.team.isTeamLockedByQuest());
+            assertFalse(f.sent.stream().anyMatch(p -> p.getOpcode() == PacketOpcodes.AvatarAddNotify));
+        }
+    }
+
+    @Test
+    void pendingSimpleTrialGrantCancelledByParentCleanupAndInactiveParent() throws Exception {
+        try (var f = new SimpleTrialFixture()) {
+            assertTrue(f.grant());
+            f.team.removeQuestTrialAvatars(f.parent);
+            f.login();
+            assertTrue(f.team.getTrialAvatars().isEmpty());
+        }
+        try (var f = new SimpleTrialFixture()) {
+            assertTrue(f.grant());
+            f.player.getQuestManager().getMainQuests().remove(f.parent);
+            f.login();
+            assertTrue(f.team.getTrialAvatars().isEmpty());
+            assertFalse(f.team.isUsingTrialTeam());
+        }
+    }
+
+    @Test
+    void staleReplacementParentCannotReceiveDeferredSimpleTrialGrant() throws Exception {
+        try (var f = new SimpleTrialFixture()) {
+            assertTrue(f.grant());
+            f.player.getQuestManager().getMainQuests().put(f.parent,new GameMainQuest(f.player,f.parent));
+            f.login();
+            assertTrue(f.team.getTrialAvatars().isEmpty());
+            assertFalse(f.team.isUsingTrialTeam());
+        }
+    }
+
+    @Test
+    void absentTrialMetadataDoesNotPrematurelySwitchTeam() throws Exception {
+        try (var f = new SimpleTrialFixture()) {
+            GameData.getTrialAvatarDataMap().remove(37);
+            assertFalse(f.grant());
+            assertFalse(f.team.isUsingTrialTeam());
+            assertTrue(f.team.getTrialAvatars().isEmpty());
+            f.login();
+            assertFalse(f.team.isUsingTrialTeam());
+        }
+    }
+
+    @Test
+    void existingLockGrantRemainsAuthoritativeAndNoDuplicateSimpleGrant() throws Exception {
+        try (var f = new SimpleTrialFixture()) {
+            assertTrue(f.grant());
+            assertTrue(new ExecGrantTrialAvatarAndLockTeam().execute(f.quest, null, "37"));
+            f.login();
+            assertTrue(f.team.isUsingTrialTeam());
+            assertTrue(f.team.isTeamLockedByQuest());
+            assertEquals(37, f.team.getTrialAvatars().get(10000057).getTrialAvatarId());
+            assertEquals(1, f.sent.stream().filter(p -> p.getOpcode() == PacketOpcodes.AvatarAddNotify).count());
+        }
+    }
+
+    @Test
+    void simpleGrantAfterLoginUsesExistingLivePath() throws Exception {
+        try (var f = new SimpleTrialFixture()) {
+            f.login();
+            assertTrue(f.grant());
+            assertTrue(f.team.isUsingTrialTeam());
+            assertFalse(f.team.isTeamLockedByQuest());
+            assertEquals(37,f.team.getTrialAvatars().get(10000057).getTrialAvatarId());
+        }
+    }
+
+    private static final class SimpleTrialFixture implements AutoCloseable {
+        final int parent=991949;
+        final List<BasePacket> sent=new ArrayList<>();
+        final Player player=new Player() {
+            @Override public void save() {}
+            @Override public void sendPacket(BasePacket p) { sent.add(p); }
+        };
+        final SavedAvatarFixtures prior;
+        final emu.grasscutter.data.excels.trial.TrialAvatarData previousTrial;
+        final TeamManager team;
+        final GameQuest quest;
+
+        SimpleTrialFixture() throws Exception {
+            player.setMainCharacterId(10000007);
+            prior=registerTestAvatars(10000007,10000057);
+            previousTrial=GameData.getTrialAvatarDataMap().put(37,JsonUtils.decode(
+                    "{trialAvatarId:37,trialAvatarParamList:[10000057,35]}",
+                    emu.grasscutter.data.excels.trial.TrialAvatarData.class));
+            var avatars=new emu.grasscutter.game.avatar.AvatarStorage(player);
+            avatars.getAvatars().put(10000007,quietAvatar(10000007,player));
+            setField(player,"avatars",avatars);
+            team=new TeamManager(player);
+            team.getTeams().get(1).getAvatars().add(10000007);
+            setField(player,"teamManager",team);
+            attachWorldAndScene(player,3);
+            var manager=new QuestManager(player);
+            setField(player,"questManager",manager);
+            manager.getMainQuests().put(parent,new GameMainQuest(player,parent));
+            quest=stubQuest(player,parent,1203003);
+            player.setSceneLoadState(Player.SceneLoadState.NONE);
+            sent.clear();
+        }
+        QuestData.QuestExecParam action(int subId,QuestExec type) throws Exception {
+            var rows=com.google.gson.JsonParser.parseString(new String(
+                    emu.grasscutter.utils.FileUtils.readResource("/quests/restored_execs_6_5.json"),
+                    java.nio.charset.StandardCharsets.UTF_8)).getAsJsonArray();
+            for(var row:rows) {
+                var data=row.getAsJsonObject();
+                if(data.get("subId").getAsInt()!=subId)continue;
+                for(var action:data.getAsJsonArray("beginExec")) {
+                    if(action.getAsJsonObject().get("type").getAsString().equals(type.name()))
+                        return JsonUtils.decode(action.toString(),QuestData.QuestExecParam.class);
+                }
+            }
+            throw new AssertionError("restored action absent");
+        }
+        boolean grant() throws Exception {
+            var a=action(1203003,QuestExec.QUEST_EXEC_GRANT_TRIAL_AVATAR);
+            assertArrayEquals(new String[]{"37","0"},a.getParam());
+            return new emu.grasscutter.game.quest.exec.ExecGrantTrialAvatar()
+                    .execute(quest,a,a.getParam());
+        }
+        void login() throws Exception {
+            setField(player,"hasSentLoginPackets",true);
+            team.flushPendingQuestTeamLocksAfterLogin();
+        }
+        @Override public void close() {
+            if(previousTrial==null) GameData.getTrialAvatarDataMap().remove(37);
+            else GameData.getTrialAvatarDataMap().put(37,previousTrial);
+            restoreTestAvatars(prior);
+        }
     }
 
     private static void registerLevelTag(int id, String json) {

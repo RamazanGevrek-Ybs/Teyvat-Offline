@@ -69,6 +69,8 @@ public final class TeamManager extends BasePlayerDataManager {
     @Transient @Getter private volatile boolean mirrorAvatarTeamActive;
     @Transient @Getter private volatile List<Integer> questLockedAvatarIds = List.of();
     @Transient private Map<Integer, PendingQuestTeamLock> pendingQuestTeamLocks;
+    @Transient private Map<Integer, PendingQuestTrialGrant> pendingQuestTrialGrants;
+    private record PendingQuestTrialGrant(emu.grasscutter.game.quest.GameMainQuest parent, Set<Integer> trialIds) {}
 
     private record PendingQuestTeamLock(
             int parentQuestId, List<Integer> trialAvatarIds, boolean keepOwned, boolean mirror) {}
@@ -83,6 +85,7 @@ public final class TeamManager extends BasePlayerDataManager {
         this.trialAvatars = new HashMap<>();
         this.trialAvatarTeam = new TeamInfo();
         this.pendingQuestTeamLocks = new LinkedHashMap<>();
+        this.pendingQuestTrialGrants = new LinkedHashMap<>();
     }
 
     public TeamManager(Player player) {
@@ -1513,6 +1516,40 @@ public final class TeamManager extends BasePlayerDataManager {
         return true;
     }
 
+    /** A simple quest grant is not a team lock. Do not mutate the roster during pre-login replay. */
+    public synchronized boolean grantQuestTrialAvatar(int trialAvatarId, int parentQuestId) {
+        var player = this.getPlayer();
+        if (player == null || trialAvatarId <= 0 || parentQuestId <= 0
+                || getTrialAvatarParam(trialAvatarId).size() < 2) return false;
+        if (player.hasSentLoginPackets()) {
+            this.addTrialAvatar(trialAvatarId, parentQuestId);
+            return true;
+        }
+        var quests = player.getQuestManager();
+        var parent = quests == null ? null : quests.getMainQuestById(parentQuestId);
+        if (parent == null || !this.isParentQuestActiveForDeferredLock(parentQuestId)) return false;
+        if (this.pendingQuestTrialGrants == null) this.pendingQuestTrialGrants = new LinkedHashMap<>();
+        var pending = this.pendingQuestTrialGrants.get(parentQuestId);
+        if (pending == null || pending.parent() != parent) {
+            pending = new PendingQuestTrialGrant(parent, new LinkedHashSet<>());
+            this.pendingQuestTrialGrants.put(parentQuestId, pending);
+        }
+        pending.trialIds().add(trialAvatarId);
+        return true;
+    }
+
+    public synchronized void cancelPendingQuestTrialAvatar(int parentQuestId, int trialAvatarId) {
+        if (this.pendingQuestTrialGrants == null) return;
+        var grants = this.pendingQuestTrialGrants.get(parentQuestId);
+        if (grants == null) return;
+        grants.trialIds().remove(trialAvatarId);
+        if (grants.trialIds().isEmpty()) this.pendingQuestTrialGrants.remove(parentQuestId);
+    }
+
+    private synchronized void cancelPendingQuestTrialGrants(int parentQuestId) {
+        if (this.pendingQuestTrialGrants != null) this.pendingQuestTrialGrants.remove(parentQuestId);
+    }
+
     public void addTrialAvatar(int avatarId, int questMainId) {
         this.addTrialAvatars(List.of(avatarId), questMainId, true);
 
@@ -1564,6 +1601,7 @@ public final class TeamManager extends BasePlayerDataManager {
     public void removeQuestTrialAvatars(int parentQuestId) {
         if (parentQuestId <= 0) return;
         this.cancelPendingQuestTeamLock(parentQuestId);
+        this.cancelPendingQuestTrialGrants(parentQuestId);
         this.removeTrialAvatar(
                 this.getTrialAvatars().values().stream()
                         .filter(avatar ->
@@ -1700,6 +1738,41 @@ public final class TeamManager extends BasePlayerDataManager {
     }
 
     public synchronized void flushPendingQuestTeamLocksAfterLogin() {
+        var player = this.getPlayer();
+        if (player == null || !player.hasSentLoginPackets()) return;
+        this.flushPendingQuestTeamLocks();
+        this.flushPendingQuestTrialGrants();
+    }
+
+    private void flushPendingQuestTrialGrants() {
+        if (this.pendingQuestTrialGrants == null || this.pendingQuestTrialGrants.isEmpty()) return;
+        var pending = new LinkedHashMap<>(this.pendingQuestTrialGrants);
+        this.pendingQuestTrialGrants.clear();
+        for (var entry : pending.entrySet()) {
+            int parent = entry.getKey();
+            var manager = this.getPlayer().getQuestManager();
+            if (manager == null || manager.getMainQuestById(parent) != entry.getValue().parent()
+                    || !this.isParentQuestActiveForDeferredLock(parent)) continue;
+            for (int trialId : entry.getValue().trialIds()) {
+                // Do not add the same trial twice or override a separately authored locked/mirror
+                // roster. The simple grant path is explicitly a non-locking grant only.
+                if (this.getTrialAvatars().values().stream().anyMatch(avatar ->
+                        avatar.getTrialAvatarId() == trialId
+                                && avatar.getFromParentQuestId() == parent)) continue;
+                if (this.isTeamLockedByQuest()) {
+                    Grasscutter.getLogger().warn("Deferred simple trial grant {} not applied while a quest team lock is active", trialId);
+                    continue;
+                }
+                try {
+                    this.grantQuestTrialAvatar(trialId, parent);
+                } catch (RuntimeException failed) {
+                    Grasscutter.getLogger().warn("Could not flush deferred simple trial grant {}", trialId, failed);
+                }
+            }
+        }
+    }
+
+    private void flushPendingQuestTeamLocks() {
         var player = this.getPlayer();
         if (player == null
                 || !player.hasSentLoginPackets()

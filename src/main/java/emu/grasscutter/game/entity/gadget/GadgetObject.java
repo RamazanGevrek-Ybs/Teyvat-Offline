@@ -32,13 +32,13 @@ public class GadgetObject extends GadgetContent implements CreditsOwnInteraction
             // Gates and mechanisms have no gather data, so they used to return here silently: no
             // packet to the client, no script event, and the group script never ran. Give the
             // Shrine of Depths gates a chance before falling through.
-            if (TempleShrineHelper.onInteract(getGadget(), player)) {
-                // The interaction is handled, but deletion is owned by the group Lua script.
-                // Preserve the existing generic credit path for non-gather mechanisms.
+            var gate = TempleShrineHelper.interact(getGadget(), player);
+            // Native Lua owns removal; only a newly paid opening is a successful shrine
+            // interaction. Unrecognized non-gather mechanisms retain their legacy credit.
+            if (gate == TempleShrineHelper.GateInteraction.OPENED
+                    || gate == TempleShrineHelper.GateInteraction.NOT_HANDLED) {
                 player.onGadgetInteracted(getGadget().getGadgetId());
-                return false;
             }
-            player.onGadgetInteracted(getGadget().getGadgetId());
             return false;
         }
 

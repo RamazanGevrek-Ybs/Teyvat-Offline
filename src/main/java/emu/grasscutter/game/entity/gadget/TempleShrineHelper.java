@@ -78,56 +78,47 @@ public final class TempleShrineHelper {
         return data != null && GATE_JSON_NAME.equals(data.getJsonName());
     }
 
-    /**
-     * Handles an interaction with a Shrine gate.
-     *
-     * @return {@code true} when the interaction was ours to handle — including the "no key,
-     *     refused" case, because the client is waiting for a response either way. {@code false}
-     *     lets {@code GadgetObject.onInteract} keep its original behaviour.
-     */
+    public enum GateInteraction { NOT_HANDLED, REFUSED, ALREADY_OPEN, OPENED }
+
+    /** Compatibility for callers that only need to know whether this gate was handled. */
     public static boolean onInteract(EntityGadget gate, Player player) {
-        if (!isTempleGate(gate)) {
-            return false;
-        }
+        return interact(gate, player) != GateInteraction.NOT_HANDLED;
+    }
 
-        int keyId = resolveKeyId(gate);
-        if (keyId == 0) {
-            Grasscutter.getLogger()
-                    .info(
-                            "[Temple] group {} has no shrine key mapping, falling back to the old path",
-                            gate.getGroupId());
-            return false;
+    /** Only OPENED represents a new accepted native state transition. */
+    public static GateInteraction interact(EntityGadget gate, Player player) {
+        if (!isTempleGate(gate)) return GateInteraction.NOT_HANDLED;
+        synchronized (gate) {
+            // The Lua action removes the gate after GearStart. A second interaction in that
+            // window must not consume another key for a state transition that already happened.
+            if (gate.getState() == ScriptGadgetState.GearStart) {
+                return GateInteraction.ALREADY_OPEN;
+            }
+            int keyId = resolveKeyId(gate);
+            if (keyId == 0) {
+                Grasscutter.getLogger().info(
+                        "[Temple] group {} has no shrine key mapping, falling back to the old path",
+                        gate.getGroupId());
+                return GateInteraction.NOT_HANDLED;
+            }
+            int held = player.getInventory().getItemCountById(keyId);
+            if (held <= 0) {
+                Grasscutter.getLogger().info(
+                        "[Temple] uid {} has no shrine key {} (group {}, config {}) -> refused",
+                        player.getUid(), keyId, gate.getGroupId(), gate.getConfigId());
+                return GateInteraction.REFUSED;
+            }
+            if (!player.getInventory().removeItemById(keyId, 1)) {
+                Grasscutter.getLogger().info(
+                        "[Temple] uid {} failed to remove shrine key {}", player.getUid(), keyId);
+                return GateInteraction.REFUSED;
+            }
+            Grasscutter.getLogger().info(
+                    "[Temple] uid {} consumed shrine key {} x1 ({} left) -> gate to GearStart",
+                    player.getUid(), keyId, held - 1, gate.getGroupId(), gate.getConfigId());
+            gate.updateState(ScriptGadgetState.GearStart);
+            return GateInteraction.OPENED;
         }
-
-        int held = player.getInventory().getItemCountById(keyId);
-        if (held <= 0) {
-            Grasscutter.getLogger()
-                    .info(
-                            "[Temple] uid {} has no shrine key {} (group {}, config {}) -> refused",
-                            player.getUid(),
-                            keyId,
-                            gate.getGroupId(),
-                            gate.getConfigId());
-            return true;
-        }
-
-        if (!player.getInventory().removeItemById(keyId, 1)) {
-            Grasscutter.getLogger()
-                    .info("[Temple] uid {} failed to remove shrine key {}", player.getUid(), keyId);
-            return true;
-        }
-
-        Grasscutter.getLogger()
-                .info(
-                        "[Temple] uid {} consumed shrine key {} x1 ({} left) -> gate to GearStart"
-                                + " (group {}, config {})",
-                        player.getUid(),
-                        keyId,
-                        held - 1,
-                        gate.getGroupId(),
-                        gate.getConfigId());
-        gate.updateState(ScriptGadgetState.GearStart);
-        return true;
     }
 
     /** The key is defined by the sibling chest whose {@code drop_tag} starts with {@code 灵龛}. */

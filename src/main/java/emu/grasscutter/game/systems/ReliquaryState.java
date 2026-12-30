@@ -55,6 +55,9 @@ public final class ReliquaryState {
 
         public void ensureCycle(long now) {
             int begin = Math.toIntExact(ANCHOR + Math.floorDiv(now - ANCHOR, PERIOD) * PERIOD);
+            // A restored device clock must not reopen a previously spent cycle.
+            // Preserve the saved quota and per-set counts until time advances.
+            if (scheduleId != 0 && begin < scheduleId) return;
             if (scheduleId != begin) {
                 scheduleId = begin;
                 cycleEndUnix = Math.toIntExact(begin + PERIOD);

@@ -12,7 +12,10 @@ public class ExecRemoveTrialAvatar extends QuestExecHandler {
     public boolean execute(
             GameQuest quest, QuestData.QuestExecParam condition, String... paramStr) {
         try {
-            quest.getOwner().getTeamManager().removeTrialAvatar(Integer.parseInt(paramStr[0]));
+            int trialId = Integer.parseInt(paramStr[0]);
+            var team = quest.getOwner().getTeamManager();
+            team.cancelPendingQuestTrialAvatar(quest.getMainQuestId(), trialId);
+            team.removeTrialAvatar(trialId);
             Grasscutter.getLogger()
                     .debug("Removed trial avatar from team for quest {}", quest.getSubQuestId());
             return true;

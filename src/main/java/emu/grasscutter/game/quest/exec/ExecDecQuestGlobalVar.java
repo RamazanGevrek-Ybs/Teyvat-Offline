@@ -13,6 +13,8 @@ public class ExecDecQuestGlobalVar extends QuestExecHandler {
         quest.getOwner()
                 .getQuestManager()
                 .decQuestGlobalVarValue(Integer.valueOf(paramStr[0]), Integer.valueOf(paramStr[1]));
+        // This action runs after the quest transition save; persist the player-owned map.
+        quest.getOwner().save();
         return true;
     }
 }

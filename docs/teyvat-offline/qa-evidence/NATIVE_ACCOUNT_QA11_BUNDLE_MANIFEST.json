@@ -1,0 +1,23 @@
+{
+  "schema": "teyvat-native-account-qa-bundle/v2",
+  "status": "QA_ONLY_NOT_DEPLOYED",
+  "source_commit": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea",
+  "official_sha256": "63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5",
+  "exact_overlay_sha256": "33a7a8d4c127f9be147ddbfac366e7ee24a7b866072aaf35f4f99bb0ffc1d04f",
+  "tests_passed": 8,
+  "actual_java_config_open_closed": true,
+  "calendar_counts_only_verified": true,
+  "actual_local_http_qa11_verified": false,
+  "actual_player_created": false,
+  "files": {
+    "native_account_qa.py": "0acd6fc35c8c45d26553bf40044bb7a2d1775da55002548c9988b62b8c106f07",
+    "test_native_account_qa.py": "c5bc8ddbe4ae6544ae3f005ad76d8626aa4f7a321eea5503206d982e0fdc6d08",
+    "calendar_generator.py": "d2bc8c80c0d4a44a42390ecbe21e61ac93a8db7b328db2ce263478f317e41f42",
+    "QaAccountDbAudit.jar": "b29754db8553220e0bb8eb32cf4922d52821c227d17685bfce5eabcb21f30696",
+    "QaAccountDbAudit.java": "d434f927b70be4adfd35a77b8edbedb075d255c57abe0c11684495294be2a77b",
+    "Teyvat-v16-natural-clean-story-qa-candidate11-fidelity-overlay.jar": "33a7a8d4c127f9be147ddbfac366e7ee24a7b866072aaf35f4f99bb0ffc1d04f",
+    "Teyvat-v16-natural-clean-story-qa-candidate11-fidelity-manifest.json": "a6a5b5cacd303de0b7c4573ffc2e4cf520aa0c0ff4cf50f0ae0f1e962959686e",
+    "tests.log": "cdaac5c1960c369f12c9cb7a086a62467c658d7acc8379b3501f557b18130316",
+    "README_TR_EN.md": "9f562a75cceb521174204ed029c79afbdc4ab4f26850ea8fd33b19011c5ce78a"
+  }
+}

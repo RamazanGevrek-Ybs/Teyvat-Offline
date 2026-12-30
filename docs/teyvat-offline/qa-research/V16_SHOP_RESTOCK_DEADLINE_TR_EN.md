@@ -1,0 +1,13 @@
+# V16 Shop restock deadline / mağaza yenileme zamanı — TR/EN
+
+## TR
+Günlük/haftalık/aylık alışveriş limitleri oyuncunun doğal ekonomisi için kalıcıdır. Mağaza listeleme kodu daha önce kaydedilen gelecek yenileme zamanını kullanırken, satın alma aynı dönemde yeni bir süre hesaplayıp kaydı üzerine yazıyordu. Saat veya yapılandırma değişmişse stok zamanı erkene/alakasız bir tarihe kayabiliyor. Bu, kayıt bütünlüğü ve liste-satın alma uyumunda somut bir kusurdur. Gerçek oyuncu saati değiştirilmedi; testte önceki kayıtlı zaman farklı olacak şekilde kontrollü fixture kullanıldı.
+
+Tek üretim değişikliği: geçerli gelecek yenileme zamanı varsa HandlerBuyGoodsReq mevcut kaydı aynen korur (PacketGetShopRsp ile uyumlu); gerçekten süresi dolmuş, eski başlatılmamış ve tek seferlik mallarda mevcut davranış değişmez. Ücret, limit, kabul edilen eşya veya hak oluşturulması değişmez.
+
+Gerçek Java BuyGoodsReq handler, Inventory ve güncel protobuf yanıtı: 3/5 → 5/5. İki kırmızı vakada geçerli kaydedilmiş zaman 1798833600 yerine 1798747200 ile değişiyordu. Düzeltme iki tekrarlı alımda süreyi ve toplam limitini korur, üçüncü alım reddedilir. Kontroller: doğru paket miktarı ve maliyet, dolu yığın/yeniden deneme, gerçekten sona eren günlük limit. Önceki temiz 486 testle birleşik 491/491, 0 başarısız/atlanan/iptal. Standalone başlangıçtaki fixture init hatası gerçek regresyon olarak sayılmadı; mevcut ServerResourceFixture ile aynı baz/aday karşılaştırması yapıldı.
+SHA256 loglar: baz 8784632e05d660e0820bda5f057d8ff6aa8375080cfed8367ea6c72d2027b44b, aday b57ca15dac792f76391bffc8d003ab647645cd7ba9b999e0468809612c0c9ef8, geniş 29eb303abb195e7ba681667c51046088f08bcde8acfe08a0bcb174c9b50a7d91.
+Gerçek istemci ve MongoDB saklama/geri yükleme, kontrollü saat değişimi ve gerçek mağaza kaynakları ayrıca doğrulanmalıdır. Kalıcı hesap etkilenmedi, oyun açılmadı, yerel bilgisayar/Colab kullanılmadı, yayınlanmadı.
+
+## EN
+Unexpired stored restock deadlines were overwritten on purchase even though the listing retained them. Preserve the existing active period, no changes to expired reset, one-time goods, admission or costs. Actual handler/inventory and protobuf fixture paired 3/5→5/5, combined candidate3 panel 491/491. Two failures demonstrated a one-day earlier deadline; controls verified unchanged purchase quantities, cost, full-stack retry and actual daily expiry. Native client and Mongo persistence remain unverified; no deployment, no actual player records or protected assets used.

@@ -1,5 +1,8 @@
 # Gerçek istemci toplu kabul testi kuyruğu / Native acceptance queue
 
+> **GÜNCEL P0 / CURRENT P0 (04:23 TRT).** Bu dosyanın eski bölümlerindeki flattened JAR önerileri artık geçersiz; P0 Lombok/Morphia derleme sorunu nedeniyle hiçbir eski artifact kurulmasın. En yeni QA7 deterministik aday yalnız ayrı QA profiline, kabul önkoşulları sağlandıktan sonra değerlendirilebilir. Kullanıcı PC kapalı; kalıcı hesabı ve gerçek kayıtları değiştirme. [QA7 raporu](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/b203ef0cd895a77865c3bf8224ea4f54b3b9c570/docs/teyvat-offline/V16_NATURAL_CLEAN_STORY_CANDIDATE7_FIDELITY_TR_EN.md). Başlangıç önceliği: ayrı doğal QA açılışı/ilk gerçek oyuncu, kayıt yedek ve geri yükleme; sonra ekonomi ve toplu hikâye kabulü. Exact QA7 gerçek Mongo7 görev yazma/restart kanıtı 22fc261; hedef Mongo8 ve gerçek istemci bekliyor.
+
+
 **30 Aralık 2026 01:12 TRT** · kullanıcı 5× hızla toplu test yapmak istediğini, ancak geliştirmeyi bekletmememizi söyledi. Bu liste spoiler içermez; teknik ID'ler kullanır. Önce bulut sunucu testleri, sonra gerçek istemci yalnız gerekli olduğu zaman. 1× kontrol olmadan hızlandırmaya özgü sonucu normal oyun bug'ı sayma. Test destekleri (ATK, stamina, item) ve doğal oynanış ayrı; görev zorlama yok.
 
 ## P0 — hazır kanıt toplama (gerekli gerçek istemci)

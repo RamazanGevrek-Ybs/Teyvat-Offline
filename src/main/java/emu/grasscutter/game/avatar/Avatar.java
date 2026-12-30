@@ -1176,6 +1176,17 @@ public class Avatar {
     }
 
     public boolean upgradeSkill(int skillId) {
+        var player = this.getPlayer();
+        if (player == null) return false;
+        var inventory = player.getInventory();
+        // Choose and pay for the next stage under the same monitor. Concurrent requests
+        // must not both spend books/Mora for the same stale skill level.
+        synchronized (inventory) {
+            return upgradeSkill(inventory, skillId);
+        }
+    }
+
+    private boolean upgradeSkill(Inventory inventory, int skillId) {
         if (this.skillDepot == null
                 || this.skillDepot.getSkillsAndEnergySkill().noneMatch(id -> id == skillId)
                 || !this.skillLevelMap.containsKey(skillId)) return false;
@@ -1195,7 +1206,7 @@ public class Avatar {
         if (this.getPromoteLevel() < proudSkill.getBreakLevel()) return false;
 
         // Pay materials and mora if possible
-        if (!this.getPlayer().getInventory().payItems(proudSkill.getTotalCostItems())) return false;
+        if (!inventory.payItems(proudSkill.getTotalCostItems())) return false;
 
         // Upgrade skill
         return this.setSkillLevel(skillId, newLevel);

@@ -1,0 +1,22 @@
+# Home bundle harvest progress / Evde çoklu mahsul toplama
+
+## Türkçe
+
+Pristine v7.3.0-16 (`277606a80aa9816413410ce2c2fc96864e98065c`) HomeCrop yalnız scene/field/index/seed/gather/sownAt saklıyor. HomeFarm.onPicked kısmi hasatta tüm mahsulü saklı tutuyor ancak alınan alt noktayı kaydetmiyor. Düzenleme modunda hide ve refresh ile bütün bundle yeniden yaratılıyor. Aynı hata yalnız eski alanlar ile serileştirilip yeni sahneye yüklenince oluşuyor.
+
+Aday: HomeCrop nullable pickedPoints alanıyla mevcut authored getUsedPoints sırasındaki alınmış noktaların indeksini saklar; eski kayıtlar boş varsayılır. Eşitlik/hash dışındadır, eski 6 parametreli constructor korunur. HomeFarm yalnız halen aktif gösterimdeki gerçek EntityHomeCrop callback'ini kabul eder, her kısmi toplamadan sonra mevcut home.save ve field notification çağrılır; yeniden render alınmış noktaları atlar, kalan son noktadan sonra mahsul eski yöntemle kaldırılır. Mevcut tek mahsul, büyüme süresi, miktar, erişim ve drop davranışı değiştirilmez. Yeni loot veya oyun verisi eklenmedi. Sıra kimliği pinlenmiş bundle konfigürasyonuna bağlıdır; ileride resource paketi değişirse migration/karşılaştırma gerekli. Eski kısmi hasadı geriye dönük çıkaramayız. Veritabanı transaction garantisi yok.
+
+Aynı sekiz JUnit **6/8→8/8**, 0 atlama, 1,656→1,368 sn. İki gerçek kırmızı: fixture iki noktalı bundle'da ilk gerçek gather sonrasında edit çıkışında ve JSON ile serileştirilmiş crop yeni sahnesinde tekrar iki nokta oluşuyor. Adayda sadece ikinci nokta (x=2) kalıyor; kısmi save bir kez, son save ikinci kez, iki sentetik payout tam iki kez. Normal tek mahsul ve aynı callback tekrarı kontrolü + dört upstream HomeCropTest geçti. Gerçek EntityGadget.onInteract, GadgetGatherObject, Inventory sanal ödül akışı, Scene.killEntity, HomeFarm callback ve layout packet dönüşümü kullanıldı; test-only sahne add/remove, in-memory para/save ve paket uçları. Gson round-trip gerçek BSON/Mongo doğrulaması değildir. Native istemci, gerçek oyun varlığı, kaynak paket değişimi ve full Gradle test edilmedi; deploy yok.
+
+## English
+
+Pristine HomeCrop has no persisted per-component harvest progress. After one successful gathering event, a two-point bundle is recreated in full when leaving edit mode or after a crop is serialized and loaded into a fresh scene. The patch persists the consumed ordinals of the existing authored bundle points, excludes the new field from equality/hash and retains the six-argument constructor; it accepts only callbacks from the currently shown entity, saves each partial pick, excludes previously collected points when rebuilding, and removes the crop after its last point. No new rewards, changes to amounts, growth or access, and no historical crop inference. Ordinals depend on the pinned authored bundle definition; a future resource change requires compatible migration. No transaction guarantee.
+
+Matched **6/8→8/8**, none skipped, engine 1.656→1.368 seconds. Both prior failures recreate two points after a real gather event; candidate retains only point x=2, records two save calls and delivers the two fixture rewards exactly once. Two controls (single crop and repeated death callback) plus four upstream tests remain passing. Actual EntityGadget interaction/GadgetGatherObject/Inventory/Scene.killEntity/HomeFarm lifecycle; fixture scene collection/packets, virtual balance and save sinks; synthetic two-point metadata, Gson serialization only. No actual Mongo/BSON, native client, game assets, deployment or full Gradle.
+
+Official JAR SHA256 `63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5`.
+Source SHA256: HomeCrop `875ef3e565a7681e917ad0ea19d3d5a2a78c2ed21fb87f4d079b522a80b815ce`; HomeFarm `ec520f52a245f2892e2f2ae5067868f56ff36a9b2b00e41d05b61bfe1e1e31ea`; EntityHomeCrop `40d4e00a930a5e31fd730146b2dd5a29efe5629dde0d9330679188903752f6ac`.
+Test SHA256 `8f5b901d01bdfc59f064e8caeb6db94c603f0c93acabbd270065973ba0f63643`.
+Baseline/candidate log SHA256 `f6944b5310d2132b5f2da2ce16b433dcfe318157da05b41be76ea40a1ddb51e3` / `4614f20ff8986a8444d707d423cc3c4116132d739a0c1a60f60ce56f9b39fb7b`.
+
+Java 21, Lombok 1.18.48, JUnit standalone 6.1.3. Compile three production files against official fat JAR with Lombok; test against same pristine JAR + JUnit + existing ServerResourceFixture and TestPlayers; run `HomeBundleHarvestTest` and `HomeCropTest` with/without production overlay preceding the official JAR. 

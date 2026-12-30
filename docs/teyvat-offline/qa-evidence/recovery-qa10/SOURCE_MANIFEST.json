@@ -1,0 +1,179 @@
+{
+  "source_ref": "9a6cbdfa19dbab469126e891cec09d107dcbfaf1",
+  "official_upstream_ref": "277606a80aa9816413410ce2c2fc96864e98065c",
+  "common_helpers": [
+    {
+      "path": "src/test/java/emu/grasscutter/ServerResourceFixture.java",
+      "sha": "0a2d4ccb02b4936b55a07c91dbad843940660f1b"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/database/MorphiaDocuments.java",
+      "sha": "dbe0190f2f55c317d569dd61f1d5acdba0da9bef"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestEventRecorder.java",
+      "sha": "4c9397ac73a1c03eeb9d3976ba55b80f7b6c366a"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/systems/TestPlayers.java",
+      "sha": "9777369dbc0efd5ad84a982e4d1afda35e8e3a73"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/world/TestWorld.java",
+      "sha": "59682fdee975ef547f03b0898c744af61f45ad0a"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/scripts/SceneScriptIndexTestAccess.java",
+      "sha": "6437a83f2e845727e7737262f3141b14d090ac9f"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/StoryWalkSnapshot.java",
+      "sha": "9756f2fe790d2dedd909abfb2fd202294bdff36e"
+    }
+  ],
+  "reduced_tests": [
+    {
+      "path": "src/test/java/emu/grasscutter/game/NaturalHandbookGuardTest.java",
+      "sha": "4130c989885df0d30ad6dd83b01f6f6aa3df300e"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/dungeons/DungeonGroupClearRunTest.java",
+      "sha": "62943b6fac86106bdd3fac3310b3b089e94a7a9b"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/hangout/HangoutRewardAdmissionTest.java",
+      "sha": "c5a5940f1f604f5ec75ab04ffece835df08ad2cf"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/player/TemporarySceneTagReceiptTest.java",
+      "sha": "ba78739c7d0ae6762771212e67a0fc95557e921f"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/DungeonReturnCurrentWorldTest.java",
+      "sha": "46a8a9644a2365d24b5eef2644308cd004d11b55"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/LoginRewindSceneProvenanceTest.java",
+      "sha": "b7a063426a7c8e099f598b7fc9318fc2775aa706"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/Native37303GroupClearPredicateContractTest.java",
+      "sha": "185c055877f9b0428bea560e76dc11133b9b4677"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestAreaTriggerMetadataTest.java",
+      "sha": "946747b6cd1394f23199d5f88ec3098142862945"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestDungeonReturnTest.java",
+      "sha": "f183869197983bddad756ce42ee3bb8cdee33230"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestFinishEventEligibilityTest.java",
+      "sha": "35be33f78d4e9ac676c9726613a01c891967caa9"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestItemActionsTest.java",
+      "sha": "d991e1e6f6a8fc854ee6edd8d21143dfb3275e75"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestLiveStateTest.java",
+      "sha": "af8d118efc3d893c1028b15d13ad4fd40f888f8a"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestProgressTest.java",
+      "sha": "5dd79a3a3e5fac5c30ad322abccd98267a9aa018"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestResourceContinuationTest.java",
+      "sha": "81dbca0d546d82ae7d42bbed0d35e3165cbfa29b"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestSavedConditionsRegressionTest.java",
+      "sha": "613f83ef0efcc4f6a20edd8c25101aef710673f3"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/QuestTeamAndLevelTagTest.java",
+      "sha": "d92950937f58ada0eaa834d5dbb54ae475ccea3c"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/exec/ColdGroupRefreshDispatchTest.java",
+      "sha": "c77ff5077ade9deee5b37aec8520def4d39bb114"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/exec/DeferredGlobalQuestVarReceiptTest.java",
+      "sha": "f06c824c094a3d48df1ce8841620bc77ebe49781"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/exec/DeferredQuestVarReceiptTest.java",
+      "sha": "0ff479b4fad3f6671753ee82f0e6684c2cb300ec"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/exec/QuestAreaSaveReceiptTest.java",
+      "sha": "0dc660e12fb03f1113a608afa5cf50ae9c5ad9a6"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/exec/QuestDynamicRegistrationPersistenceTest.java",
+      "sha": "32cf64059333d17c5b89ccb98235416d895e545c"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/exec/QuestGameTimeAuthoredFlagTest.java",
+      "sha": "5868869d3356932556bb32fd0812e940f35b4271"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/exec/QuestRandomSuiteDispatchTest.java",
+      "sha": "3f541e3788c401abc55a06d14e9ffdf732b17fe8"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/quest/exec/UnregisterGroupReceiptTest.java",
+      "sha": "bc4af0355e5a48722d45d863def4c3e2e1c762a8"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/systems/NaturalBlueprintConsumptionTest.java",
+      "sha": "e7cbf74fe379dfd64b78e344099fef894fa42cf2"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/talk/FollowUpTalkNpcTest.java",
+      "sha": "f2f161673718d813c40b6179c335b49429479d3c"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/talk/NpcTalkGcgAdmissionTest.java",
+      "sha": "efca2e8885b8ad5c21a0f628fca490bd8f5fd146"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/talk/QuestSkipContractTest.java",
+      "sha": "6b1ff1e2c994d049c6f2c1f381b7dfdd4a7976fc"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/game/talk/TalkTransferReceiptTest.java",
+      "sha": "bb1a817bb4d1c0a832cfe644b9678b63d19b3094"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/scripts/RegionGroupProvenanceTest.java",
+      "sha": "b6c4933b535e1e26dd23233c993653ae801cb0c3"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/scripts/RegionMembershipTickTest.java",
+      "sha": "4e1acef38f2cea5dcb3abf7cbe075d66246721c9"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/scripts/SceneScriptLifecycleTest.java",
+      "sha": "5ee55b0b13b9a5bd89b7cfca1839c5bd678ee33a"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/server/packet/recv/BargainOfferReceiptTest.java",
+      "sha": "7c0932d45fc20513fffb2da38ab302cfa6525aa7"
+    },
+    {
+      "path": "src/test/java/emu/grasscutter/server/packet/recv/QuestEntityMissingMetadataTest.java",
+      "sha": "d064f94228cd49e1964ab1b72cb5ec28cb5dc029"
+    }
+  ],
+  "default_fixture": {
+    "path": "src/main/resources/defaults/data/DungeonDrop.json",
+    "sha": "8e5289d6adb730b8818fb8ddca80ff395dd1cba8",
+    "sha256": "b95103f25da8bf77cc6783ea1c913c0156831e031936c053ef009c959e92d8b7"
+  },
+  "original_full_selectors_recovered": false,
+  "reduced_only": true
+}

@@ -4,10 +4,15 @@ import emu.grasscutter.data.excels.quest.QuestData;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.quest.QuestValueCond;
 import emu.grasscutter.game.quest.enums.QuestCond;
-import lombok.val;
 
 @QuestValueCond(QuestCond.QUEST_COND_IS_DAYTIME)
 public class ConditionIsDaytime extends BaseCondition {
+    /** Shared existing 6..18 inclusive hour policy; the authored boundary remains unverified. */
+    public static boolean isDaytimeHour(long absoluteHour) {
+        long hour = Math.floorMod(absoluteHour, 24);
+        return hour >= 6 && hour <= 18;
+    }
+
 
     @Override
     public boolean execute(
@@ -16,9 +21,10 @@ public class ConditionIsDaytime extends BaseCondition {
             QuestData.QuestAcceptCondition condition,
             String paramStr,
             int... params) {
-        val daytime = condition.getParam()[0] == 1;
-        val currentTime = owner.getWorld().getGameTimeHours();
-        // TODO is this the real timeframe?
-        return (currentTime >= 6 && currentTime <= 18) == daytime;
+        var expected = condition == null ? null : condition.getParam();
+        var world = owner == null ? null : owner.getWorld();
+        if (world == null || expected == null || expected.length == 0
+                || (expected[0] != 0 && expected[0] != 1)) return false;
+        return isDaytimeHour(world.getGameTimeHours()) == (expected[0] == 1);
     }
 }

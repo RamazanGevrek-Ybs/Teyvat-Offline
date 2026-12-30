@@ -392,8 +392,19 @@ public class GameHome {
         onOwnerLogin(player);
     }
 
+    /** A newly created or legacy clock without a next tick has no proven accrued interval. */
+    private synchronized boolean initializeResourceClockIfNeeded(int clientTime) {
+        if (nextUpdateTime > 0) return false;
+        lastUpdatedTime = clientTime;
+        nextUpdateTime =
+                (int) ZonedDateTime.now().plusHours(1).truncatedTo(ChronoUnit.HOURS).toEpochSecond();
+        save();
+        return true;
+    }
+
     private void checkAccumulatedResources(Player player) {
         int clientTime = (int) ZonedDateTime.now().toEpochSecond();
+        if (initializeResourceClockIfNeeded(clientTime)) return;
         int owedRewards = 0;
 
         // Don't owe if previous update hasn't passed
@@ -484,6 +495,10 @@ public class GameHome {
 
     public void updateHourlyResources(Player player) {
         int clientTime = (int) ZonedDateTime.now().toEpochSecond();
+        if (initializeResourceClockIfNeeded(clientTime)) {
+            player.getSession().send(new PacketHomeResourceNotify(player));
+            return;
+        }
 
         // Check if resources can update
         if (nextUpdateTime > clientTime) {

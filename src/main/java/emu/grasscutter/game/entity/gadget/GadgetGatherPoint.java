@@ -7,6 +7,7 @@ import emu.grasscutter.game.entity.EntityGadget;
 import emu.grasscutter.game.inventory.GameItem;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.props.ActionReason;
+import emu.grasscutter.game.world.OpenWorldSpawnHelper;
 import emu.grasscutter.net.proto.GadgetInteractReqOuterClass.GadgetInteractReq;
 import emu.grasscutter.net.proto.GatherGadgetInfoOuterClass.GatherGadgetInfo;
 import emu.grasscutter.net.proto.SceneGadgetInfoOuterClass.SceneGadgetInfo;
@@ -77,6 +78,9 @@ public final class GadgetGatherPoint extends GadgetContent implements CreditsOwn
         }
 
         harvested = true;
+        // The parent also advertises and awards the gather item. Use the same world-owner,
+        // group/config and item cooldown ledger as a successful child-object pickup.
+        OpenWorldSpawnHelper.onGathered(getGadget(), getItemId());
         player.onGadgetInteracted(getGadget().getGadgetId());
         return true;
     }

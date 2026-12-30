@@ -138,15 +138,17 @@ public class ResinManager extends BasePlayerManager {
                                 ((currentTime - this.player.getNextResinRefresh())
                                         / GAME_OPTIONS.resinOptions.rechargeTime);
         int newResin = Math.min(GAME_OPTIONS.resinOptions.cap, currentResin + recharge);
-        int resinChange = newResin - currentResin;
+        // PlayerPropertyChangeEvent may reject or adjust this write. Consume elapsed
+        // recharge intervals only for resin actually credited; never erase offline accrual
+        // based on a requested (but uncommitted) cap value.
+        if (!this.player.setProperty(PlayerProperty.PROP_PLAYER_RESIN, newResin)) return;
+        int creditedResin = this.player.getProperty(PlayerProperty.PROP_PLAYER_RESIN);
+        int resinChange = Math.max(0, Math.min(recharge, creditedResin - currentResin));
 
-        this.player.setProperty(PlayerProperty.PROP_PLAYER_RESIN, newResin);
-
-        // Calculate next recharge time.
-        // Set to zero to disable recharge (because on/over cap.)
-        if (newResin >= GAME_OPTIONS.resinOptions.cap) {
+        // Calculate next recharge time from the actual persisted balance.
+        if (creditedResin >= GAME_OPTIONS.resinOptions.cap) {
             this.player.setNextResinRefresh(0);
-        } else {
+        } else if (resinChange > 0) {
             int nextRecharge =
                     this.player.getNextResinRefresh()
                             + resinChange * GAME_OPTIONS.resinOptions.rechargeTime;

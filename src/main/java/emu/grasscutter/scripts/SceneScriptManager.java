@@ -592,19 +592,30 @@ public class SceneScriptManager {
         }
 
         var group = groupInstance.getLuaGroup();
-        var monstersToSpawn =
-                group.monsters.values().stream()
-                        .filter(m -> {
-                            var entity = scene.getEntityByConfigId(m.config_id, groupId);
-                            return (entity == null
-                                    || entity.getGroupId()
-                                            != group.id); /*&& !groupInstance.getDeadEntities().contains(entity); */ // TODO: Investigate the usage of deadEntities
-                        })
-                        .map(mob -> createMonster(group.id, group.block_id, mob))
-                        .toList(); // TODO check if it interferes with bigworld or anything else
-        this.addEntities(monstersToSpawn);
+        if (group == null || group.monsters == null) return false;
 
-        return true;
+        var monstersToSpawn = new ArrayList<EntityMonster>();
+        boolean allAvailable = true;
+        for (var monster : group.monsters.values()) {
+            if (monster == null) {
+                allAvailable = false;
+                continue;
+            }
+            var entity = scene.getEntityByConfigId(monster.config_id, groupId);
+            if (entity != null && entity.getGroupId() == group.id) continue;
+
+            var created = createMonster(group.id, group.block_id, monster);
+            // Missing metadata or an intentional spawn-admission rejection returns null.
+            // Passing null into Scene.addEntities leaves earlier members registered without an
+            // appear packet; a subsequent refresh then skips those invisible members.
+            if (created == null) {
+                allAvailable = false;
+                continue;
+            }
+            monstersToSpawn.add(created);
+        }
+        this.addEntities(monstersToSpawn);
+        return allAvailable;
     }
 
     public EntityRegion getRegionById(int id) {

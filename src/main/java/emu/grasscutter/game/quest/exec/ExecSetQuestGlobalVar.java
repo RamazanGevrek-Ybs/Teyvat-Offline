@@ -16,6 +16,8 @@ public class ExecSetQuestGlobalVar extends QuestExecHandler {
         if (variables.length == 0 || variables.length != values.length) return false;
         for (int i = 0; i < variables.length; i++)
             quest.getOwner().getQuestManager().setQuestGlobalVarValue(variables[i], values[i]);
+        // This action runs after the quest transition save; persist the player-owned map.
+        quest.getOwner().save();
         return true;
     }
 }

@@ -38,6 +38,14 @@ public class HandlerHomeUpdateArrangementInfoReq extends PacketHandler {
             return;
         }
         var home = world.getHome();
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+            int ret = emu.grasscutter.game.home.NaturalHomeBgmAuthority.validate(
+                    home, req.getSceneArrangementInfo().getBgmId());
+            if (ret != Retcode.RET_SUCC_VALUE) {
+                session.send(new PacketHomeUpdateArrangementInfoRsp(ret));
+                return;
+            }
+        }
         var homeScene = home.getHomeSceneItem(player.getSceneId());
 
         var roomSceneId = homeScene.getRoomSceneId();

@@ -145,6 +145,12 @@ public final class TribalReputationManager {
 
     /** Gives the reward of a reached level once. */
     public boolean takeLevelReward(int tribeId, int level) {
+        synchronized (player.getInventory()) {
+            return takeLevelRewardLocked(tribeId, level);
+        }
+    }
+
+    private boolean takeLevelRewardLocked(int tribeId, int level) {
         var row = level(tribeId, level);
         if (row == null || !hasReputation(tribeId)) return false;
         var data = data(tribeId);
@@ -159,6 +165,12 @@ public final class TribalReputationManager {
 
     /** The items for the finished quest lines among the given ones, or an empty list. */
     public List<GameItem> takeQuestRewards(int tribeId, Collection<Integer> parentQuests) {
+        synchronized (player.getInventory()) {
+            return takeQuestRewardsLocked(tribeId, parentQuests);
+        }
+    }
+
+    private List<GameItem> takeQuestRewardsLocked(int tribeId, Collection<Integer> parentQuests) {
         if (!hasReputation(tribeId)) return List.of();
         var data = data(tribeId);
         var open =

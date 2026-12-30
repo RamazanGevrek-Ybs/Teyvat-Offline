@@ -269,6 +269,12 @@ public final class CityReputationManager {
 
     /** The items of the level's reward, or an empty list if there is nothing to take. */
     public List<GameItem> takeLevelReward(int cityId, int level) {
+        synchronized (player.getInventory()) {
+            return takeLevelRewardLocked(cityId, level);
+        }
+    }
+
+    private List<GameItem> takeLevelRewardLocked(int cityId, int level) {
         if (!hasReputation(cityId)) return List.of();
         var row = GameData.getReputationLevelDataMap().get((cityId << 8) + level);
         var data = data(cityId);
@@ -284,6 +290,12 @@ public final class CityReputationManager {
 
     /** The items for the finished quest lines among the given ones, or an empty list. */
     public List<GameItem> takeQuestRewards(int cityId, Collection<Integer> parentQuests) {
+        synchronized (player.getInventory()) {
+            return takeQuestRewardsLocked(cityId, parentQuests);
+        }
+    }
+
+    private List<GameItem> takeQuestRewardsLocked(int cityId, Collection<Integer> parentQuests) {
         if (!hasReputation(cityId)) return List.of();
         var data = data(cityId);
         var open = parentQuests.stream()
@@ -311,9 +323,19 @@ public final class CityReputationManager {
         var counts = new TreeMap<Integer, Integer>();
         for (int id : rewardIds) {
             var reward = GameData.getRewardDataMap().get(id);
-            if (reward == null) continue;
-            for (var item : reward.getAllRewardItems())
-                counts.merge(item.getId(), item.getCount(), Integer::sum);
+            // Do not consume a whole batch's claim markers if any reward is unavailable.
+            if (reward == null) return List.of();
+            var entries = reward.getAllRewardItems();
+            if (entries.isEmpty()) return List.of();
+            for (var item : entries) {
+                if (item == null || item.getCount() <= 0
+                        || !GameData.getItemDataMap().containsKey(item.getId())) return List.of();
+                try {
+                    counts.merge(item.getId(), item.getCount(), Math::addExact);
+                } catch (ArithmeticException overflow) {
+                    return List.of();
+                }
+            }
         }
         var items = new ArrayList<GameItem>();
         counts.forEach((id, count) -> items.add(new GameItem(id, count)));

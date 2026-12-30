@@ -22,7 +22,7 @@ public final class EntityRuntimeStateCleanup {
         ArlecchinoBurstBoL.clearEntityState(entityId);
         ClorindeBoLUtil.clearEntityState(entityId);
         EscoffierHealUtil.clearEntityState(entityId);
-        EnvironmentalSealHelper.clearEntityState(entityId);
+        if (entity instanceof EntityGadget gadget) EnvironmentalSealHelper.clearEntityState(gadget);
         HutaoC6Helper.clearEntityState(entityId);
         // Per-entity cleanup of the Qiqi skill HoT, the Kuki Shinobu C6 cooldown and similar.
         ShinobuC6Helper.clearEntityState(entityId);

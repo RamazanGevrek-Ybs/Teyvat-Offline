@@ -8,21 +8,45 @@ import emu.grasscutter.game.props.ElementType;
 import emu.grasscutter.game.props.FightProperty;
 import emu.grasscutter.server.event.entity.EntityDamageEvent;
 import emu.grasscutter.server.packet.send.PacketEntityFightPropUpdateNotify;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.WeakHashMap;
 
 public final class EnvironmentalSealHelper {
     private static final float BRAMBLE_BURN_HP = 600.0f;
     private static final float BRAMBLE_MIN_TICK = 35.0f;
-    private static final ConcurrentHashMap<Integer, Float> burnLeftByEntityId =
-            new ConcurrentHashMap();
-    private static final Set<Integer> finishedBrambleChests = ConcurrentHashMap.newKeySet();
+    // Entity IDs are allocated by each World, not globally. A runtime gadget object is the
+    // identity of this seal; weak keys avoid retaining unloaded worlds.
+    private static final Map<EntityGadget, Float> burnLeftByEntity =
+            Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Set<EntityGadget> finishedBrambleChests =
+            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
 
     private EnvironmentalSealHelper() {}
 
+    public static void clearEntityState(EntityGadget gadget) {
+        if (gadget == null) return;
+        burnLeftByEntity.remove(gadget);
+        finishedBrambleChests.remove(gadget);
+    }
+
+    /** Legacy ID-only API. Production cleanup passes the gadget; ambiguous matches do not clear. */
+    @Deprecated
     public static void clearEntityState(int entityId) {
-        burnLeftByEntityId.remove(entityId);
-        finishedBrambleChests.remove(entityId);
+        Set<EntityGadget> matching = Collections.newSetFromMap(new IdentityHashMap<>());
+        synchronized (burnLeftByEntity) {
+            burnLeftByEntity.keySet().stream()
+                    .filter(g -> g.getId() == entityId)
+                    .forEach(matching::add);
+        }
+        synchronized (finishedBrambleChests) {
+            finishedBrambleChests.stream()
+                    .filter(g -> g.getId() == entityId)
+                    .forEach(matching::add);
+        }
+        if (matching.size() == 1) clearEntityState(matching.iterator().next());
     }
 
     public static void tryProcess(EntityGadget entityGadget, EntityDamageEvent entityDamageEvent) {
@@ -51,7 +75,7 @@ public final class EnvironmentalSealHelper {
         int n = entityGadget.getState();
         // Bramble chests: OSREL often omits element (None). Accept Fire and None/Default.
         if (EnvironmentalSealHelper.isBrambleChestPrefab(string)) {
-            if (finishedBrambleChests.contains(entityGadget.getId())) {
+            if (finishedBrambleChests.contains(entityGadget)) {
                 EnvironmentalSealHelper.reviveAsIndestructible(entityGadget);
                 return true;
             }
@@ -105,7 +129,7 @@ public final class EnvironmentalSealHelper {
         }
         String string = EnvironmentalSealHelper.jsonName(entityGadget);
         return EnvironmentalSealHelper.isBrambleChestPrefab(string)
-                && !finishedBrambleChests.contains(entityGadget.getId());
+                && !finishedBrambleChests.contains(entityGadget);
     }
 
     public static void tryClear(EntityGadget entityGadget, ElementType elementType) {}
@@ -116,7 +140,7 @@ public final class EnvironmentalSealHelper {
     }
 
     private static boolean isSealedBrambleChest(EntityGadget entityGadget, int n, String string) {
-        if (finishedBrambleChests.contains(entityGadget.getId())) {
+        if (finishedBrambleChests.contains(entityGadget)) {
             return false;
         }
         if (n == 104) {
@@ -126,24 +150,23 @@ public final class EnvironmentalSealHelper {
     }
 
     private static void applyBrambleChestBurn(EntityGadget entityGadget, float f) {
-        int n2 = entityGadget.getId();
-        float f2 = burnLeftByEntityId.computeIfAbsent(n2, n -> Float.valueOf(600.0f)).floatValue();
+        float f2 = burnLeftByEntity.computeIfAbsent(entityGadget, n -> Float.valueOf(600.0f)).floatValue();
         float f3 = Math.max(f, 35.0f);
         if (f3 > 600.0f) {
             f3 = 150.0f;
         }
         if ((f2 = Math.max(0.0f, f2 - f3)) <= 0.01f) {
-            burnLeftByEntityId.remove(n2);
+            burnLeftByEntity.remove(entityGadget);
             EnvironmentalSealHelper.finishBrambleChest(entityGadget);
             return;
         }
-        burnLeftByEntityId.put(n2, Float.valueOf(f2));
+        burnLeftByEntity.put(entityGadget, Float.valueOf(f2));
         EnvironmentalSealHelper.syncBurnBar(entityGadget, Math.max(1.0f, f2));
         entityGadget.setDead(false);
     }
 
     private static void finishBrambleChest(EntityGadget entityGadget) {
-        finishedBrambleChests.add(entityGadget.getId());
+        finishedBrambleChests.add(entityGadget);
         if (entityGadget.getState() != 104) {
             entityGadget.updateState(104);
         }
@@ -191,20 +214,19 @@ public final class EnvironmentalSealHelper {
     }
 
     private static void applyWallBurn(EntityGadget entityGadget, float f) {
-        int n2 = entityGadget.getId();
-        float f2 = burnLeftByEntityId.computeIfAbsent(n2, n -> Float.valueOf(600.0f)).floatValue();
+        float f2 = burnLeftByEntity.computeIfAbsent(entityGadget, n -> Float.valueOf(600.0f)).floatValue();
         float f3 = Math.max(f, 35.0f);
         if (f3 > 600.0f) {
             f3 = 150.0f;
         }
         if ((f2 = Math.max(0.0f, f2 - f3)) <= 0.01f) {
-            burnLeftByEntityId.remove(n2);
+            burnLeftByEntity.remove(entityGadget);
             if (entityGadget.getScene() != null) {
                 entityGadget.getScene().killEntity(entityGadget);
             }
             return;
         }
-        burnLeftByEntityId.put(n2, Float.valueOf(f2));
+        burnLeftByEntity.put(entityGadget, Float.valueOf(f2));
         EnvironmentalSealHelper.syncBurnBar(entityGadget, Math.max(1.0f, f2));
         entityGadget.setDead(false);
     }

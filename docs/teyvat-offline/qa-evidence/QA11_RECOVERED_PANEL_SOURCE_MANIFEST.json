@@ -1,0 +1,980 @@
+[
+  {
+    "path": "src/test/java/emu/grasscutter/ServerResourceFixture.java",
+    "git_blob_sha": "0a2d4ccb02b4936b55a07c91dbad843940660f1b",
+    "sha256": "51c18a567233d4296a59228856859b1c47124518953c4aea454f1865a407ecc9",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/database/MorphiaDocuments.java",
+    "git_blob_sha": "dbe0190f2f55c317d569dd61f1d5acdba0da9bef",
+    "sha256": "87c76592ce6f318a384dc3492c2211e2018cf0b0ffddd100469c91167deb3cf6",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/NaturalHandbookGuardTest.java",
+    "git_blob_sha": "4130c989885df0d30ad6dd83b01f6f6aa3df300e",
+    "sha256": "8e49f914c5c67c09988a2ddd2e95f2e51bbd8823763f25ec716341c75005ba79",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/scripts/RegionGroupProvenanceTest.java",
+    "git_blob_sha": "b6c4933b535e1e26dd23233c993653ae801cb0c3",
+    "sha256": "c9c3e84bef43433d469a13208de2a6fdcefd16d9f76672576c0e2f82176c250b",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/scripts/SceneScriptIndexTestAccess.java",
+    "git_blob_sha": "6437a83f2e845727e7737262f3141b14d090ac9f",
+    "sha256": "43210c52249b916a246cef74d8b8ec4d15910603e785f3f6aea0db8a561428c2",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/scripts/RegionMembershipTickTest.java",
+    "git_blob_sha": "4e1acef38f2cea5dcb3abf7cbe075d66246721c9",
+    "sha256": "a4c9bd24e4c781ebc346e9e3126c8129aec1b47362a5908c2630edebbed46384",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/scripts/SceneScriptLifecycleTest.java",
+    "git_blob_sha": "5ee55b0b13b9a5bd89b7cfca1839c5bd678ee33a",
+    "sha256": "f218a316169330f30b028fcdd1aed16920bd67f0e162380e00d3385145d2dee4",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/hangout/HangoutRewardAdmissionTest.java",
+    "git_blob_sha": "c5a5940f1f604f5ec75ab04ffece835df08ad2cf",
+    "sha256": "80fbe03082ee3e770d3496215cbc99d6e969d512cd6ca9a30629276af7458268",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/talk/QuestSkipContractTest.java",
+    "git_blob_sha": "6b1ff1e2c994d049c6f2c1f381b7dfdd4a7976fc",
+    "sha256": "de1cdd5a7cd4a1e97f0ddc252da2d7b569c148d634e1db1670166aaa023e2d24",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/talk/FollowUpTalkNpcTest.java",
+    "git_blob_sha": "f2f161673718d813c40b6179c335b49429479d3c",
+    "sha256": "9fab41ab20c04d0d8f6dc5a2de3054a7b52a5ee4431277a5a72e9a7f13f5324d",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/talk/NpcTalkGcgAdmissionTest.java",
+    "git_blob_sha": "efca2e8885b8ad5c21a0f628fca490bd8f5fd146",
+    "sha256": "b9d325af7311990f132942bb0220e075df19f815ff4f05906f0856975395b472",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/talk/TalkTransferReceiptTest.java",
+    "git_blob_sha": "bb1a817bb4d1c0a832cfe644b9678b63d19b3094",
+    "sha256": "5e43254ac833e798ab00b61e7c6c5cf718f601c19c8fe144c86ba9028bcca26b",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/DungeonGroupClearRunTest.java",
+    "git_blob_sha": "62943b6fac86106bdd3fac3310b3b089e94a7a9b",
+    "sha256": "0d3dd568fa26d9a669488c18f65503c0c630d933b5fbb498f1b87a50220bd44a",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestEventRecorder.java",
+    "git_blob_sha": "4c9397ac73a1c03eeb9d3976ba55b80f7b6c366a",
+    "sha256": "e30a65d8d20389cd108d23177713b87251562fbcfeb87f14b8971b6b72ffb411",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/LoginRewindSceneProvenanceTest.java",
+    "git_blob_sha": "b7a063426a7c8e099f598b7fc9318fc2775aa706",
+    "sha256": "29415bffb079f1e3478558f9a026012d15f7e4980f997e3c26acb63d2ed30a76",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestLiveStateTest.java",
+    "git_blob_sha": "af8d118efc3d893c1028b15d13ad4fd40f888f8a",
+    "sha256": "148953e764675cb9981c61385dd6f2083950ac4498160f024543bc07bd5486f8",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestProgressTest.java",
+    "git_blob_sha": "5dd79a3a3e5fac5c30ad322abccd98267a9aa018",
+    "sha256": "6bdd9d5082aadcf5df3de4debbc83e70eae388b2505d2239ae51a4bd37f96d6a",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/DungeonReturnCurrentWorldTest.java",
+    "git_blob_sha": "46a8a9644a2365d24b5eef2644308cd004d11b55",
+    "sha256": "53303fe3eb7796bfaf2735c7f5e20068cf97b92eda687467611573e9cdad8982",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestResourceContinuationTest.java",
+    "git_blob_sha": "81dbca0d546d82ae7d42bbed0d35e3165cbfa29b",
+    "sha256": "2293bc6c38dab62b7656dcc485f874999754c4c94fb37bf62e5015f299a87f07",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestSavedConditionsRegressionTest.java",
+    "git_blob_sha": "613f83ef0efcc4f6a20edd8c25101aef710673f3",
+    "sha256": "765fb1f11ee3a63b43092f4cf6efe917efac3fea73cd0aff6226016140ed7267",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/Native37303GroupClearPredicateContractTest.java",
+    "git_blob_sha": "185c055877f9b0428bea560e76dc11133b9b4677",
+    "sha256": "81d8c86177a29cd9fb153046b3ff096224e539d572dfcd79811d3fbc12b81352",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestAreaTriggerMetadataTest.java",
+    "git_blob_sha": "946747b6cd1394f23199d5f88ec3098142862945",
+    "sha256": "8959178bf7979a32f17539a4f704e6f98bd61925fe31160a348c1d787fe44c34",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestItemActionsTest.java",
+    "git_blob_sha": "d991e1e6f6a8fc854ee6edd8d21143dfb3275e75",
+    "sha256": "ca1a087dcf6325a1a08934049858792ac670ab8645b3169e99a62263a84bc37b",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestFinishEventEligibilityTest.java",
+    "git_blob_sha": "35be33f78d4e9ac676c9726613a01c891967caa9",
+    "sha256": "345c404767938f171d2f851444ea013e07d84fc77cd6bf5e809851a6376e8182",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/StoryWalkSnapshot.java",
+    "git_blob_sha": "9756f2fe790d2dedd909abfb2fd202294bdff36e",
+    "sha256": "7b047ef7cc69251ea78bee92cbc4137e129091760cfe8386a8ded1bb6e2c0a02",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestTeamAndLevelTagTest.java",
+    "git_blob_sha": "d92950937f58ada0eaa834d5dbb54ae475ccea3c",
+    "sha256": "5eb5946fe78a8aedb32cf341622a0d668b9d0a3ba54fefb53f0e4cb3c160ebc3",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestDungeonReturnTest.java",
+    "git_blob_sha": "f183869197983bddad756ce42ee3bb8cdee33230",
+    "sha256": "29b553ba7d66a35a08634612f65e620160ad9c82b525f18acf4cb4e85ffed9fa",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/player/TemporarySceneTagReceiptTest.java",
+    "git_blob_sha": "ba78739c7d0ae6762771212e67a0fc95557e921f",
+    "sha256": "58aaaefdc5993021f4d0d692bbde83d21090b2dbb7863f6965bbb1cfae68b3f3",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/systems/NaturalBlueprintConsumptionTest.java",
+    "git_blob_sha": "e7cbf74fe379dfd64b78e344099fef894fa42cf2",
+    "sha256": "7c4a5c4a9a71534c61eb1e5c0e8ec3393bf4aec4a0f8dc5cad12e052b193f338",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/systems/TestPlayers.java",
+    "git_blob_sha": "9777369dbc0efd5ad84a982e4d1afda35e8e3a73",
+    "sha256": "f80bfa2ab262bd2a1d40589a4878c77cd2f4a10b4740be3e3210b8459743513e",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/world/TestWorld.java",
+    "git_blob_sha": "59682fdee975ef547f03b0898c744af61f45ad0a",
+    "sha256": "281e340b86eaa35eedba5e3c64f49434a796745a6aa803343714d3602959bd6e",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/QuestAreaSaveReceiptTest.java",
+    "git_blob_sha": "0dc660e12fb03f1113a608afa5cf50ae9c5ad9a6",
+    "sha256": "f39c0b38044565e36eeef49dc6a64cc8cc2817bc8fa8fe2c68794954c4111b21",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/DeferredGlobalQuestVarReceiptTest.java",
+    "git_blob_sha": "f06c824c094a3d48df1ce8841620bc77ebe49781",
+    "sha256": "883a1e5c74875a993b81fc19dd5628fdd17dce5417825948468c44fa44897d14",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/ColdGroupRefreshDispatchTest.java",
+    "git_blob_sha": "c77ff5077ade9deee5b37aec8520def4d39bb114",
+    "sha256": "24b68c0a52f0e249f12fbd77c773d3c4692287c18dda52360d121a6063c145ce",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/QuestGameTimeAuthoredFlagTest.java",
+    "git_blob_sha": "5868869d3356932556bb32fd0812e940f35b4271",
+    "sha256": "ae3461e9506c1fe819aa46016c35673db57c2881d49e684e1ebcfbc205c15ca3",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/QuestRandomSuiteDispatchTest.java",
+    "git_blob_sha": "3f541e3788c401abc55a06d14e9ffdf732b17fe8",
+    "sha256": "44b745ca9bbdc51a4d1f0e28bac5f4879fa890870c37d47be6ea4ffb2afa5373",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/UnregisterGroupReceiptTest.java",
+    "git_blob_sha": "bc4af0355e5a48722d45d863def4c3e2e1c762a8",
+    "sha256": "1b5e831485b3f993a1a6d24228495166d0042d2f7f4d3c7e425f29711b01dd65",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/QuestDynamicRegistrationPersistenceTest.java",
+    "git_blob_sha": "32cf64059333d17c5b89ccb98235416d895e545c",
+    "sha256": "f380cf02c9783be68f5baec4738f96d9715e0b7361e1e32b3a7155726c683d27",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/DeferredQuestVarReceiptTest.java",
+    "git_blob_sha": "0ff479b4fad3f6671753ee82f0e6684c2cb300ec",
+    "sha256": "ec665a58146ffd7bf0042d32c5efe14259be95657725552ef0c02c327bcced05",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/recv/QuestEntityMissingMetadataTest.java",
+    "git_blob_sha": "d064f94228cd49e1964ab1b72cb5ec28cb5dc029",
+    "sha256": "bc82512e5ddc1f11f258a168926825984881dacf6852e35aaec657fe7351a68f",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/recv/BargainOfferReceiptTest.java",
+    "git_blob_sha": "7c0932d45fc20513fffb2da38ab302cfa6525aa7",
+    "sha256": "469c9016caf39acef38384f98d16c3568f193f9ce95c2e0fb36f5a2db2dc9f98",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/config/NaturalProfilePolicyTest.java",
+    "git_blob_sha": "f8070da7be3c5d2a79eb234fadf3ea2b44daa8d4",
+    "sha256": "7af1d671305a850a2e406aa828cfa99dffee7f107b5e3cb5ff6989f7b07ff7dc",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/managers/ResinRechargeAuthorityTest.java",
+    "git_blob_sha": "cf131f614e092293219ae3e74ab76932ac878889",
+    "sha256": "202a85b0d68c3e087c11e4e265110abdff28f481761700dd475567f65d4a6967",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/managers/NaturalResinPurchaseTest.java",
+    "git_blob_sha": "17a57554a22f70393e99ac4c99b46e3702a466af",
+    "sha256": "c6bc0958d55a90f67e08f1f87cd8ffb9af74a82949e25267266bd802e4114586",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/gacha/PrivateBannerCalendarTest.java",
+    "git_blob_sha": "c0a2b317c610a86796177b79136796fbab2524ab",
+    "sha256": "9b283585a0bb12bb6db590670efc4856c2af52617add0f526daa5205a4f85b3e",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/NaturalQuestSkipGuardTest.java",
+    "git_blob_sha": "b2786409e392558c72c2de25479507c9c5a28a15",
+    "sha256": "b9030e6545dde078db360183e6ca7383ca2fb7b1c2ae0119b81cdcb101c9d79a",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/guild/NaturalGuildLedgerTest.java",
+    "git_blob_sha": "9ed7c57ab1e92482d34598bad6264dca4c6909a3",
+    "sha256": "d37e5d1bc22d9d4a678137eb1e89ad6478e66d7a6eb9618886bb06dbd7c58925",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/player/OfflineWelkinTest.java",
+    "git_blob_sha": "c9bb647ea4e1b54df88b888ebdd61801513a0753",
+    "sha256": "0859e9e7e2974d18969ed53fc9803fe2a5ad37f3cd128ac6acc88811894a7edb",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/player/PersistentBenefitsTest.java",
+    "git_blob_sha": "35e70953ab11aaf10133b08e5bbe67b59a7b0442",
+    "sha256": "637795925ba768e0726ed8eb0b0ed420853b0bacd4eeab4ca178e37d20769e50",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dps/NaturalDpsGuardTest.java",
+    "git_blob_sha": "8c072e3631a99e532c3f9c2dc957151bc7b70ed6",
+    "sha256": "0b4247f83b9ff24d81a5908c38b1c80d945deb21263b14048e77840e1a5dfe54",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/home/NaturalHomeBgmAuthorityTest.java",
+    "git_blob_sha": "9113f19d742acf56f87d9c9a9ca6c8dbec31223d",
+    "sha256": "fd3324dec50f33eb7bf0a8d91e0ca9ce31f5e7245668d7385398199f286aed31",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/GroundItemPickupAuthorityTest.java",
+    "git_blob_sha": "d41865f9dda09f85733abd96065baaaf1a5325c5",
+    "sha256": "f3fa6da4dccb3c76fe031ad589ee65b9324f619a27af05b3317d9d60b21fc218",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/NaturalOfferingOpenStateTest.java",
+    "git_blob_sha": "9580f75280eb7d20809581a5f137501860d184af",
+    "sha256": "b5f79501770cba59bd6cf203bcf2a7c75c2584f30d05fc8f1faa411d338a16b6",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/recv/NaturalCurrencyExchangeTest.java",
+    "git_blob_sha": "34db89d80f3112a20c2636ff4fc952b8d70b4883",
+    "sha256": "6a9085ed657175aa3087b736e44fa93c744bd971b1d037968bf37ceda4f41a23",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/scripts/FlowGroupTest.java",
+    "git_blob_sha": "be6f87800c03c05c54441b521213560abafc69f9",
+    "sha256": "cf1dc89c7a4ebe835ff2495e503c52855d8f2881aaf79b0bd964d51c75c6791c",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/scripts/MonsterRefreshPublicationTest.java",
+    "git_blob_sha": "23f05844ceafd80ea9491f8a733ad1ca07e368d2",
+    "sha256": "b25dd64cb29c168dedc4c3e41d97b156c97719bcb6a6ef2bb95f43b713f5b18c",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/DungeonGroupClearTest.java",
+    "git_blob_sha": "3a01119698b1490db83d95d4dc94d05ba02384cb",
+    "sha256": "a32fc0873e41f7a5d2a555e124d227960cf46d010e72ed1e0cfc2d0611ae29be",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/DungeonAndChallengeLifecycleTest.java",
+    "git_blob_sha": "002f0c2e10ac31d9c028b7d392bf37b33d92f93a",
+    "sha256": "52d6d88384e816637c6119bf41b0e06f93e9f9febf99879ce277aedeb35a5e1e",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/world/SceneGroupScriptGadgetDeathTest.java",
+    "git_blob_sha": "aeecc1e30d505578dd55f5b007544697df202a9b",
+    "sha256": "addb586c41a99de81c9d7cc98e8fdb4dfd879f5cf5656f100b97dbb55f4bf640",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/world/NpcActiveSuiteNotifyTest.java",
+    "git_blob_sha": "4fab33b0e46f3b9f9d16a4ce8378cba5093651f8",
+    "sha256": "ecaa409779aeabe07950d983b90f991dd9963f0ee2a9c2435320d16026f88d3e",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/drop/InvestigationDropPublicationTest.java",
+    "git_blob_sha": "7c4419a89d69744e46c28faff3d6f2ed063397b7",
+    "sha256": "16a6f5f4790d87eb251c124c6a52060a64e2143236cd5b639a50006a2077434a",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/PlatformPointArrayInitialRouteTest.java",
+    "git_blob_sha": "e505e792408b1a852c96e0aa760523f7a3b76e1f",
+    "sha256": "b66092d7d115b40ad6d82e81f3c45751f620f273c8e7ecb54bc9f883f75b10f2",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/ConfigRouteStopTest.java",
+    "git_blob_sha": "1f6522e4e27d1351784bc2253eccd349d0946819",
+    "sha256": "5dac6cae997c5b8a9a0474a4528b29e994f21fe6a7514e7162fa549bce1777fd",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/ConfigRouteSwitchPublicationTest.java",
+    "git_blob_sha": "9ffaa5a5e7c8173231ee9ee50258034563b4c678",
+    "sha256": "1f036d50ba06ade8392847986de8facaa46ad961fd34d8da055b222d4b7b8953",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/PlatformRemovalLifecycleTest.java",
+    "git_blob_sha": "f2630a20b1095596d6e1beff31e83334cd1af72b",
+    "sha256": "93617e14e31ac22865d4d11cf0ec4a9da975a7924012fa73326ee609b0335650",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/ConfigRouteDeadlineTest.java",
+    "git_blob_sha": "cc43eaffc641d8a3e1eaf631f44c9a4186b737b8",
+    "sha256": "f9a98db214209085787c48e1eff80a9a17e475184bb3c41b5b156adef6e55ce1",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/ConfigRouteOrderingTest.java",
+    "git_blob_sha": "75428396d5c41e8b79d7c9bc54d940e9ed0954d0",
+    "sha256": "34deac763837534b3396ba80d7b4168605bcca0fed50e242fa100210d2979a21",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/PlatformPointArrayTest.java",
+    "git_blob_sha": "27a8e72076e5a43e9d8ca2f6c09e1634a3281c38",
+    "sha256": "76fe05285f02ab5953be0271891a2b0615b984f241af232a516a3b7f5d86d209",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/ClientGadgetOwnerChainTest.java",
+    "git_blob_sha": "133e66ddfc06b18785dce60b70ba94d0643b2f21",
+    "sha256": "5507442d2dcf91754ee398f37b6f9b342904ad036f51a76002202a1c31c7d60e",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/GatherPointMetadataGuardTest.java",
+    "git_blob_sha": "d64daf3acece67dd50a3643f19e4d67515872429",
+    "sha256": "689b9e7c917e63579340621e9b0ef6ce45cbe1c7faee27d89493baa353eb0c9e",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/ChestSealSingleHitTest.java",
+    "git_blob_sha": "103ee242da3e8d9e50483332ec50a571e3df04c0",
+    "sha256": "abda8d54e4a69016e2d051324fbb22fc13955c35a5d55cc903d85f4f92f4ff47",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/TempleShrineDebitTest.java",
+    "git_blob_sha": "60f7aa2d304a8dd314da6f59475cc631495dbf14",
+    "sha256": "5073ecaeb611ba084a9eb4c42224e13af0bba33760bd8097e0bbac4e53ec610f",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/GatherPointPersistenceTest.java",
+    "git_blob_sha": "82b4002da0d6bc04ded2ef8ea3d1afb65736da56",
+    "sha256": "2496134b3914d998c49f2f40d252dd23268171661d685de4548e2c5ac25137c8",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/MeltableIceTimerTest.java",
+    "git_blob_sha": "45dfe59cb61a835c3fd9801a8aece8a31536321a",
+    "sha256": "62f10d4bbacd431415b78f2e2ca22761c989a90cbdc57bb805eb5a8f1ec40dfb",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/ViewpointSharedLifecycleTest.java",
+    "git_blob_sha": "06e1a7ca0f9a8c3ce784fad7a83f5ad5a272b0b0",
+    "sha256": "35438f0b639d306a3d7e06d2d4a4d57202b8b0e33717236c046ec997ebe8f24d",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/GenericGatherAdmissionTest.java",
+    "git_blob_sha": "5e5c6b6653bd2fe5f6de84ec5fcd849ee9b6c2bb",
+    "sha256": "9ca275802a2b3baf9582cd0e5eda4d4f0c91fd468f452a8bbabaf375361d1897",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/recv/PersonalDoorQuestGateTest.java",
+    "git_blob_sha": "fcac9915856653f94d50eab7f9ab989ecf7bafbe",
+    "sha256": "8ce3f909e3c442a180bd66e7ed7d193d80d886d3e70e6a6a5c24726fd2f5ebed",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/send/PortalSnapshotAdmissionTest.java",
+    "git_blob_sha": "55f23ca5b77e1803248bc92ee0e8b24bcc374533",
+    "sha256": "574a7e01c42f34654b9406871aa6455b3ea61193b79b57c7dcfc22c77b854f38",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/database/SaveShutdownTrackerTest.java",
+    "git_blob_sha": "0da79844793e1dae411597dc339bee683d644604",
+    "sha256": "b741446fc20d7cad586d81916475534b0530ece6d16038bb21c05d7db362788d",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/database/OverlayMongoCodecFidelityTest.java",
+    "git_blob_sha": "7de010e90d7440f5b38db33cbfa3b8b5a3aa8a66",
+    "sha256": "4f8a0c371c6b5753113de8ddd252d663256d1345180f11560316151f13b2f73f",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/database/DatabaseWriterManagerTest.java",
+    "git_blob_sha": "2c6be1695a740b8d38b55cb53e26d2dee76941d9",
+    "sha256": "ac56b21cc0e0d14ad07121d5e4ac7844631d504c08192f53544ec9a863ad4e71",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/database/CloudNativeMongoRoundtripTest.java",
+    "git_blob_sha": "26f9c1eb29386183ced6767cfb916a1391884f0e",
+    "sha256": "465dc92df0a4e439f0cf588a028978d7608f4627e863dc433519d6750e1d4d2f",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/scripts/PendingSuiteRepeatStateTest.java",
+    "git_blob_sha": "36a186990d353d8835d1a93d5813dd9158b8df67",
+    "sha256": "643e9ab372908d68af6ec1a5d74ea4cd19af746f26ef2d676f3439030e6555d2",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/auth/PermanentPasswordPolicyTest.java",
+    "git_blob_sha": "b5c476a066c73c519e144208a876677c14ddf604",
+    "sha256": "a4605857accdc9f788ad0c180b58b4f89e8fc9bed03b737d183f434ad131796b",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/theater/TheaterLoginSaveSafetyTest.java",
+    "git_blob_sha": "cc326ad04c71271bb731aa0beb5efadb4c1e71b2",
+    "sha256": "812dd1157c4f0f28a05b4a4a5fbd3cd20ec98b1fea7234f5f86a66c3f697ef58",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/DomainClaimCompletionAuthorityTest.java",
+    "git_blob_sha": "0bf469dc393dd3c2e4fcb1e54a99d61684943dab",
+    "sha256": "92a0480d2c0dae52b279fd365e753aa6c2002320735d89925322ecac49e35978",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/DungeonChallengeTerminalTest.java",
+    "git_blob_sha": "e1aadc539becfb8e1b52560b161cbc347d9b62a9",
+    "sha256": "e221305d1ecd8b55046e06647e2f828e24f7b40c6d27d3577e6c6cb6517485fe",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/DungeonCheckpointMetadataTest.java",
+    "git_blob_sha": "62f26821e9841a4e0b9aeee6cec612991b63974c",
+    "sha256": "8b997c05bcf3455cb2cc2b4ffefb8f4f6115b61f3e15223fbcf78605da30a906",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/DungeonRestartExecutionV73Test.java",
+    "git_blob_sha": "cf76ff92eece1086a273394918114329d4a0cb82",
+    "sha256": "ca25b696bdb347decca44cc3fca35ae452f92060cbb9e8610b5ee7327b460dbf",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/FatherChallengeBusyAdmissionTest.java",
+    "git_blob_sha": "938821bdde864d16c23d3ebca970865e94106fdb",
+    "sha256": "b2f16f5717fed5c445dccfbd877b3bbbf5e03365a9e490d279a3b702bdbd7773",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/DungeonFirstPassAdmissionTest.java",
+    "git_blob_sha": "ec7b3db1f04aec9b1d860f73b0d55c954e6bfe46",
+    "sha256": "0f7b5c770fbf9381f287edcaabdf9fa5d0e8a9270a90a2ee0d1147c4c637a2c8",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/WeeklyBossClaimCalendarIntegrationTest.java",
+    "git_blob_sha": "97207ef7750284fa621e866b1af48a1d5c449551",
+    "sha256": "66a751aaa542d02798ad3787a40c61ec2a41d3e6808550313319b23d9580b144",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/GuardChallengeLateBindingTest.java",
+    "git_blob_sha": "ec7c50c03b7fd5b2232817b3988a1c916a85ea91",
+    "sha256": "bbdc97f6e02e18a103e1d1df3f17aa9adcbac25d7a9d68740684f5526a2d6313",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/gacha/PrivateBannerRuntimeAdmissionTest.java",
+    "git_blob_sha": "d19bf20647f4c85353039bcfc77057af6d5f0248",
+    "sha256": "f8b2e73b79889d2ac8fd96fd1423cc96404c96f3cbea5e7593467ba55050989c",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/gacha/NaturalBannerActivePoolTest.java",
+    "git_blob_sha": "cb7f08231fd29cb9f6f99dae98945eef205df3a1",
+    "sha256": "589e10cad7e4e4020770ade9fb9a526fbf7b18379eca1455cbd50621415d409a",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/gacha/PrivateBannerDebitGuardTest.java",
+    "git_blob_sha": "de83595fd5a8c461ad00e8ed9c538ccda863aff8",
+    "sha256": "7c419217e17fac2ad8a05c15bb38b8180509764c005135a698a8ad32ad065cdb",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/QuestVariableFinishRecoveryTest.java",
+    "git_blob_sha": "76bad5e2ce812ccfec5cbf145e82b741e9f28e05",
+    "sha256": "2fd1ef59b81e2d7fcb12e28e41a468dbaf9c5e52a725548573b224f99a56ab74",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/HistoricalItemAcceptConditionTest.java",
+    "git_blob_sha": "b05b17907093698b143aacafa84630fc1a2d8303",
+    "sha256": "3fb14268399d233e69abd04e72108b9e5899377e909956ad4553bbacd0350185",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/NativeGiftClockReplayContractTest.java",
+    "git_blob_sha": "8c152bda6b5d042c98a33d2abb75775b505ae061",
+    "sha256": "589fe4fc5aedfe95412f3b5781363a0967346ddfc07897e9529c74db6e5b8cb1",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/InventoryQuestAcceptanceEventTest.java",
+    "git_blob_sha": "0581621bd6e573a22fb6e82253d7007a1de59c11",
+    "sha256": "b965bf213824e66eba0867c66d16394859d32fc9d567e480914e2e0b687bf780",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/LiveActivityAcceptConditionTest.java",
+    "git_blob_sha": "d7e69b84a441d6468522d627b9bb7e4b55e408ec",
+    "sha256": "d71ad98474cdb27f756696d9d6e417786a93f8ed6c7bde2b11982067d7cf7ae4",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/ExecInitTimeVarAuthoredTest.java",
+    "git_blob_sha": "1187b1b6d26b940f06d2e9b0bd68d086ad4b0a8c",
+    "sha256": "26c6f2a0b0f0311ece71a8783b22d3fcb35aa90dae5cf22a987f4c0d814d4069",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/NativeFailurePlotRollbackContractTest.java",
+    "git_blob_sha": "4c59a07a673a5bfe9ed199a33fb0a1a0d8fe7a9e",
+    "sha256": "03e37fd0458bca8ef4814fad5e6954e4a7e0428cb2c2967ed2b82df8ef586824",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/achievement/AchievementRewardMaterializationTest.java",
+    "git_blob_sha": "3401895a27aba7d334930b7bbe533f747a2f128b",
+    "sha256": "a29c973bccb4d7be525dc3ba6e63f0e0055a16d29e536ab788f38b7020ff4068",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/guild/GuildPriorRewardRetryTest.java",
+    "git_blob_sha": "a81511b4eaba092d29d096ffbe7dae9a8ac240ca",
+    "sha256": "4f968d91206e352280d7c8f71596e4bc2d167577b95ad857340ecc4554c17183",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/guild/GuildPriorRewardMongoTest.java",
+    "git_blob_sha": "ab162f54226f853f600b717153a0ef727f912217",
+    "sha256": "86d65689eb2c022c4f7083e1f7e53442fb06c35154bda7ed53463101176c05ec",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/player/LoginTransientWorldOriginTest.java",
+    "git_blob_sha": "2959f4a073d6fb1562033bba6715f108ed0bd56f",
+    "sha256": "d4d6adaa0720daff37bb007cbcf8bf5b58ed13dcbd60f82237e8cf51da1253a8",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/player/WeeklyBossCalendarGuardTest.java",
+    "git_blob_sha": "97f97ecb75dcf6f2de1995d42134a33adee7a4f1",
+    "sha256": "d8219241c6a2520d185b93782ec0af57e274436c3121c9c60c9fe5a393ec8f05",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/player/HandbookExplorationRewardAuthorityTest.java",
+    "git_blob_sha": "b13467d2c2eab29ec559a7187c1c4967f7a8a734",
+    "sha256": "fdf1d34632a553b95c78ab41e138a81b1bade7d057e91db16ef79c01806781f6",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/player/RespawnPositionPlaytestRegressionTest.java",
+    "git_blob_sha": "fdff758a29d906395a5eb8e986b27ffb1b6855e1",
+    "sha256": "6b93a6b570b954d866428ce21642bdf5e2591e2447d281bfd6f36372df908243",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/player/OfflineWelkinGateTest.java",
+    "git_blob_sha": "5fa7e4a8b8c70a16260121e7dc03921a2fdd2e70",
+    "sha256": "9ecf7c9c02a0c2ba026761ef7318fbb27a62b78e5d6bacd8c29babbd12627b8e",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/combine/CombineOutputAuthorityTest.java",
+    "git_blob_sha": "73418c8062d73a0f57fd17a6d74950bd9fc35801",
+    "sha256": "b70b739e957864626f8e5dedd187be591a37ad6fbfc210d2c3c0e89a17f7109a",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/shop/ShopLedgerDeadlineTest.java",
+    "git_blob_sha": "05d1ba1cba8794a5faf53ff142680300d86ed89a",
+    "sha256": "d05ab53a50d8364977990f287053a4eb6a4fcc0f67fab1e7452731dfe678218d",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/systems/TransmuterCycleAuthorityTest.java",
+    "git_blob_sha": "176e278c79f43591ecdebb50e41b1671e4e0381f",
+    "sha256": "bdf7aa322e98b4dd1ae8facd97a38298a16c30513c3559022f513a39879bc3b8",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/fishing/FishingLiveCatchAuthorityTest.java",
+    "git_blob_sha": "6644b6647c7ea3a1d6f4383cad86cfd621afd447",
+    "sha256": "1c81f6963d65d5aece1c6e2a068983534e5b122ed1cc18c36b45202160343445",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dailytask/DailyTaskGroupLifecycleTest.java",
+    "git_blob_sha": "e7e116b3c635c953d16598009d2860c54303ae93",
+    "sha256": "f6510426092c9e07ca64b3699bfefd1f29f740a7d16014cbc78141ebefbd4452",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dailytask/DailyTaskTideRestoreTest.java",
+    "git_blob_sha": "7996e57c73de4ad1b7b286db56f38d00d039098f",
+    "sha256": "36ff0f8346762cda66478a454a2cd732ea37f1ad60f5462e08fd16230075a055",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dailytask/NaturalMondstadtCommissionTest.java",
+    "git_blob_sha": "863d0d21d9ecd46332fe2b205b3bf32086f691e1",
+    "sha256": "3ae3c7bbc526acf9832dfd71ee524b6b50bd140718a3ecf34043ffb8bc117ce8",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/world/ExploreClaimsPersistenceFailureTest.java",
+    "git_blob_sha": "2e09dfd87bb69ead805055d2f5067cffa8207279",
+    "sha256": "0f6f6720c511c07621695914216036b74e8ae6fa8878665b513c2e9214890377",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/world/WorldBossFlowerSweepTest.java",
+    "git_blob_sha": "f52dd551f209c0df0a5a2c275f6c73c76384bc22",
+    "sha256": "6f19af008c1b74d54c6fc636c262933116ee53f5382742e22bd146f42f4cfd12",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/world/SceneNearbyVisionGroupsTest.java",
+    "git_blob_sha": "04e598b9851d251894eaa6c6de65532d731779b5",
+    "sha256": "63a3447ccce33568bdc1ee944b07c67ace6299c76b68c0827a4064696ab518de",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/world/LocalGatherCooldownMetadataTest.java",
+    "git_blob_sha": "7c4a212bd647b932d77079b217961e6941711890",
+    "sha256": "92d3c269866e52710535a7c8efb809811b055f85c9d353acd8f82c3e096e8e44",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/world/GatherRefreshPrecedenceTest.java",
+    "git_blob_sha": "6f71a61f22d72c4dead8d8309a89f003073b370b",
+    "sha256": "e46e709db3ac176ed781aafdb7a9631a773927581722d63334657c7a2d29f3e1",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/tower/TowerRewardClaimsTest.java",
+    "git_blob_sha": "d7c0046689e0227386b5bf269fc12f968c9204ee",
+    "sha256": "5ed240ce6f1c1652e16808c17a4f7556f3b210f6af01f8e1466b68c96587fcb9",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/tower/TowerLegacyStarMapTest.java",
+    "git_blob_sha": "524ae53c861f511d6f94e63c84e3533c07ad12b0",
+    "sha256": "6a819fc3f1c0e6016c0f15e353508c4f78bcfdfd1435b306a7f00367e0d9a93f",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/home/HomeSowAdmissionTest.java",
+    "git_blob_sha": "9cc7dde12548529663a33f05559600ca78a1dea0",
+    "sha256": "f7f66a3ab124cf8bd4fca5c20e35f86245d4a7dca8cb76309b4ea2cde8e070e2",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/home/HomeBundleHarvestTest.java",
+    "git_blob_sha": "3bc37f226a985b9cf840fdc8abf1c4e706116e18",
+    "sha256": "8f5b901d01bdfc59f064e8caeb6db94c603f0c93acabbd270065973ba0f63643",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/home/HomeInitialResourceClockTest.java",
+    "git_blob_sha": "f3b0dc981e2609cf6f84ca4eb0ff69a0e126a2d8",
+    "sha256": "9b1fee0e31b78044d70a3f9af52b2314f665a27f44d80ff0d6ab06b2ba556831",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/home/HomeBorrowedLayoutRoomProtectionTest.java",
+    "git_blob_sha": "7c3f55e090c52c724e1f2acc940d4d26fda0e7a9",
+    "sha256": "d96f3a83f6eeed9dbfdce62021545d8fe06f6cf2c5b50a931b329b433e46b126",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/battlepass/NaturalBattlePassEarnClaimTest.java",
+    "git_blob_sha": "d07312880ab9af26f38113ae65af276ee3b7e7a3",
+    "sha256": "cf976a6b191fa19012d3ff8f11f5c7aa08f1469af098432233fd51f9b4c72839",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/battlepass/NaturalBattlePassChoiceGuardTest.java",
+    "git_blob_sha": "4b6526a3a8262c08f5ab3433dc2427f81499b53b",
+    "sha256": "ab0a0569f8d4ae33b6b7f738a25f828eb4f78d36232085f8ac340fb1f0d9645c",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/battlepass/NaturalBattlePassRuntimeTest.java",
+    "git_blob_sha": "3c027e2b0dd4cefa351b6e8ee2120de674d97b47",
+    "sha256": "8f330a5f04ba7c8aa2acc7d54f7fdc1596567ded81a6a3c6123d6706a181bc37",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/battlepass/NaturalBattlePassProductGuardTest.java",
+    "git_blob_sha": "20c456f0875e95837d22a349eef5615159c7826d",
+    "sha256": "c63485752f22ab6f6db79e37d7242be614baae306f2d831ce8ddf3bd2c5fbb8d",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/battlepass/NaturalBattlePassWindowTest.java",
+    "git_blob_sha": "aecb8d04a4c26a61dcf9fd65bfe13a93177f6b15",
+    "sha256": "ec1d30f25f7586ce8b7992238831fc172831ac5706220b8be8c3cdaaef72f35c",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/avatar/TalentUpgradeAuthorityTest.java",
+    "git_blob_sha": "f154859009f9e5ed488d08792d4562a585f88b91",
+    "sha256": "92bafc0c8e173b33ccbe9e0d8d0eccdc17ad0f2533e95bdb69c77685ce4599f3",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/avatar/ConstellationUnlockAuthorityTest.java",
+    "git_blob_sha": "cbf1d352ff22a3fa3605861c3fb7bed79c4fe55e",
+    "sha256": "519443e189ea46bd57106b6c50ca39043e14d609eeca678a935761af15961949",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/city/WeeklyReputationRewardAuthorityTest.java",
+    "git_blob_sha": "89a3a3500774f2f4cd1aa60605d3106d3ee8bf0d",
+    "sha256": "a2b062267f5ce7ce774e8ced3f92437f5654343dbf6aa17f0cd37af3ab88a3fd",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/city/ReputationClaimAuthorityTest.java",
+    "git_blob_sha": "11414255f4d3550792fbda26b355c87cebb564e3",
+    "sha256": "c220721a42b79d085f145b3e7e4892b3673c276e9562e9283f16ae8926730a0f",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/BurstlessAvatarEnergyGainTest.java",
+    "git_blob_sha": "e37b9e46e74329eb7656db96d03bcc1400e86629",
+    "sha256": "ea54fe573d693927a96aaaa95fd445d99e6076115bff5567b4189f23e2dd6ce5",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/managers/cooking/CompoundRecipeAuthorityTest.java",
+    "git_blob_sha": "88e9fbdd86bf7f4e47625a35cc00696365866fb5",
+    "sha256": "216144753e080c4be140436fcccd19a2b721e0de49adaffd381b8452a64d439b",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/managers/forging/ForgeOutputResourceGuardTest.java",
+    "git_blob_sha": "ab1183285491450f7d79f47f4eafb6d561fa8a94",
+    "sha256": "cb65ea656f04dadda326ccbfcbbf8040caa3f71cbc3ec293101d325d1b0b2ea3",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/challenge/factory/MissingChallengeDataTest.java",
+    "git_blob_sha": "42f5c550287d9fc4cbe2c9b45e6ae70847cb31e4",
+    "sha256": "cc7bfe16340c6a0f78f11f6b7a6c2668c2b39131afb680fa7aabb331aaa01981",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/QuestUnlockAreasTest.java",
+    "git_blob_sha": "60e7c26b894fc2c49ba603a95da051f72a710d78",
+    "sha256": "608947c306cafa6f9228d8ab40606997724b15eeb6dc68b18fb8bb3fcd8542c4",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/ExecDelAllSpecificPackItemTest.java",
+    "git_blob_sha": "30edb99b6a52c14f5a2b1a2f678e620009bf0c19",
+    "sha256": "70a8f7816c0b9e70b52a6cf103677cc9bd17b0762f9d6bf33f42774317dbe0c7",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/ColdMonsterInitDeferTest.java",
+    "git_blob_sha": "ad7885718af2e4d76d23e4b5bdaf9fd24e009274",
+    "sha256": "81b5c79115d702058bd5fcda461546ce6065c56c6954cc0e2cbebb239d11e092",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/exec/RegisterDynamicGroupZeroFlagContractTest.java",
+    "git_blob_sha": "f66f140d51af3edcd86cc869dfabf5f88335c525",
+    "sha256": "31f974bb8fb14948c035fc82925442d9c1833beef2ffad22534c79b1800f714f",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/conditions/SignedQuestVariableConditionTest.java",
+    "git_blob_sha": "a2f5a3f143745f903999ec21ef3ac4eaee512257",
+    "sha256": "1cc5b3184ae9a9b8c010cdf8095f94a7ec87c19c5e316d8680857c2f9b4000a6",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/home/farm/HomeCropBsonCompatibilityTest.java",
+    "git_blob_sha": "8c18d294f9b50a0029aeacabf35576204b78fab3",
+    "sha256": "b2043333d0209ed943c388cf530fb200d71cab04ac50ffaa656b4a41ad5b0caf",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/OfferingLedgerPersistenceTest.java",
+    "git_blob_sha": "23d8233950ad35dd2cd6d855a7cbb6c71b4c6f6b",
+    "sha256": "ac4154a264e4d7a253d33509df3eeecd52354c90a014df73db6bb205f0a52739",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/GadgetWorktopNativeOptionsCrossVersionTest.java",
+    "git_blob_sha": "f17d9e1e25c8d339e6f5a816be31d4595f55d8b9",
+    "sha256": "d67450c5c18859d98cf0b7b3f741d7800f82666279d3507d717701441ae325b1",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/gadget/GadgetWorktopNativeOptionsTest.java",
+    "git_blob_sha": "7c007a1390683e2ca5d7804f0f1cc9bc04ea4e9c",
+    "sha256": "d3b8dab34003455e08aa562fe83ebec97677353ba3ea6f9f365b8a0f0e2dabb5",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/recv/ItemGivingRequestTest.java",
+    "git_blob_sha": "5816dccbd24fc2e6c38bb92e8287ae08c5c65a23",
+    "sha256": "1bcea9733e8738feb6a90124036a534d8bbf4ebf3d1b96e5e0831dc09c3f52ca",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/recv/OriginalV16ReferenceBehaviorTest.java",
+    "git_blob_sha": "2fcdaf4e5834e87a603a10c83b55025983e5d96e",
+    "sha256": "4ebb8a3ce303f61015600c2061101dd0dd1264401719f2206223a30b491ac63b",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/recv/PermanentWelcomeMailTest.java",
+    "git_blob_sha": "94e9719b6fd2892a113595140f136f4ec88a267d",
+    "sha256": "f0654228a672a04904278e3a0dd35ff6b177eaa197dd0c27961f4bdd26ae64ab",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/recv/AvatarUpgradeAuthorityTest.java",
+    "git_blob_sha": "791aa3bea54e7b307a17eeb193598399d87b6ecf",
+    "sha256": "6dc2510cdc18c4a2336e357a1b1798b0aaced9d7eba2068065a6adb65ee57b5e",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/recv/WeaponAscensionAuthorityTest.java",
+    "git_blob_sha": "a286a381ac48f28ce4d028f763dce4e66d8878b2",
+    "sha256": "bd53f57ee50104fb6254c93580089a9f350a0dd3852341cab8e6e9314f3d155b",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/server/packet/recv/AvatarAscensionAuthorityTest.java",
+    "git_blob_sha": "38405ca41111f5b9cec87ed15f0c4096b37dc055",
+    "sha256": "0a09466b05c460e1887094d90b180eabf02f24d558218d2da7d98051be06dd6e",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/scripts/service/MonsterListenerDispatchTest.java",
+    "git_blob_sha": "c645e2ce2a6f3c3420590e4dfb479f8c2e88f839",
+    "sha256": "bd8dbf261eddf33d51150bcc59c9a68824ac006f76c120d0b6c0397b21489bb1",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dungeons/MonsterDeadlineTest.java",
+    "git_blob_sha": "90070db5c6543bd351acb5221dd548cce3d928fb",
+    "sha256": "adc76577b4ad99e11ed2e27c718c219b2282b03569ea09f9427bc38bab8e68ac",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/quest/DaytimeQuestAcceptanceTest.java",
+    "git_blob_sha": "a46e3c8a139e73099124f71f1258393b72429e87",
+    "sha256": "b15a23dd70e8b05b37a0a3a6a3a752b4b2420823027014b793970468e56c85e6",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/systems/NaturalFurnitureBlueprintTest.java",
+    "git_blob_sha": "055f9d04067407c5bf65051f5d91b0a34796baf3",
+    "sha256": "1366ec19ecc9fdd5d61d10c156098893b5c5e61e7b80f240ca13d064997bad26",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/dailytask/DailyTaskRewardMappingAuthorityTest.java",
+    "git_blob_sha": "22a2c4ca0f6c3493314ca60b16d82fdb0da92727",
+    "sha256": "512d065fc30eeb14e90a5979a33d8cc4594608d58fb2fa442613ecb9ee39a7ee",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  },
+  {
+    "path": "src/test/java/emu/grasscutter/game/entity/EnvironmentalSealIdentityTest.java",
+    "git_blob_sha": "62ad7f256cbc2c4134f47092a3dfd150aa1a8ed3",
+    "sha256": "2ff63027941decf6fd69e9387c0c9b251ae93b6cc73dd137744293200b46c5cd",
+    "source_repo_ref": "7eadd9eccd2756d65b9af0b88a43fc37dd79b2ea"
+  }
+]

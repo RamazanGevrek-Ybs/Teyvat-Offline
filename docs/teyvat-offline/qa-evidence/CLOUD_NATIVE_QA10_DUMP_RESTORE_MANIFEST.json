@@ -1,0 +1,68 @@
+{
+  "teyvat_qa_cloud_native_fixture": {
+    "archive": "teyvat_qa_cloud_native_fixture.archive.gz",
+    "sha256": "18d4672defc2fac72e9e7b0094fa326421edc7488cca9ea1ef7fed4604257733",
+    "bytes": 2940,
+    "source": [
+      "achievements\t1\t06ea5298e12eaace97a90012bcd8ffc1af5e21e2e776c75cd9dd4209885d0566\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "homes\t1\t6dbd8d1f5a71454f97cbcb38415a4b449f6d879dadda1cd42bd9287e21ccdf3d\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "players\t1\tafe1c4b9146964884270e4dd408cdebaa908fad4671c6f939ef6295627440c07\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "quests\t1\tfd313a27aa987353710b6d687686a3f98bbebef123464032161326bf913c3194\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "achievements\t1\t06ea5298e12eaace97a90012bcd8ffc1af5e21e2e776c75cd9dd4209885d0566\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "homes\t1\t6dbd8d1f5a71454f97cbcb38415a4b449f6d879dadda1cd42bd9287e21ccdf3d\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "players\t1\tafe1c4b9146964884270e4dd408cdebaa908fad4671c6f939ef6295627440c07\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b",
+      "quests\t1\tfd313a27aa987353710b6d687686a3f98bbebef123464032161326bf913c3194\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  },
+  "teyvat_qa_cloud_benefits_fixture": {
+    "archive": "teyvat_qa_cloud_benefits_fixture.archive.gz",
+    "sha256": "f367fe7e7b65f833e632bb6e3cacf66bddbba881f06845152857d4ba974aa242",
+    "bytes": 2139,
+    "source": [
+      "players\t1\tc89a4023d5897ed4bef523204c0318f4eaa931a8701ee99336a461604b32c901\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "players\t1\tc89a4023d5897ed4bef523204c0318f4eaa931a8701ee99336a461604b32c901\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  },
+  "teyvat_qa_cloud_bp_fixture": {
+    "archive": "teyvat_qa_cloud_bp_fixture.archive.gz",
+    "sha256": "7868390af69dd368b79b8686414f38e33f4e2d7f5bc165bce9700c34276caf54",
+    "bytes": 594,
+    "source": [
+      "battlepass\t1\tc55e68947af82161dbc5a64751f459d817d5a63e5284b829d04fbb1fa33ea044\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "battlepass\t1\tc55e68947af82161dbc5a64751f459d817d5a63e5284b829d04fbb1fa33ea044\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  },
+  "teyvat_qa_cloud_quest_fixture": {
+    "archive": "teyvat_qa_cloud_quest_fixture.archive.gz",
+    "sha256": "2c767dd0b403e067cd45bac1a0c4c893056343a20ff5ba3ab3ee0bbdd0bacae1",
+    "bytes": 2076,
+    "source": [
+      "players\t1\ta55e0faa436649d20c4a723283025237fb3d545f267d38b91213ee4e380b30e7\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "players\t1\ta55e0faa436649d20c4a723283025237fb3d545f267d38b91213ee4e380b30e7\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  },
+  "teyvat_qa_guild_prior_fixture": {
+    "archive": "teyvat_qa_guild_prior_fixture.archive.gz",
+    "sha256": "b63e52fe1cbe7a12bf0d4a691f6fa90d82a9b3b9066415ca8c17e4533c1c0182",
+    "bytes": 877,
+    "source": [
+      "natural_guild_periods\t6\tbb44d88597ae69d9f6092556a5c1fe754e597abc9ff4c77f08f801ff8f8a437b\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "restored": [
+      "natural_guild_periods\t6\tbb44d88597ae69d9f6092556a5c1fe754e597abc9ff4c77f08f801ff8f8a437b\t1\t91e16aa460684d3a584834040704c37a68c409bfd75cfe47242a00bb2587103b"
+    ],
+    "verified": true
+  }
+}

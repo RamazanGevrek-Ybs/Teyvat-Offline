@@ -48,6 +48,7 @@ public final class CityReputationManager {
     }
 
     public void sendLevels() {
+        retryCompletedRequests();
         var notify = CityReputationDataNotify.newBuilder();
         for (int cityId : GameData.getReputationCityDataMap().keySet()) {
             notify.addSimpleInfoList(
@@ -59,7 +60,14 @@ public final class CityReputationManager {
     }
 
     public CityReputationInfo info(int cityId) {
+        synchronized (player.getInventory()) {
+            return infoLocked(cityId);
+        }
+    }
+
+    private CityReputationInfo infoLocked(int cityId) {
         var data = data(cityId);
+        settleCompletedRequests(data, 0);
         return CityReputationInfo.newBuilder()
                 .setLevel(data.getLevel())
                 .setExp(data.getExp())
@@ -187,30 +195,63 @@ public final class CityReputationManager {
     }
 
     private boolean cancel(int cityId, int requestId) {
-        player.getQuestManager()
-                .removeMainQuest(
-                        mainQuest(GameData.getReputationRequestDataMap().get(requestId)));
-        data(cityId).getAcceptedRequests().remove(requestId);
-        player.save();
-        return true;
+        synchronized (player.getInventory()) {
+            var data = data(cityId);
+            var request = GameData.getReputationRequestDataMap().get(requestId);
+            int parent = requestParent(request);
+            // A completed but not yet delivered request is a pending reward, not a quest
+            // that can be abandoned. Preserve its quest and accepted marker.
+            if (!data.getAcceptedRequests().contains(requestId) || parent <= 0
+                    || isFinished(parent)) return false;
+            player.getQuestManager().removeMainQuest(parent);
+            data.getAcceptedRequests().remove(requestId);
+            player.save();
+            return true;
+        }
     }
 
     private static int mainQuest(ReputationRequestData request) {
         return GameData.getQuestDataMap().get(request.getQuestId()).getMainId();
     }
 
-    /** Pays out an accepted request when its quest is done. */
+    /** Pays out an accepted request only after its real parent quest is finished. */
     public void onQuestFinished(int parentQuestId) {
-        if (player.getCityReputation() == null) return;
-        for (var data : player.getCityReputation().values()) {
-            for (int id : List.copyOf(data.getAcceptedRequests())) {
-                var request = GameData.getReputationRequestDataMap().get(id);
-                if (request == null || mainQuest(request) != parentQuestId) continue;
-                data.getAcceptedRequests().remove(id);
-                data.getFinishedRequests().add(id);
-                give(List.of(request.getRewardId()), ActionReason.CityReputationRequest);
-                player.save();
+        if (parentQuestId <= 0 || player.getCityReputation() == null) return;
+        synchronized (player.getInventory()) {
+            for (var data : List.copyOf(player.getCityReputation().values())) {
+                settleCompletedRequests(data, parentQuestId);
             }
+        }
+    }
+
+    /** Login and the native reputation officer query can retry an undelivered accepted request. */
+    private void retryCompletedRequests() {
+        if (player.getCityReputation() == null) return;
+        synchronized (player.getInventory()) {
+            for (var data : List.copyOf(player.getCityReputation().values())) {
+                settleCompletedRequests(data, 0);
+            }
+        }
+    }
+
+    private static int requestParent(ReputationRequestData request) {
+        var step = request == null ? null : GameData.getQuestDataMap().get(request.getQuestId());
+        return step == null ? 0 : step.getMainId();
+    }
+
+    private void settleCompletedRequests(CityReputationData data, int onlyParent) {
+        for (int id : List.copyOf(data.getAcceptedRequests())) {
+            var request = GameData.getReputationRequestDataMap().get(id);
+            int parent = requestParent(request);
+            if (parent <= 0 || (onlyParent != 0 && parent != onlyParent)
+                    || !isFinished(parent) || data.getFinishedRequests().contains(id)) continue;
+            // The accepted entry is the persisted pending marker. Admission failure must leave
+            // it intact, so a later resource repair or freed inventory can be retried.
+            if (give(List.of(request.getRewardId()), ActionReason.CityReputationRequest).isEmpty())
+                continue;
+            data.getAcceptedRequests().remove(id);
+            data.getFinishedRequests().add(id);
+            player.save();
         }
     }
 

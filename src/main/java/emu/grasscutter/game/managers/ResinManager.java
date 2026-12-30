@@ -206,6 +206,7 @@ public class ResinManager extends BasePlayerManager {
     }
 
     public synchronized int buy() {
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) return buyNatural();
         if (!GAME_OPTIONS.resinOptions.resinUsage) {
             return RetcodeOuterClass.Retcode.RET_RESIN_OPENSTATE_OFF_VALUE;
         }
@@ -230,6 +231,59 @@ public class ResinManager extends BasePlayerManager {
                         new GameItem(106, AMOUNT_TO_ADD), ActionReason.BuyResin));
 
         return 0;
+    }
+
+    /** Natural purchase: preflight both exact property changes before charging or consuming a buy. */
+    private int buyNatural() {
+        var retOff = RetcodeOuterClass.Retcode.RET_RESIN_OPENSTATE_OFF_VALUE;
+        if (!GAME_OPTIONS.resinOptions.resinUsage) return retOff;
+        synchronized (player.getInventory()) {
+            synchronized (player.offlineWelkinWriteLock()) {
+                int used = player.getResinBuyCount();
+                if (used < 0 || used >= dailyPurchaseLimit())
+                    return RetcodeOuterClass.Retcode.RET_RESIN_BOUGHT_COUNT_EXCEEDED_VALUE;
+                int cost = HCOIN_NUM_TO_BUY_RESIN[used];
+                var resin = PlayerProperty.PROP_PLAYER_RESIN;
+                var primo = PlayerProperty.PROP_PLAYER_HCOIN;
+                int beforeResin = player.getProperty(resin);
+                int beforePrimo = player.getPrimogems();
+                long afterResin = (long) beforeResin + AMOUNT_TO_ADD;
+                int afterPrimo = beforePrimo - cost;
+                if (beforeResin < 0 || afterResin > player.getPropertyMax(resin))
+                    return RetcodeOuterClass.Retcode.RET_RESIN_EXCEED_LIMIT_VALUE;
+                if (beforePrimo < cost)
+                    return RetcodeOuterClass.Retcode.RET_HCOIN_NOT_ENOUGH_VALUE;
+                if (!approvedExactPurchaseChange(primo, beforePrimo, afterPrimo)
+                        || !approvedExactPurchaseChange(resin, beforeResin, (int) afterResin)
+                        || player.getPrimogems() != beforePrimo
+                        || player.getProperty(resin) != beforeResin
+                        || player.getResinBuyCount() != used)
+                    return RetcodeOuterClass.Retcode.RET_RESIN_GAIN_FAILED_VALUE;
+
+                // Neither property event can fail after one balance changes. No compensating
+                // credit is issued; both approved values and the count are staged together.
+                player.getProperties().put(primo.getId(), afterPrimo);
+                player.getProperties().put(resin.getId(), (int) afterResin);
+                player.setResinBuyCount(used + 1);
+                if (afterResin >= GAME_OPTIONS.resinOptions.cap) player.setNextResinRefresh(0);
+                player.setProperty(PlayerProperty.PROP_PLAYER_WAIT_SUB_HCOIN, 0);
+                player.save();
+                player.sendPacket(new PacketPlayerPropNotify(player, primo));
+                player.sendPacket(new PacketPlayerPropChangeNotify(player, primo, -cost));
+                player.sendPacket(new PacketPlayerPropNotify(player, resin));
+                player.sendPacket(new PacketPlayerPropChangeNotify(player, resin, AMOUNT_TO_ADD));
+                player.sendPacket(new PacketResinChangeNotify(player));
+                player.sendPacket(new PacketItemAddHintNotify(
+                        new GameItem(106, AMOUNT_TO_ADD), ActionReason.BuyResin));
+                return RetcodeOuterClass.Retcode.RET_SUCC_VALUE;
+            }
+        }
+    }
+
+    private boolean approvedExactPurchaseChange(PlayerProperty property, int previous, int next) {
+        var event = new emu.grasscutter.server.event.player.PlayerPropertyChangeEvent(
+                player, property, previous, next);
+        return event.call() && event.getProperty() == property && event.getNewValue() == next;
     }
 
     /**

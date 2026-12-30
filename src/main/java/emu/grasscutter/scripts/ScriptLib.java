@@ -2173,7 +2173,8 @@ public class ScriptLib {
 
     public int StartFatherChallenge(int challengeIndex) {
         logger.debug("[LUA] Call StartFatherChallenge with {}", challengeIndex);
-        var father = getSceneScriptManager().getPendingFatherChallenges().remove(challengeIndex);
+        var pending = getSceneScriptManager().getPendingFatherChallenges();
+        var father = pending.get(challengeIndex);
         if (father == null) return 1;
         var scene = getSceneScriptManager().getScene();
         var existing = scene.getChallenge();
@@ -2182,6 +2183,8 @@ public class ScriptLib {
                     "StartFatherChallenge {}: another challenge is in progress", challengeIndex);
             return 1;
         }
+        // A busy scene is a retryable refusal, not cancellation of the authored father.
+        if (!pending.remove(challengeIndex, father)) return 1;
         scene.setChallenge(father);
         father.start();
         logger.info(

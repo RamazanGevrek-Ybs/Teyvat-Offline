@@ -2,6 +2,8 @@ package emu.grasscutter.game.quest;
 
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.excels.quest.QuestData;
+import emu.grasscutter.game.player.Player;
+import emu.grasscutter.game.props.SceneType;
 import emu.grasscutter.game.quest.enums.QuestContent;
 import emu.grasscutter.game.quest.enums.QuestExec;
 import emu.grasscutter.game.quest.enums.QuestState;
@@ -32,12 +34,27 @@ public final class QuestDungeonReturn {
     /** Called on the quest event thread after the player arrived in their own open world. */
     static void onOpenWorld(QuestManager quests) {
         for (var main : quests.getActiveMainQuests()) {
+            // Entry is queued behind quest events. The player may have re-entered the
+            // domain or changed worlds before this callback; never rewind from there.
+            if (!isInOwnLoadedOpenWorld(quests.getPlayer())) return;
             var entering = enteringStepToRepeat(main.getChildQuests().values());
             if (entering == null) continue;
             Grasscutter.getLogger()
                     .debug("Quest {} goes back to entering its domain.", entering.getSubQuestId());
             main.rewindTo(entering, true);
         }
+    }
+
+    private static boolean isInOwnLoadedOpenWorld(Player player) {
+        var scene = player.getScene();
+        var world = player.getWorld();
+        return scene != null
+                && world != null
+                && scene.getWorld() == world
+                && world.getHost() == player
+                && scene.getId() == player.getSceneId()
+                && scene.getSceneType() == SceneType.SCENE_WORLD
+                && player.getSceneLoadState() == Player.SceneLoadState.LOADED;
     }
 
     /** The scenes a running step must not leave, but where the player no longer is after a login. */

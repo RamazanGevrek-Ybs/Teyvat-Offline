@@ -19,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * immediately respawn world boss - matching live LunaGC.
  */
 public final class WorldBossClaimHelper {
-    private static final ConcurrentHashMap<Integer, Long> CLAIM_COOLDOWN_UNTIL =
+    private static final ConcurrentHashMap<Integer, FlowerSuppression> CLAIM_COOLDOWN_UNTIL =
             new ConcurrentHashMap<>();
 
     /**
@@ -27,11 +27,13 @@ public final class WorldBossClaimHelper {
      */
     private static final long FLOWER_SUPPRESS_MS = 2500L;
 
+    private record FlowerSuppression(long until) {}
+
     private WorldBossClaimHelper() {}
 
     public static boolean isFlowerSuppressed(int groupId) {
-        Long until = CLAIM_COOLDOWN_UNTIL.get(groupId);
-        return until != null && System.currentTimeMillis() < until;
+        var suppression = CLAIM_COOLDOWN_UNTIL.get(groupId);
+        return suppression != null && System.currentTimeMillis() < suppression.until();
     }
 
     /** Temporarily block trounce-flower re-spawn (e.g. after player abandoned flower). */
@@ -39,7 +41,7 @@ public final class WorldBossClaimHelper {
         if (groupId <= 0 || durationMs <= 0) {
             return;
         }
-        CLAIM_COOLDOWN_UNTIL.put(groupId, System.currentTimeMillis() + durationMs);
+        CLAIM_COOLDOWN_UNTIL.put(groupId, new FlowerSuppression(System.currentTimeMillis() + durationMs));
     }
 
     /** Allow flower again (e.g. player killed the respawned boss during claim cooldown). */
@@ -102,7 +104,7 @@ public final class WorldBossClaimHelper {
             // Do NOT updateState(102) here - finishOpen already did; re-broadcasting after purge
             // leaves a lingering "opened/smoke" flower on the client.
             int removed = removeAllTrounceFlowers(scene, groupId);
-            CLAIM_COOLDOWN_UNTIL.put(groupId, System.currentTimeMillis() + FLOWER_SUPPRESS_MS);
+            suppressFlower(groupId, FLOWER_SUPPRESS_MS);
 
             // Lupus Boreas: after the flower is claimed nothing respawns; the arena goes empty and
             // the
@@ -216,19 +218,31 @@ public final class WorldBossClaimHelper {
     }
 
     private static void scheduleFlowerSweep(Scene scene, int groupId, int delaySec) {
+        var scheduled = CLAIM_COOLDOWN_UNTIL.get(groupId);
+        if (scheduled == null) return;
         try {
             scene.getScheduler()
                     .scheduleDelayedTask(
                             () -> {
                                 try {
-                                    int n = removeAllTrounceFlowers(scene, groupId);
-                                    if (n > 0) {
-                                        Grasscutter.getLogger()
-                                                .info(
-                                                        "WorldBossClaimHelper delayed flower sweep removed {} group={}",
-                                                        n,
-                                                        groupId);
-                                    }
+                                    // A real new boss death clears suppression before spawning
+                                    // its flower. A replacement suppression also starts a new
+                                    // cleanup generation. Never sweep flowers of that later run.
+                                    CLAIM_COOLDOWN_UNTIL.computeIfPresent(
+                                            groupId,
+                                            (id, current) -> {
+                                                if (current == scheduled) {
+                                                    int n = removeAllTrounceFlowers(scene, groupId);
+                                                    if (n > 0) {
+                                                        Grasscutter.getLogger()
+                                                                .info(
+                                                                        "WorldBossClaimHelper delayed flower sweep removed {} group={}",
+                                                                        n,
+                                                                        groupId);
+                                                    }
+                                                }
+                                                return current;
+                                            });
                                 } catch (Throwable t) {
                                     Grasscutter.getLogger()
                                             .debug(

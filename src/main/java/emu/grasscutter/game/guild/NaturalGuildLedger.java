@@ -8,6 +8,7 @@ import java.util.function.BooleanSupplier;
 /** Independent guild mission policy. IDs and period rules are save-format contracts. */
 public final class NaturalGuildLedger {
     public static final int SCHEMA = 1;
+    static final int PRIOR_RETRY_LIMIT = 32;
     public static final ZoneOffset RESET_ZONE = ZoneOffset.ofHours(3);
     public enum Activity { ENEMY, GATHER, CRAFT, DOMAIN, BOSS, EXPLORE }
     public enum Period {
@@ -43,6 +44,10 @@ public final class NaturalGuildLedger {
     }
     public interface Store {
         State read(String key, Period period);
+        /** Only completed OPEN prior periods, ordered and bounded. Older fixture stores may omit. */
+        default List<String> completedOpenPriorKeys(int uid, Period period, Instant now) {
+            return List.of();
+        }
         State credit(String key, Period period, String uniqueEvent);
         boolean reserve(String key, Period period);
         boolean complete(String key, Period period);
@@ -56,8 +61,14 @@ public final class NaturalGuildLedger {
     public NaturalGuildLedger(Store store) { this.store=Objects.requireNonNull(store); }
     public void onLogin(int uid, int ar, Instant now, Grant grant, Notice notice) {
         for(Period p:Period.values()) if(ar>=p.minAr) {
-            String key=p.key(uid,now); State state=store.read(key,p);
-            issue(key,p,state,grant,notice);
+            String key=p.key(uid,now);
+            for(String prior : store.completedOpenPriorKeys(uid,p,now).stream()
+                    .filter(Objects::nonNull).distinct().limit(PRIOR_RETRY_LIMIT).toList()) {
+                var date=priorDate(uid,p,now,prior);
+                if(date!=null) issue(prior,p,store.read(prior,p),grant,notice,label(p)+" ("+date+")");
+            }
+            State state=store.read(key,p);
+            issue(key,p,state,grant,notice,label(p));
             State latest=store.read(key,p);
             notice.send(label(p)+": "+latest.count()+"/"+p.target+" | "+switch(latest.stage()) {
                 case OPEN -> "Doğal dünyada farklı düşmanları yen veya farklı materyal noktalarından topla; doğal sandıkları aç. AR 16+ ücretli üretim ve reçineli boss/zindan ödülleri de sayılır.";
@@ -69,15 +80,25 @@ public final class NaturalGuildLedger {
     public void credit(int uid,int ar,Instant now,Event event,Grant grant,Notice notice) {
         for(Period p:Period.values()) if(p.eligible(ar,event.activity())) {
             String key=p.key(uid,now);
-            issue(key,p,store.credit(key,p,event.key()),grant,notice);
+            issue(key,p,store.credit(key,p,event.key()),grant,notice,label(p));
         }
     }
-    private void issue(String key,Period p,State state,Grant grant,Notice notice) {
+    private static LocalDate priorDate(int uid,Period p,Instant now,String key) {
+        String prefix="guild-v1:"+uid+":"+p.name()+":";
+        if(!key.startsWith(prefix)) return null;
+        try {
+            var date=LocalDate.parse(key.substring(prefix.length()));
+            if(!key.equals(prefix+date) || !date.isBefore(p.date(now))
+                    || (p==Period.WEEKLY && date.getDayOfWeek()!=DayOfWeek.MONDAY)) return null;
+            return date;
+        } catch(java.time.DateTimeException badKey) { return null; }
+    }
+    private void issue(String key,Period p,State state,Grant grant,Notice notice,String label) {
         if(state.count()<p.target || state.stage()!=Stage.OPEN) return;
         if(grant.grant(p,()->store.reserve(key,p))) {
             // A failed final write must NOT retry; RESERVED is deliberately non-replayable.
             if(!store.complete(key,p)) throw new IllegalStateException("guild receipt unresolved");
-            notice.send(label(p)+" tamamlandı! Ödül otomatik verildi: "+p.primogems+
+            notice.send(label+" tamamlandı! Ödül otomatik verildi: "+p.primogems+
                     " Primogem, "+p.adventureExp+" AR EXP, "+p.mora+" Mora, "+p.advice+" karakter EXP materyali.");
         }
     }

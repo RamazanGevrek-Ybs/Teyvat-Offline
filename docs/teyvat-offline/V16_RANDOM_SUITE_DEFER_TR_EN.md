@@ -1,0 +1,21 @@
+# Cold random suite dispatch / Yüklenmemiş sahnede rastgele suite
+
+Base pristine upstream v7.3.0-16 `277606a80aa9816413410ce2c2fc96864e98065c`, official JAR SHA256 `63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5`.
+
+## English
+The restored execution metadata includes 25 QUEST_EXEC_REFRESH_GROUP_SUITE_RANDOM actions in 25 distinct subquests. All options are positive, two actions have exactly one possible suite. Exact example 2304103: scene 3, group 133308068, options 2/3/4. Original random refresh calls the existing refreshGroupSuite immediately, even if scene scripts are still initializing. Without loaded metadata, getBlocks is empty, getGroupById cannot materialize the group and refresh returns false; the one-shot quest action is lost. Ordinary suite refresh has an initialization/scheduler gate that the random handler lacks.
+
+Patch: validate complete input, choose one authored option per group, retain that choice, execute directly when ready or defer until existing initialization callback and scene scheduler. Recheck quest state, owner world, exact scene instance, initialization and destruction. Do not mutate on failed initialization. Do not alter core refreshGroupSuite, persistence, group visibility pins, or quest completion. No guarantee is made for a same-state rollback/retry of the exact object before callback, a separate quest-generation issue. Source metadata counts are potential scope, not proven native failures.
+
+Real handler and real SceneScriptManager.refreshGroupSuite plus actual server scheduler, with resource-free controlled metadata-load and low-level refresh boundaries. Actual tests record native server-side suite selection, suite-list entry, save dispatch and GroupSuite notification. No actual loaded game scene/monster/Lua script or Mongo save was used. Original ready, missing-group and single-option controls pass. Original cold dispatch, deferred stale/failed checks and malformed input fail. Identical matched JUnit selection (7 new tests and 12 unchanged original visibility/persistence controls) **15/19 to 19/19**, zero skips. Engine2.068s→2.161s. Deferred tests cover state abandonment, failed init, world replacement, destroyed scene, loader callback before tick, and one-off scheduler behavior.
+
+Source SHA256 `c43a277d71c6457c7a093714f0cabbe80d539a1526624ae400726a95b264958f`; test `44b745ca9bbdc51a4d1f0e28bac5f4879fa890870c37d47be6ea4ffb2afa5373`; matched baseline log `1c2b3a5fd0d684714b55931782ef300e6ffbfbdb6360f1ca9eeadf8415a30649`; candidate log `f2fdf2f2713fdaaa271ed1477700ffb313cda89ee9d87e621b5fb49e9ea8d877`. Java21 compiler module, official pinned JAR, JUnit6.1.3; full Gradle build not run. 
+```sh
+./gradlew test --tests 'emu.grasscutter.game.quest.exec.QuestRandomSuiteDispatchTest' --tests 'emu.grasscutter.game.quest.exec.QuestGroupVisibilityPinTest' --tests 'emu.grasscutter.scripts.SceneQuestSuitePersistenceTest'
+```
+Future acceptance: fresh test account, actual source action in a cold scene, verify retained chosen suite initializes once and actual Lua/entity setup succeeds. No forced quest completion. No deployment, game downloads, user PC, paid or Colab use.
+
+## Türkçe
+Kaynak 25 farklı alt görevde 25 rastgele suite eylemi içeriyor. 2304103 için gerçek parametreler scene3/group133308068/suite2,3,4. Orijinal rastgele yürütücü, sahne scriptleri henüz yüklenmeden doğrudan refresh çağırıyor; metadata yokken grup bulunmuyor, tek seferlik eylem kayboluyor. Normal suite yürütücüsündeki başlatma ve sahne scheduler sözleşmesi rastgele yürütücüye dar biçimde taşındı. Seçim yalnızca kaynak seçeneklerinden bir kez yapılır, yükleme tamamlanınca aynı seçim yürütülür. Görev durumu, dünya, sahne veya yok edilme koşulu değişmişse uygulanmaz. Aynı durumlu rollback yarışı ayrıca incelenmelidir. Çekirdek suite, save, görünürlük ve görev bitirme kuralları değiştirilmedi.
+
+Gerçek Java yürütücü, mevcut refreshGroupSuite ve scheduler; kontrollü yükleme ve düşük seviye suite fixture'ı kullanıldı. Seçilen suite, kayıt listesi, save çağrısı ve paket bildirimi gerçek sunucu yollarında ölçüldü. Eşlenmiş önce/sonra **15/19 → 19/19**, sıfır atlanan. Doğal istemci, gerçek Lua/nesne/yaratıklar ve Mongo kalıcılığı doğrulanmadı. Orijinal save, kullanıcı bilgisayarı, Colab, oyun verileri veya ücretli kaynak kullanılmadı. Ayrı aday kurulu değil.

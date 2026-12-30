@@ -312,15 +312,8 @@ public final class DomainRewardStatueHelper {
         if (dungeonManager == null) {
             return false;
         }
-        if (!dungeonManager.isFinishedSuccessfully()) {
-            try {
-                dungeonManager.triggerEvent(
-                        DungeonPassConditionType.DUNGEON_COND_FINISH_CHALLENGE,
-                        new int[] {1, 0, 0});
-            } catch (Exception exception) {
-                // empty catch block
-            }
-        }
+        // The claimable model/state is presentation only. It cannot synthesize a
+        // native completion event or authorize payment for an unfinished dungeon.
         if (!dungeonManager.isFinishedSuccessfully()) {
             return false;
         }

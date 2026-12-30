@@ -7,7 +7,6 @@ import emu.grasscutter.game.dungeons.DomainStatueClaimHelper.ClaimMode;
 import emu.grasscutter.game.dungeons.DomainStatueDropService;
 import emu.grasscutter.game.dungeons.DungeonDropLoader;
 import emu.grasscutter.game.dungeons.DungeonManager;
-import emu.grasscutter.game.dungeons.enums.DungeonPassConditionType;
 import emu.grasscutter.game.entity.EntityGadget;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.net.proto.GadgetInteractReqOuterClass.GadgetInteractReq;
@@ -33,21 +32,11 @@ public final class GadgetRewardStatue extends GadgetContent {
             return false;
         }
 
+        // A reward interaction is not proof of a completed challenge. The real
+        // challenge/quest settlement path must establish success before exposing or paying loot.
         if (!dm.isFinishedSuccessfully()) {
-            try {
-                dm.triggerEvent(
-                        DungeonPassConditionType.DUNGEON_COND_FINISH_CHALLENGE,
-                        new int[] {1, 0, 0});
-            } catch (Exception ignored) {
-                SilentErrors.note(ignored);
-            }
-            try {
-                if (dm.isFinishedSuccessfully()) {
-                    dm.finishDungeon();
-                }
-            } catch (Exception ignored) {
-                SilentErrors.note(ignored);
-            }
+            player.sendPacket(new PacketGadgetInteractRsp());
+            return false;
         }
 
         // Step 1: open the petrified tree selection UI without claiming yet.
@@ -77,10 +66,9 @@ public final class GadgetRewardStatue extends GadgetContent {
         }
 
         if (!dm.isFinishedSuccessfully()) {
-            player.sendPacket(
-                    new PacketGadgetInteractRsp(
-                            getGadget(), InteractType.InteractType_INTERACT_OPEN_STATUE));
-            DomainRewardStatueHelper.remindAfterFailedClaim(player, dm, getGadget());
+            // A run may have changed while decoding the request. Do not relight an
+            // unfinished reward tree via the failed-paid-claim recovery path.
+            player.sendPacket(new PacketGadgetInteractRsp());
             return false;
         }
 

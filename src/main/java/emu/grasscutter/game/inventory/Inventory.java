@@ -12,6 +12,7 @@ import emu.grasscutter.game.player.*;
 import emu.grasscutter.game.props.*;
 import emu.grasscutter.game.props.ItemUseAction.UseItemParams;
 import emu.grasscutter.game.quest.enums.QuestContent;
+import emu.grasscutter.game.quest.enums.QuestCond;
 import emu.grasscutter.game.tps.TpsWeaponSystem;
 import emu.grasscutter.net.proto.ItemParamOuterClass.ItemParam;
 import emu.grasscutter.server.event.player.PlayerObtainItemEvent;
@@ -495,6 +496,12 @@ public class Inventory extends BasePlayerManager implements Iterable<GameItem> {
         quests.queueEvent(QuestContent.QUEST_CONTENT_ITEM_NUM_EQUAL, itemId);
         quests.queueEvent(QuestContent.QUEST_CONTENT_ITEM_NUM_GREATER, itemId);
         quests.queueEvent(QuestContent.QUEST_CONTENT_ITEM_NUM_LESS, itemId);
+        // Do not add queue work for inventory items that no authored start condition watches.
+        for (var type : List.of(QuestCond.QUEST_COND_PACK_HAVE_ITEM,
+                QuestCond.QUEST_COND_ITEM_NUM_LESS_THAN)) {
+            var candidates = GameData.getQuestDataByConditions(type, itemId, "");
+            if (candidates != null && !candidates.isEmpty()) quests.queueEvent(type, itemId);
+        }
     }
 
     public void addItemParams(Collection<ItemParam> items) {

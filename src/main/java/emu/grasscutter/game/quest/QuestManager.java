@@ -501,6 +501,25 @@ public final class QuestManager extends BasePlayerManager {
         if (!isQuestingActive()) return;
         eventExecutor.submit(() -> LiyueActFourEntrySupport.resumeNextChapter(this));
         eventExecutor.submit(() -> TribalChronicles.refresh(this.player));
+        eventExecutor.submit(this::recheckItemAcceptConditions);
+    }
+
+    /** Recheck authored item-count prerequisites after inventory and activities are available. */
+    private void recheckItemAcceptConditions() {
+        for (var type : List.of(QuestCond.QUEST_COND_PACK_HAVE_ITEM,
+                QuestCond.QUEST_COND_ITEM_NUM_LESS_THAN)) {
+            var itemIds = new LinkedHashSet<Integer>();
+            GameData.getBeginCondQuestMap().entrySet().stream()
+                    .filter(e -> e.getKey().startsWith(type.name()))
+                    .flatMap(e -> e.getValue().stream())
+                    .filter(q -> q != null && q.getAcceptCond() != null)
+                    .flatMap(q -> q.getAcceptCond().stream())
+                    .filter(c -> c != null && c.getType() == type && c.getParam() != null
+                            && c.getParam().length >= 2 && c.getParam()[0] > 0 && c.getParam()[1] >= 0
+                            && (c.getParamStr() == null || c.getParamStr().isEmpty()))
+                    .forEach(c -> itemIds.add(c.getParam()[0]));
+            for (int itemId : itemIds) this.triggerEvent(type, "", itemId);
+        }
     }
 
     public void onLogin() {
@@ -1161,6 +1180,9 @@ public final class QuestManager extends BasePlayerManager {
                 || type == QuestCond.QUEST_COND_STATE_NOT_EQUAL
                 // A rank reached long ago is not reported again either.
                 || type == QuestCond.QUEST_COND_PLAYER_LEVEL_EQUAL_GREATER
+                // Inventory count is a live prerequisite, not a historical latch.
+                || type == QuestCond.QUEST_COND_PACK_HAVE_ITEM
+                || type == QuestCond.QUEST_COND_ITEM_NUM_LESS_THAN
                 || type == QuestCond.QUEST_COND_QUEST_GLOBAL_VAR_EQUAL
                 || type == QuestCond.QUEST_COND_QUEST_GLOBAL_VAR_GREATER
                 || type == QuestCond.QUEST_COND_QUEST_GLOBAL_VAR_LESS

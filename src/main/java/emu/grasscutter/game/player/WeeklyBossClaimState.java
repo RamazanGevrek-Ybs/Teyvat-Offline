@@ -27,7 +27,9 @@ public final class WeeklyBossClaimState {
         NONE,
         ALREADY_CLAIMED,
         INVALID_BOSS,
-        INVALID_COST
+        INVALID_COST,
+        CLOCK_ROLLBACK,
+        INVALID_STATE
     }
 
     public record Quote(int cost, int originalCost, int remainingDiscounts, Refusal refusal) {
@@ -72,7 +74,8 @@ public final class WeeklyBossClaimState {
     }
 
     public synchronized Quote quote(Instant now, int bossId, int originalCost) {
-        resetIfNeeded(now);
+        var refusal = prepareWeek(now);
+        if (refusal != Refusal.NONE) return new Quote(0, originalCost, 0, refusal);
         return decide(
                 discountedClaims,
                 totalClaims,
@@ -92,17 +95,34 @@ public final class WeeklyBossClaimState {
     }
 
     public synchronized int getTotalClaims(Instant now) {
-        resetIfNeeded(now);
+        prepareWeek(now);
         return totalClaims;
     }
 
-    private void resetIfNeeded(Instant now) {
+    private Refusal prepareWeek(Instant now) {
         long currentWeek = weekStart(now, SERVER_ZONE);
-        if (weekStart != currentWeek || claimedBosses == null) {
+        // Local/offline wall clocks can go backwards. Never erase a newer paid-claim
+        // ledger merely because a request is evaluated in an older calendar week.
+        if (weekStart > currentWeek) return Refusal.CLOCK_ROLLBACK;
+        if (weekStart == 0
+                && (discountedClaims != 0 || totalClaims != 0
+                        || claimedBosses == null || !claimedBosses.isEmpty())) {
+            return Refusal.INVALID_STATE;
+        }
+        if (weekStart < currentWeek) {
             weekStart = currentWeek;
             discountedClaims = 0;
             totalClaims = 0;
             claimedBosses = new HashSet<>();
         }
+        // A missing or inconsistent persisted ledger is not evidence of no earlier claims.
+        if (claimedBosses == null
+                || discountedClaims != Math.min(totalClaims, DISCOUNT_LIMIT)
+                || totalClaims < 0
+                || totalClaims != claimedBosses.size()
+                || claimedBosses.stream().anyMatch(id -> id == null || id <= 0)) {
+            return Refusal.INVALID_STATE;
+        }
+        return Refusal.NONE;
     }
 }

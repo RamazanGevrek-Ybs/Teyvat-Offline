@@ -1,0 +1,62 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+02:51:09 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+02:51:09 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+02:51:09 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+02:51:09 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+02:51:09 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+02:51:10 <[34mINFO[0;39m:[1;30mGadgetRewardStatue[0;39m> GadgetRewardStatue open UI uid=998107 finished=true resin=0
+02:51:10 <[34mINFO[0;39m:[1;30mGadgetRewardStatue[0;39m> GadgetRewardStatue open UI uid=998107 finished=true resin=0
+02:51:10 <[34mINFO[0;39m:[1;30mGadgetRewardStatue[0;39m> GadgetRewardStatue open UI uid=998107 finished=true resin=0
+02:51:10 <[31mWARN[0;39m:[1;30mSilentErrors[0;39m> Skipped an error at DomainStatueClaimHelper:153: NoSuchMethodException: emu.grasscutter.net.proto.GadgetInteractReqOuterClass$GadgetInteractReq.getUiInteractId()
+02:51:10 <[31mWARN[0;39m:[1;30mSilentErrors[0;39m> Skipped an error at DomainStatueClaimHelper:142: NoSuchMethodException: emu.grasscutter.net.proto.GadgetInteractReqOuterClass$GadgetInteractReq.getIsUseCondenseResin()
+02:51:10 <[34mINFO[0;39m:[1;30mGadgetRewardStatue[0;39m> GadgetRewardStatue open UI uid=998107 finished=true resin=0
+02:51:10 <[34mINFO[0;39m:[1;30mDomainRewardStatueHelper[0;39m> Domain resin popup uid=998107 ret=660 have=0 need=20
+
+Failures (5):
+  JUnit Jupiter:DomainClaimCompletionAuthorityTest:failedChallengeCannotBeConvertedToSuccessByTreeClick()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest', methodName = 'failedChallengeCannotBeConvertedToSuccessByTreeClick', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: interaction cannot fabricate successful challenge condition ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:266)
+       emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest.assertUnfinished(DomainClaimCompletionAuthorityTest.java:87)
+       emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest.failedChallengeCannotBeConvertedToSuccessByTreeClick(DomainClaimCompletionAuthorityTest.java:143)
+  JUnit Jupiter:DomainClaimCompletionAuthorityTest:activeChallengeRemainsActiveAfterEarlyClickThenRealSecondKillUnlocksUi()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest', methodName = 'activeChallengeRemainsActiveAfterEarlyClickThenRealSecondKillUnlocksUi', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: interaction cannot fabricate successful challenge condition ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:266)
+       emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest.assertUnfinished(DomainClaimCompletionAuthorityTest.java:87)
+       emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest.activeChallengeRemainsActiveAfterEarlyClickThenRealSecondKillUnlocksUi(DomainClaimCompletionAuthorityTest.java:129)
+  JUnit Jupiter:DomainClaimCompletionAuthorityTest:openingTreeBeforeAnyChallengeDoesNotAwardDungeonCompletion()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest', methodName = 'openingTreeBeforeAnyChallengeDoesNotAwardDungeonCompletion', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: interaction cannot fabricate successful challenge condition ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:266)
+       emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest.assertUnfinished(DomainClaimCompletionAuthorityTest.java:87)
+       emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest.openingTreeBeforeAnyChallengeDoesNotAwardDungeonCompletion(DomainClaimCompletionAuthorityTest.java:115)
+  JUnit Jupiter:DomainClaimCompletionAuthorityTest:finishRequestBeforeChallengeCannotFabricateCompletion()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest', methodName = 'finishRequestBeforeChallengeCannotFabricateCompletion', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: interaction cannot fabricate successful challenge condition ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:266)
+       emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest.assertUnfinished(DomainClaimCompletionAuthorityTest.java:87)
+       emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest.finishRequestBeforeChallengeCannotFabricateCompletion(DomainClaimCompletionAuthorityTest.java:120)
+  JUnit Jupiter:DomainClaimCompletionAuthorityTest:worktopClaimableVisualAloneCannotCompleteTheDungeon()
+    MethodSource [className = 'emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest', methodName = 'worktopClaimableVisualAloneCannotCompleteTheDungeon', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: interaction cannot fabricate successful challenge condition ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:266)
+       emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest.assertUnfinished(DomainClaimCompletionAuthorityTest.java:87)
+       emu.grasscutter.game.dungeons.DomainClaimCompletionAuthorityTest.worktopClaimableVisualAloneCannotCompleteTheDungeon(DomainClaimCompletionAuthorityTest.java:124)
+
+Test run finished after 2895 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         5 tests found           ]
+[         0 tests skipped         ]
+[         5 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         5 tests failed          ]
+

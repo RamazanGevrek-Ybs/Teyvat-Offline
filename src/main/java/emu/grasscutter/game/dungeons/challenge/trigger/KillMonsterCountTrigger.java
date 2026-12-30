@@ -15,6 +15,7 @@ public class KillMonsterCountTrigger extends ChallengeTrigger {
 
     @Override
     public void onMonsterDeath(WorldChallenge challenge, EntityMonster monster) {
+        if (!InTimeTrigger.admitsObjective(challenge)) return;
         var newScore = challenge.increaseScore();
         challenge.getScene().broadcastPacket(new PacketChallengeDataNotify(challenge, 1, newScore));
 

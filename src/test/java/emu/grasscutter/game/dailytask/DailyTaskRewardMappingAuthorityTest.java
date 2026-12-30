@@ -105,6 +105,50 @@ final class DailyTaskRewardMappingAuthorityTest {
         manager.onPlayerLogin();assertEquals(12,stock.getCount());assertTrue(manager.getPendingTaskRewards().isEmpty());
         manager.onPlayerLogin();assertEquals(12,stock.getCount());
     }
+    @Test void backwardDateCannotReopenPaidBoardAndBonus()throws Exception{
+        assertEquals(4,manager.ensureDailyTasksForToday());
+        var world=new World(player);player.setWorld(world);
+        var scene=new Scene(world,TestWorld.sceneData(998990,SceneType.SCENE_WORLD));scene.getPlayers().add(player);
+        player.setScene(scene);
+        for(int i=0;i<4;i++)manager.onMonsterDeath(scene,GROUP+i,player.getPosition());
+        var session=new GameSession(player.getServer()){
+            @Override public Player getPlayer(){return player;}
+            @Override public void send(BasePacket packet){player.sendPacket(packet);}
+        };
+        var req=_TakeDailyTaskScoreRewardReq.newBuilder().build().toByteArray();
+        var handler=new HandlerTakeDailyTaskScoreRewardReq();
+        handler.handle(session,new byte[0],req);
+        assertEquals(23,stock.getCount());assertTrue(manager.isScoreRewardTaken());
+        var before=List.copyOf(manager.getDailyTasks());int saves=manager.saves;
+        manager.day=20261228;
+        int rollback=manager.resetDailyTasksForNewDay();
+        manager.onPlayerLogin();
+        int savedDate=manager.getLastGenerationDate(),rollbackSaves=manager.saves;
+        var rollbackBoard=List.copyOf(manager.getDailyTasks());
+        boolean paid=manager.isScoreRewardTaken(),published=manager.hasCurrentBoard();
+        for(int i=0;i<4;i++)manager.onMonsterDeath(scene,GROUP+i,player.getPosition());
+        handler.handle(session,new byte[0],req);
+        int rollbackStock=stock.getCount();
+        manager.day=DAY;
+        assertEquals(4,manager.ensureDailyTasksForToday());
+        for(int i=0;i<4;i++)manager.onMonsterDeath(scene,GROUP+i,player.getPosition());
+        handler.handle(session,new byte[0],req);
+        assertEquals(23,stock.getCount());assertEquals(23,rollbackStock);
+        assertEquals(0,rollback);assertEquals(DAY,savedDate);assertEquals(before,rollbackBoard);
+        assertTrue(paid);assertEquals(saves,rollbackSaves);assertFalse(published);assertEquals(before,manager.getDailyTasks());
+        manager.day=20261230;
+        assertEquals(4,manager.resetDailyTasksForNewDay());assertFalse(manager.isScoreRewardTaken());assertEquals(20261230,manager.getLastGenerationDate());
+    }
+    @Test void rollbackCannotPublishOrReplaceUncertifiedPermanentBoard(){
+        assertEquals(4,manager.ensureDailyTasksForToday());var board=List.copyOf(manager.getDailyTasks());
+        var cfg=emu.grasscutter.Grasscutter.getConfig();String db=cfg.databaseInfo.game.collection;
+        try{
+            cfg.databaseInfo.game.collection=emu.grasscutter.config.NaturalProfilePolicy.DB;
+            manager.day=20261228;
+            assertEquals(0,manager.ensureDailyTasksForToday());assertEquals(DAY,manager.getLastGenerationDate());assertEquals(board,manager.getDailyTasks());
+            assertTrue(manager.getActiveGroupIds().isEmpty());assertFalse(manager.hasPublishableBoard());
+        }finally{cfg.databaseInfo.game.collection=db;}
+    }
     static final class P extends Player{
         M manager;final List<BasePacket> packets=new ArrayList<>();
         @Override public DailyTaskManager getDailyTaskManager(){return manager;}

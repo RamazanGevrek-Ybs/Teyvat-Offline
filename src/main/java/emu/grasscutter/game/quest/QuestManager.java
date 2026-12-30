@@ -521,6 +521,35 @@ public final class QuestManager extends BasePlayerManager {
         eventExecutor.submit(() -> LiyueActFourEntrySupport.resumeNextChapter(this));
         eventExecutor.submit(() -> TribalChronicles.refresh(this.player));
         eventExecutor.submit(this::recheckItemAcceptConditions);
+        eventExecutor.submit(this::recheckSavedUnlockAcceptConditions);
+    }
+
+    /** Recheck only persisted unlocks and actual saved open states, through the authored index. */
+    private void recheckSavedUnlockAcceptConditions() {
+        for (var type : List.of(QuestCond.QUEST_COND_PERSONAL_LINE_UNLOCK,
+                QuestCond.QUEST_COND_OPEN_STATE_EQUAL)) {
+            var ids = new LinkedHashSet<Integer>();
+            GameData.getBeginCondQuestMap().entrySet().stream()
+                    .filter(e -> e.getKey().startsWith(type.name()))
+                    .flatMap(e -> e.getValue().stream())
+                    .filter(q -> q != null && q.getAcceptCond() != null)
+                    .flatMap(q -> q.getAcceptCond().stream())
+                    .filter(c -> c != null && c.getType() == type && c.getParam() != null
+                            && c.getParam().length > 0 && c.getParam()[0] > 0
+                            && (type == QuestCond.QUEST_COND_PERSONAL_LINE_UNLOCK
+                                    || c.getParam().length >= 2)
+                            && (c.getParamStr() == null || c.getParamStr().isEmpty()))
+                    .forEach(c -> ids.add(c.getParam()[0]));
+            for (int id : ids) {
+                if (type == QuestCond.QUEST_COND_PERSONAL_LINE_UNLOCK) {
+                    if (player.getPersonalLineList() != null && player.getPersonalLineList().contains(id))
+                        this.triggerEvent(type, "", id);
+                } else if (player.getOpenStates() != null) {
+                    var value = player.getOpenStates().get(id);
+                    if (value != null) this.triggerEvent(type, "", id, value);
+                }
+            }
+        }
     }
 
     /** Recheck authored item-count and persisted-history prerequisites after activities are available. */
@@ -1213,6 +1242,8 @@ public final class QuestManager extends BasePlayerManager {
                 // A rank reached long ago is not reported again either.
                 || type == QuestCond.QUEST_COND_PLAYER_LEVEL_EQUAL_GREATER
                 || type == QuestCond.QUEST_COND_IS_DAYTIME
+                || type == QuestCond.QUEST_COND_PERSONAL_LINE_UNLOCK
+                || type == QuestCond.QUEST_COND_OPEN_STATE_EQUAL
                 // Inventory count is a live prerequisite, not a historical latch.
                 || type == QuestCond.QUEST_COND_PACK_HAVE_ITEM
                 || type == QuestCond.QUEST_COND_ITEM_NUM_LESS_THAN

@@ -1194,6 +1194,7 @@ public final class QuestManager extends BasePlayerManager {
                 // An event that ended long ago never reports it again; Interlude Act III
                 // (101907) waits for event 2013001 to be over.
                 || type == QuestCond.QUEST_COND_ACTIVITY_END
+                || type == QuestCond.QUEST_COND_ACTIVITY_COND
                 || type == QuestCond.QUEST_COND_MAIN_COOP_ENTER_SAVE_POINT;
     }
 

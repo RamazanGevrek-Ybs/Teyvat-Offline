@@ -1,0 +1,17 @@
+# Talent-level payment authority / Yetenek seviyesi ödeme güvenliği
+
+**Status:** actual native Java handler and inventory resource debit, candidate5 regression verified; real client and durable save/reload pending. Not deployed.
+
+## TR
+Gece aday5 `8c1c5714a8dfaffd9b14928fc7d207dd891dd0f7`, upstream v16 `277606a80aa9816413410ce2c2fc96864e98065c` Avatar aynı source blob `4c7c3cbcc522eda9af8278fdde4a6ca93c75b4cf`. Avatar.upgradeSkill mevcut aktif skill depot, next stage, ProudSkillData ve ascension gate kontrolünü inventory monitor dışında yapıp sonra payment kilidine giriyordu. İki çakışan native upgrade isteği aynı eski seviyeyi okuyarak aynı stage kitap/Mora bedelini iki kere ödeyip aynı seviyeye kalabiliyor. Bu gerçek istemci gözlemi değil, deterministik gerçek sunucu concurrency fixture.
+
+Dar düzeltme: mevcut inventory monitor altında stage/depot doğrulama, ödeme, setSkillLevel ve bildirim birlikte; owner yoksa false. Yükseltme bedelleri, cap, ascension, constellation, GM ve diğer davranış değişmedi. Aynı native request'te eski level veya idempotency key bulunmadığı için iki geçerli ardışık yükseltme isteği iki farklı aşamayı normal öder; son geçerli aşama dışında ikinci ödeme engellenir. Bu DB atomikliği veya tüm GM/cross-depot concurrency garantisi değildir.
+
+Gerçek HandlerAvatarSkillUpgradeReq, actual books/Mora Inventory debit, gerçek skillLevelMap mutation ve protobuf response. ThreadMXBean ile gerçek inventory monitor beklemesi doğrulanır. DB save fixture sayımı. Kaynak fiyatları sentetik, gerçek 7.3 kitap fiyatı iddiası yok. Upstream ve aday5 baseline 2/4 -> aday 4/4: tek seviye mevcutken eski 20->16 kitap, aday 20->18 ve tek save, stage 2. İki seviye geçerliyken eski stale stage2 için iki kez ödeme 20->16, aday 20->15 kitap, Mora 1000->750, stage3 iki distinct response. Normal sıra/retry ve ascension gate eski/yeni geçer. Önceki AvatarProgressionGuardTest 3/3. Aday5 overlay SHA256 `e952b8cedf4597919a0f44c30f110f195c0a263d5dd87b082e51c343ce38811d`; upstream JAR SHA256 `63839d6ee3ac4e73a1adb28f50d7dc2ca8327da80a202ee300204eb044c7d2c5`; aday5+bu sınıf 562/562 (555 + 7) geniş güncel test 0 hata. Tam Gradle değil.
+
+Native kabul: ayrı QA hesabında dünya farmı ile kitap/mora kazanımı, talent stage upgrade, ascension cap, yetersiz kaynak, tekrarlanan UI isteği, gerçek response, skill seviyesinin ve materyallerin relog/QA restore sırasında korunması. Kullanıcı PC, oyun dosyası, canlı kayıt, ödeme, ücretli/Colab kaynak kullanılmadı.
+
+## EN
+The old native talent upgrade inspected the current level and selected its stage costs before taking the existing inventory monitor. Overlapping requests could both pay for a stale level and overwrite the same target stage. The isolated fix serializes next-stage eligibility, actual payment and level/response mutation under that same monitor. Two separately valid stages remain payable; no price or level rules changed. No durable transaction or cross-GM/depot concurrency guarantee.
+
+Matched actual skill handler, real book/Mora stock, live avatar skill map and responses: baseline 2/4 -> candidate 4/4 on both upstream and candidate5. Single available stage old 20->16 books versus new 20->18, level2 once. Two available stages old stale level2 costs twice versus new level3 with exactly five books/250 Mora consumed. Existing progression guard 3/3, combined candidate5 562/562. Synthetic stage data only; native UI and real Mongo save/reload pending.

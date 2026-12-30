@@ -246,6 +246,13 @@ public class DailyTaskManager {
         }
 
         int today = getCurrentDateKey();
+        // A backward clock change must not replace an already issued future-dated board
+        // or clear its paid score marker. Existing pending rewards remain retriable.
+        if (this.lastGenerationDate > today) {
+            Grasscutter.getLogger().warn("[DailyTask] Clock rollback for UID {}: preserving board {} (current {}).",
+                    this.ownerUid, this.lastGenerationDate, today);
+            return 0;
+        }
 
         /*
          * This is the main quota guard.

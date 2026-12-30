@@ -92,3 +92,6 @@ All evidence labels separated: server fixture, model/simulation, real HTTP/Mongo
 
 ## 04:15 TRT QA6 checkpoint
 Exact source 361c830c, report ceb18678, deterministic class overlay bdb95d6d37a146ca28f442819f525315baa8a41eae1787e06e6da255382c8a8f, 986/986 supported, separate BP13/13 and daily1/1. Cloud Mongo7 synthetic roundtrip confirmed on exact QA6; Mongo8/client gates remain. Add targeted QA-only checks for concurrent avatar upgrade caps, tower legacy star/reward reload, natural handbook GM denial, cold monster scene load and stale meltable ice timer. No permanent account or existing save touched.
+
+## 04:20 TRT QA7 exact artifact
+Source 8a2603a6, report b203ef0, SHA256 b7e20bfb18f8c1d37aa9973f4bda371cec7fda8e20f0af8b2fab794a4b967fe5. 1012/1012, BP13/13, daily1/1. Actual isolated Mongo7 again 4/4 synthetic persistence. Extend grouped native QA checks for deferred global quest persistence after logout, missing/valid spawn appearance, dungeon challenge completion once, reputation claim/reload and earned home selection/layout. Native Mongo8 and actual local client pending, no production installation or real player change.

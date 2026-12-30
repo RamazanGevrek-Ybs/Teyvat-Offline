@@ -87,6 +87,10 @@ public class HandlerBuyGoodsReq extends PacketHandler {
             if (limit.getNextRefreshTime() > 0) limit.setHasBoughtInPeriod(0);
             limit.setNextRefreshTime(nextRefresh);
             player.save();
+        } else if (nextRefresh > 0 && limit != null) {
+            // Match the listing's persisted period: a purchase must not move an
+            // unexpired restock deadline when the clock/configuration changes.
+            nextRefresh = limit.getNextRefreshTime();
         }
         int bought = limit == null ? 0 : limit.getHasBoughtInPeriod();
         int totalBought = limit == null ? 0 : limit.getHasBought();

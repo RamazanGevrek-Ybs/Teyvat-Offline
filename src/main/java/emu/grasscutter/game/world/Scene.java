@@ -1770,11 +1770,13 @@ public class Scene {
                 npcList.stream().filter(i -> !this.npcBornEntrySet.contains(i)).toList();
 
         List<SceneNpcBornEntry> sceneNpcBornEntries = new ArrayList<>();
+        List<QuestGroupSuite> selectedNpcSuites = new ArrayList<>();
         sceneNpcBornCanidates.forEach(i -> {
             var groupInstance = scriptManager.getGroupInstanceById(i.getGroupId());
-            if (groupInstance != null) {
+            Integer activeSuite = groupInstance == null ? null : groupInstance.getActiveSuiteId();
+            if (activeSuite != null) {
                 if (i.getSuiteIdList() != null
-                        && !i.getSuiteIdList().contains(groupInstance.getActiveSuiteId())) {
+                        && !i.getSuiteIdList().contains(activeSuite)) {
                     return;
                 }
             } else {
@@ -1786,10 +1788,24 @@ public class Scene {
                 }
             }
             sceneNpcBornEntries.add(i);
+            if (i.getGroupId() > 0 && i.getSuiteIdList() != null) {
+                // The packet has exactly one suite per group. When a native group is loaded,
+                // advertise the active suite we just admitted, not the last authored candidate.
+                if (activeSuite != null) {
+                    selectedNpcSuites.add(QuestGroupSuite.of().scene(getId())
+                            .group(i.getGroupId()).suite(activeSuite).build());
+                } else {
+                    // Preserve the existing missing-Lua-group fallback behavior.
+                    for (int suiteId : i.getSuiteIdList()) {
+                        selectedNpcSuites.add(QuestGroupSuite.of().scene(getId())
+                                .group(i.getGroupId()).suite(suiteId).build());
+                    }
+                }
+            }
         });
 
         if (sceneNpcBornEntries.size() > 0) {
-            this.broadcastPacket(new PacketGroupSuiteNotify(sceneNpcBornEntries));
+            this.broadcastPacket(new PacketGroupSuiteNotify(selectedNpcSuites));
             Grasscutter.getLogger().trace("Loaded Npc Group Suite {}", sceneNpcBornEntries);
         }
 

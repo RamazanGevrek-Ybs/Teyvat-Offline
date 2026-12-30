@@ -1,6 +1,8 @@
 package emu.grasscutter.server.packet.recv;
 
 import emu.grasscutter.net.packet.*;
+import emu.grasscutter.game.talk.exec.ExecTransSceneDummyPoint.TransferRejected;
+import emu.grasscutter.net.proto.RetcodeOuterClass.Retcode;
 import emu.grasscutter.net.proto.NpcTalkReqOuterClass.NpcTalkReq;
 import emu.grasscutter.server.game.GameSession;
 import emu.grasscutter.server.packet.send.PacketNpcTalkRsp;
@@ -12,7 +14,13 @@ public class HandlerNpcTalkReq extends PacketHandler {
         var req = NpcTalkReq.parseFrom(payload);
 
         int npcEntityId = req.getNpcEntityId() != 0 ? req.getNpcEntityId() : req.getEntityId();
-        session.getPlayer().getTalkManager().triggerTalkAction(req.getTalkId(), npcEntityId);
+        try {
+            session.getPlayer().getTalkManager().triggerTalkAction(req.getTalkId(), npcEntityId);
+        } catch (TransferRejected rejected) {
+            session.send(new PacketNpcTalkRsp(req.getNpcEntityId(), req.getTalkId(),
+                    req.getEntityId(), Retcode.RET_FAIL.getNumber()));
+            return;
+        }
         session.send(
                 new PacketNpcTalkRsp(req.getNpcEntityId(), req.getTalkId(), req.getEntityId()));
         emu.grasscutter.game.gcg.GcgSystem.onTalk(session.getPlayer(), req.getTalkId());

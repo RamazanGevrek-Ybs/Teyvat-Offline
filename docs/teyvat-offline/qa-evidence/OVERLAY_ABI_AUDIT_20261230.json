@@ -1,0 +1,36 @@
+{
+  "common": 171,
+  "missing_old": [
+    "emu/grasscutter/game/achievement/Achievements.class",
+    "emu/grasscutter/game/home/GameHome.class"
+  ],
+  "missing_new": [],
+  "fixed": [
+    "emu/grasscutter/game/achievement/Achievements.class",
+    "emu/grasscutter/game/home/GameHome.class"
+  ],
+  "method_differences": [
+    [
+      "emu/grasscutter/game/achievement/Achievements.class",
+      [
+        [
+          "<init>",
+          "()V",
+          2
+        ]
+      ],
+      []
+    ],
+    [
+      "emu/grasscutter/game/home/GameHome.class",
+      [
+        [
+          "<init>",
+          "()V",
+          2
+        ]
+      ],
+      []
+    ]
+  ]
+}

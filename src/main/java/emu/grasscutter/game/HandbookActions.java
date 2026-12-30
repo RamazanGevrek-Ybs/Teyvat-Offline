@@ -34,6 +34,10 @@ public interface HandbookActions {
      * @return The response object.
      */
     static Response grantAvatar(GrantAvatar request) {
+        // The authenticated handbook is still GM tooling, not earned gameplay.
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+            return Response.builder().status(403).message("Handbook actions disabled for natural profile.").build();
+        }
         // Validate the request.
         if (request.getPlayer() == null || request.getAvatar() == null) {
             return Response.builder().status(400).message("Invalid request.").build();
@@ -95,6 +99,10 @@ public interface HandbookActions {
      * @return The response object.
      */
     static Response giveItem(GiveItem request) {
+        // The authenticated handbook is still GM tooling, not earned gameplay.
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+            return Response.builder().status(403).message("Handbook actions disabled for natural profile.").build();
+        }
         // Validate the request.
         if (request.getPlayer() == null || request.getItem() == null) {
             return Response.builder().status(400).message("Invalid request.").build();
@@ -160,6 +168,10 @@ public interface HandbookActions {
      * @return The response object.
      */
     static Response teleportTo(TeleportTo request) {
+        // The authenticated handbook is still GM tooling, not earned gameplay.
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+            return Response.builder().status(403).message("Handbook actions disabled for natural profile.").build();
+        }
         // Validate the request.
         if (request.getPlayer() == null || request.getScene() == null) {
             return Response.builder().status(400).message("Invalid request.").build();
@@ -216,6 +228,10 @@ public interface HandbookActions {
      * @return The response object.
      */
     static Response spawnEntity(SpawnEntity request) {
+        // The authenticated handbook is still GM tooling, not earned gameplay.
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+            return Response.builder().status(403).message("Handbook actions disabled for natural profile.").build();
+        }
         // Validate the request.
         if (request.getPlayer() == null || request.getEntity() == null) {
             return Response.builder().status(400).message("Invalid request.").build();

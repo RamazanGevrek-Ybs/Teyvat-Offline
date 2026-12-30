@@ -137,6 +137,20 @@ final class TowerRewardClaimsTest {
     }
 
     @Test
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    void duplicatedLegacyChamberCanClaimOnlyOneEarnedTier() {
+        record.setPassedLevelMap((Map) new HashMap<>(Map.of(130, 3, "130", 3)));
+        assertTrue(manager.claimFloorStarReward(1044));
+        assertEquals(50, player.inventory.total());
+        assertEquals(3, record.getFloorStarRewardProgress());
+        assertFalse(manager.claimFloorStarReward(1044));
+        record.setLevelStars(131, 3);
+        assertTrue(manager.claimFloorStarReward(1044));
+        assertEquals(150, player.inventory.total());
+        assertEquals(6, record.getFloorStarRewardProgress());
+    }
+
+    @Test
     void inventoryRefusalLeavesEarnedTiersClaimable() {
         record.setLevelStars(130, 3).setLevelStars(131, 3).setLevelStars(132, 3);
         player.inventory.allowGrant = false;

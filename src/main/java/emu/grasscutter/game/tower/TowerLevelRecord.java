@@ -22,40 +22,62 @@ public class TowerLevelRecord {
     }
 
     public TowerLevelRecord setLevelStars(int levelId, int stars) {
-        if (passedLevelMap == null) {
-            passedLevelMap = new HashMap<>();
+        var map = getPassedLevelMap();
+        if (map == null) {
+            map = new HashMap<>();
+            passedLevelMap = map;
         }
-        // Drop string-key duplicates Morphia may have hydrated beside the int key.
-        passedLevelMap
-                .entrySet()
-                .removeIf(e ->
-                        e.getKey() != null
-                                && e.getKey() != levelId
-                                && String.valueOf(levelId).equals(String.valueOf(e.getKey())));
-        passedLevelMap.put(levelId, stars);
+        if (levelId > 0 && stars >= 0 && stars <= 3) {
+            map.put(levelId, stars);
+        }
         return this;
     }
 
     public int getLevelStars(int levelId) {
-        if (passedLevelMap == null || passedLevelMap.isEmpty()) {
-            return 0;
-        }
-        Integer direct = passedLevelMap.get(levelId);
-        if (direct != null) {
-            return direct;
-        }
-        for (var entry : passedLevelMap.entrySet()) {
-            if (entry.getKey() != null
-                    && String.valueOf(levelId).equals(String.valueOf(entry.getKey()))
-                    && entry.getValue() != null) {
-                return entry.getValue();
-            }
-        }
-        return 0;
+        var map = getPassedLevelMap();
+        return map == null ? 0 : map.getOrDefault(levelId, 0);
     }
 
     public int getStarCount() {
-        return passedLevelMap.values().stream().mapToInt(Integer::intValue).sum();
+        var map = getPassedLevelMap();
+        return map == null ? 0 : map.values().stream().mapToInt(Integer::intValue).sum();
+    }
+
+    /**
+     * A BSON integer-keyed map can contain a string key alongside its integer equivalent.
+     * Canonicalize at the common read boundary so reward eligibility and both packet serializers
+     * see the same map. Distinct representations of one chamber never add their stars together.
+     */
+    private Map<Integer, Integer> canonicalStarMap() {
+        if (passedLevelMap == null) return null;
+        Map<Integer, Integer> clean = new HashMap<>();
+        boolean changed = false;
+        for (var entry : ((Map<?, ?>) passedLevelMap).entrySet()) {
+            Object key = entry.getKey();
+            int id = canonicalLevelId(key);
+            Object value = entry.getValue();
+            if (id <= 0 || !(value instanceof Integer stars) || stars < 0 || stars > 3) {
+                changed = true;
+                continue;
+            }
+            if (!(key instanceof Integer)) changed = true;
+            clean.merge(id, stars, Math::max);
+        }
+        if (changed || clean.size() != passedLevelMap.size()) passedLevelMap = clean;
+        return passedLevelMap;
+    }
+
+    private static int canonicalLevelId(Object key) {
+        if (key instanceof Integer id) return id;
+        if (key instanceof String text) {
+            try {
+                int id = Integer.parseInt(text);
+                if (Integer.toString(id).equals(text)) return id;
+            } catch (NumberFormatException invalid) {
+                return 0;
+            }
+        }
+        return 0;
     }
 
     public int getFloorId() {
@@ -67,7 +89,7 @@ public class TowerLevelRecord {
     }
 
     public Map<Integer, Integer> getPassedLevelMap() {
-        return passedLevelMap;
+        return canonicalStarMap();
     }
 
     public void setPassedLevelMap(Map<Integer, Integer> passedLevelMap) {

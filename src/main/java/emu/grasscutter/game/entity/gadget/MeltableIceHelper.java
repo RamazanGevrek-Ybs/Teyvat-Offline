@@ -3,7 +3,11 @@ package emu.grasscutter.game.entity.gadget;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.config.Configuration;
 import emu.grasscutter.game.entity.EntityGadget;
+import emu.grasscutter.game.world.Scene;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 /**
  * Snezhnaya's fire-meltable ice (碎冰): ice that shrinks under Fire hits until it shatters, and then
@@ -25,7 +29,26 @@ public final class MeltableIceHelper {
     /** How long shattered ice stays open water before it freezes back. */
     static final int REFREEZE_SECONDS = 10;
 
+    private record Placement(int groupId, int configId) {}
+
+    // A group refresh can recreate the same placement before an old timer fires. Scene keys
+    // are weak; values never hold a Scene or gadget reference.
+    private static final Map<Scene, Map<Placement, Object>> pending = new WeakHashMap<>();
+
     private MeltableIceHelper() {}
+
+    private static synchronized Object register(Scene scene, Placement placement) {
+        var token = new Object();
+        pending.computeIfAbsent(scene, ignored -> new HashMap<>()).put(placement, token);
+        return token;
+    }
+
+    private static synchronized boolean consume(Scene scene, Placement placement, Object token) {
+        var active = pending.get(scene);
+        if (active == null || !active.remove(placement, token)) return false;
+        if (active.isEmpty()) pending.remove(scene);
+        return true;
+    }
 
     public static boolean refreezes(EntityGadget gadget) {
         var data = gadget.getGadgetData();
@@ -44,9 +67,13 @@ public final class MeltableIceHelper {
         int tickRateMs = Math.max(1, Configuration.GAME_INFO.tickRateMs);
         int ticks = (int) Math.ceil(REFREEZE_SECONDS * 1000d / tickRateMs);
 
+        var placement = new Placement(groupId, meta.config_id);
+        var token = register(scene, placement);
         scene.getScheduler()
                 .scheduleDelayedTask(
                         () -> {
+                            // Only the last shattered generation owns the full cooling delay.
+                            if (!consume(scene, placement, token)) return;
                             var scriptManager = scene.getScriptManager();
                             var group = scriptManager.getGroupInstanceById(groupId);
                             if (group == null)

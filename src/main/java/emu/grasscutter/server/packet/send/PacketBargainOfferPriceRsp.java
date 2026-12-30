@@ -7,6 +7,11 @@ import emu.grasscutter.net.proto.BargainResultTypeOuterClass.BargainResultType;
 import emu.grasscutter.net.proto.RetcodeOuterClass.Retcode;
 
 public final class PacketBargainOfferPriceRsp extends BasePacket {
+    public PacketBargainOfferPriceRsp(Retcode retcode) {
+        super(PacketOpcodes.BargainOfferPriceRsp);
+        this.setData(BargainOfferPriceRsp.newBuilder().setRetcode(retcode.getNumber()));
+    }
+
     public PacketBargainOfferPriceRsp(BargainResultType result, BargainRecord record) {
         this(
                 result,

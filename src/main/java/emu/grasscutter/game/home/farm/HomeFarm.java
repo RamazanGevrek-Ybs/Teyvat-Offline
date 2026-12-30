@@ -2,6 +2,7 @@ package emu.grasscutter.game.home.farm;
 
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.GameData;
+import emu.grasscutter.data.common.ItemParamData;
 import emu.grasscutter.data.excels.HomeWorldPlantData;
 import emu.grasscutter.game.entity.GameEntity;
 import emu.grasscutter.game.home.HomeBlockItem;
@@ -66,21 +67,26 @@ public final class HomeFarm {
             if (check != Retcode.RET_SUCC_VALUE) return check;
         }
         int now = Utils.getCurrentSeconds();
+        var payment = new ArrayList<ItemParamData>();
+        var planting = new ArrayList<HomeCrop>();
         for (int i = 0; i < seeds.size(); i++) {
             int seed = seeds.get(i);
-            if (!player.getInventory().payItem(seed, 1)) {
-                finishChange(fieldGuid);
-                return Retcode.RET_ITEM_COUNT_NOT_ENOUGH_VALUE;
-            }
-            crops().add(
-                            new HomeCrop(
-                                    scene.getId(),
-                                    fieldGuid,
-                                    index + i,
-                                    seed,
-                                    drawHarvest(GameData.getHomeWorldPlantDataMap().get(seed)),
-                                    now));
+            payment.add(new ItemParamData(seed, 1));
+            planting.add(
+                    new HomeCrop(
+                            scene.getId(),
+                            fieldGuid,
+                            index + i,
+                            seed,
+                            drawHarvest(GameData.getHomeWorldPlantDataMap().get(seed)),
+                            now));
         }
+        // The response represents the entire request, not a prefix. Quote the complete
+        // seed cost (including duplicates) before consuming any or changing the field.
+        if (!player.getInventory().payItems(payment)) {
+            return Retcode.RET_ITEM_COUNT_NOT_ENOUGH_VALUE;
+        }
+        crops().addAll(planting);
         finishChange(fieldGuid);
         return Retcode.RET_SUCC_VALUE;
     }
@@ -92,7 +98,8 @@ public final class HomeFarm {
             return Retcode.RET_HOME_PLANT_FIELD_PARAM_ERROR_VALUE;
         if (plant.getFieldID() != field.getFurnitureId())
             return Retcode.RET_HOME_PLANT_FIELD_TYPE_ERROR_VALUE;
-        if (index < 0 || index >= fieldData.getFieldSlotNum())
+        if (index < 0 || index >= fieldData.getFieldSlotNum()
+                || index >= field.getSubFieldListCount())
             return Retcode.RET_HOME_PLANT_SUB_FIELD_NUM_NOT_ENOUGH_VALUE;
         return cropAt(field.getGuid(), index) == null
                 ? Retcode.RET_SUCC_VALUE

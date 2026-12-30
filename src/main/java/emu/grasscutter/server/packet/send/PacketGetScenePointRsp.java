@@ -49,7 +49,9 @@ public class PacketGetScenePointRsp extends BasePacket {
         for (int pointId : pointIds) {
             boolean locked =
                     player.isScenePointForceLocked(sceneId, pointId)
-                            || !(unlockedSet.contains(pointId) || isOpenDoor(sceneId, pointId));
+                            || !(unlockedSet.contains(pointId)
+                                    || isOpenDoor(sceneId, pointId)
+                                    || isOpenPortal(sceneId, pointId));
 
             // A locked point is simply left out of the unlocked list, which the client draws as a
             // locked waypoint. Putting it on hide_point_list as well took it off the map entirely.
@@ -94,6 +96,14 @@ public class PacketGetScenePointRsp extends BasePacket {
                         player.getUid());
 
         this.setData(p);
+    }
+
+    private static boolean isOpenPortal(int sceneId, int pointId) {
+        var entry = GameData.getScenePointEntryById(sceneId, pointId);
+        var point = entry == null ? null : entry.getPointData();
+        return point != null
+                && point.isInitiallyOpenPortal()
+                && point.getTeleportDestination() != null;
     }
 
     /**

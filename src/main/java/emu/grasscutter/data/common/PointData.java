@@ -85,6 +85,11 @@ public final class PointData {
     @Setter
     private int tranSceneId;
 
+    /** Initially-open native portals do not require a walked-up waypoint activation. */
+    public boolean isInitiallyOpenPortal() {
+        return isUnlocked() && "PORTAL".equals(getPointType());
+    }
+
     public String getType() {
         return $type;
     }

@@ -1,0 +1,60 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+03:47:51 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+03:47:51 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+03:47:51 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+03:47:51 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+03:47:51 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+03:47:51 <[34mINFO[0;39m:[1;30mShopSystem[0;39m> Miliastra merchant: 0 goods
+
+Failures (4):
+  JUnit Jupiter:NaturalCurrencyExchangeTest:nativePropertyEventVetoOrAdjustmentRejectsBothBalances()
+    MethodSource [className = 'emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest', methodName = 'nativePropertyEventVetoOrAdjustmentRejectsBothBalances', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: not equal but was: <0>
+       org.junit.jupiter.api.Assertions.assertNotEquals(Assertions.java:2064)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.lambda$nativePropertyEventVetoOrAdjustmentRejectsBothBalances$5(NaturalCurrencyExchangeTest.java:126)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.listener(NaturalCurrencyExchangeTest.java:87)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.lambda$nativePropertyEventVetoOrAdjustmentRejectsBothBalances$6(NaturalCurrencyExchangeTest.java:120)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.profile(NaturalCurrencyExchangeTest.java:71)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.nativePropertyEventVetoOrAdjustmentRejectsBothBalances(NaturalCurrencyExchangeTest.java:117)
+  JUnit Jupiter:NaturalCurrencyExchangeTest:wishConversionVetoCannotSpendOrReachPurchase()
+    MethodSource [className = 'emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest', methodName = 'wishConversionVetoCannotSpendOrReachPurchase', methodParameterTypes = '']
+    => java.lang.NullPointerException: Cannot invoke "emu.grasscutter.server.game.GameServer.getShopSystem()" because the return value of "emu.grasscutter.server.game.GameSession.getServer()" is null
+       emu.grasscutter.server.packet.recv.HandlerBuyGoodsReq.buy(HandlerBuyGoodsReq.java:35)
+       emu.grasscutter.server.packet.recv.HandlerMcoinExchangeHcoinBuyGoodsReq.handle(HandlerMcoinExchangeHcoinBuyGoodsReq.java:41)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest$Fixture.buy(NaturalCurrencyExchangeTest.java:56)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.lambda$wishConversionVetoCannotSpendOrReachPurchase$10(NaturalCurrencyExchangeTest.java:172)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.listener(NaturalCurrencyExchangeTest.java:87)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.lambda$wishConversionVetoCannotSpendOrReachPurchase$11(NaturalCurrencyExchangeTest.java:169)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.profile(NaturalCurrencyExchangeTest.java:71)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.wishConversionVetoCannotSpendOrReachPurchase(NaturalCurrencyExchangeTest.java:168)
+  JUnit Jupiter:NaturalCurrencyExchangeTest:rejectsUnearnedAndInsufficientCredit()
+    MethodSource [className = 'emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest', methodName = 'rejectsUnearnedAndInsufficientCredit', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: not equal but was: <0>
+       org.junit.jupiter.api.Assertions.assertNotEquals(Assertions.java:2064)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.lambda$rejectsUnearnedAndInsufficientCredit$1(NaturalCurrencyExchangeTest.java:93)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.profile(NaturalCurrencyExchangeTest.java:71)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.rejectsUnearnedAndInsufficientCredit(NaturalCurrencyExchangeTest.java:90)
+  JUnit Jupiter:NaturalCurrencyExchangeTest:overflowRejectsWithoutDebit()
+    MethodSource [className = 'emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest', methodName = 'overflowRejectsWithoutDebit', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: not equal but was: <0>
+       org.junit.jupiter.api.Assertions.assertNotEquals(Assertions.java:2064)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.lambda$overflowRejectsWithoutDebit$3(NaturalCurrencyExchangeTest.java:112)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.profile(NaturalCurrencyExchangeTest.java:71)
+       emu.grasscutter.server.packet.recv.NaturalCurrencyExchangeTest.overflowRejectsWithoutDebit(NaturalCurrencyExchangeTest.java:110)
+
+Test run finished after 1733 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         7 tests found           ]
+[         0 tests skipped         ]
+[         7 tests started         ]
+[         0 tests aborted         ]
+[         3 tests successful      ]
+[         4 tests failed          ]
+

@@ -1,0 +1,53 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+04:04:03 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+04:04:04 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+04:04:04 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+04:04:04 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+04:04:04 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+
+Failures (4):
+  JUnit Jupiter:NaturalHandbookGuardTest:naturalQaAvatarGrantDenied()
+    MethodSource [className = 'emu.grasscutter.game.NaturalHandbookGuardTest', methodName = 'naturalQaAvatarGrantDenied', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <403> but was: <400>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.NaturalHandbookGuardTest.lambda$naturalQaAvatarGrantDenied$1(NaturalHandbookGuardTest.java:74)
+       emu.grasscutter.game.NaturalHandbookGuardTest.profile(NaturalHandbookGuardTest.java:52)
+       emu.grasscutter.game.NaturalHandbookGuardTest.naturalQaAvatarGrantDenied(NaturalHandbookGuardTest.java:72)
+  JUnit Jupiter:NaturalHandbookGuardTest:naturalQaSpawnDeniedBeforeSceneAccess()
+    MethodSource [className = 'emu.grasscutter.game.NaturalHandbookGuardTest', methodName = 'naturalQaSpawnDeniedBeforeSceneAccess', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <403> but was: <400>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.NaturalHandbookGuardTest.lambda$naturalQaSpawnDeniedBeforeSceneAccess$3(NaturalHandbookGuardTest.java:86)
+       emu.grasscutter.game.NaturalHandbookGuardTest.profile(NaturalHandbookGuardTest.java:52)
+       emu.grasscutter.game.NaturalHandbookGuardTest.naturalQaSpawnDeniedBeforeSceneAccess(NaturalHandbookGuardTest.java:84)
+  JUnit Jupiter:NaturalHandbookGuardTest:naturalPermanentItemGiftDenied()
+    MethodSource [className = 'emu.grasscutter.game.NaturalHandbookGuardTest', methodName = 'naturalPermanentItemGiftDenied', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <403> but was: <200>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.NaturalHandbookGuardTest.lambda$naturalPermanentItemGiftDenied$0(NaturalHandbookGuardTest.java:67)
+       emu.grasscutter.game.NaturalHandbookGuardTest.profile(NaturalHandbookGuardTest.java:52)
+       emu.grasscutter.game.NaturalHandbookGuardTest.naturalPermanentItemGiftDenied(NaturalHandbookGuardTest.java:65)
+  JUnit Jupiter:NaturalHandbookGuardTest:naturalPermanentTeleportDeniedBeforeWorldAccess()
+    MethodSource [className = 'emu.grasscutter.game.NaturalHandbookGuardTest', methodName = 'naturalPermanentTeleportDeniedBeforeWorldAccess', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <403> but was: <500>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.NaturalHandbookGuardTest.lambda$naturalPermanentTeleportDeniedBeforeWorldAccess$2(NaturalHandbookGuardTest.java:80)
+       emu.grasscutter.game.NaturalHandbookGuardTest.profile(NaturalHandbookGuardTest.java:52)
+       emu.grasscutter.game.NaturalHandbookGuardTest.naturalPermanentTeleportDeniedBeforeWorldAccess(NaturalHandbookGuardTest.java:78)
+
+Test run finished after 1976 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         5 tests found           ]
+[         0 tests skipped         ]
+[         5 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         4 tests failed          ]
+

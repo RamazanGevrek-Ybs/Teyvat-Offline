@@ -174,6 +174,13 @@ public final class FatherChallenge extends WorldChallenge {
     }
 
     @Override
+    public void onAvatarFrozen() {
+        if (!this.inProgress()) return;
+        super.onAvatarFrozen();
+        List.copyOf(this.children).forEach(ChildChallenge::onAvatarFrozen);
+    }
+
+    @Override
     public void onGroupTriggerDeath(SceneTrigger trigger) {
         super.onGroupTriggerDeath(trigger);
         List.copyOf(this.children).forEach(c -> c.onGroupTriggerDeath(trigger));

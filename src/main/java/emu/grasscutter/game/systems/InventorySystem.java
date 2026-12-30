@@ -699,6 +699,13 @@ public class InventorySystem extends BaseGameSystem {
     // Old upgrade UI
     @Deprecated(forRemoval = true)
     public void upgradeAvatar(Player player, long guid, int itemId, int count) {
+        var inventory = player.getInventory();
+        synchronized (inventory) {
+            upgradeAvatar(player, inventory, guid, itemId, count);
+        }
+    }
+
+    private void upgradeAvatar(Player player, Inventory inventory, long guid, int itemId, int count) {
         Avatar avatar = player.getAvatars().getAvatarByGuid(guid);
 
         // Sanity checks
@@ -744,7 +751,7 @@ public class InventorySystem extends BaseGameSystem {
                 new ItemParamData[] {
                     new ItemParamData(itemId, count), new ItemParamData(202, moraCost)
                 };
-        if (!player.getInventory().payItems(costItems)) {
+        if (!inventory.payItems(costItems)) {
             return;
         }
 
@@ -754,6 +761,14 @@ public class InventorySystem extends BaseGameSystem {
 
     // New Upgrade UI in 4.5
     public void upgradeAvatar(Player player, long guid, List<ItemParam> itemParamList) {
+        var inventory = player.getInventory();
+        // Recheck the live avatar and level cap before paying under the same inventory monitor.
+        synchronized (inventory) {
+            upgradeAvatar(player, inventory, guid, itemParamList);
+        }
+    }
+
+    private void upgradeAvatar(Player player, Inventory inventory, long guid, List<ItemParam> itemParamList) {
         Avatar avatar = player.getAvatars().getAvatarByGuid(guid);
 
         // Sanity checks
@@ -801,7 +816,7 @@ public class InventorySystem extends BaseGameSystem {
         // Payment check
         int moraCost = expGain / 5;
         costItems.add(new ItemParamData(202, moraCost));
-        if (!player.getInventory().payItems(costItems)) {
+        if (!inventory.payItems(costItems)) {
             return;
         }
 

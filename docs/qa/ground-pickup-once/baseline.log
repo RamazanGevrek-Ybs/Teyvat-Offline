@@ -1,0 +1,163 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+04:32:36 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+04:32:36 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+04:32:36 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+04:32:36 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+04:32:36 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+04:32:37 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:32:37 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:32:37 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:32:37 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:32:37 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:32:37 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:32:37 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:32:37 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+04:32:37 <[1;31mERROR[0;39m:[1;30mDatabaseHelper[0;39m> Failed to save GameItem.
+java.lang.NullPointerException: Cannot invoke "dev.morphia.Datastore.save(Object)" because the return value of "emu.grasscutter.database.DatabaseManager.getGameDatastore()" is null
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetryUnlocked(DatabaseHelper.java:548)
+	at emu.grasscutter.database.DatabaseHelper.saveWithRetry(DatabaseHelper.java:542)
+	at emu.grasscutter.database.ItemPersistenceService.lambda$save$0(ItemPersistenceService.java:32)
+	at emu.grasscutter.database.DatabaseWriterManager$WriteTask.run(DatabaseWriterManager.java:354)
+	at emu.grasscutter.server.threading.ManagedThreadPoolExecutor.lambda$wrap$0(ManagedThreadPoolExecutor.java:55)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+Failures (5):
+  JUnit Jupiter:GroundItemPickupAuthorityTest:optionalQuestFaultAfterCreditDoesNotKeepPayableDrop()
+    MethodSource [className = 'emu.grasscutter.game.entity.GroundItemPickupAuthorityTest', methodName = 'optionalQuestFaultAfterCreditDoesNotKeepPayableDrop', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.IllegalStateException: synthetic optional quest fault
+       org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3306)
+       emu.grasscutter.game.entity.GroundItemPickupAuthorityTest.optionalQuestFaultAfterCreditDoesNotKeepPayableDrop(GroundItemPickupAuthorityTest.java:115)
+     Caused by: java.lang.IllegalStateException: synthetic optional quest fault
+       emu.grasscutter.game.entity.GroundItemPickupAuthorityTest$Fixture.onGadgetInteracted(GroundItemPickupAuthorityTest.java:48)
+       emu.grasscutter.game.entity.EntityItem.onInteract(EntityItem.java:118)
+       emu.grasscutter.game.entity.GroundItemPickupAuthorityTest$DropFixture.pick(GroundItemPickupAuthorityTest.java:72)
+       org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:52)
+       org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:39)
+       [...]
+  JUnit Jupiter:GroundItemPickupAuthorityTest:concurrentRequestsHaveOneWinner()
+    MethodSource [className = 'emu.grasscutter.game.entity.GroundItemPickupAuthorityTest', methodName = 'concurrentRequestsHaveOneWinner', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <2>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.entity.GroundItemPickupAuthorityTest.concurrentRequestsHaveOneWinner(GroundItemPickupAuthorityTest.java:109)
+  JUnit Jupiter:GroundItemPickupAuthorityTest:entityRemovedBeforePickupIsNotAuthority()
+    MethodSource [className = 'emu.grasscutter.game.entity.GroundItemPickupAuthorityTest', methodName = 'entityRemovedBeforePickupIsNotAuthority', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.entity.GroundItemPickupAuthorityTest.entityRemovedBeforePickupIsNotAuthority(GroundItemPickupAuthorityTest.java:88)
+  JUnit Jupiter:GroundItemPickupAuthorityTest:staleObjectCannotPayAfterSuccessfulPickup()
+    MethodSource [className = 'emu.grasscutter.game.entity.GroundItemPickupAuthorityTest', methodName = 'staleObjectCannotPayAfterSuccessfulPickup', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <1> but was: <2>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.entity.GroundItemPickupAuthorityTest.staleObjectCannotPayAfterSuccessfulPickup(GroundItemPickupAuthorityTest.java:81)
+  JUnit Jupiter:GroundItemPickupAuthorityTest:ambiguousPostMutationFailureQuarantinesRetry()
+    MethodSource [className = 'emu.grasscutter.game.entity.GroundItemPickupAuthorityTest', methodName = 'ambiguousPostMutationFailureQuarantinesRetry', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.IllegalStateException: synthetic ambiguous add
+       org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3306)
+       emu.grasscutter.game.entity.GroundItemPickupAuthorityTest.ambiguousPostMutationFailureQuarantinesRetry(GroundItemPickupAuthorityTest.java:124)
+     Caused by: java.lang.IllegalStateException: synthetic ambiguous add
+       emu.grasscutter.game.entity.GroundItemPickupAuthorityTest$Fixture$1.addItem(GroundItemPickupAuthorityTest.java:39)
+       emu.grasscutter.game.entity.EntityItem.onInteract(EntityItem.java:114)
+       emu.grasscutter.game.entity.GroundItemPickupAuthorityTest$DropFixture.pick(GroundItemPickupAuthorityTest.java:72)
+       org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:52)
+       org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:39)
+       [...]
+
+Test run finished after 1756 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         7 tests found           ]
+[         0 tests skipped         ]
+[         7 tests started         ]
+[         0 tests aborted         ]
+[         2 tests successful      ]
+[         5 tests failed          ]
+

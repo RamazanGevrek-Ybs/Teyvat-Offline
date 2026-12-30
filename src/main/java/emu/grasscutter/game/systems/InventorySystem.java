@@ -1018,6 +1018,22 @@ public class InventorySystem extends BaseGameSystem {
         ItemData itemData = item.getItemData();
         if (itemData == null) return null;
 
+        // The explicit combine-diagram effect unlocks after item removal and returns false
+        // for already learned diagrams. Natural players must not consume a source item for
+        // a failed or unknown unlock, including items that also have another use action.
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()
+                && itemData.getItemUseActions() != null) {
+            for (var action : itemData.getItemUseActions()) {
+                if (action instanceof ItemUseUnlockCombine diagram
+                        && (count != 1 || diagram.getI() <= 0
+                                || !GameData.getCombineDataMap().containsKey(diagram.getI())
+                                || player.getUnlockedCombines() == null
+                                || player.getUnlockedCombines().contains(diagram.getI()))) {
+                    return null;
+                }
+            }
+        }
+
         var params =
                 new UseItemParams(
                         player,

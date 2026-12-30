@@ -2,6 +2,7 @@ package emu.grasscutter.game.home.farm;
 
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.GameData;
+import emu.grasscutter.data.common.ItemParamData;
 import emu.grasscutter.data.excels.HomeWorldPlantData;
 import emu.grasscutter.game.entity.GameEntity;
 import emu.grasscutter.game.home.HomeBlockItem;
@@ -66,21 +67,26 @@ public final class HomeFarm {
             if (check != Retcode.RET_SUCC_VALUE) return check;
         }
         int now = Utils.getCurrentSeconds();
+        var payment = new ArrayList<ItemParamData>();
+        var planting = new ArrayList<HomeCrop>();
         for (int i = 0; i < seeds.size(); i++) {
             int seed = seeds.get(i);
-            if (!player.getInventory().payItem(seed, 1)) {
-                finishChange(fieldGuid);
-                return Retcode.RET_ITEM_COUNT_NOT_ENOUGH_VALUE;
-            }
-            crops().add(
-                            new HomeCrop(
-                                    scene.getId(),
-                                    fieldGuid,
-                                    index + i,
-                                    seed,
-                                    drawHarvest(GameData.getHomeWorldPlantDataMap().get(seed)),
-                                    now));
+            payment.add(new ItemParamData(seed, 1));
+            planting.add(
+                    new HomeCrop(
+                            scene.getId(),
+                            fieldGuid,
+                            index + i,
+                            seed,
+                            drawHarvest(GameData.getHomeWorldPlantDataMap().get(seed)),
+                            now));
         }
+        // The response represents the entire request, not a prefix. Quote the complete
+        // seed cost (including duplicates) before consuming any or changing the field.
+        if (!player.getInventory().payItems(payment)) {
+            return Retcode.RET_ITEM_COUNT_NOT_ENOUGH_VALUE;
+        }
+        crops().addAll(planting);
         finishChange(fieldGuid);
         return Retcode.RET_SUCC_VALUE;
     }
@@ -92,7 +98,8 @@ public final class HomeFarm {
             return Retcode.RET_HOME_PLANT_FIELD_PARAM_ERROR_VALUE;
         if (plant.getFieldID() != field.getFurnitureId())
             return Retcode.RET_HOME_PLANT_FIELD_TYPE_ERROR_VALUE;
-        if (index < 0 || index >= fieldData.getFieldSlotNum())
+        if (index < 0 || index >= fieldData.getFieldSlotNum()
+                || index >= field.getSubFieldListCount())
             return Retcode.RET_HOME_PLANT_SUB_FIELD_NUM_NOT_ENOUGH_VALUE;
         return cropAt(field.getGuid(), index) == null
                 ? Retcode.RET_SUCC_VALUE
@@ -126,12 +133,19 @@ public final class HomeFarm {
         notifyField(fieldGuid);
     }
 
-    private void onPicked(HomeCrop crop) {
+    private void onPicked(HomeCrop crop, int point, EntityHomeCrop source) {
         synchronized (this) {
             var state = shown.get(crop);
             if (state == null
-                    || state.entities().stream()
-                            .anyMatch(e -> e instanceof EntityHomeCrop && !e.isDead())) return;
+                    || state.entities().stream().noneMatch(entity -> entity == source)
+                    || !crop.recordPicked(point)) return;
+            if (state.entities().stream()
+                    .anyMatch(e -> e instanceof EntityHomeCrop && !e.isDead())) {
+                // A partially harvested bundle survives editing, realm exit and reload.
+                scene.getHome().save();
+                notifyField(crop.getFieldGuid());
+                return;
+            }
             crops().remove(crop);
             hide(crop);
             finishChange(crop.getFieldGuid());
@@ -174,7 +188,7 @@ public final class HomeFarm {
         var pos = new Position(place.getPos());
         var rot = new Position(place.getRot());
         if (status == HomePlantFieldStatus.HOME_PLANT_FIELD_STATUS_SPROUT)
-            return List.of(new EntityHomeCrop(scene, plant.getSproutGadgetID(), pos, rot, () -> {}));
+            return List.of(new EntityHomeCrop(scene, plant.getSproutGadgetID(), pos, rot, ignored -> {}));
         if (status != HomePlantFieldStatus.HOME_PLANT_FIELD_STATUS_GATHER) return List.of();
 
         int bundleId =
@@ -184,22 +198,27 @@ public final class HomeFarm {
                         .findFirst()
                         .orElse(0);
         var bundle = GameData.getGatherBundleDataMap().get(bundleId);
-        if (bundle == null) return List.of(toPick(crop, crop.getGatherId(), pos, rot));
+        if (bundle == null) return List.of(toPick(crop, crop.getGatherId(), 0, pos, rot));
 
         var entities = new ArrayList<GameEntity>();
         entities.add(
                 new emu.grasscutter.game.entity.EntityGadget(
                         scene, bundle.getBaseGadgetId(), pos, rot));
-        for (var point : bundle.getUsedPoints())
+        var points = bundle.getUsedPoints();
+        for (int i = 0; i < points.size(); i++) {
+            if (crop.wasPicked(i)) continue;
+            var point = points.get(i);
             entities.add(
                     toPick(
                             crop,
                             point.getPointType(),
+                            i,
                             pos.clone().add(turned(point.getOffsetX(), point.getOffsetY(),
                                     point.getOffsetZ(), rot.getY())),
                             rot.clone().add(
                                     new Position(
                                             point.getRotX(), point.getRotY(), point.getRotZ()))));
+        }
         return entities;
     }
 
@@ -212,10 +231,10 @@ public final class HomeFarm {
                 (float) (z * Math.cos(angle) - x * Math.sin(angle)));
     }
 
-    private GameEntity toPick(HomeCrop crop, int gatherId, Position pos, Position rot) {
+    private GameEntity toPick(HomeCrop crop, int gatherId, int point, Position pos, Position rot) {
         var gather = GameData.getGatherDataMap().get(gatherId);
         var entity =
-                new EntityHomeCrop(scene, gather.getGadgetId(), pos, rot, () -> onPicked(crop));
+                new EntityHomeCrop(scene, gather.getGadgetId(), pos, rot, source -> onPicked(crop, point, source));
         entity.setPointType(gatherId);
         entity.buildContent();
         return entity;
@@ -282,7 +301,7 @@ public final class HomeFarm {
                         .setEndTime(crop.getSownAt() + plant.getTime());
                 var state = shown.get(crop);
                 if (state != null)
-                    state.entities().forEach(entity -> place.addEntityIdList(entity.getId()));
+                    state.entities().stream().filter(entity -> !entity.isDead()).forEach(entity -> place.addEntityIdList(entity.getId()));
             }
             proto.addSubFieldList(place);
         }

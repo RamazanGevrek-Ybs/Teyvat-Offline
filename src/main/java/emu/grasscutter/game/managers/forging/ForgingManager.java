@@ -196,19 +196,10 @@ public final class ForgingManager extends BasePlayerManager {
             return;
         }
 
-        // Give finished items to the player.
-        ForgeData data = GameData.getForgeDataMap().get(forge.getForgeId());
-
-        int resultId = data.getResultItemId() > 0 ? data.getResultItemId() : data.getShowItemId();
-        ItemData resultItemData = GameData.getItemDataMap().get(resultId);
-        GameItem addItem = new GameItem(resultItemData, data.getResultItemCount() * finished);
-
-        // Call the PlayerForgeItemEvent.
-        var event = new PlayerForgeItemEvent(this.player, addItem);
-        if (!event.call()) return;
-
-        addItem = event.getItemForged();
-        Retcode retcode = this.addForgeOutput(addItem);
+        // A resource update can leave a paid queue with unavailable output metadata.
+        // Resolve and validate the whole output before altering the queue.
+        List<GameItem> output = buildForgeOutput(forge, finished);
+        Retcode retcode = output.isEmpty() ? Retcode.RET_FAIL : this.addForgeOutput(output);
         if (retcode != Retcode.RET_SUCC) {
             this.player.sendPacket(
                     new PacketForgeQueueManipulateRsp(
@@ -248,7 +239,7 @@ public final class ForgingManager extends BasePlayerManager {
                 new PacketForgeQueueManipulateRsp(
                         Retcode.RET_SUCC,
                         ForgeQueueManipulateType.ForgeQueueManipulateType_RECEIVE_OUTPUT,
-                        List.of(addItem),
+                        output,
                         List.of(),
                         List.of()));
     }
@@ -269,24 +260,13 @@ public final class ForgingManager extends BasePlayerManager {
                 continue;
             }
 
-            ForgeData data = GameData.getForgeDataMap().get(forge.getForgeId());
-            int resultId =
-                    data.getResultItemId() > 0 ? data.getResultItemId() : data.getShowItemId();
-            ItemData resultItemData = GameData.getItemDataMap().get(resultId);
-            GameItem addItem = new GameItem(resultItemData, data.getResultItemCount() * finished);
-
-            var event = new PlayerForgeItemEvent(this.player, addItem);
-            if (!event.call()) {
-                continue;
-            }
-
-            addItem = event.getItemForged();
-            Retcode retcode = this.addForgeOutput(addItem);
+            List<GameItem> output = buildForgeOutput(forge, finished);
+            Retcode retcode = output.isEmpty() ? Retcode.RET_FAIL : this.addForgeOutput(output);
             if (retcode != Retcode.RET_SUCC) {
                 refusal = retcode;
                 continue;
             }
-            outputItems.add(addItem);
+            outputItems.addAll(output);
             claimedCounts.put(i, finished);
 
             int unfinished = forge.getUnfinishedCount(currentTime);
@@ -328,12 +308,36 @@ public final class ForgingManager extends BasePlayerManager {
                         retcode.getNumber(), outputItems, List.of(), List.of()));
     }
 
-    private Retcode addForgeOutput(GameItem item) {
-        if (item == null) return Retcode.RET_FAIL;
+    private List<GameItem> buildForgeOutput(ActiveForgeData forge, int finished) {
+        ForgeData data = GameData.getForgeDataMap().get(forge.getForgeId());
+        if (data == null || finished <= 0) return List.of();
+        int resultId =
+                data.getResultItemId() > 0 ? data.getResultItemId() : data.getShowItemId();
+        List<GameItem> items;
+        try {
+            items = InventoryGrantBuilder.create(
+                    GameData.getItemDataMap().get(resultId),
+                    Math.multiplyExact(data.getResultItemCount(), finished),
+                    1);
+        } catch (IllegalArgumentException | ArithmeticException invalidOutput) {
+            // Preserve the paid queue until its resource definition can be corrected.
+            return List.of();
+        }
+        List<GameItem> output = new ArrayList<>(items.size());
+        for (GameItem item : items) {
+            var event = new PlayerForgeItemEvent(this.player, item);
+            if (!event.call() || event.getItemForged() == null) return List.of();
+            output.add(event.getItemForged());
+        }
+        return output;
+    }
+
+    private Retcode addForgeOutput(List<GameItem> items) {
+        if (items.isEmpty()) return Retcode.RET_FAIL;
         var result =
                 this.player
                         .getInventory()
-                        .addItems(List.of(item), null, InventoryAddPolicy.BEST_EFFORT);
+                        .addItems(items, null, InventoryAddPolicy.ALL_OR_NOTHING);
         if (result.allAccepted()) return Retcode.RET_SUCC;
         if (result.entries().isEmpty()) return Retcode.RET_FAIL;
         return switch (result.entries().getFirst().status()) {

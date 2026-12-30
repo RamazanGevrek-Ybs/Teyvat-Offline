@@ -43,8 +43,17 @@ public final class TalkManager extends BasePlayerManager {
     }
 
     public void triggerTalkAction(int talkId, int npcEntityId) {
+        triggerTalkActionIfAccepted(talkId, npcEntityId);
+    }
+
+    /** Whether normal talk admission and execution actually completed. */
+    public boolean triggerTalkActionIfAccepted(int talkId, int npcEntityId) {
         var talk = prepare(talkId, npcEntityId, false);
-        if (talk != null) try (talk) { talk.run(); }
+        if (talk == null) return false;
+        try (talk) {
+            talk.run();
+            return true;
+        }
     }
 
     /** Reserve per talk/owner before plugin admission. Client packets cannot race a pending skip. */

@@ -13,6 +13,15 @@ public class HandlerMcoinExchangeHcoinReq extends PacketHandler {
         McoinExchangeHcoinReqOuterClass.McoinExchangeHcoinReq exchangeReq =
                 McoinExchangeHcoinReqOuterClass.McoinExchangeHcoinReq.parseFrom(payload);
 
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
+            boolean accepted = emu.grasscutter.game.inventory.NaturalCurrencyExchange.exchange(
+                    session.getPlayer(), exchangeReq.getMcoinCost(), exchangeReq.getHcoin());
+            session.send(new PacketMcoinExchangeHcoinRsp(accepted
+                    ? RetcodeOuterClass.Retcode.RET_SUCC_VALUE
+                    : RetcodeOuterClass.Retcode.RET_UNKNOWN_ERROR_VALUE));
+            return;
+        }
+
         if (session.getPlayer().getCrystals() < exchangeReq.getMcoinCost()
                 && exchangeReq.getMcoinCost() == exchangeReq.getHcoin()) {
             session.send(

@@ -1,5 +1,6 @@
 package emu.grasscutter.game.entity;
 
+import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.excels.ItemData;
 import emu.grasscutter.game.inventory.GameItem;
 import emu.grasscutter.game.player.Player;
@@ -25,11 +26,14 @@ import emu.grasscutter.utils.helpers.ProtoHelper;
 import it.unimi.dsi.fastutil.ints.Int2FloatMap;
 import it.unimi.dsi.fastutil.ints.Int2FloatOpenHashMap;
 import lombok.Getter;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class EntityItem extends EntityBaseGadget {
     @Getter private final GameItem item;
     @Getter private final long guid;
     @Getter private final boolean share;
+    // A request may have resolved this entity before another pickup removed it.
+    private final AtomicBoolean pickupClaimed = new AtomicBoolean();
 
     public EntityItem(Scene scene, Player player, ItemData itemData, Position pos, int count) {
         this(scene, player, itemData, pos, count, true);
@@ -107,16 +111,38 @@ public class EntityItem extends EntityBaseGadget {
             }
         }
 
-        GameItem item = new GameItem(this.getItemData(), this.getCount());
+        var scene = this.getScene();
+        if (scene.getEntities().get(getId()) != this || !pickupClaimed.compareAndSet(false, true)) {
+            return;
+        }
+        // Recheck after reservation: a removed entity reference is not pickup authority.
+        if (scene.getEntities().get(getId()) != this) return;
 
-        // Add to inventory before despawning: removing first meant a rejected add (a full bag,
-        // most often) destroyed the drop and told nobody, so the item was simply gone.
-        if (!player.getInventory().addItem(item, ActionReason.SubfieldDrop)) {
+        // Add to inventory before despawning. Only an explicit refusal permits retry;
+        // an exception after mutation is ambiguous and must never authorize a second grant.
+        try {
+            GameItem item = new GameItem(this.getItemData(), this.getCount());
+            if (!player.getInventory().addItem(item, ActionReason.SubfieldDrop)) {
+                pickupClaimed.set(false);
+                return;
+            }
+        } catch (RuntimeException uncertainGrant) {
+            Grasscutter.getLogger().error(
+                    "Ground item pickup uncertain uid={} entity={}; retry quarantined",
+                    player.getUid(), getId(), uncertainGrant);
             return;
         }
 
-        player.onGadgetInteracted(getGadgetId());
-        this.getScene().removeEntity(this);
+        // The inventory has already accepted the item; optional quest callback failures do not
+        // make the same object payable again.
+        try {
+            player.onGadgetInteracted(getGadgetId());
+        } catch (RuntimeException callbackFailure) {
+            Grasscutter.getLogger().warn(
+                    "Ground item quest callback failed after pickup uid={} entity={}",
+                    player.getUid(), getId(), callbackFailure);
+        }
+        if (scene.getEntities().get(getId()) == this) scene.removeEntity(this);
 
         if (!this.isShare()) { // not shared drop
             player.sendPacket(

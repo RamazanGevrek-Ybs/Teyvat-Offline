@@ -339,39 +339,36 @@ public class DailyTaskManager {
 
         Collections.shuffle(candidates);
 
-        this.dailyTasks.clear();
-
+        // A scene-ready task can still lack its rank-specific reward mapping. Such a
+        // zero-ID task cannot retain pending pay later. Stage a complete payable-reference
+        // board before replacing yesterday's tasks or consuming the new day's quota.
+        List<DailyTask> replacement = new ArrayList<>(DAILY_TASK_COUNT);
         for (DailyTaskData data : candidates) {
-            if (this.dailyTasks.size() >= DAILY_TASK_COUNT) {
-                break;
-            }
-
+            if (replacement.size() >= DAILY_TASK_COUNT) break;
             DailyTask task = DailyTask.create(this.player, data.getId());
-
-            if (task != null) {
-                this.dailyTasks.add(task);
-            }
+            if (task != null && task.getRewardId() > 0) replacement.add(task);
         }
-
-        this.scoreRewardTaken = false;
-        this.claimedScoreRewardId = 0;
-
-        if (this.dailyTasks.size() < DAILY_TASK_COUNT) {
+        if (replacement.size() < DAILY_TASK_COUNT) {
             Grasscutter.getLogger()
                     .warn(
-                            "[DailyTask] Only {} supported commissions were found for city {}.",
-                            this.dailyTasks.size(),
+                            "[DailyTask] Only {} supported commissions with a reward mapping were found for city {}; preserving the stored board.",
+                            replacement.size(),
                             selectedCityId);
-        } else {
-            Grasscutter.getLogger()
-                    .info(
-                            "[DailyTask] Generated {} commissions from city {} "
-                                    + "for date {}. Filter city is {}.",
-                            this.dailyTasks.size(),
-                            selectedCityId,
-                            generationDate,
-                            this.cityId);
+            return 0;
         }
+
+        this.dailyTasks.clear();
+        this.dailyTasks.addAll(replacement);
+        this.scoreRewardTaken = false;
+        this.claimedScoreRewardId = 0;
+        Grasscutter.getLogger()
+                .info(
+                        "[DailyTask] Generated {} commissions from city {} "
+                                + "for date {}. Filter city is {}.",
+                        this.dailyTasks.size(),
+                        selectedCityId,
+                        generationDate,
+                        this.cityId);
 
         this.lastGenerationDate = generationDate;
         this.generationSerial++;
@@ -871,7 +868,8 @@ public class DailyTaskManager {
             return 0;
         }
 
-        return rewardData.getDropVec().get(rewardIndex).getPreviewRewardId();
+        var drop = rewardData.getDropVec().get(rewardIndex);
+        return drop == null ? 0 : drop.getPreviewRewardId();
     }
 
     public int getScoreRewardId() {

@@ -2155,7 +2155,8 @@ public class Player implements PlayerHook, FieldFetch {
 
     private static boolean isLoginReturnWorld(int sceneId) {
         var data = GameData.getSceneDataMap().get(sceneId);
-        return data != null && data.getSceneType() == SceneType.SCENE_WORLD
+        return sceneId > 0 && data != null && data.getId() == sceneId
+                && data.getSceneType() == SceneType.SCENE_WORLD
                 && !emu.grasscutter.game.tps.TpsAvatarSystem.isTpsScene(data);
     }
 

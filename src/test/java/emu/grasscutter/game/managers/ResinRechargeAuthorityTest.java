@@ -99,4 +99,38 @@ final class ResinRechargeAuthorityTest {
         assertEquals(203,player.getProperty(RESIN));assertEquals(0,player.getNextResinRefresh());
         notifyMatches(203,0);
     }
+
+    @Test void rejectedResinAdditionCannotClearExistingTimer()throws Exception {
+        int first=due(190,2);adjustment=PlayerPropertyChangeEvent::cancel;
+        player.getResinManager().addResin(60);
+        assertEquals(190,player.getProperty(RESIN));assertEquals(first,player.getNextResinRefresh());
+        assertTrue(player.sent.stream().noneMatch(p->p.getOpcode()==PacketOpcodes.ResinChangeNotify));
+    }
+    @Test void reducedResinAdditionKeepsTimerAndActualNotify()throws Exception {
+        int first=due(190,2);adjustment=e->e.setNewValue(195);
+        player.getResinManager().addResin(60);
+        assertEquals(195,player.getProperty(RESIN));assertEquals(first,player.getNextResinRefresh());
+        notifyMatches(195,first);
+    }
+    @Test void ordinaryResinAdditionBelowCapKeepsTimer()throws Exception {
+        int first=due(100,2);player.getResinManager().addResin(60);
+        assertEquals(160,player.getProperty(RESIN));assertEquals(first,player.getNextResinRefresh());
+        notifyMatches(160,first);
+    }
+    @Test void ordinaryResinAdditionAboveCapStopsNaturalTimer()throws Exception {
+        due(190,2);player.getResinManager().addResin(60);
+        assertEquals(250,player.getProperty(RESIN));assertEquals(0,player.getNextResinRefresh());
+        notifyMatches(250,0);
+    }
+    @Test void upwardAdjustedResinAdditionStopsTimerUsingActualBalance()throws Exception {
+        due(100,2);adjustment=e->e.setNewValue(203);
+        player.getResinManager().addResin(60);
+        assertEquals(203,player.getProperty(RESIN));assertEquals(0,player.getNextResinRefresh());
+        notifyMatches(203,0);
+    }
+    @Test void propertyRangeRejectedGrantCannotClearTimer()throws Exception {
+        int first=due(190,2);
+        player.getResinManager().addResin(2000);
+        assertEquals(190,player.getProperty(RESIN));assertEquals(first,player.getNextResinRefresh());
+    }
 }

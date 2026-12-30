@@ -237,6 +237,10 @@ public class ResinManager extends BasePlayerManager {
     private int buyNatural() {
         var retOff = RetcodeOuterClass.Retcode.RET_RESIN_OPENSTATE_OFF_VALUE;
         if (!GAME_OPTIONS.resinOptions.resinUsage) return retOff;
+        // Reject an exhausted count before accessing the inventory, as in the original path.
+        int initialCount = player.getResinBuyCount();
+        if (initialCount < 0 || initialCount >= dailyPurchaseLimit())
+            return RetcodeOuterClass.Retcode.RET_RESIN_BOUGHT_COUNT_EXCEEDED_VALUE;
         synchronized (player.getInventory()) {
             synchronized (player.offlineWelkinWriteLock()) {
                 int used = player.getResinBuyCount();

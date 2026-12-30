@@ -1,0 +1,50 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+03:30:30 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+03:30:30 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+03:30:30 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+03:30:30 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+03:30:30 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+03:30:30 <[34mINFO[0;39m:[1;30mUnplayableQuests[0;39m> Skipping quest step 100100 of main quest 1001 for uid 0: synthetic missing script fixture.
+03:30:30 <[34mINFO[0;39m:[1;30mUnplayableQuests[0;39m> Quests without scene scripts: 0 steps in 0 main quests; 0 unimportant world quests are not offered.
+03:30:30 <[34mINFO[0;39m:[1;30mUnplayableQuests[0;39m> Skipping quest step 100100 of main quest 1001 for uid 0: synthetic missing script fixture.
+03:30:30 <[34mINFO[0;39m:[1;30mUnplayableQuests[0;39m> Skipping quest step 100100 of main quest 1001 for uid 0: synthetic missing script fixture.
+
+Failures (3):
+  JUnit Jupiter:NaturalQuestSkipGuardTest:permanentEnqueueReturnsBeforeReadingQuest()
+    MethodSource [className = 'emu.grasscutter.game.quest.NaturalQuestSkipGuardTest', methodName = 'permanentEnqueueReturnsBeforeReadingQuest', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:257)
+       emu.grasscutter.game.quest.NaturalQuestSkipGuardTest.lambda$permanentEnqueueReturnsBeforeReadingQuest$0(NaturalQuestSkipGuardTest.java:50)
+       emu.grasscutter.game.quest.NaturalQuestSkipGuardTest.profile(NaturalQuestSkipGuardTest.java:26)
+       emu.grasscutter.game.quest.NaturalQuestSkipGuardTest.permanentEnqueueReturnsBeforeReadingQuest(NaturalQuestSkipGuardTest.java:47)
+  JUnit Jupiter:NaturalQuestSkipGuardTest:permanentDeferredPathNeverFinishesOrNotifies()
+    MethodSource [className = 'emu.grasscutter.game.quest.NaturalQuestSkipGuardTest', methodName = 'permanentDeferredPathNeverFinishesOrNotifies', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.quest.NaturalQuestSkipGuardTest.lambda$permanentDeferredPathNeverFinishesOrNotifies$1(NaturalQuestSkipGuardTest.java:57)
+       emu.grasscutter.game.quest.NaturalQuestSkipGuardTest.profile(NaturalQuestSkipGuardTest.java:26)
+       emu.grasscutter.game.quest.NaturalQuestSkipGuardTest.permanentDeferredPathNeverFinishesOrNotifies(NaturalQuestSkipGuardTest.java:55)
+  JUnit Jupiter:NaturalQuestSkipGuardTest:naturalQaDeferredPathNeverFinishes()
+    MethodSource [className = 'emu.grasscutter.game.quest.NaturalQuestSkipGuardTest', methodName = 'naturalQaDeferredPathNeverFinishes', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+       emu.grasscutter.game.quest.NaturalQuestSkipGuardTest.lambda$naturalQaDeferredPathNeverFinishes$2(NaturalQuestSkipGuardTest.java:66)
+       emu.grasscutter.game.quest.NaturalQuestSkipGuardTest.profile(NaturalQuestSkipGuardTest.java:26)
+       emu.grasscutter.game.quest.NaturalQuestSkipGuardTest.naturalQaDeferredPathNeverFinishes(NaturalQuestSkipGuardTest.java:64)
+
+Test run finished after 2917 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[        16 tests found           ]
+[         0 tests skipped         ]
+[        16 tests started         ]
+[         0 tests aborted         ]
+[        13 tests successful      ]
+[         3 tests failed          ]
+

@@ -1,0 +1,52 @@
+Pinned QA10 synthetic fixture; no DB or real-client proof.
+
+===baseline
+
+Test run finished after 2857 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         8 tests found           ]
+[         0 tests skipped         ]
+[         8 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         7 tests failed          ]
+
+
+===candidate
+
+Test run finished after 2089 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         8 tests found           ]
+[         0 tests skipped         ]
+[         8 tests started         ]
+[         0 tests aborted         ]
+[         8 tests successful      ]
+[         0 tests failed          ]
+
+
+===regression
+
+Test run finished after 2697 ms
+[         9 containers found      ]
+[         0 containers skipped    ]
+[         9 containers started    ]
+[         0 containers aborted    ]
+[         9 containers successful ]
+[         0 containers failed     ]
+[        44 tests found           ]
+[         0 tests skipped         ]
+[        44 tests started         ]
+[         0 tests aborted         ]
+[        44 tests successful      ]
+[         0 tests failed          ]
+

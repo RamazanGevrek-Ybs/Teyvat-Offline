@@ -1,0 +1,8 @@
+emu.grasscutter.database.CloudNativeMongoRoundtripTest
+emu.grasscutter.game.battlepass.NaturalBattlePassChoiceGuardTest
+emu.grasscutter.game.battlepass.NaturalBattlePassEarnClaimTest
+emu.grasscutter.game.battlepass.NaturalBattlePassRuntimeTest
+emu.grasscutter.game.battlepass.NaturalBattlePassWindowTest
+emu.grasscutter.game.gacha.PrivateBannerDebitGuardTest
+emu.grasscutter.game.gacha.PrivateBannerRuntimeAdmissionTest
+emu.grasscutter.game.guild.GuildPriorRewardMongoTest

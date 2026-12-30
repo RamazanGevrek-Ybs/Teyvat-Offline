@@ -19,7 +19,7 @@ public class KillMonsterTrigger extends ChallengeTrigger {
 
     @Override
     public void onMonsterDeath(WorldChallenge challenge, EntityMonster monster) {
-        if (monster.getConfigId() == monsterCfgId) {
+        if (monster.getConfigId() == monsterCfgId && InTimeTrigger.admitsObjective(challenge)) {
             challenge.done();
         }
     }

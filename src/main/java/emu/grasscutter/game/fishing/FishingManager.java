@@ -362,16 +362,40 @@ public final class FishingManager extends BasePlayerManager {
                                                 : Retcode.RET_FISH_STATE_ERROR_VALUE)));
     }
 
+    private boolean isLivePool() {
+        var scene = player.getScene();
+        return scene != null
+                && this.pool != null
+                && this.pool.getScene() == scene
+                && scene.getEntities().get(this.pool.getId()) == this.pool;
+    }
+
+    private boolean isLiveBattleTarget() {
+        var scene = player.getScene();
+        return isLivePool()
+                && this.chosen != null
+                && this.chosen.getPool() == this.pool
+                && this.chosen.getScene() == scene
+                && scene.getEntities().get(this.chosen.getId()) == this.chosen;
+    }
+
+    private void clearStaleBattle() {
+        if (!isLivePool()) this.exit();
+        else this.reset();
+    }
+
     public synchronized void beginBattle() {
         int retcode = Retcode.RET_FISH_STATE_ERROR_VALUE;
-        if (this.chosen != null
-                && (this.phase == Phase.BITTEN || this.phase == Phase.CHOSEN)
-                && player.getScene().getEntityById(this.chosen.getId()) == this.chosen) {
-            // The bait is gone once the fish has it, caught or not.
-            if (player.getInventory().removeItemById(this.bait.getId(), 1)) {
-                retcode = Retcode.RET_SUCC_VALUE;
-                this.setPhase(Phase.BATTLE);
-            } else retcode = Retcode.RET_FISH_BAIT_LIMIT_VALUE;
+        if (this.phase == Phase.BITTEN || this.phase == Phase.CHOSEN) {
+            if (!isLiveBattleTarget()) {
+                this.clearStaleBattle();
+            } else {
+                // The bait is gone once the fish has it, caught or not.
+                if (player.getInventory().removeItemById(this.bait.getId(), 1)) {
+                    retcode = Retcode.RET_SUCC_VALUE;
+                    this.setPhase(Phase.BATTLE);
+                } else retcode = Retcode.RET_FISH_BAIT_LIMIT_VALUE;
+            }
         }
         player.sendPacket(
                 packet(
@@ -395,6 +419,17 @@ public final class FishingManager extends BasePlayerManager {
                     packet(
                             PacketOpcodes.FishBattleEndRsp,
                             rsp.setRetcode(Retcode.RET_FISH_STATE_ERROR_VALUE)));
+            return;
+        }
+        // The pool/target may have disappeared since beginBattle (scene transition,
+        // unload, or another player's completed catch). A delayed client result is not
+        // authority to grant another catch or retire a different scene's entity.
+        if (!isLiveBattleTarget()) {
+            player.sendPacket(
+                    packet(
+                            PacketOpcodes.FishBattleEndRsp,
+                            rsp.setRetcode(Retcode.RET_FISH_STATE_ERROR_VALUE)));
+            this.clearStaleBattle();
             return;
         }
         var fish = this.chosen;

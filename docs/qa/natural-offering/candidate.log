@@ -1,0 +1,35 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+03:43:02 <[34mINFO[0;39m:[1;30mGrasscutter[0;39m> Loading Grasscutter...
+03:43:03 <[31mWARN[0;39m:[1;30mLanguage[0;39m> Failed to load language file: en-.json, falling back to: en-US.json
+03:43:03 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'Server' folder.
+03:43:03 <[34mINFO[0;39m:[1;30mUtils[0;39m> To fully use questing, it is recommended to add the 'ScriptSceneData' folder.
+03:43:03 <[34mINFO[0;39m:[1;30mUtils[0;39m> Find additional resources at: 'Anime-Game-Servers/CustomGCResources'.
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+03:43:03 <[31mWARN[0;39m:[1;30mOfferingHelper[0;39m> Offering levels could not be loaded: java.nio.file.NoSuchFileException: ./resources/ExcelBinOutput/OfferingLevelUpExcelConfigData.tsj
+
+Test run finished after 2084 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         4 tests found           ]
+[         0 tests skipped         ]
+[         4 tests started         ]
+[         0 tests aborted         ]
+[         4 tests successful      ]
+[         0 tests failed          ]
+

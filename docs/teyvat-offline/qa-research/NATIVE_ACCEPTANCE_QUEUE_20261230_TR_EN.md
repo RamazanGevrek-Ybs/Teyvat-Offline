@@ -89,3 +89,6 @@ All evidence labels separated: server fixture, model/simulation, real HTTP/Mongo
 
 ## 04:10 TRT — Actual DB intermediate gate
 [Cloud native Mongo7.0.50 synthetic result](https://github.com/RamazanGevrek-Ybs/Teyvat-Offline/blob/64390cc879250ee912101e7ff7b46751bcc665f0/docs/teyvat-offline/qa-evidence/CLOUD_NATIVE_MONGO7_ROUNDTRIP_TR_EN.md) exact QA5 write/restart/read/copy4 collections PASS; old/new HomeCrop actual persistence under 7.0.50 supported intermediate. Mongo8.0.40 binary could not run in cloud due CPU topology absent; no bypass. Exact local Mongo8 native tests still pending, including actual QA user DB copy/restore and real full startup/relogin, not account creation. Use gated fixture/launcher only on owned fresh synthetic DB when local authorized. Native real-game normal save remains untouched.
+
+## 04:15 TRT QA6 checkpoint
+Exact source 361c830c, report ceb18678, deterministic class overlay bdb95d6d37a146ca28f442819f525315baa8a41eae1787e06e6da255382c8a8f, 986/986 supported, separate BP13/13 and daily1/1. Cloud Mongo7 synthetic roundtrip confirmed on exact QA6; Mongo8/client gates remain. Add targeted QA-only checks for concurrent avatar upgrade caps, tower legacy star/reward reload, natural handbook GM denial, cold monster scene load and stale meltable ice timer. No permanent account or existing save touched.

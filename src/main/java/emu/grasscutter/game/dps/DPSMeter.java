@@ -70,7 +70,8 @@ public final class DPSMeter {
      * @return true when consumed as a command, in which case it must not also be broadcast as chat
      */
     public static boolean handleChat(Player sender, String rawMessage) {
-        if (sender == null || rawMessage == null) return false;
+        if (sender == null || rawMessage == null
+                || emu.grasscutter.config.NaturalProfilePolicy.enabled()) return false;
 
         var normalized = normalize(rawMessage);
         if (!normalized.startsWith("dps")) return false;
@@ -109,6 +110,9 @@ public final class DPSMeter {
      * @param targetCount number of targets, clamped to [1, {@value MAX_TARGETS}]
      */
     public static void start(Player player, int seconds, int targetCount) {
+        // The DPS system is QA tooling: it spawns test monsters, revives/heals the party
+        // and refills energy, so it is never available on the natural profile.
+        if (emu.grasscutter.config.NaturalProfilePolicy.enabled()) return;
         if (player == null) {
             CommandHandler.sendMessage(null, "A DPS test can only be started by a player.");
             return;
@@ -175,7 +179,7 @@ public final class DPSMeter {
 
     /** Ends the running DPS test in this scene early. */
     public static void stop(Player player) {
-        if (player == null) return;
+        if (player == null || emu.grasscutter.config.NaturalProfilePolicy.enabled()) return;
 
         if (player.getScene().getChallenge() instanceof DPSChallenge challenge
                 && challenge.inProgress()) {

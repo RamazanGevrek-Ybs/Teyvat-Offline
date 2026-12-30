@@ -388,7 +388,9 @@ public final class OfferingHelper {
         }
         try {
             synchronized (player) {
-                if (player.getProgressManager().getOpenState(OPEN_STATE_ORAIONOKAMI) == 0) {
+                // Natural profiles receive only the already-earned offering state.
+                if (!emu.grasscutter.config.NaturalProfilePolicy.enabled()
+                        && player.getProgressManager().getOpenState(OPEN_STATE_ORAIONOKAMI) == 0) {
                     player.getProgressManager().forceSetOpenState(OPEN_STATE_ORAIONOKAMI, 1);
                 }
                 ensureLevelConfigs();
@@ -443,8 +445,18 @@ public final class OfferingHelper {
             offeringId = OFFERING_ORAIONOKAMI;
         }
 
+        // Match the existing level-up/claim authority for the known offering. Do not
+        // turn a UI interaction into permission to force an unearned progress state.
+        if (offeringId == OFFERING_ORAIONOKAMI
+                && emu.grasscutter.config.NaturalProfilePolicy.enabled()
+                && !isOfferingOpen(player, offeringId)) {
+            sendOfferingRsp(player, 0, Retcode.RET_OFFERING_NOT_OPEN_VALUE, null, null);
+            return true;
+        }
+
         try {
             if (offeringId == OFFERING_ORAIONOKAMI
+                    && !emu.grasscutter.config.NaturalProfilePolicy.enabled()
                     && player.getProgressManager().getOpenState(OPEN_STATE_ORAIONOKAMI) == 0) {
                 player.getProgressManager().forceSetOpenState(OPEN_STATE_ORAIONOKAMI, 1);
             }
@@ -1004,7 +1016,7 @@ public final class OfferingHelper {
                         PlayerOfferingDataNotify.OFFERING_DATA_LIST_FIELD_NUMBER,
                         wireOfferingData(player, offeringId, false));
             }
-            if (!hasSakura) {
+            if (!hasSakura && !emu.grasscutter.config.NaturalProfilePolicy.enabled()) {
                 ProtoWire.writeBytes(
                         out,
                         PlayerOfferingDataNotify.OFFERING_DATA_LIST_FIELD_NUMBER,

@@ -11,6 +11,7 @@ import emu.grasscutter.database.DatabaseHelper;
 import emu.grasscutter.game.player.*;
 import emu.grasscutter.game.props.PlayerProperty;
 import emu.grasscutter.game.quest.conditions.ConditionMainCoopStart;
+import emu.grasscutter.game.quest.conditions.ConditionIsDaytime;
 import emu.grasscutter.game.quest.enums.*;
 import emu.grasscutter.game.world.Position;
 import emu.grasscutter.net.proto.GivingRecordOuterClass.GivingRecord;
@@ -611,8 +612,18 @@ public final class QuestManager extends BasePlayerManager {
     void checkGameTimeWindow(long currentHour) {
         // Authored game-time conditions compare the total day and the hour of day.
         if (currentHour == lastGameTimeWindowHour) return;
+        long previousHour = lastGameTimeWindowHour;
         lastGameTimeWindowHour = currentHour;
         queueEvent(QuestContent.QUEST_CONTENT_GAME_TIME_TICK);
+        // Acceptance conditions must also be woken when the current day/night gate changes.
+        // Keep the existing hourly content event cadence; a daytime wake-up is only a hint,
+        // and the condition re-reads the live clock when the queue drains.
+        boolean daytime = ConditionIsDaytime.isDaytimeHour(currentHour);
+        if (player.getWorld() != null
+                && (previousHour == Long.MIN_VALUE
+                        || daytime != ConditionIsDaytime.isDaytimeHour(previousHour))) {
+            queueEvent(QuestCond.QUEST_COND_IS_DAYTIME, daytime ? 1 : 0);
+        }
     }
 
     public void retryPendingCompletionRewards() {
@@ -1201,6 +1212,7 @@ public final class QuestManager extends BasePlayerManager {
                 || type == QuestCond.QUEST_COND_STATE_NOT_EQUAL
                 // A rank reached long ago is not reported again either.
                 || type == QuestCond.QUEST_COND_PLAYER_LEVEL_EQUAL_GREATER
+                || type == QuestCond.QUEST_COND_IS_DAYTIME
                 // Inventory count is a live prerequisite, not a historical latch.
                 || type == QuestCond.QUEST_COND_PACK_HAVE_ITEM
                 || type == QuestCond.QUEST_COND_ITEM_NUM_LESS_THAN

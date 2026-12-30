@@ -25,6 +25,20 @@ public class InTimeTrigger extends ChallengeTrigger {
         scene.broadcastPacket(new PacketChallengeDataNotify(challenge, paramIndex, deadline));
     }
 
+    /** Evaluate the same server deadline before an objective event can finish or extend a run. */
+    static boolean admitsObjective(WorldChallenge challenge) {
+        if (!challenge.inProgress()) return false;
+        if (challenge.getTimeLimit() > 0) {
+            for (var trigger : challenge.getChallengeTriggers()) {
+                if (trigger instanceof InTimeTrigger) {
+                    trigger.onCheckTimeout(challenge);
+                    if (!challenge.inProgress()) return false;
+                }
+            }
+        }
+        return true;
+    }
+
     @Override
     public void onCheckTimeout(WorldChallenge challenge) {
         var current = challenge.getScene().getSceneTimeSeconds();
